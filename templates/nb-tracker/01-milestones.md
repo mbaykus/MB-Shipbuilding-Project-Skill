@@ -18,3 +18,13 @@ Use TBD for missing information and N/A for inapplicable fields. Keep closed rec
 | Date | Record or field | Before | After | Reason and source | Changed by |
 |---|---|---|---|---|---|
 |  |  |  |  |  |  |
+
+## Selection / Proje seçimleri
+
+İsteğe bağlıdır. Her olay için tek satır kullanın. Seçim değiştiğinde eski değeri Geçmiş bölümüne işleyin. Sözleşme, ödeme ve onaylı program bağlantılarını koruyun.
+
+Optional. Use one row per event. Record changes in History. Preserve contractual, payment and approved schedule links. Use Milestone or Activity. Keep any previous MS ID, otherwise use N/A for activity-only work. Exclude this table from work counts.
+
+| Event key | Event | Selection | MS ID | Basis and links |
+|---|---|---|---|---|
+| | | | | |

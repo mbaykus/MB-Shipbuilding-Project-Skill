@@ -2,7 +2,7 @@
 
 [English](USER-GUIDE.md) · [Sık sorulan sorular](SSS.md) · [Ana sayfa](../README.md)
 
-**REV-08 · v1.8.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-09 · v1.9.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -166,7 +166,19 @@ Sözleşmede gemiye alınma bir ödeme koşuluysa yükümlülüğü koruyun. Bel
 
 > 01’e yalnızca üç seçili kilometre taşını ekle. 06’da gemiye alınma faaliyetini koru. Bilinmeyen tarihleri TBD bırak. Mükerrer kayıt açma. Değişen satırları göster.
 
-**Elle düzenleme** için çalışma kopyasında 01’e olay başına bir satır girin. Baseline onaylı ilk tarih, Forecast güncel tahmin, Actual gerçekleşen tarihtir. Değişiklikleri History bölümüne yazın. Projeler arasında kalıcı açma ve kapatma anahtarı henüz yoktur.
+**Elle düzenleme** için çalışma kopyasında 01’e olay başına bir satır girin. Baseline onaylı ilk tarih, Forecast güncel tahmin, Actual gerçekleşen tarihtir. Değişiklikleri History bölümüne yazın. Tekneye özel seçimler 01 içindeki isteğe bağlı **Proje seçimleri** tablosunda saklanır. Eski dosyanızda bu bölüm yoksa ilk yetkili kayıtta yalnızca bu tablo eklenir. Seçim satırları ayrıca iş olarak sayılmaz.
+
+| Komut | Örnek istek | Sonuç |
+|---|---|---|
+| `milestones` | Bu teknenin kilometre taşlarını göster. | Bağlayıcı ve projeye özel olayları, tarihleri ve sapmaları gösterir. |
+| `milestones preview` | Gemiye alınmayı faaliyet olarak izlemenin etkisini göster. | Mevcut ve önerilen takibi tek tabloda karşılaştırır. |
+| `milestones impact` | MS-0003 hangi ödemeye ve sonraki işlere bağlı? | İlgili maddeleri, kayıtları ve eksik kanıtları listeler. |
+| `milestones apply` | Önizlemedeki uygun üç seçimi kaydet. | Yetki ve güncel kaynaklar doğrulanırsa yalnızca belirtilen seçimleri işler. |
+| `milestones history` | MS-0003 daha önce nasıl izleniyordu? | Önceki seçimleri, gerekçeyi ve kaynağı gösterir. |
+
+Yalnızca `milestones apply` kayıt yapabilir. Dosya erişimi yoksa kopyalanabilir taslak alınır. “Bu raporda yalnızca FAT göster” isteği proje seçimini değiştirmez.
+
+**Kurgusal kontrol** — SYS-0007 gemiye alınma kaydı olsun. Kontroller uygunsa seçim satırı `SYS-0007 | Ana makinenin gemiye alınması | Activity | N/A | Karar K-04, program R3` olabilir. Önceden MS-0003 varsa N/A yerine o numara korunur. Ödeme eki madde 5 bu olayı taksite bağlıyorsa faaliyet olarak tek başına izleme engellenir. Ödeme eki görülemiyorsa karar bekler. Tekrar kilometre taşı yapmak için aynı olayın önizlemesini isteyin. Eski kimlik yeniden kullanılır.
 
 ## Modüller
 

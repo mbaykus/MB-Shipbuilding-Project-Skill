@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.9.0 · REV-09
+
+- Tekneye özel kilometre taşı seçimleri, kayıt öncesi etki kontrolü ve geçmiş takibi mevcut 01 dosyasına eklendi. Yeni zorunlu alan yok.
+- Added hull-specific milestone selection, impact preview and history in register 01. Existing trackers work without migration.
+
 ## v1.8.0 · REV-08
 
 - Proje ayarları, kişisel görünüm, tek rapor için dil seçimi, ayar kaynağı, değişiklik geçmişi ve geri alma eklendi. Excel formu değişmedi.

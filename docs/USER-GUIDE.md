@@ -2,7 +2,7 @@
 
 [Türkçe](KULLANIM-KILAVUZU.md) · [FAQ](FAQ.md) · [Home](../README.md)
 
-REV-08 · v1.8.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-09 · v1.9.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
@@ -142,6 +142,20 @@ Run `review as of 2027-06-11`. Expect one day overdue if still open. Use the ass
 | First start | 01, 10 | Test protocol |
 
 Preserve any payment obligation. Without the agreement the conflict check remains pending. After verification, ask “Add only the three selected milestones to 01, keep boarding in 06, avoid duplicates and show changes.” For manual edits use one row per event. Keep approved baseline, forecast and actual dates separate. Update History.
+
+Store hull-specific choices in the optional Selection table of 01. If an older tracker lacks it, the first authorized save appends only this section. Selection rows do not count as work.
+
+| Command | Request | Result |
+|---|---|---|
+| `milestones` | Show this hull’s milestones. | Binding and discretionary events, dates and supported variance |
+| `milestones preview` | Preview tracking boarding as an activity. | Current and proposed treatment side by side |
+| `milestones impact` | Which payments and successors depend on MS-0003? | Linked clauses, records and missing evidence |
+| `milestones apply` | Save the three eligible choices in the preview. | Saves only the authorized subset after rechecking current evidence |
+| `milestones history` | How was MS-0003 tracked previously? | Previous choices, reasons and sources |
+
+Only `milestones apply` can write. Without access expect a copyable draft. “Show only FAT in this report” never changes project scope.
+
+**Fictional check** — For an eligible boarding event a selection row could read `SYS-0007 | Engine boarding | Activity | N/A | Decision K-04, schedule R3`. Keep any existing MS-0003 instead of N/A. If payment clause 5 ties boarding to an instalment, block demotion. If the payment schedule is missing, keep the decision pending. To restore milestone tracking preview the same event and reuse its original ID.
 
 ## Modules
 

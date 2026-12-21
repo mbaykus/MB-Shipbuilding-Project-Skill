@@ -1,4 +1,4 @@
-# Frequently asked questions · REV-08
+# Frequently asked questions · REV-09
 
 [User guide](USER-GUIDE.md) · [Türkçe](SSS.md) · [Home](../README.md)
 
@@ -97,3 +97,11 @@ No. [Settings](USER-GUIDE.md#settings) reuse available information. “Use Engli
 ### 24. How do reset and undo differ?
 
 Reset removes a selected override and uses the inherited value. Undo reverses a recorded change unless later edits conflict. Both retain history.
+
+### 25. Is engine boarding always a milestone?
+
+No. [Preview the impact](USER-GUIDE.md#milestones) against the contract, payments and approved schedule. Where discretionary, track boarding as an activity in 06.
+
+### 26. Does changing a selection erase dates?
+
+No. Existing IDs and dates remain traceable and the activity stays tracked. Repeating the same choice adds no duplicate entry.

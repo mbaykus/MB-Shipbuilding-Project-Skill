@@ -1,26 +1,25 @@
 # MB Shipbuilding Project Skill · Revizyon planı
 
-**Güncel sürüm** — REV-08 · v1.8.0
-**Sıradaki öneri** — REV-09 · v1.9.0 · Projeye özel kilometre taşları
-**Karar** — REV-09 kapsamı önerildi. Geliştirme için kullanıcı onayı bekleniyor.
+**Güncel sürüm** — REV-09 · v1.9.0
+**Sıradaki öneri** — REV-10 · v1.10.0 · Modüller ve özel alanlar
+**Karar** — REV-10 kapsamı önerildi. Geliştirme için kullanıcı onayı bekleniyor.
 
 [GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Değişiklik günlüğü](CHANGELOG.md) · [Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
 Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş programı için [ana faaliyet listesine](skills/mb-shipbuilding-project-skill/references/activities.md) bakın. “Revizyon planını göster” dendiğinde önce güncel sürümü, sıradaki işi ve bekleyen kararı özetleyin. Ayrıntıları istenirse açın.
 
-## REV-09 · Projeye özel kilometre taşları önerisi
+## REV-10 · Modüller ve özel alanlar önerisi
 
-Proje ekibi, hangi faaliyetlerin kilometre taşı olarak izleneceğini seçebilsin. Sözleşme, ödeme ve onaylı iş programı bağlantıları korunsun. Değişikliklerin etkisi kayıttan önce gösterilsin.
+Kullanıcı ihtiyaç duymadığı modülleri veri kaybetmeden gizleyebilsin. Projeye özel alan ekleyip değerlerini denetleyebilsin. Kritik yükümlülükler görünür kalsın.
 
-Kabul örneği — Ana makinenin gemiye alınması yalnızca faaliyet olarak izlenebilsin. FAT, teslim ve ilk çalıştırma ayrı kilometre taşları olabilsin. Bağlayıcı bir koşul varsa kullanıcı uyarılsın.
+Kabul örneği — Armatör saha temsilcisi fiyatları gizleyip boya kontrollerine “Boya parti no” alanı ekleyebilsin. Mevcut kayıtlar korunsun.
 
 ## Sonraki işler
 
-REV-10 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
+REV-11 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
 
 | Aday revizyon | Kapsam | Tamamlandığında kullanıcı ne yapabilir? |
 |---|---|---|
-| REV-10 | Modüller ve özel alanlar | Modülleri veri kaybetmeden gizler. Özel alan ekler ve değerleri denetler. |
 | REV-11 | İş akışları ve onay matrisi | Resim, üretici, ITP ve NCR için yetkili onay adımlarını tanımlar. |
 | REV-12 | Kurulum ve Excel aktarımı | Mevcut formu okuyup çelişkileri görür, kaldığı yerden devam eder ve onaylı farkları uygular. |
 | REV-13 | Proje belgelerinin incelenmesi | Sözleşme, şartname ve iş programı farklarını madde ve sayfa referansıyla görür. |
@@ -65,6 +64,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-06C | v1.6.3 | Kalıcı revizyon planı, Türkçe rapor dili ve profil önizlemesi |
 | REV-07 | v1.7.0 | [Haftalık plan](templates/weekly/HAFTALIK-PLAN.md), planlanan ve gerçekleşen iş takibi, dosyasız günlük özet ve vardiya devri |
 | REV-08 | v1.8.0 | [Proje ayarları](templates/settings/PROJECT-SETTINGS.md), tercih kaynakları, kişisel görünüm, geçmiş ve geri alma |
+| REV-09 | v1.9.0 | [Projeye özel kilometre taşları](templates/nb-tracker/01-milestones.md), etki kontrolü, faaliyet bağlantıları ve geçmiş |
 
 ## Her revizyonda
 

@@ -1,4 +1,4 @@
-# Sık sorulan sorular · REV-08
+# Sık sorulan sorular · REV-09
 
 [Kullanım kılavuzu](KULLANIM-KILAVUZU.md) · [English FAQ](FAQ.md) · [Ana sayfa](../README.md)
 
@@ -97,3 +97,11 @@ Hayır. [Ayarlar](KULLANIM-KILAVUZU.md#ayarlar) mevcut bilgilerle çalışır. �
 ### 24. Sıfırlama ile geri alma arasında ne fark var?
 
 Sıfırlama seçili tercihi kaldırır ve altındaki geçerli değeri kullanır. Geri alma önceki işlemin etkisini tersine çevirir. Aynı alan sonradan değiştiyse işlem durur. Geçmiş korunur.
+
+### 25. Ana makinenin gemiye alınması her projede kilometre taşı mı?
+
+Hayır. [Kilometre taşı önizlemesi](KULLANIM-KILAVUZU.md#kilometre-taşları) ile bu teknenin sözleşmesini, ödeme koşullarını ve programını kontrol edin. Uygunsa iş 06’da faaliyet olarak izlenebilir.
+
+### 26. Seçimi kaldırırsam eski tarihler silinir mi?
+
+Hayır. Mevcut numara ve tarihler korunur. Faaliyetin takibi sürer. Aynı seçimi tekrar kaydetmek ikinci bir kayıt oluşturmaz.

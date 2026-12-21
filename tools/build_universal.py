@@ -18,7 +18,7 @@ def build():
         core.strip(),
     ]
     for directory, count in [
-        (SKILL / "references", 6), (SKILL / "vessel-profiles", 19),
+        (SKILL / "references", 7), (SKILL / "vessel-profiles", 19),
         (SKILL / "templates/memory", 5), (ROOT / "templates/nb-tracker", 14),
         (ROOT / "templates/weekly", 1), (ROOT / "templates/settings", 1)
     ]:

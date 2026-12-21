@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.8.0](https://img.shields.io/badge/v1.8.0-REV--08-blue)](CHANGELOG.md)
+[![v1.9.0](https://img.shields.io/badge/v1.9.0-REV--09-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -12,6 +12,14 @@
 **“Teslimi ne engelliyor?” / “What blocks delivery?”** — `delivery` · [Teslim öncesi inceleme / Pre-delivery review](skills/mb-shipbuilding-project-skill/references/pre-delivery.md)
 
 **[Revizyon planı / Roadmap](REV-PLAN.md)** · [Türkçe rapor dili ve örnek ekran](skills/mb-shipbuilding-project-skill/references/terminology.md)
+
+## REV-09 · Projeye özel kilometre taşları / Project milestones
+
+“Ana makinenin gemiye alınmasını faaliyet olarak izle. FAT, tersaneye teslim ve ilk çalıştırmayı kilometre taşı yap. Önce etkisini göster.”
+
+“Keep engine boarding as an activity. Preview FAT, yard receipt and first start as milestones.” Use `milestones preview` before saving. Contract, payment and approved schedule links remain protected.
+
+[01 · Şablon / Template](templates/nb-tracker/01-milestones.md) · [Türkçe örnekler](docs/KULLANIM-KILAVUZU.md#kilometre-taşları) · [English examples](docs/USER-GUIDE.md#milestones)
 
 ## REV-08 · Proje ayarları / Project settings
 
@@ -31,7 +39,7 @@
 
 ## Universal · ChatGPT, Gemini, Claude and other AI assistants
 
-**Türkçe** — [Tek dosyayı indir](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases/download/v1.8.0/MB-Universal.txt), sohbete ekle ve “Ekli MB rehberini kullan. Paylaştığım kayıtlara göre sırada ne var?” yaz. Yalnızca izinli proje bilgilerini paylaş.
+**Türkçe** — [Tek dosyayı indir](https://raw.githubusercontent.com/mbaykus/mb-shipbuilding-project-skill/v1.9.0/MB-Universal.txt), sohbete ekle ve “Ekli MB rehberini kullan. Paylaştığım kayıtlara göre sırada ne var?” yaz. Yalnızca izinli proje bilgilerini paylaş.
 
 **English** — Attach [MB-Universal.txt](MB-Universal.txt) and ask “Use the attached MB guide. Based on the records I provided, what comes next?” Share only authorized data.
 
@@ -94,7 +102,7 @@ python3 skills/mb-shipbuilding-project-skill/preview.py 10 11
 
 ## Memory
 
-**REV-08 · v1.8.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
+**REV-09 · v1.9.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
 
 | File | Purpose | İşlev |
 |---|---|---|
