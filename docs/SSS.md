@@ -1,4 +1,4 @@
-# Sık sorulan sorular · REV-03
+# Sık sorulan sorular · REV-04
 
 [Kullanım kılavuzu](KULLANIM-KILAVUZU.md) · [English FAQ](FAQ.md) · [Ana sayfa](../README.md)
 
@@ -57,3 +57,7 @@ Evet. [Boş formda](../templates/intake/MB-Form.xlsx) eksikleri Bilinmiyor olara
 ### 14. 81 faaliyeti tek tek dolduracak mıyım?
 
 Hayır. “Sırada ne var?” demeniz yeterli. Ajan mevcut kayıtlardan ilgili işleri seçer.
+
+### 15. Her projede havuz listesi dolduracak mıyım?
+
+Hayır. “Teslimi ne engelliyor?” diye sorun. Belgeli kapsam dışı işlerde havuza özgü kontroller atlanır. Belirsiz kapsam tek başlıkta gösterilir. Bağımsız yükümlülükler korunur.

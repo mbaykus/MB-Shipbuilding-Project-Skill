@@ -1,4 +1,4 @@
-# Frequently asked questions · REV-03
+# Frequently asked questions · REV-04
 
 [User guide](USER-GUIDE.md) · [Türkçe](SSS.md) · [Home](../README.md)
 
@@ -57,3 +57,7 @@ Yes. Use the [blank workbook](../templates/intake/MB-Form.xlsx). Flag unknowns a
 ### 14. Must I complete all 81 activities?
 
 No. Ask “What comes next?” Only relevant records are reviewed.
+
+### 15. Do I need a docking checklist for every project?
+
+No. Ask “What blocks delivery?” A documented exclusion skips dock-only checks. Unknown scope is flagged once. Independent obligations still apply.

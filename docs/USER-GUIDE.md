@@ -2,7 +2,7 @@
 
 [Türkçe](KULLANIM-KILAVUZU.md) · [FAQ](FAQ.md) · [Home](../README.md)
 
-REV-03 · v1.3.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-04 · v1.4.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 ## Commands
 
@@ -24,6 +24,24 @@ Start with “What comes next?” The [81 activities](../skills/mb-shipbuilding-
 | `resume engine delivery` | Recover the last decision and next step | No |
 
 Authorized writes respect hull checks and handover settings. Optional terminal tool from repository root: `python3 skills/mb-shipbuilding-project-skill/preview.py 10 11` prints a read-only table. Append `--custom /private/X-barge.md` to include a local profile.
+
+## Before delivery
+
+Ask “What blocks delivery?” or use `/mb-shipbuilding-project-skill delivery`. No extra form. The [review](../skills/mb-shipbuilding-project-skill/references/pre-delivery.md) checks applicable evidence. A failed test linked to an NCR is one issue. A missing report alone is a gap. Only authorized personnel release work.
+
+Optional read-only shortcuts follow the same skill name. Use only the one you need.
+
+| Example | Result |
+|---|---|
+| `pre-delivery as of 2027-12-01` | Same full review as delivery, with blockers and next actions |
+| `final-docking before trials` | Compare planned sequence and dock slot with requirements |
+| `docking-checklist open work only` | Return outstanding dock work and attendance records |
+| `underwater-inspection stern gear` | Trace seal and propeller findings to evidence |
+| `final-painting port side` | Compare coating and immersion records with approved limits |
+| `undocking-review open holds` | List missing signed releases and relevant afloat checks |
+| `cosmetic-review crew cabins` | List damage, cleanup and handover gaps |
+
+Example: “No final dock is planned. What proof is missing?” Expect the relevant contract reference or accepted alternative to be checked first. No plan alone cannot establish an exemption.
 
 ## Excel intake
 

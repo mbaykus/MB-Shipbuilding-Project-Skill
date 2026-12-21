@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.4.0 · REV-04
+
+- Teslim öncesi inceleme mevcut delivery komutuna bağlandı. Yeni zorunlu alan yok.
+- Integrated pre-delivery evidence review in delivery. No new required fields.
+
 ## v1.3.0 · REV-03
 
 - Ana faaliyet listesi, kısa aşama incelemesi ve örnekli komutlar eklendi.

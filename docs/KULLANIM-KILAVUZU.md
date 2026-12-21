@@ -2,7 +2,7 @@
 
 [English](USER-GUIDE.md) · [Sık sorulan sorular](SSS.md) · [Ana sayfa](../README.md)
 
-**REV-03 · v1.3.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-04 · v1.4.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -26,6 +26,24 @@
 | `resume ana makine teslimatı` | Son kararı ve sıradaki işi gösterir | Yazmaz |
 
 Yazma işlemlerinde tekne doğrulaması ve hafıza ayarları geçerlidir. İsteğe bağlı terminal aracı için depo kökünde `python3 skills/mb-shipbuilding-project-skill/preview.py 10 11` çalıştırın. Salt okunur tablo verir. Özel profil için sonuna `--custom /ozel/X-barge.md` ekleyin.
+
+## Teslim öncesi
+
+“Teslimi ne engelliyor?” demek veya `/mb-shipbuilding-project-skill delivery` yazmak yeterli. Yeni form gerekmez. [İnceleme](../skills/mb-shipbuilding-project-skill/references/pre-delivery.md) yalnızca ilgili kapsamı ele alır. Başarısız test ile ona bağlı NCR aynı sorun olarak gösterilir. Eksik rapor tek başına testin başarısız olduğunu göstermez. İzinleri yetkili kişiler verir.
+
+Aşağıdaki kısayollar isteğe bağlıdır. Hepsi salt okunur. Örneğin `/mb-shipbuilding-project-skill final-painting iskele borda` yalnızca ilgili boya kayıtlarına odaklanır.
+
+| Beceri adından sonra örnek | Ne gösterir? |
+|---|---|
+| `pre-delivery 2027-12-01 itibarıyla` | delivery ile aynı inceleme, teslim engelleri ve sıradaki işler |
+| `final-docking tecrübeden önce` | Havuz rezervasyonu ve plan sırasının dayanaklarla uyumu |
+| `docking-checklist yalnız açık işler` | Eksik havuz işleri ve muayene çağrıları |
+| `underwater-inspection kıç bölge` | Şaft keçesi ve pervane bulgularının kanıtları |
+| `final-painting iskele borda` | Boya ölçümleri ve suya indirme aralığının şartnameye göre durumu |
+| `undocking-review açık bekleme noktaları` | Eksik çıkış izinleri ve ilgili su üstü kontrolleri |
+| `cosmetic-review personel kamaraları` | Hasar, temizlik ve kabul eksikleri |
+
+Örnek istek — “Son havuz planlanmadı. Hangi kanıt eksik?” Ajan önce sözleşmeyi ve varsa kabul edilmiş alternatif muayeneyi inceler. Takvimde havuz görünmemesi tek başına muafiyet sağlamaz.
 
 ## Excel ile hızlı giriş
 

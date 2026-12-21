@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.3.0](https://img.shields.io/badge/v1.3.0-REV--03-blue)](CHANGELOG.md)
+[![v1.4.0](https://img.shields.io/badge/v1.4.0-REV--04-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -8,6 +8,8 @@
 [English](#english) · [Türkçe](#türkçe) · [SKILL.md](skills/mb-shipbuilding-project-skill/SKILL.md) · [Templates / Şablonlar](templates/nb-tracker)
 
 [Ana faaliyet listesi / Master Newbuilding Activity List](skills/mb-shipbuilding-project-skill/references/activities.md) · `review activities` · “Sırada ne var?” / “What comes next?”
+
+**“Teslimi ne engelliyor?” / “What blocks delivery?”** — `delivery` · [Teslim öncesi inceleme / Pre-delivery review](skills/mb-shipbuilding-project-skill/references/pre-delivery.md)
 
 ## Getting started / İlk adımlar
 
@@ -52,7 +54,7 @@ python3 skills/mb-shipbuilding-project-skill/preview.py 10 11
 
 ## Memory
 
-**REV-03 · v1.3.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
+**REV-04 · v1.4.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
 
 | File | Purpose | İşlev |
 |---|---|---|
