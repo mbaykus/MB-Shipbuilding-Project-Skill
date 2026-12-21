@@ -1,4 +1,4 @@
-# Frequently asked questions · REV-04
+# Frequently asked questions · REV-05
 
 [User guide](USER-GUIDE.md) · [Türkçe](SSS.md) · [Home](../README.md)
 
@@ -40,7 +40,7 @@ Look in the private nb-tracker/memory folder. Run checkpoint after manual edits 
 
 ### 10. Why is the skill or template missing?
 
-Check .claude/skills/mb-shipbuilding-project-skill/SKILL.md and its adjacent vessel-profiles folder. Start a new session. Provide init with the absolute path to the source templates/nb-tracker.
+Check that the assistant can read MB-Universal.txt or the full skill folder. If project instructions are not discovered automatically, point to SKILL.md directly.
 
 ### 11. How do I upgrade safely?
 
@@ -61,3 +61,7 @@ No. Ask “What comes next?” Only relevant records are reviewed.
 ### 15. Do I need a docking checklist for every project?
 
 No. Ask “What blocks delivery?” A documented exclusion skips dock-only checks. Unknown scope is flagged once. Independent obligations still apply.
+
+### 16. Can I switch from ChatGPT to Gemini or another assistant?
+
+Yes. Bring the guide, a checkpoint and current records. [See the handover example](UNIVERSAL.md#english).

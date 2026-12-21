@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.4.0](https://img.shields.io/badge/v1.4.0-REV--04-blue)](CHANGELOG.md)
+[![v1.5.0](https://img.shields.io/badge/v1.5.0-REV--05-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -10,6 +10,14 @@
 [Ana faaliyet listesi / Master Newbuilding Activity List](skills/mb-shipbuilding-project-skill/references/activities.md) · `review activities` · “Sırada ne var?” / “What comes next?”
 
 **“Teslimi ne engelliyor?” / “What blocks delivery?”** — `delivery` · [Teslim öncesi inceleme / Pre-delivery review](skills/mb-shipbuilding-project-skill/references/pre-delivery.md)
+
+## Universal · ChatGPT, Gemini, Claude and other AI assistants
+
+**Türkçe** — [Tek dosyayı indir](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases/download/v1.5.0/MB-Universal.txt), sohbete ekle ve “Ekli MB rehberini kullan. Paylaştığım kayıtlara göre sırada ne var?” yaz. Yalnızca izinli proje bilgilerini paylaş.
+
+**English** — Attach [MB-Universal.txt](MB-Universal.txt) and ask “Use the attached MB guide. Based on the records I provided, what comes next?” Share only authorized data.
+
+[Platformlar ve sohbetler arası devir / Platform setup and handover](docs/UNIVERSAL.md) · [Ortak talimatlar / Shared core](skills/mb-shipbuilding-project-skill/SKILL.md)
 
 ## Getting started / İlk adımlar
 
@@ -36,10 +44,10 @@ Upgrade by replacing the installed skill folder with the complete new folder. Pr
 Kurulu beceri klasörünü yeni klasörün tamamıyla güncelleyin. Mevcut takip dosyalarını koruyun. 00 içinde tekneyi doğrulayın. İlk profil ana tiptir. Önizleme dosya yazmaz. Uygulama seçimin tamamını 00 dosyasına kaydeder ve hafızayı günceller. Her aday TBD ile başlar. İlgili dayanak doğrulanmadan zorunluluk veya kabul sonucu çıkarmayın.
 
 ```text
-/mb-shipbuilding-project-skill profile preview 10 11
-/mb-shipbuilding-project-skill profile apply 10 11
-/mb-shipbuilding-project-skill profile custom X-research-barge
-/mb-shipbuilding-project-skill profile preview 15 X-research-barge
+profile preview 10 11
+profile apply 10 11
+profile custom X-research-barge
+profile preview 15 X-research-barge
 ```
 
 Edit the six checks in the private tracker’s profiles/X-research-barge.md before applying. Keep the table structure. Exact duplicates share a row. Verify equipment boundaries before linking evidence.
@@ -54,7 +62,7 @@ python3 skills/mb-shipbuilding-project-skill/preview.py 10 11
 
 ## Memory
 
-**REV-04 · v1.4.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
+**REV-05 · v1.5.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
 
 | File | Purpose | İşlev |
 |---|---|---|
@@ -69,9 +77,9 @@ python3 skills/mb-shipbuilding-project-skill/preview.py 10 11
 **REV-00’dan geçiş.** Kurulu beceriyi yedekleyip şablonları içeren yeni beceri klasörüyle değiştirin. Çalışma kayıtlarınızı koruyun. 00 dosyasında tekne numarasını doğrulayıp checkpoint çalıştırın. Aynı projede yeni bir oturum açıp resume ile kayıt kimliklerini kontrol edin. Hafıza yoksa ajan kayıtları salt okunur özetler. Tekne numaraları uyuşmazsa devir durur.
 
 ```text
-/mb-shipbuilding-project-skill checkpoint
-/mb-shipbuilding-project-skill resume
-/mb-shipbuilding-project-skill resume Ana makine teslimatı ve açık klas yorumlarında nerede kaldık?
+checkpoint
+resume
+resume Ana makine teslimatı ve açık klas yorumlarında nerede kaldık?
 ```
 
 With a confirmed hull, init and log save a handover after successful writes. Use checkpoint after manual edits. Closing the app does not trigger a save. Keep nb-tracker/memory/ private. In a separate project repository add /nb-tracker/memory/ to its own .gitignore before staging files.
@@ -82,7 +90,13 @@ Tekne doğrulandıktan sonra init ve log başarılı yazma işlemlerinin sonunda
 
 Track a new vessel from contract review through warranty. A project manager can trace a late drawing to a purchase order, an inspection hold and the affected milestone. The project runs as Markdown instructions and registers with no required packages or background service.
 
+### Start in any assistant
+
+Use the single attachment above in a chat. For an editor or CLI, open the extracted project and point it to the shared core. Copy templates/nb-tracker to your private workspace only if you want working files. [Platform instructions](docs/UNIVERSAL.md).
+
 ### Install in Claude Code
+
+Optional vendor-specific setup for the slash shortcut.
 
 Download the ZIP and extract it. On macOS, Linux or Git Bash run the block below once from the extracted root. It installs a personal skill and creates a separate example workspace. Change NB-001 to your hull ID. The two plain mkdir steps stop on existing directories to protect local files. For subsequent hulls copy only the template folder into a fresh project as nb-tracker/.
 
@@ -108,11 +122,11 @@ After a successful copy, open Claude Code in `$HOME/ship-projects/NB-001`. Start
 These are prompts for a single skill. The dates and IDs below are fictional. Replace them before use.
 
 ```text
-/mb-shipbuilding-project-skill init from /absolute/path/to/templates/nb-tracker for hull NB-002
-/mb-shipbuilding-project-skill log TQ-0001 asks for DWG-0003 revision B. Source CL-17 item 4. Owner Design. Due 2026-08-10.
-/mb-shipbuilding-project-skill review as of 2026-08-11
-/mb-shipbuilding-project-skill weekly 2026-08-05 through 2026-08-11
-/mb-shipbuilding-project-skill delivery as of 2026-08-11
+init from /absolute/path/to/templates/nb-tracker for hull NB-002
+log TQ-0001 asks for DWG-0003 revision B. Source CL-17 item 4. Owner Design. Due 2026-08-10.
+review as of 2026-08-11
+weekly 2026-08-05 through 2026-08-11
+delivery as of 2026-08-11
 ```
 
 Use init in a new project as an alternative to copying the templates manually. Fill in 00 with the contract basis and authorized approvers. Enter approved milestone dates in 01. Log updates from dated evidence, then review the diff. In the example an open TQ on August 11 is one day overdue. A response alone cannot establish class acceptance.
@@ -150,6 +164,10 @@ Yeni inşa projesini sözleşmeden garanti sonuna kadar izleyin. Örneğin bir k
 
 ### Kurulum
 
+Sohbet için tek dosya yeterli. Editör veya terminalde proje kökünü açıp ortak talimatları gösterin. [Platform rehberi](docs/UNIVERSAL.md) farklı araçlara geçişi açıklar.
+
+**İsteğe bağlı Claude Code kısayolu**
+
 ZIP dosyasını açın. [Kurulum bloğunda](#install-in-claude-code) NB-001 yerine tekne numaranızı yazın ve komutları depo kökünde macOS, Linux veya Git Bash ile bir kez çalıştırın. Mevcut beceri veya takip diziniyle karşılaşınca kopyalama durur. Sonraki gemiler için yalnızca şablon klasörünü yeni proje köküne nb-tracker adıyla kopyalayın.
 
 Windows’ta elle kurulum için `skills/mb-shipbuilding-project-skill` klasörünü kullanıcı dizininizdeki `.claude/skills/` altına, `templates/nb-tracker` klasörünü gemi projesi köküne kopyalayın. Yalnızca projede kullanmak için beceriyi proje içindeki `.claude/skills/` altına koyun. Gemi projesinde yeni bir Claude Code oturumu açın ve eğik çizgi menüsünü kontrol edin. Diğer AI editörlerinde beceri klasörünün tamamını paylaşın, SKILL.md dosyasını proje talimatı olarak tanıtın ve çalışma kopyasına erişim verin.
@@ -159,11 +177,11 @@ Windows’ta elle kurulum için `skills/mb-shipbuilding-project-skill` klasörü
 Aşağıdaki örnekler aynı beceriye verilen istemlerdir. Örnek tarihleri ve belge numaralarını kendi verilerinizle değiştirin. Yeni projede elle kopyalama yerine init kullanacaksanız şablonların tam yolunu belirtin.
 
 ```text
-/mb-shipbuilding-project-skill init /tam/yol/templates/nb-tracker kaynağından NB-002 için takip dosyalarını oluştur.
-/mb-shipbuilding-project-skill log CL-17 madde 4 uyarınca DWG-0003 revizyon B için klas yorumunu aç. Sorumlu Tasarım. Termin 2026-08-10.
-/mb-shipbuilding-project-skill review 2026-08-11 itibarıyla gecikmeleri ve eksik kanıtları kontrol et.
-/mb-shipbuilding-project-skill weekly 2026-08-05 ile 2026-08-11 arası Türkçe rapor hazırla.
-/mb-shipbuilding-project-skill delivery 2026-08-11 itibarıyla teslim engellerini listele.
+init /tam/yol/templates/nb-tracker kaynağından NB-002 için takip dosyalarını oluştur.
+log CL-17 madde 4 uyarınca DWG-0003 revizyon B için klas yorumunu aç. Sorumlu Tasarım. Termin 2026-08-10.
+review 2026-08-11 itibarıyla gecikmeleri ve eksik kanıtları kontrol et.
+weekly 2026-08-05 ile 2026-08-11 arası Türkçe rapor hazırla.
+delivery 2026-08-11 itibarıyla teslim engellerini listele.
 ```
 
 Önce 00 dosyasına sözleşme dayanaklarını ve onay yetkilerini, 01 dosyasına onaylı tarihleri girin. [Kayıt tablosundan](#architecture--mimari) ilgili dosyayı seçin. Örnekte klas yorumu 11 Ağustos’ta hâlâ açıksa bir gün gecikmiştir. Yanıt gönderildiğinde klasın kabul belgesini bekleyin.

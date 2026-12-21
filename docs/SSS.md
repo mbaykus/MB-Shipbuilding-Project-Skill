@@ -1,4 +1,4 @@
-# Sık sorulan sorular · REV-04
+# Sık sorulan sorular · REV-05
 
 [Kullanım kılavuzu](KULLANIM-KILAVUZU.md) · [English FAQ](FAQ.md) · [Ana sayfa](../README.md)
 
@@ -40,7 +40,7 @@ Hafıza özel çalışma kopyasındaki nb-tracker/memory altında bulunur. Elle 
 
 ### 10. Komut görünmüyor veya şablon bulunamıyor. Ne yapmalıyım?
 
-.claude/skills/mb-shipbuilding-project-skill/SKILL.md yolunu ve yanındaki vessel-profiles klasörünü kontrol edin. Yeni oturum açın. init için kaynak depodaki templates/nb-tracker klasörünün tam yolunu verin.
+Asistanın MB-Universal.txt veya beceri klasörünün tamamını okuyabildiğini kontrol edin. Talimatlar kendiliğinden bulunmazsa doğrudan SKILL.md dosyasını gösterin.
 
 ### 11. Güncelleme sırasında proje verilerimi nasıl korurum?
 
@@ -61,3 +61,7 @@ Hayır. “Sırada ne var?” demeniz yeterli. Ajan mevcut kayıtlardan ilgili i
 ### 15. Her projede havuz listesi dolduracak mıyım?
 
 Hayır. “Teslimi ne engelliyor?” diye sorun. Belgeli kapsam dışı işlerde havuza özgü kontroller atlanır. Belirsiz kapsam tek başlıkta gösterilir. Bağımsız yükümlülükler korunur.
+
+### 16. ChatGPT’den Gemini’ye veya başka bir asistana geçebilir miyim?
+
+Evet. Rehberi, devir özetini ve güncel kayıtları taşıyın. [Devir örneği](UNIVERSAL.md#türkçe).

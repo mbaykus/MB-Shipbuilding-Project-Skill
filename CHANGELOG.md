@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.5.0 · REV-05
+
+- Tek dosyalık sohbet sürümü, ortak ajan talimatları, araçlar arası devir ve yazma erişimi olmayan ortamlar için taslak akışı eklendi.
+- Added a portable chat attachment, shared instruction entry points, cross-tool handovers and read-only draft behavior. Existing trackers and workbooks remain compatible.
+
 ## v1.4.0 · REV-04
 
 - Teslim öncesi inceleme mevcut delivery komutuna bağlandı. Yeni zorunlu alan yok.

@@ -2,13 +2,17 @@
 
 [Türkçe](KULLANIM-KILAVUZU.md) · [FAQ](FAQ.md) · [Home](../README.md)
 
-REV-04 · v1.4.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-05 · v1.5.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+
+[Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
+
+Use ordinary text in ChatGPT, Gemini, Claude or another assistant. The examples work without a prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
 ## Commands
 
-Start with “What comes next?” The [81 activities](../skills/mb-shipbuilding-project-skill/references/activities.md) are a reference. Skip the workbook and guided intake unless helpful. Send one line at a time in Claude Code, e.g. `/mb-shipbuilding-project-skill review activities`. Each example below follows that same skill name. Use natural language in other editors. Replace sample IDs, paths and dates. “Draft only” prevents edits.
+Start with “What comes next?” The [81 activities](../skills/mb-shipbuilding-project-skill/references/activities.md) are a reference. Skip the workbook and guided intake unless helpful. Replace sample IDs, paths and dates. “Draft only” prevents edits.
 
-| Example after the skill name | Purpose and expected result | Writes |
+| Example request | Purpose and expected result | Writes |
 |---|---|---|
 | `init from /data/templates/nb-tracker for NB-DEMO` | Copy missing registers into a new project | Tracker |
 | `profile` | List types or preview the known type | No |
@@ -27,9 +31,9 @@ Authorized writes respect hull checks and handover settings. Optional terminal t
 
 ## Before delivery
 
-Ask “What blocks delivery?” or use `/mb-shipbuilding-project-skill delivery`. No extra form. The [review](../skills/mb-shipbuilding-project-skill/references/pre-delivery.md) checks applicable evidence. A failed test linked to an NCR is one issue. A missing report alone is a gap. Only authorized personnel release work.
+Ask “What blocks delivery?” or use `delivery`. No extra form. The [review](../skills/mb-shipbuilding-project-skill/references/pre-delivery.md) checks applicable evidence. A failed test linked to an NCR is one issue. A missing report alone is a gap. Only authorized personnel release work.
 
-Optional read-only shortcuts follow the same skill name. Use only the one you need.
+Optional read-only shortcuts work as plain text. Use only the one you need.
 
 | Example | Result |
 |---|---|
@@ -51,10 +55,7 @@ Upload the saved copy to an authorized private session with spreadsheet support.
 
 ## Installation
 
-1. Download a [release](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases). Copy the complete skills/mb-shipbuilding-project-skill folder under ~/.claude/skills/ or follow the [terminal instructions](../README.md#install-in-claude-code).
-2. Copy templates/nb-tracker into a private NB-DEMO directory. Verify files 00–13. Alternatively use `init` with an absolute template path. Use one tracker per hull.
-3. Open Claude Code in NB-DEMO. For other agents load [SKILL.md](../skills/mb-shipbuilding-project-skill/SKILL.md) and make its resources available. Complete charter 00 using the intake below. Record document revision and locator. Use TBD for unknowns and N/A for inapplicable fields.
-4. Try `/mb-shipbuilding-project-skill profile preview 08` for a tug. Expect six candidate checks. After verifying scope, `profile apply 08` saves the selection in 00. For several [profiles](../skills/mb-shipbuilding-project-skill/vessel-profiles/README.md), give the entire set, primary first, e.g. `profile apply 10 11`.
+For chat, attach MB-Universal.txt and ask your question. For workspace agents, extract the [release](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases), open the project and reference skills/mb-shipbuilding-project-skill/SKILL.md. Copy templates/nb-tracker into a private directory for each hull. Check files 00–13, complete charter 00 and try `profile preview 08` for a tug. Use `profile apply 08` only to save the confirmed selection. See the [profile catalog](../skills/mb-shipbuilding-project-skill/vessel-profiles/README.md).
 
 ## Guided intake
 

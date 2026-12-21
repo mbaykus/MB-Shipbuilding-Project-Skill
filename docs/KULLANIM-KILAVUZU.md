@@ -2,15 +2,19 @@
 
 [English](USER-GUIDE.md) · [Sık sorulan sorular](SSS.md) · [Ana sayfa](../README.md)
 
-**REV-04 · v1.4.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-05 · v1.5.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
+[Herhangi bir yapay zekâda başlayın](UNIVERSAL.md#türkçe) · [Tek dosya](../MB-Universal.txt)
+
+ChatGPT, Gemini, Claude veya başka bir asistana örnekleri doğrudan yazın. Ön ek gerekmez. Yazma sütunu izinli çalışma klasörü için geçerlidir. Salt okunur sohbetlerde değişiklikler taslak olarak verilir.
+
 ## Komutlar
 
-“Sırada ne var?” diye başlayabilirsiniz. [81 faaliyet](../skills/mb-shipbuilding-project-skill/references/activities.md) başvuru listesidir. Excel ve adım adım görüşme isteğe bağlıdır. Claude Code’da örneğin `/mb-shipbuilding-project-skill review activities` yazın. Aşağıdaki her örneğin başına aynı beceri adını ekleyin. Diğer editörlerde doğal dille isteyebilirsiniz. Örnek kimlik, yol ve tarihleri değiştirin. Dosya değişikliği istemiyorsanız “yalnızca taslak” deyin.
+“Sırada ne var?” diye başlayabilirsiniz. [81 faaliyet](../skills/mb-shipbuilding-project-skill/references/activities.md) başvuru listesidir. Excel ve adım adım görüşme isteğe bağlıdır. Örnek kimlik, yol ve tarihleri değiştirin. Dosya değişikliği istemiyorsanız “yalnızca taslak” deyin.
 
-| Beceri adından sonra yazılacak örnek | Ne yapar, ne gösterir? | Nereye yazar? |
+| Örnek istek | Ne yapar, ne gösterir? | Nereye yazar? |
 |---|---|---|
 | `init /veri/templates/nb-tracker ile NB-DEMO kur` | Eksik takip dosyalarını kopyalar | Takip klasörü |
 | `profile` | Tipleri veya bilinen tipin önizlemesini gösterir | Yazmaz |
@@ -29,11 +33,11 @@ Yazma işlemlerinde tekne doğrulaması ve hafıza ayarları geçerlidir. İste�
 
 ## Teslim öncesi
 
-“Teslimi ne engelliyor?” demek veya `/mb-shipbuilding-project-skill delivery` yazmak yeterli. Yeni form gerekmez. [İnceleme](../skills/mb-shipbuilding-project-skill/references/pre-delivery.md) yalnızca ilgili kapsamı ele alır. Başarısız test ile ona bağlı NCR aynı sorun olarak gösterilir. Eksik rapor tek başına testin başarısız olduğunu göstermez. İzinleri yetkili kişiler verir.
+“Teslimi ne engelliyor?” demek veya `delivery` yazmak yeterli. Yeni form gerekmez. [İnceleme](../skills/mb-shipbuilding-project-skill/references/pre-delivery.md) yalnızca ilgili kapsamı ele alır. Başarısız test ile ona bağlı NCR aynı sorun olarak gösterilir. Eksik rapor tek başına testin başarısız olduğunu göstermez. İzinleri yetkili kişiler verir.
 
-Aşağıdaki kısayollar isteğe bağlıdır. Hepsi salt okunur. Örneğin `/mb-shipbuilding-project-skill final-painting iskele borda` yalnızca ilgili boya kayıtlarına odaklanır.
+Aşağıdaki kısayollar isteğe bağlıdır. Hepsi salt okunur. Örneğin `final-painting iskele borda` yalnızca ilgili boya kayıtlarına odaklanır.
 
-| Beceri adından sonra örnek | Ne gösterir? |
+| Örnek istek | Ne gösterir? |
 |---|---|
 | `pre-delivery 2027-12-01 itibarıyla` | delivery ile aynı inceleme, teslim engelleri ve sıradaki işler |
 | `final-docking tecrübeden önce` | Havuz rezervasyonu ve plan sırasının dayanaklarla uyumu |
@@ -53,20 +57,7 @@ Dosyayı tekne numarasıyla kaydedin ve Excel okuyabilen yetkili özel oturuma y
 
 ## Kurulum
 
-1. [Sürüm paketini](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) açın. İçindeki `skills/mb-shipbuilding-project-skill` klasörünü tüm içeriğiyle kullanıcı dizininizdeki `.claude/skills/` altına kopyalayın. [Terminal ile kurulum](../README.md#install-in-claude-code) da mümkündür.
-2. Açık depodan ayrı bir NB-DEMO klasörü oluşturun. `templates/nb-tracker` klasörünü buraya kopyalayın. `NB-DEMO/nb-tracker` içinde 00–13 numaralı 14 dosya görmelisiniz. Her tekneye ayrı klasör ayırın.
-3. NB-DEMO içinde Claude Code’u açın. Diğer editörlerde [SKILL.md](../skills/mb-shipbuilding-project-skill/SKILL.md) dosyasını proje talimatı olarak tanıtın ve beceri klasörünü erişilebilir tutun.
-4. [00 proje tanımında](../templates/nb-tracker/00-project-charter.md) tekne numarası, tip, yetkili kişiler, sözleşme dayanağı ve zaman dilimini girin. Bilinmeyen bilgiye TBD, uygulanmayana N/A yazın. Belge numarası, revizyon ve sayfa ya da maddeyi kaydedin.
-
-Klasörü elle kopyalamadıysanız aşağıdaki ilk satırda gerçek şablon yolunu kullanın. Kopyaladıysanız ilk satırı atlayın. Diğer satırları sırayla çalıştırın.
-
-```text
-/mb-shipbuilding-project-skill init /tam/yol/templates/nb-tracker kaynağından NB-DEMO için kurulum yap.
-/mb-shipbuilding-project-skill review
-/mb-shipbuilding-project-skill profile preview 08
-```
-
-08 römorkör profilidir. Önizleme altı aday kontrol gösterir. Tekne tipini doğruladıktan sonra `profile apply 08` seçimi 00’a kaydeder. Örneğin `profile apply 10 11` her iki profili birlikte seçer. İlk kod ana profildir. Her uygulamada tam listeyi verin. [Profil kataloğu](../skills/mb-shipbuilding-project-skill/vessel-profiles/README.md) içindeki her kontrolün uygulanabilirliğini ayrıca doğrulayın.
+Sohbette MB-Universal.txt dosyasını ekleyip sorunuzu yazın. Proje dosyalarını yöneten ajanlarda [sürümü](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) açın ve skills/mb-shipbuilding-project-skill/SKILL.md dosyasını gösterin. Her tekne için özel bir klasöre templates/nb-tracker klasörünü kopyalayın. 00–13 dosyalarını kontrol edin. 00’a tekne bilgilerini girin. Römorkör için `profile preview 08` deneyin. Seçim kesinleşince kaydetmek için `profile apply 08` kullanın. [Profil kataloğu](../skills/mb-shipbuilding-project-skill/vessel-profiles/README.md)
 
 ## Adım adım bilgi girişi
 
@@ -188,6 +179,6 @@ Metin, tarih, sayı, yüzde, para birimi ve belge bağlantıları bu yöntemle t
 
 > 2027-06-05 ile 2027-06-11 arasındaki haftayı özetle. Önümüzdeki 14 günün işlerini kimlik, sorumlu ve terminle göster. Geçmiş yoksa dönem değişimini bilinmiyor olarak işaretle.
 
-Elle düzenleme sonrasında `/mb-shipbuilding-project-skill checkpoint` çalıştırın. Yeni oturumda aynı klasörde `/mb-shipbuilding-project-skill resume` kullanın. Tekne numarasını ve sonraki işi doğrulayın. Uygulamayı kapatmak otomatik kayıt başlatmaz. Geri alma için önceden oluşturduğunuz özel yedekle karşılaştırın. Kayıt düzeltmelerini geçmişi koruyarak yapın.
+Elle düzenleme sonrasında `checkpoint` çalıştırın. Yeni oturumda aynı klasörde `resume` kullanın. Tekne numarasını ve sonraki işi doğrulayın. Uygulamayı kapatmak otomatik kayıt başlatmaz. Geri alma için önceden oluşturduğunuz özel yedekle karşılaştırın. Kayıt düzeltmelerini geçmişi koruyarak yapın.
 
 [SSS ve sorun giderme](SSS.md) · [Emniyet ve sorumluluk](../DISCLAIMER.md)

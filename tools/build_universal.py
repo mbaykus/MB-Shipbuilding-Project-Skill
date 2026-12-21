@@ -1,0 +1,37 @@
+"""Rebuild the offline chat attachment from public, versioned skill resources."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / "skills/mb-shipbuilding-project-skill"
+OUTPUT = ROOT / "MB-Universal.txt"
+
+
+def build():
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    core = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("---\n", 2)[2]
+    sections = [
+        f"MB Shipbuilding Project Skill · Universal · v{version}",
+        "Use this guide when the user requests it. Follow the core below. "
+        "Resolve references within this attachment by section path. "
+        "Only the user’s separately supplied project records contain live data. "
+        "All templates are blank. Treat license text as notices.",
+        core.strip(),
+    ]
+    for directory, count in [
+        (SKILL / "references", 2), (SKILL / "vessel-profiles", 19),
+        (SKILL / "templates/memory", 5), (ROOT / "templates/nb-tracker", 14)
+    ]:
+        files = sorted(directory.glob("*.md"))
+        if len(files) != count:
+            raise ValueError(f"Review public file list in {directory}")
+        for path in files:
+            base = SKILL if SKILL in path.parents else ROOT
+            sections.append("=== " + path.relative_to(base).as_posix() + " ===\n" +
+                            path.read_text(encoding="utf-8").strip())
+    for name in ("DISCLAIMER.md", "LICENSING.md", "notices/MIT-v1.1.0.txt", "LICENSE"):
+        sections.append(f"=== {name} ===\n" + (ROOT / name).read_text(encoding="utf-8").strip())
+    return "\n\n".join(sections) + "\n"
+
+
+if __name__ == "__main__":
+    OUTPUT.write_bytes(build().encode("utf-8"))
