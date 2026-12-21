@@ -1,4 +1,4 @@
-# Sık sorulan sorular · REV-07
+# Sık sorulan sorular · REV-08
 
 [Kullanım kılavuzu](KULLANIM-KILAVUZU.md) · [English FAQ](FAQ.md) · [Ana sayfa](../README.md)
 
@@ -89,3 +89,11 @@ Hayır. [Haftalık plana](KULLANIM-KILAVUZU.md#haftalık-plan) bir kez iş girin
 ### 22. Hafta bitince kalan iş ve eski termin ne oluyor?
 
 “WP-0001 kalanını gelecek haftaya aktar ve kaydet” deyin. Önceki satır ve ilk termin korunur. Yeni haftada yalnızca kalan miktar hedeflenir. Yazma erişimi yoksa satırı kendiniz kaydedebilirsiniz.
+
+### 23. Ayar dosyası açmak zorunlu mu?
+
+Hayır. [Ayarlar](KULLANIM-KILAVUZU.md#ayarlar) mevcut bilgilerle çalışır. “Bu raporu İngilizce ver” kalıcı kayıt oluşturmaz. Kişisel seçimler ortak dosyaya yazılmaz.
+
+### 24. Sıfırlama ile geri alma arasında ne fark var?
+
+Sıfırlama seçili tercihi kaldırır ve altındaki geçerli değeri kullanır. Geri alma önceki işlemin etkisini tersine çevirir. Aynı alan sonradan değiştiyse işlem durur. Geçmiş korunur.

@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.8.0 · REV-08
+
+- Proje ayarları, kişisel görünüm, tek rapor için dil seçimi, ayar kaynağı, değişiklik geçmişi ve geri alma eklendi. Excel formu değişmedi.
+- Added layered settings, personal views, one-report language choices, source tracing, history and undo. The intake workbook is unchanged.
+
 ## v1.7.0 · REV-07
 
 - Tek haftalık plana saha notlarından veri girişi, plan ve gerçekleşme karşılaştırması, açık iş devri ve görev odaklı günlük özet eklendi. Günlük dosya gerekmez.

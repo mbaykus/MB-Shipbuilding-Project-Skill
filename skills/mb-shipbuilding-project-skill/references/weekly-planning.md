@@ -27,7 +27,7 @@ Apply the core workspace, memory, P0-03, language and recording rules first. Use
 | Bilgi / Information | Context or verified progress requiring no action. |
 
 4. Within a level prefer stated duties, then earliest known deadline, then ID. Suppress excluded routine details without hiding obligations. Never infer ownership from a profession. Show all critical alerts once, flagging those outside the requested filter separately. Number actions with stable record IDs. For each give the next concrete step, owner, due date and brief reason when known.
-5. **Kısa / Quick** by default gives all critical alerts then at most three next actions. Indicate remaining count if known. **Standart / Standard** adds delays, replies owed and upcoming work. **Ayrıntılı / Detailed** adds linked dependencies, sources and gaps. For explicit full lists include all matches. A format request applies once unless requested for this chat. Do not store personal preferences in shared records.
+5. Apply references/settings.md for detail and lookahead unless explicitly requested. **Kısa / Quick** by default gives all critical alerts then at most three next actions. Indicate remaining count if known. **Standart / Standard** adds delays, replies owed and upcoming work. **Ayrıntılı / Detailed** adds linked dependencies, sources and gaps. For explicit full lists include all matches. A format request applies once unless requested for this chat. Do not store personal preferences in shared records.
 
 ## Requests
 

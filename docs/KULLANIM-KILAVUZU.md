@@ -2,7 +2,7 @@
 
 [English](USER-GUIDE.md) · [Sık sorulan sorular](SSS.md) · [Ana sayfa](../README.md)
 
-**REV-07 · v1.7.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-08 · v1.8.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -58,7 +58,7 @@ Rol, dosya erişimi veya onay yetkisi vermez. Ortak proje kayıtlarına yazılma
 | `log CL-17 madde 4 yorumunu 03’e ekle, sorumlu Tasarım, termin 2027-06-10` | Klas yorumunu kaydeder ve kimliğini verir | 03 ve hafıza |
 | `review 2027-06-11 itibarıyla kontrol et` | Gecikme, çelişki ve eksik kanıtları gösterir | Yazmaz |
 | `review activities denize indirme sonrası` | Kayda göre sıradaki işleri önerir | Yazmaz |
-| `weekly 2027-06-05 ile 2027-06-11 arası` | Haftayı ve sonraki 14 günü özetler | Yazmaz |
+| `weekly 2027-06-05 ile 2027-06-11 arası` | Haftayı ve varsayılan olarak sonraki 14 günü özetler | Yazmaz |
 | `delivery 2027-12-01 itibarıyla` | Teslim engellerini, devir maddelerini ve eksik kanıtları ayırır | Yazmaz |
 | `checkpoint elle yaptığım değişiklikleri özetle` | Devir kaydını günceller | Hafıza |
 | `resume ana makine teslimatı` | Son kararı ve sıradaki işi gösterir | Yazmaz |
@@ -206,7 +206,7 @@ Metin, tarih, sayı, yüzde, para birimi ve belge bağlantıları bu yöntemle t
 | `profile preview` / `profile apply` | Önizler / seçimi kaydeder |
 | `log` | İstenen kaydı ekler veya günceller |
 | `review` | Eksik kanıt ve gecikmeleri okur |
-| `weekly` | Dönem raporu ve 14 günlük görünüm verir |
+| `weekly` | Dönem raporu ve varsayılan olarak 14 günlük görünüm verir |
 | `delivery` | Teslim engellerini ve eksik kanıtları listeler |
 | `checkpoint` | Yalnızca proje hafızasına devir kaydı yazar |
 | `resume` | Önceki durumu kayıtlarla karşılaştırarak özetler |
@@ -257,3 +257,28 @@ Elle girişte hafta başlangıcı, iş numarası ve işi yazın. Bilinmeyenleri 
 | `weekly` | Haftalık raporu hazırla. | Plan ve gerçekleşme farklarıyla dönem raporu |
 
 Kısa görünüm varsayılandır. “Standart” ile bekleyen cevapları, “ayrıntılı” ile kaynak ve bağımlılıkları da görün. Örneğin “İskele 2 balast tankının boya kontrolü olumsuz. Yarın tekrar bakacağız.” İlk muayene korunur, tekrar kontrol ayrı bir deneme olarak önerilir. Kendiliğinden NCR açılmaz.
+
+## Ayarlar
+
+Form doldurmadan başlayın. “Armatör adına boru işlerini izliyorum. Cumartesi yarım gün çalışıyoruz. Haftalık rapor İngilizce olsun.” Bu cümle görev odağını ve çalışma tercihini bildirir. Ortak ayarları kalıcı yapmak için “Cumartesiyi yarım gün ve haftalık rapor dilini İngilizce olarak proje ayarlarına kaydet” deyin. Diğer günler hakkında varsayım yapılmaz.
+
+| Komut | Örnek | Beklenen sonuç |
+|---|---|---|
+| `settings` | Ayarlarımı kaynaklarıyla göster. | Geçerli değerleri gösterir. İsterseniz kopyalanabilir özet verir. |
+| `settings project` | Teknenin ortak ayarları neler? | Kişisel tercihler hariç proje görünümünü verir. |
+| `settings personal` | Bu sohbette hangi tercihlerim geçerli? | Size özel tercihleri ve sürelerini gösterir. |
+| `settings explain` | Haftalık rapor neden İngilizce? | Geçerli dilin kaynağını açıklar. |
+| `settings history` | Bu ay rapor günü değişti mi? | Tarih, kaynak ve önceki değerleri listeler. |
+| `settings update` | İleriye dönük takibi bu proje için 21 gün olarak kaydet. | Yetki varsa sonraki raporlarda 21 günlük dönem kullanır. |
+| `settings reset` | Projenin haftalık dil tercihini sıfırla ve kaydet. | Yalnız o tercihi kaldırır ve devralınan dili gösterir. |
+| `settings undo` | Projedeki SET-0002 işlemini geri al ve kaydet. | Sonraki düzenlemelerle çakışmıyorsa eski ayarı yeni işlemle geri getirir. |
+
+İlk beş komut kayıt yapmaz. Diğer üçünde proje dosyasına yazmak için açık kayıt isteği ve yetki gerekir. İlk kayıtta [boş şablondan](../templates/settings/PROJECT-SETTINGS.md) özel `nb-tracker/PROJECT-SETTINGS.md` oluşturulur. Dosya erişimi olmayan sohbette değişiklik taslağını kendi kopyanıza aktarın. Bir sonraki oturumda güncel kopyayı paylaşın.
+
+### Bir raporu Türkçe hazırlamak
+
+Şirketin genel dili Türkçe, teknenin haftalık rapor dili İngilizce olsun. “Yalnızca bu raporu Türkçe ver” dediğinizde o çıktı Türkçe olur. Bir sonraki haftalık rapor İngilizce hazırlanır. “Bu sohbet boyunca kısa yanıt ver” tercihi oturum bitince sona erer.
+
+Öncelik sırası genelden özele doğru genel ayarlar, gemi tipi, şirket, proje ve kişisel görünümdür. Tek seferlik talepler yalnızca ilgili çıktıya uygulanır. Kişisel görünüm ortak teslim şartlarını değiştirmez. Rol ve kapsam dışı konular sohbette kalır. Özel depolama yoksa kişisel tercihlerinizi kopyalanabilir özet olarak isteyin.
+
+Örnek proje kaydında `weekly_language` değeri `en` ve `lookahead_days` değeri `21` olabilir. 1 Haziran başlangıçlı görünüm 21 Haziran dahil sürer. `lookahead 14` yalnızca o sorguda 14 Haziran dahil gösterir. Rapor günü seçimi otomatik gönderim başlatmaz.

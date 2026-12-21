@@ -1,4 +1,4 @@
-# Frequently asked questions · REV-07
+# Frequently asked questions · REV-08
 
 [User guide](USER-GUIDE.md) · [Türkçe](SSS.md) · [Home](../README.md)
 
@@ -89,3 +89,11 @@ No. Enter work once in the [weekly plan](USER-GUIDE.md#weekly-plan). “What is 
 ### 22. What happens to unfinished work and the original deadline?
 
 Say “Carry the remaining work on WP-0001 into next week and save.” The original row and due date stay intact. Only the balance becomes the next target. In read-only chat save the proposed row yourself.
+
+### 23. Do I need a settings file?
+
+No. [Settings](USER-GUIDE.md#settings) reuse available information. “Use English for this report” creates no permanent entry. Personal choices stay out of shared files.
+
+### 24. How do reset and undo differ?
+
+Reset removes a selected override and uses the inherited value. Undo reverses a recorded change unless later edits conflict. Both retain history.

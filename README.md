@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.7.0](https://img.shields.io/badge/v1.7.0-REV--07-blue)](CHANGELOG.md)
+[![v1.8.0](https://img.shields.io/badge/v1.8.0-REV--08-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -13,6 +13,14 @@
 
 **[Revizyon planı / Roadmap](REV-PLAN.md)** · [Türkçe rapor dili ve örnek ekran](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
+## REV-08 · Proje ayarları / Project settings
+
+“Haftalık rapor neden İngilizce? Yalnızca bu raporu Türkçe hazırla.” `settings explain` ile kaynağı görün. Ortak proje ayarı değişmez.
+
+“Why is the weekly report in English? Use Turkish for this report only.” Inspect the source without changing shared defaults.
+
+[İsteğe bağlı şablon / Optional template](templates/settings/PROJECT-SETTINGS.md) · [Türkçe örnekler](docs/KULLANIM-KILAVUZU.md#ayarlar) · [English examples](docs/USER-GUIDE.md#settings)
+
 ## REV-07 · Haftalık plan / Weekly plan
 
 [Boş planı indir / Blank weekly plan](templates/weekly/HAFTALIK-PLAN.md) · [Türkçe örnekler](docs/KULLANIM-KILAVUZU.md#haftalık-plan) · [English examples](docs/USER-GUIDE.md#weekly-plan)
@@ -23,7 +31,7 @@
 
 ## Universal · ChatGPT, Gemini, Claude and other AI assistants
 
-**Türkçe** — [Tek dosyayı indir](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases/download/v1.7.0/MB-Universal.txt), sohbete ekle ve “Ekli MB rehberini kullan. Paylaştığım kayıtlara göre sırada ne var?” yaz. Yalnızca izinli proje bilgilerini paylaş.
+**Türkçe** — [Tek dosyayı indir](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases/download/v1.8.0/MB-Universal.txt), sohbete ekle ve “Ekli MB rehberini kullan. Paylaştığım kayıtlara göre sırada ne var?” yaz. Yalnızca izinli proje bilgilerini paylaş.
 
 **English** — Attach [MB-Universal.txt](MB-Universal.txt) and ask “Use the attached MB guide. Based on the records I provided, what comes next?” Share only authorized data.
 
@@ -86,7 +94,7 @@ python3 skills/mb-shipbuilding-project-skill/preview.py 10 11
 
 ## Memory
 
-**REV-07 · v1.7.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
+**REV-08 · v1.8.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
 
 | File | Purpose | İşlev |
 |---|---|---|

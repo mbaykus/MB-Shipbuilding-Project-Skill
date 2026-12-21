@@ -2,7 +2,7 @@
 
 [Türkçe](KULLANIM-KILAVUZU.md) · [FAQ](FAQ.md) · [Home](../README.md)
 
-REV-07 · v1.7.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-08 · v1.8.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
@@ -54,7 +54,7 @@ Start with “What comes next?” The [81 activities](../skills/mb-shipbuilding-
 | `log Add CL-17 item 4 to 03, owner Design, due 2027-06-10` | Record a class comment and return its ID | 03 and memory |
 | `review as of 2027-06-11` | Find overdue work, conflicts and missing evidence | No |
 | `review activities after launch` | Match actual status to candidate next actions | No |
-| `weekly 2027-06-05 to 2027-06-11` | Summarize the week and next 14 days | No |
+| `weekly 2027-06-05 to 2027-06-11` | Summarize the week and lookahead (default 14 days) | No |
 | `delivery as of 2027-12-01` | Separate blockers, carryovers and missing proof | No |
 | `checkpoint after manual edits` | Save an evidence-based handover | Memory |
 | `resume engine delivery` | Recover the last decision and next step | No |
@@ -205,3 +205,28 @@ The first two requests can update the plan with explicit save instructions and a
 | `weekly` | Prepare the weekly report. | Period report with plan versus actual |
 
 Quick is the default. Standard adds pending replies and Detailed includes dependencies and sources. Try “Port ballast tank 2 failed coating inspection. Recheck tomorrow.” The failed attempt stays on record and the recheck is proposed separately. No automatic NCR is issued.
+
+## Settings
+
+Start without a form. “I cover piping for the owner. We work half days on Saturdays. Use English for weekly reports.” To persist shared values say “Save Saturday half days and English weekly reports in project settings.” Other working days remain unknown.
+
+| Command | Example | Result |
+|---|---|---|
+| `settings` | Show my settings and their sources. | Effective values and optional copyable export |
+| `settings project` | Show this hull's shared settings. | Project view without personal choices |
+| `settings personal` | What preferences apply in this chat? | Private choices and duration |
+| `settings explain` | Why is the weekly report in English? | Winning source and any exception |
+| `settings history` | Did the reporting day change this month? | Dates, sources and previous values |
+| `settings update` | Save a 21-day lookahead for this project. | Updates future views with permission |
+| `settings reset` | Reset the project's weekly language and save. | Removes that override and shows the inherited language |
+| `settings undo` | Undo project change SET-0002 and save. | Restores previous overrides in a new entry if no conflict exists |
+
+The first five are read-only. The last three require an explicit save request and write access for project edits. The first save creates private `nb-tracker/PROJECT-SETTINGS.md` from the [blank template](../templates/settings/PROJECT-SETTINGS.md). In read-only chat copy the draft to your working file and supply it next session.
+
+### One report in Turkish
+
+Suppose the company uses Turkish and this hull's weekly reports use English. “Use Turkish for this report only” leaves the next weekly report in English. “Keep answers brief for this chat” expires with the session.
+
+Defaults apply in order from general to vessel type, company, project and personal view. One-off choices apply to the requested output only. Personal views preserve shared delivery obligations. Role and exclusions stay in chat. Request a private copyable summary if private storage is unavailable.
+
+For example, `weekly_language` can be `en` and `lookahead_days` can be `21`. Starting June 1, the view includes June 21. An explicit `lookahead 14` ends June 14 for that request only. A report day never triggers automatic delivery.
