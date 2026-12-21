@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.6.0 · REV-06
+
+- Optional role-aware reports and next steps, including mixed roles, one-off perspectives and reset. Reuses P0-03.
+- Göreve göre raporlama, birden çok görev, tek rapor için bakış açısı ve sıfırlama eklendi. Mevcut P0-03 kullanılır.
+
 ## v1.5.0 · REV-05
 
 - Tek dosyalık sohbet sürümü, ortak ajan talimatları, araçlar arası devir ve yazma erişimi olmayan ortamlar için taslak akışı eklendi.

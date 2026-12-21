@@ -1,4 +1,4 @@
-# Frequently asked questions · REV-05
+# Frequently asked questions · REV-06
 
 [User guide](USER-GUIDE.md) · [Türkçe](SSS.md) · [Home](../README.md)
 
@@ -65,3 +65,7 @@ No. Ask “What blocks delivery?” A documented exclusion skips dock-only check
 ### 16. Can I switch from ChatGPT to Gemini or another assistant?
 
 Yes. Bring the guide, a checkpoint and current records. [See the handover example](UNIVERSAL.md#english).
+
+### 17. Do I need to pick a role?
+
+No. Use ordinary language, combine jobs or request a one-off perspective. Use `role reset` to clear it.

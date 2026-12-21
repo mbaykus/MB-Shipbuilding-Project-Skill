@@ -2,13 +2,26 @@
 
 [English](USER-GUIDE.md) · [Sık sorulan sorular](SSS.md) · [Ana sayfa](../README.md)
 
-**REV-05 · v1.5.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-06 · v1.6.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
 [Herhangi bir yapay zekâda başlayın](UNIVERSAL.md#türkçe) · [Tek dosya](../MB-Universal.txt)
 
 ChatGPT, Gemini, Claude veya başka bir asistana örnekleri doğrudan yazın. Ön ek gerekmez. Yazma sütunu izinli çalışma klasörü için geçerlidir. Salt okunur sohbetlerde değişiklikler taslak olarak verilir.
+
+## Göreve göre yardım
+
+“Ben borucuyum. Bugün neyi takip edeyim?” demeniz yeterli. Excel’deki kendi P0-03 yanıtınızı da kullanabilirsiniz. [23 görev örneği](../skills/mb-shipbuilding-project-skill/references/roles.md) var. Listeden seçim zorunlu değildir. “Hem çarkçıyım hem devreye almayı takip ediyorum” gibi bir ifade de geçerlidir.
+
+| Örnek | Sonuç |
+|---|---|
+| `role` | Şu anki bakış açısını gösterir |
+| `role start-upçı` | Bu sohbette test ön koşullarını öne alır |
+| `weekly sadece bu raporu planlamacı gözüyle hazırla` | Bir defaya mahsus tarih ve bağımlılıkları öne alır |
+| `role reset` | Genel anlatıma döner |
+
+Rol, dosya erişimi veya onay yetkisi vermez. Ortak proje kayıtlarına yazılmaz. Araç değiştirirken kişisel devir özetine rolünüzü eklemesini isteyebilirsiniz.
 
 ## Komutlar
 
@@ -63,12 +76,12 @@ Sohbette MB-Universal.txt dosyasını ekleyip sorunuzu yazın. Proje dosyaların
 
 Kurulumdan sonra aşağıdaki istemle başlayın. Öncelikler bu kılavuzun önerdiği görüşme sırasıdır. Yazılım bunları otomatik olarak zorunlu kılmaz. Seviyeler veri ihtiyacını gösterir. Uygunsuzluk dereceleri ayrıca değerlendirilir.
 
-- **P0 · Kayıt öncesi zorunlu.** Tekne, klasör, rol ve yazma kapsamı netleşmeden taslakta kalın.
+- **P0 · Kayıt öncesi zorunlu.** Tekne, klasör ve yazma kapsamı netleşmeden taslakta kalın. Excel boş P0-03 alanını eksik saysa da genel kullanımda rol isteğe bağlıdır.
 - **P1 · İlgili karar öncesi zorunlu.** Örneğin ödeme dayanağı yoksa ödeme koşulunu doğrulanmış saymayın. Diğer işlere devam edin.
 - **P2 · İşleme bağlı zorunlu.** Örneğin gecikme için termin, maliyet toplamı için para birimi gerekir.
 - **P3 · İsteğe bağlı.** Dil ve görünüm tercihlerini sonra değiştirebilirsiniz.
 
-> Taslak modunda başla. Aşağıdaki tabloyu kullan. Sadece izin verilen kaynakları oku. Doğrulanmış bilgileri kaynaklarıyla bir kez göster. P0’dan başlayarak her mesajda yalnızca bir eksik bilgiyi sor ve yanıtımı bekle. Bir örnek ver ve bilgi eksik kalırsa neyin yapılamayacağını açıkla. Örnek değerleri kaydetme. “Bilmiyorum” için TBD yaz, “geç” dediğim soruyu beklemede tut, N/A için gerekçe al. P0 eksikse dosyaya yazma. Bağımsız taslaklara devam et. Her kilometre taşını ve ödeme etkisini ayrı ayrı sor. Her seviye sonunda yanıtları, kanıtları ve eksikleri özetle. Sonunda dosya bazında değişiklik taslağını göster. Yalnızca “kaydet” dediğimde izin verdiğim değişiklikleri uygula. Sadece taslak izni verdiysem kapsamı değiştirene kadar yazma.
+> Taslak modunda başla. Aşağıdaki tabloyu kullan. Sadece izin verilen kaynakları oku. Doğrulanmış bilgileri kaynaklarıyla bir kez göster. P0’dan başlayarak her mesajda yalnızca bir eksik bilgiyi sor ve yanıtımı bekle. Bir örnek ver ve bilgi eksik kalırsa neyin yapılamayacağını açıkla. Örnek değerleri kaydetme. “Bilmiyorum” için TBD yaz, “geç” dediğim soruyu beklemede tut, N/A için gerekçe al. Tekne, klasör veya yazma kapsamı eksikse dosyaya yazma. Bağımsız taslaklara devam et. Her kilometre taşını ve ödeme etkisini ayrı ayrı sor. Her seviye sonunda yanıtları, kanıtları ve eksikleri özetle. Sonunda dosya bazında değişiklik taslağını göster. Yalnızca “kaydet” dediğimde izin verdiğim değişiklikleri uygula. Sadece taslak izni verdiysem kapsamı değiştirene kadar yazma.
 
 Ajan kılavuzu okuyamıyorsa tabloyu da isteme ekleyin. 03 örneğini işin takip edildiği dosyayla değiştirin.
 

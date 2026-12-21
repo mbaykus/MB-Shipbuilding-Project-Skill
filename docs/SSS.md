@@ -1,4 +1,4 @@
-# Sık sorulan sorular · REV-05
+# Sık sorulan sorular · REV-06
 
 [Kullanım kılavuzu](KULLANIM-KILAVUZU.md) · [English FAQ](FAQ.md) · [Ana sayfa](../README.md)
 
@@ -65,3 +65,7 @@ Hayır. “Teslimi ne engelliyor?” diye sorun. Belgeli kapsam dışı işlerde
 ### 16. ChatGPT’den Gemini’ye veya başka bir asistana geçebilir miyim?
 
 Evet. Rehberi, devir özetini ve güncel kayıtları taşıyın. [Devir örneği](UNIVERSAL.md#türkçe).
+
+### 17. Rol seçmek zorunda mıyım?
+
+Hayır. Görevinizi kendi sözlerinizle anlatabilir, birden fazla görev belirtebilir veya yalnızca bir rapor için rol isteyebilirsiniz. Genel anlatıma dönmek için `role reset` yazın.

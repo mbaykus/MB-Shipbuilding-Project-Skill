@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.5.0](https://img.shields.io/badge/v1.5.0-REV--05-blue)](CHANGELOG.md)
+[![v1.6.0](https://img.shields.io/badge/v1.6.0-REV--06-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -13,11 +13,17 @@
 
 ## Universal · ChatGPT, Gemini, Claude and other AI assistants
 
-**Türkçe** — [Tek dosyayı indir](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases/download/v1.5.0/MB-Universal.txt), sohbete ekle ve “Ekli MB rehberini kullan. Paylaştığım kayıtlara göre sırada ne var?” yaz. Yalnızca izinli proje bilgilerini paylaş.
+**Türkçe** — [Tek dosyayı indir](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases/download/v1.6.0/MB-Universal.txt), sohbete ekle ve “Ekli MB rehberini kullan. Paylaştığım kayıtlara göre sırada ne var?” yaz. Yalnızca izinli proje bilgilerini paylaş.
 
 **English** — Attach [MB-Universal.txt](MB-Universal.txt) and ask “Use the attached MB guide. Based on the records I provided, what comes next?” Share only authorized data.
 
 [Platformlar ve sohbetler arası devir / Platform setup and handover](docs/UNIVERSAL.md) · [Ortak talimatlar / Shared core](skills/mb-shipbuilding-project-skill/SKILL.md)
+
+## Role / Görev
+
+“Ben borucuyum. Bugün neyi takip edeyim?” · “I'm a planner. What could affect the next milestone?”
+
+[Role examples / Görev örnekleri](skills/mb-shipbuilding-project-skill/references/roles.md) · Optional, no extra form / İsteğe bağlı, ek form yok.
 
 ## Getting started / İlk adımlar
 
@@ -62,7 +68,7 @@ python3 skills/mb-shipbuilding-project-skill/preview.py 10 11
 
 ## Memory
 
-**REV-05 · v1.5.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
+**REV-06 · v1.6.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
 
 | File | Purpose | İşlev |
 |---|---|---|

@@ -2,11 +2,24 @@
 
 [Türkçe](KULLANIM-KILAVUZU.md) · [FAQ](FAQ.md) · [Home](../README.md)
 
-REV-05 · v1.5.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-06 · v1.6.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. The examples work without a prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
+
+## Personalize the answer
+
+Say “I’m a pipe fitter. What needs attention?” or use your own P0-03 in the Excel form. No selection is required. [Role examples](../skills/mb-shipbuilding-project-skill/references/roles.md) cover 23 jobs. Use your own wording or combine duties.
+
+| Example | Result |
+|---|---|
+| `role` | Show current perspective |
+| `role commissioning engineer` | Prioritize test prerequisites in this conversation |
+| `weekly as planner for this report only` | Emphasize dates and dependencies once |
+| `role reset` | Restore general answers |
+
+A role changes emphasis only. Access and approval rights stay unchanged. Ask for a personal handover when switching tools.
 
 ## Commands
 
@@ -59,9 +72,9 @@ For chat, attach MB-Universal.txt and ask your question. For workspace agents, e
 
 ## Guided intake
 
-Use this prompt after installation. This is a conversation pattern. The software does not enforce these priorities. P0 covers safe identification before saving. P1 is required before relying on the relevant project decision. P2 is needed for the specific calculation or task. P3 is optional. These levels concern missing inputs, not defect severity.
+Use this prompt after installation. This is a conversation pattern. The software does not enforce these priorities. P0 covers safe identification before saving. P0-03 is optional for general use even if the original workbook counts it as missing. P1 is required before relying on the relevant project decision. P2 is needed for the specific calculation or task. P3 is optional. These levels concern missing inputs, not defect severity.
 
-> Work in draft mode. Use the intake table below. Read only permitted sources. Show confirmed answers and their references once. Ask one unanswered question at a time in priority order and wait. Give one example and explain what depends on it. Never copy example values. Accept “unknown” as TBD, “skip” as pending and N/A only with a reason. Never skip an unresolved P0 to write. Keep working on independent drafts. Ask about each milestone separately, including whether it affects payments. After each tier show answers, evidence and gaps. At the end show a proposed diff by file. Save only explicitly authorized changes after I say “save”. Respect draft-only scope until I change it.
+> Work in draft mode. Use the intake table below. Read only permitted sources. Show confirmed answers and their references once. Ask one unanswered question at a time in priority order and wait. Give one example and explain what depends on it. Never copy example values. Accept “unknown” as TBD, “skip” as pending and N/A only with a reason. Verify hull, workspace and write scope before editing. Keep working on independent drafts. Ask about each milestone separately, including whether it affects payments. After each tier show answers, evidence and gaps. At the end show a proposed diff by file. Save only explicitly authorized changes after I say “save”. Respect draft-only scope until I change it.
 
 Copy the table with the prompt if your agent cannot read this guide. Replace 03 with the register for the current task.
 
