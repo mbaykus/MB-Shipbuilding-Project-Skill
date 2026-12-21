@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.6.3](https://img.shields.io/badge/v1.6.3-REV--06C-blue)](CHANGELOG.md)
+[![v1.7.0](https://img.shields.io/badge/v1.7.0-REV--07-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -13,9 +13,17 @@
 
 **[Revizyon planı / Roadmap](REV-PLAN.md)** · [Türkçe rapor dili ve örnek ekran](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
+## REV-07 · Haftalık plan / Weekly plan
+
+[Boş planı indir / Blank weekly plan](templates/weekly/HAFTALIK-PLAN.md) · [Türkçe örnekler](docs/KULLANIM-KILAVUZU.md#haftalık-plan) · [English examples](docs/USER-GUIDE.md#weekly-plan)
+
+“Bu hafta 10 boru devresinin basınç testini planla. Bugüne kadar 6 devre test edildi. Kalanı göster.” Günlük dosya açılmaz. Aynı haftalık plana elle veya sohbetten veri girilebilir. Kaydetme yetkisi yoksa taslak alınır.
+
+“Plan 10 pipe circuit pressure tests this week. Six tested so far. Show the balance.” Edit one weekly plan directly or by chat. Without write access you get a draft. Daily summaries need no separate files.
+
 ## Universal · ChatGPT, Gemini, Claude and other AI assistants
 
-**Türkçe** — [Tek dosyayı indir](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases/download/v1.6.3/MB-Universal.txt), sohbete ekle ve “Ekli MB rehberini kullan. Paylaştığım kayıtlara göre sırada ne var?” yaz. Yalnızca izinli proje bilgilerini paylaş.
+**Türkçe** — [Tek dosyayı indir](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases/download/v1.7.0/MB-Universal.txt), sohbete ekle ve “Ekli MB rehberini kullan. Paylaştığım kayıtlara göre sırada ne var?” yaz. Yalnızca izinli proje bilgilerini paylaş.
 
 **English** — Attach [MB-Universal.txt](MB-Universal.txt) and ask “Use the attached MB guide. Based on the records I provided, what comes next?” Share only authorized data.
 
@@ -78,7 +86,7 @@ python3 skills/mb-shipbuilding-project-skill/preview.py 10 11
 
 ## Memory
 
-**REV-06C · v1.6.3** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
+**REV-07 · v1.7.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
 
 | File | Purpose | İşlev |
 |---|---|---|

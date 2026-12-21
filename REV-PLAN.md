@@ -1,34 +1,25 @@
 # MB Shipbuilding Project Skill · Revizyon planı
 
-**Güncel sürüm** — REV-06C · v1.6.3
-**Sıradaki öneri** — REV-07 · v1.7.0 · Günlük proje asistanı
-**Karar** — REV-07 kapsamı önerildi. Geliştirme için kullanıcı onayı bekleniyor.
+**Güncel sürüm** — REV-07 · v1.7.0
+**Sıradaki öneri** — REV-08 · v1.8.0 · Proje yapılandırması
+**Karar** — REV-08 kapsamı önerildi. Geliştirme için kullanıcı onayı bekleniyor.
 
 [GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Değişiklik günlüğü](CHANGELOG.md) · [Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
 Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş programı için [ana faaliyet listesine](skills/mb-shipbuilding-project-skill/references/activities.md) bakın. “Revizyon planını göster” dendiğinde önce güncel sürümü, sıradaki işi ve bekleyen kararı özetleyin. Ayrıntıları istenirse açın.
 
-## REV-07 · Günlük proje asistanı
+## REV-08 · Proje yapılandırması önerisi
 
-**Amaç** — Yeni form açmadan sabah öncelikleri görmek, gün içindeki notları doğru kayıtlara bağlamak ve vardiyayı devretmek.
+Kullanıcı, geçerli bir ayarın genel şablondan, gemi tipinden, şirketten, projeden veya kişisel tercihten geldiğini görebilsin. Değişikliğin eski ve yeni değeri ile kaynağı izlenebilsin. Boş ayarlar ek soru doğurmasın. Kişisel tercihler ortak proje verisini değiştirmesin.
 
-| Kullanıcının sözü | Planlanan davranış | Kabul ölçütü |
-|---|---|---|
-| Günaydın | Mevcut P0-03 yanıtına ve kayıtlara göre kısa özet | Tüm kritik engeller ve en fazla üç öncelikli iş. Veri yoksa kapsam açıkça belirtilir. |
-| Kimden ne bekliyorum? | Açık yazışmalar ve taahhütler | Kayıt kimliği, muhatap ve bilinen termin. Mükerrer takip yok. |
-| Önümüzdeki 14 gün | Yaklaşan işler, ön koşullar ve gözden kaçan kayıtlar | Eksik kanıt ile yapılmamış iş ayrılır. Kritik yol varsayılmaz. |
-| Bugün yapılanlar… | Doğal dilden birden fazla kayıt taslağı | Tek özet, mükerrer kayıt kontrolü ve yalnızca yetki kapsamında yazma. |
-| Bugünü kapatalım | Tamamlananlar, yarına kalanlar ve ilk öncelik | Dosya erişimi yoksa kopyalanabilir devir özeti. |
-
-Kısa görünüm varsayılandır. Kullanıcı isterse standart veya ayrıntılı rapor alır. Takvim, otomatik bildirim ve dış hizmet yetenekleri kullanılan araca bağlıdır. Bu bölüm plan kapsamıdır. Mevcut sürümde kendiliğinden çalışan günlük servis yoktur.
+Kabul örneği — “Bu rapor neden İngilizce?” sorusuna geçerli ayarın kaynağıyla yanıt verilsin. “Yalnızca bu raporu Türkçe ver” isteği kalıcı ayarı değiştirmesin.
 
 ## Sonraki işler
 
-REV-08 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
+REV-09 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
 
 | Aday revizyon | Kapsam | Tamamlandığında kullanıcı ne yapabilir? |
 |---|---|---|
-| REV-08 | Proje yapılandırması | Genel, gemi tipi, şirket, proje ve kişisel tercihlerin kaynağını görür. Ayar değişikliğini geçmişiyle izler. |
 | REV-09 | Projeye özel kilometre taşları | Ana makinenin gemiye alınmasını yalnızca faaliyet olarak izler. Sözleşme ve ödeme bağlarını korur. |
 | REV-10 | Modüller ve özel alanlar | Modülleri veri kaybetmeden gizler. Özel alan ekler ve değerleri denetler. |
 | REV-11 | İş akışları ve onay matrisi | Resim, üretici, ITP ve NCR için yetkili onay adımlarını tanımlar. |
@@ -73,6 +64,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-06A | v1.6.1 | Meslek, organizasyon, görev ve disiplin ayrımı |
 | REV-06B | v1.6.2 | P0-03 profil önceliği ve kapsam tercihleri |
 | REV-06C | v1.6.3 | Kalıcı revizyon planı, Türkçe rapor dili ve profil önizlemesi |
+| REV-07 | v1.7.0 | [Haftalık plan](templates/weekly/HAFTALIK-PLAN.md), planlanan ve gerçekleşen iş takibi, dosyasız günlük özet ve vardiya devri |
 
 ## Her revizyonda
 

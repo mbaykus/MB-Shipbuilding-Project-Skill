@@ -1,4 +1,4 @@
-# Frequently asked questions · REV-06C
+# Frequently asked questions · REV-07
 
 [User guide](USER-GUIDE.md) · [Türkçe](SSS.md) · [Home](../README.md)
 
@@ -81,3 +81,11 @@ No. It is the first personalization input. Enter one sentence in Form!C7 or chat
 ### 20. Can I mix languages?
 
 Yes. Mixed Turkish-English prompts default to Turkish. Ask for English when required. See the [roadmap](../REV-PLAN.md) for planned features.
+
+### 21. Do I need a file every day?
+
+No. Enter work once in the [weekly plan](USER-GUIDE.md#weekly-plan). “What is on today?” reads it with accessible records. Reminders are drafts on request.
+
+### 22. What happens to unfinished work and the original deadline?
+
+Say “Carry the remaining work on WP-0001 into next week and save.” The original row and due date stay intact. Only the balance becomes the next target. In read-only chat save the proposed row yourself.

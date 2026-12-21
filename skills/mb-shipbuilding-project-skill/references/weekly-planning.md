@@ -1,0 +1,65 @@
+# Haftalık plan ve günlük görünüm / Weekly plan and daily view
+
+Apply the core workspace, memory, P0-03, language and recording rules first. Use this workflow on demand only. Within an active project, “Günaydın”, “Bugün ne var?”, “Beni güncelle”, “Good morning” and “Catch me up” request a daily brief. Outside a project, a greeting alone is just a greeting. “Nerede kalmıştık?” or “Where did we leave off?” starts with resume, adding today's first action if supported. Honor more specific requests first.
+
+## One weekly plan, no daily files
+
+`weekly-plan` (“Haftalık planı aç”, “Plan this week”) shows the requested week with plan, actual, gap, delays and carryovers. Keep `weekly` as the read-only period report. The daily views read the same weekly rows and linked registers. Never create daily files, daily logs or separate weekly copies. If the plan is absent, derive a provisional view from records. Do not require a plan to answer a question.
+
+- Use one private `<tracker>/HAFTALIK-PLAN.md` per verified hull. Only on an authorized first plan save copy the blank `templates/weekly/HAFTALIK-PLAN.md` from the repository or attachment and bind its header. Reject an unbound populated plan or mismatched hull before using its rows. Never edit the distributed master. Treat manually filled or uploaded plans as evidence, preview changes and reconcile against current rows. With no write access return just the affected copyable rows and history as an unsaved draft.
+- Accept plain language, a table or direct manual edits. For a plan entry resolve the work and week from context. Use the project week start or Monday by default. Show its seven-day range. Keep optional details TBD. Use a linked register ID where unique or allocate the next unused WP-0001 style ID. Key rows by week start and stable work ID. Link related records without counting them again. Weekly work creates no contractual milestone.
+- Match notes to an existing job and week before proposing new work. “Toplam 6 adet” replaces that week's actual with 6. “2 adet daha” adds 2 only to a known compatible actual and only for a distinct event. Check dated source and history on retry. If unclear whether cumulative or incremental, keep pending. Preserve target, original due date and source. Never sum cumulative snapshots, different units or different weeks as one week's output.
+- Compare like units per row. Remaining = max(target − actual, 0), show any excess separately. Missing figures stay unknown. For qualitative work show status. Quantities alone cannot close a job. Group active work by latest applicable week at cutoff, preserving older snapshots for historical review. Include untransferred active jobs separately. Skip closed and cancelled work on carryover. On explicit transfer append or reconcile the next week's row with the same ID, original due, open constraint and prior week link. Propose only the known remaining quantity as the new target. New actual starts unknown. Leave the previous week intact. Never silently cascade a correction to a later week.
+- `daily-update` or a plan edit proposes matched weekly progress and, where applicable, separate discipline changes together. A plan-only save never edits discipline registers. For explicit authorized writes use core log and history rules, including before/after, source and editor, then verify the affected rows. A verified manual edit can be reviewed without re-entering it. Do not infer prior values from a current snapshot.
+
+## Build one working view
+
+1. State hull, cutoff and coverage briefly. Use the requested date or reliable current date in charter time zone. Label any fallback date or zone assumption. With no reliable anchor leave relative dates unresolved and give the undated result. Resolve “tomorrow” from the note's date, not the import date. Show absolute dates. Use recorded shift boundaries if requested and available. Treat ambiguous weekdays as tentative, especially on the named day. Never convert a tentative visit to a firm commitment.
+2. Reconcile accessible current records and dated sources with memory. Deduplicate by hull and ID, grouping linked rows for one action while keeping their IDs. Distinguish work owner, party owing a reply and person following up. Keep missing owner, date or proof visible. No open item found in a partial extract says nothing about the rest of the vessel.
+3. Give each item one highest applicable display priority. These labels never change source status or intake priorities P0–P3.
+
+| Priority | Trigger |
+|---|---|
+| Kritik / Critical | Documented active safety issue, binding hold, contractual or delivery blocker. Show all, even outside personal scope. State impact and responsible escalation route. |
+| Yüksek / High | Overdue action, action due today or documented prerequisite threatening imminent work. |
+| Normal / Normal | Other actionable work within the requested window. |
+| Takip / Follow-up | Awaiting reply, confirmation or evidence without higher urgency. |
+| Bilgi / Information | Context or verified progress requiring no action. |
+
+4. Within a level prefer stated duties, then earliest known deadline, then ID. Suppress excluded routine details without hiding obligations. Never infer ownership from a profession. Show all critical alerts once, flagging those outside the requested filter separately. Number actions with stable record IDs. For each give the next concrete step, owner, due date and brief reason when known.
+5. **Kısa / Quick** by default gives all critical alerts then at most three next actions. Indicate remaining count if known. **Standart / Standard** adds delays, replies owed and upcoming work. **Ayrıntılı / Detailed** adds linked dependencies, sources and gaps. For explicit full lists include all matches. A format request applies once unless requested for this chat. Do not store personal preferences in shared records.
+
+## Requests
+
+| Intent | Focus |
+|---|---|
+| `daily` | Morning priorities, unresolved carryovers and changes since the last reliable handover. If no comparison exists give a snapshot. |
+| `today` | Open work due or scheduled today. Flag overdue work separately. |
+| `tomorrow` | Next calendar day's work and prerequisites to secure today. |
+| `overdue` | Active rows with Due strictly before cutoff. Give calendar days late. Exclude Closed and Cancelled. Separate unknown dates. |
+| `waiting` | Who owes what? Reconcile correspondence, minutes, maker promises and linked actions. Show party, requested item, last contact, committed date and ID. |
+| `follow-up` | Sort open chasers by recorded follow-up date. Distinguish a proposed chase date from a contractual due date. Draft a reminder on request, never send or schedule it. |
+| `blockers` | Trace explicit links from affected work to unmet conditions. Cite source and release authority if documented. |
+| `lookahead 14` | Include cutoff through cutoff + 13 calendar days. For N days use + N minus one. This week runs from cutoff through Sunday, next week Monday through Sunday unless project calendar differs. This month ends at month end. Through delivery uses the stated delivery target with its basis. Show bounds and undated items separately. Never guess a delivery date. |
+| `missing` | Identify relevant missing evidence or coverage for the current phase. |
+| `my-tasks` | Separate explicit assignments to the user from role-relevant suggestions. Without identity show only the latter. |
+| `daily-update` | Prepare one batch of proposed changes from field notes as below. |
+| `end-day` | Prepare the shift handover as below. |
+
+For dependencies and gaps consult references/activities.md, selected vessel profiles and references/pre-delivery.md only as relevant. Compare against the approved scope, procedure, ITP and schedule. For example, before first start trace only applicable documented prerequisites to the equipment and test IDs. Distinguish confirmed failed checks, missing proof and suggested checks. Missing proof alone does not prove failure. Flag any documented hold pending evidence. Do not infer a critical path, create tasks from the catalog or authorize operations.
+
+## Field notes and handover
+
+Split a note into events. Keep original wording in the authorized source and cite its location. Match hull, equipment or space, event, date, attempt and source against existing records and this batch before assigning IDs. Repeated input adds nothing. Show one numbered preview with target, existing or provisional ID, change, evidence and uncertainties. Ask at most one blocking question. Leave ambiguous changes pending. Apply only explicitly authorized changes via log, rechecking for duplicates and conflicts before writing. Complete one memory handover per saved batch. Report any partial save. Never change a contractual baseline by inference.
+
+Illustrative routing only, never live data:
+
+- Main engine landed → 06, reported placement only. No automatic installation completion or milestone.
+- Port ballast tank 2 coating inspection failed → link 07 and 09. Preserve failed attempt, flag missing finding in 11 where relevant. Do not issue an NCR.
+- Recheck tomorrow → separate planned 09 attempt linked to the failure, no acceptance implied.
+- Generator service engineer expected Friday → 13 reported visit, link applicable 10 test, flag confirmation pending.
+- Revised delivery schedule still awaited → update existing 13 follow-up if found. Keep 01 unchanged.
+
+“İkinci madde tamamlandı” refers only to a unique ID in the latest numbered list for this hull. If ambiguous ask which record. Treat completion as reported, Pending review without acceptance evidence. Do not close related work automatically.
+
+“Bugünü kapatalım” or “Wrap up today” returns verified completions dated today, separately reported progress, new issues, open carryovers with IDs, owners and dates, and tomorrow's first priority with its reason. Separate undated open issues from newly raised ones. Never close work by ending a shift. Only an explicit save request with access invokes checkpoint. If the same batch already saved a handover, reuse it. Otherwise return a copyable draft marked unsaved, following core handover fields. No background monitoring or notifications.

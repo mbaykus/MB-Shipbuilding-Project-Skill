@@ -2,7 +2,7 @@
 
 [Türkçe](KULLANIM-KILAVUZU.md) · [FAQ](FAQ.md) · [Home](../README.md)
 
-REV-06C · v1.6.3 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-07 · v1.7.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
@@ -164,3 +164,44 @@ Replace the fictional ID. Add line number for multi-line orders. Paste the table
 Use `log` to update records and `review` to check them. Ask “Run weekly for 2027-06-05 through 2027-06-11. Show owners and due dates for the next 14 days.” Use `delivery` to review blockers. These reports are read-only. Run `checkpoint` after manual edits to save memory. In a new session use `resume` to verify the hull and next action. Closing the app does not save a handover. Compare with private backups before correcting records and retain history.
 
 [FAQ](FAQ.md) · [Safety](../DISCLAIMER.md)
+
+## Weekly plan
+
+Copy the [blank plan](../templates/weekly/HAFTALIK-PLAN.md) once to the hull's private `nb-tracker/` and set the hull header, or say “Create and save this hull's weekly plan.” Keep all weeks in one file. No daily file is needed. In read-only chat copy draft rows to your private plan and supply the latest copy next session.
+
+### First week example
+
+1. “Add 10 engine room pipe circuit pressure tests for the week of 2027-06-07. Piping team, due June 11. Save to the weekly plan.”
+2. “June 9 site note for WP-0001 reports 6 circuits tested in total this week. Save to the plan only.”
+3. “June 10 site note reports 2 more circuits tested. Update the plan and show the balance.”
+
+| Week start | ID | Work and location | Owner | Due | Target | Actual | Status | Next step | Source |
+|---|---|---|---|---|---|---|---|---|---|
+| 2027-06-07 | WP-0001 | Engine room pressure tests | Piping team | 2027-06-11 | 10 circuits | 8 circuits | In progress | Test 2 circuits | June 9 and 10 site notes |
+
+“Carry the balance into the week of June 14 and save.” The original row stays at 8. The new row keeps the ID and deadline, with target 2 and actual unknown. Testing alone does not establish acceptance.
+
+For manual entry fill in the week start, ID and work. Use TBD for unknowns and record edits with sources in History. Upload the file and ask “Compare planned and actual work this week.” Check the hull and matching rows before import.
+
+### Requests and examples
+
+The first two requests can update the plan with explicit save instructions and access. The remaining views are read-only. You can separately request a handover save.
+
+| Request | Example | Result |
+|---|---|---|
+| `weekly-plan` | Add two tank coating inspections this week and save. | Target, actual, balance and constraints |
+| `daily-update` | Two more circuits tested today for WP-0001. | One proposed batch |
+| `daily` | Good morning, I cover piping. | All critical alerts and up to three next actions |
+| `today` | Which tests are scheduled today? | Today's work and separate overdue alerts |
+| `tomorrow` | What do we need for tomorrow's first start? | Tomorrow's work and documented prerequisites |
+| `overdue` | What is late? | Days late for active items |
+| `waiting` | Who owes me a reply? | Party, deliverable, date and ID |
+| `follow-up` | Draft a reminder to the yard for the schedule. | Chase date and unsent draft |
+| `blockers` | What is holding up launch? | Documented constraints and linked work |
+| `lookahead 14` | Show the next 14 days. | Today plus 13 days, undated items separate |
+| `missing` | Which coating records are missing for final docking? | Evidence gaps and verified findings |
+| `my-tasks` | What is assigned to me? | Assignments separate from role suggestions |
+| `end-day` | Wrap up today. | Completions, new issues, carryovers and tomorrow's first priority |
+| `weekly` | Prepare the weekly report. | Period report with plan versus actual |
+
+Quick is the default. Standard adds pending replies and Detailed includes dependencies and sources. Try “Port ballast tank 2 failed coating inspection. Recheck tomorrow.” The failed attempt stays on record and the recheck is proposed separately. No automatic NCR is issued.

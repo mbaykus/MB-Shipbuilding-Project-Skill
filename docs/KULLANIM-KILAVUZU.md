@@ -2,7 +2,7 @@
 
 [English](USER-GUIDE.md) · [Sık sorulan sorular](SSS.md) · [Ana sayfa](../README.md)
 
-**REV-06C · v1.6.3** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-07 · v1.7.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -216,3 +216,44 @@ Metin, tarih, sayı, yüzde, para birimi ve belge bağlantıları bu yöntemle t
 Elle düzenleme sonrasında `checkpoint` çalıştırın. Yeni oturumda aynı klasörde `resume` kullanın. Tekne numarasını ve sonraki işi doğrulayın. Uygulamayı kapatmak otomatik kayıt başlatmaz. Geri alma için önceden oluşturduğunuz özel yedekle karşılaştırın. Kayıt düzeltmelerini geçmişi koruyarak yapın.
 
 [SSS ve sorun giderme](SSS.md) · [Emniyet ve sorumluluk](../DISCLAIMER.md)
+
+## Haftalık plan
+
+[Boş planı](../templates/weekly/HAFTALIK-PLAN.md) teknenin özel `nb-tracker/` klasörüne **bir kez** kopyalayın ve üstteki tekne bilgisini doldurun. Alternatif olarak “Bu tekne için haftalık planı oluştur ve kaydet” deyin. Tek dosyada her hafta için yeni satırlar kullanılır. Günlük dosya açılmaz. Sohbette dosya yazma izni yoksa taslak satırları kendi kopyanıza ekleyin. Sonraki oturumda güncel dosyayı paylaşın.
+
+### İlk hafta örneği
+
+1. “2027-06-07 haftasına makine dairesinde 10 boru devresi basınç testi ekle. Sorumlu boru ekibi, termin 11 Haziran. Haftalık plana kaydet.”
+2. “9 Haziran saha notuna göre WP-0001 için bu hafta toplam 6 devre test edildi. Yalnızca planı güncelle ve kaydet.”
+3. “10 Haziran tarihli saha notunda 2 devre daha test edildi. Plana işle ve kalanı göster.”
+
+| Hafta başı | İş no | İş ve mahal | Sorumlu | Termin | Plan | Gerçekleşen | Durum | Sonraki iş | Kaynak |
+|---|---|---|---|---|---|---|---|---|---|
+| 2027-06-07 | WP-0001 | Makine dairesi basınç testleri | Boru ekibi | 2027-06-11 | 10 devre | 8 devre | In progress | 2 devreyi test et | 9 ve 10 Haziran saha notları |
+
+“Kalanı 14 Haziran haftasına devret ve kaydet” derseniz aynı numarayla yeni satır açılır. Önceki hafta 8 olarak kalır. Yeni hedef 2 devredir. Gerçekleşen henüz bilinmiyor. İlk termin korunur. Testin yapılması kabul edildiği anlamına gelmez.
+
+Elle girişte hafta başlangıcı, iş numarası ve işi yazın. Bilinmeyenleri TBD bırakın. Değişiklikleri Geçmiş tablosunda kaynakla izleyin. Dosyayı yükleyip “Bu haftanın planıyla gerçekleşeni karşılaştır” deyin. Tekne ve kayıtlar eşleşmeden aktarım yapılmaz.
+
+### Komutlar ve örnekler
+
+İlk iki satırda açıkça kaydetme isteği ve yazma yetkisi varsa plan güncellenir. Diğer sorgular salt okunurdur. Gün sonu devrinin ayrıca kaydedilmesi istenebilir.
+
+| Komut | Söylemeniz yeterli | Sonuç |
+|---|---|---|
+| `weekly-plan` | Bu haftaya iki tank boya kontrolü ekle ve kaydet. | Haftalık hedef, gerçekleşme, kalan iş ve engeller |
+| `daily-update` | WP-0001 için bugün 2 devre daha test edildi. | İlgili satırları tek taslakta gösterir |
+| `daily` | Günaydın, ben boru işlerine bakıyorum. | Kritik engeller ve en fazla üç öncelikli iş |
+| `today` | Bugün hangi testler var? | Bugünkü işler ve ayrı gecikme uyarıları |
+| `tomorrow` | Yarınki ilk çalıştırma için bugün ne lazım? | Yarınki işler ve belgelenmiş ön koşullar |
+| `overdue` | Termini geçen işleri göster. | Açık işlerin kaç gün geciktiği |
+| `waiting` | Kimden ne bekliyorum? | Muhatap, beklenen cevap, termin ve kayıt |
+| `follow-up` | Tersaneye program için hatırlatma taslağı hazırla. | Takip tarihi ve gönderilmemiş taslak |
+| `blockers` | Denize inişi ne engelliyor? | Belgeli engeller ve bağlı işler |
+| `lookahead 14` | Bugünden itibaren 14 günü göster. | Bugün ve sonraki 13 gün, tarihsiz işler ayrı |
+| `missing` | Son havuz boya kontrollerinde hangi belgeler eksik? | Kapsama göre eksik kanıtlar ve doğrulanmış bulgular |
+| `my-tasks` | Bana atanmış işler hangileri? | Atamalar ve göreve uygun öneriler ayrı |
+| `end-day` | Bugünü kapatalım. | Tamamlananlar, yeni sorunlar, devredenler ve yarının ilk işi |
+| `weekly` | Haftalık raporu hazırla. | Plan ve gerçekleşme farklarıyla dönem raporu |
+
+Kısa görünüm varsayılandır. “Standart” ile bekleyen cevapları, “ayrıntılı” ile kaynak ve bağımlılıkları da görün. Örneğin “İskele 2 balast tankının boya kontrolü olumsuz. Yarın tekrar bakacağız.” İlk muayene korunur, tekrar kontrol ayrı bir deneme olarak önerilir. Kendiliğinden NCR açılmaz.

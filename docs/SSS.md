@@ -1,4 +1,4 @@
-# Sık sorulan sorular · REV-06C
+# Sık sorulan sorular · REV-07
 
 [Kullanım kılavuzu](KULLANIM-KILAVUZU.md) · [English FAQ](FAQ.md) · [Ana sayfa](../README.md)
 
@@ -81,3 +81,11 @@ Hayır. Kişiselleştirme için ilk bakılan bilgidir. Form!C7 hücresine veya s
 ### 20. Türkçe ve İngilizce terimleri birlikte kullanabilir miyim?
 
 Evet. Örneğin “FAT sonrası punch list açıklarını göster” isteğine Türkçe yanıt verilir. İngilizce rapor da isteyebilirsiniz. [Revizyon planı](../REV-PLAN.md) her sürümde güncellenir.
+
+### 21. Her gün yeni dosya doldurmam gerekiyor mu?
+
+Hayır. [Haftalık plana](KULLANIM-KILAVUZU.md#haftalık-plan) bir kez iş girin. “Bugün ne var?” aynı planı ve erişilebilir kayıtları okur. Hatırlatma ancak istediğinizde taslak olarak hazırlanır.
+
+### 22. Hafta bitince kalan iş ve eski termin ne oluyor?
+
+“WP-0001 kalanını gelecek haftaya aktar ve kaydet” deyin. Önceki satır ve ilk termin korunur. Yeni haftada yalnızca kalan miktar hedeflenir. Yazma erişimi yoksa satırı kendiniz kaydedebilirsiniz.

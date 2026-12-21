@@ -1,7 +1,7 @@
 ---
 name: mb-shipbuilding-project-skill
-description: Select vessel profiles and manage newbuilding ship projects using Markdown registers. Use for shipyard milestones, class comments, drawing revisions, procurement, inspections, NCRs, trials, delivery, warranty and variation orders. Resume project handovers and maintain hull-specific memory. Yeni gemi inşa takibi ve haftalık raporlama.
-argument-hint: "[init|role|profile|resume|checkpoint|log|review|weekly|delivery] [details]"
+description: Select vessel profiles and manage newbuilding ship projects using Markdown registers. Use for shipyard milestones, class comments, drawing revisions, procurement, inspections, NCRs, trials, delivery, warranty and variation orders. Resume project handovers and maintain hull-specific memory. Yeni gemi inşa takibi ve günlük saha özeti, vardiya devri, haftalık raporlama.
+argument-hint: "[init|role|profile|resume|checkpoint|log|review|weekly|delivery|weekly-plan|daily|daily-update|end-day] [details]"
 ---
 
 # MB Shipbuilding Project Skill
@@ -26,7 +26,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality
 
-Community Edition v1.6.3 · REV-06C · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.7.0 · REV-07 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -86,6 +86,8 @@ Start with the requested task using authorized records. No setup questionnaire, 
 
 Interpret the first argument or equivalent natural language. For an ambiguous request, give a read-only assessment.
 
+For weekly planning, daily project greetings, personal priorities, field notes or shift handover, use [the daily assistant](references/weekly-planning.md) before generic review or log. Recognize `weekly-plan`, `daily`, `today`, `tomorrow`, `overdue`, `waiting`, `follow-up`, `blockers`, `lookahead 14`, `missing`, `my-tasks`, `daily-update` and `end-day` in plain language. Default to read-only, including update and handover drafts. Explicit authorized saves follow log or checkpoint below.
+
 - **role** — Read-only conversational preference. “Ben borucuyum” or “role pipe fitter” selects a role for this chat. Accept mixed or custom duties. A one-report request expires after that response. “role reset” clears the personal profile and exclusions and suppresses stale fallback values. With no argument summarize only known attributes or general mode. Accept corrections and multiple duties in plain language. Do not list choices unless asked.
 - **init** — Locate the 14 numbered files in templates/nb-tracker/ at the source repository root or in a user-specified template directory. If absent, request the source path. Copy only missing files into the chosen tracker. Report existing files and mismatches. Populate supplied charter facts and list unresolved contract details. Do not invent milestones.
 - **resume** — Read only. Answer “Where did we leave off?” with hull, last timestamp, confirmed decisions, changes since the snapshot, blockers, owners, due dates, evidence references and the next concrete step. For a named topic, trace associated IDs. If memory is missing, give a register-based summary and identify missing history. Distinguish an empty project from a verified absence of open items.
@@ -93,7 +95,7 @@ Interpret the first argument or equivalent natural language. For an ambiguous re
 - **log** — Apply explicitly requested entries or changes. For a proposal, show a draft only. Use the register map below. Read connected rows before updating. If a source conflicts with a record, show both references and ask for resolution. Preserve unaffected work.
 - **review activities** — Read only. For “What comes next?” or a named phase, use [the master list](references/activities.md). Match current progress, approved sequence and vessel scope to the relevant sections and ongoing controls. Cite existing IDs and evidence, group duplicate findings and suggest only relevant next work. With no records, provide a clearly provisional outline. Never convert the catalog into tasks, required questions, milestones or completion percentages. A-codes are reference keys only.
 - **review** — For an upcoming docking or delivery use the relevant pre-delivery checks without duplicating the report. Scan all registers for duplicate IDs, missing owners, missing evidence, stale revisions, broken links, overdue actions, late equipment and unresolved dependencies. Report inaccessible or missing files. Do not change data.
-- **weekly** — Run review for the requested cutoff. Report hull, period, sources, accomplishments, delayed milestones, next 14 days, procurement constraints, quality holds, cost exposure and decisions needed. Give owner, due date and ID for each action. Use history to reconstruct prior periods only where sufficient. Do not claim period changes from a snapshot alone.
+- **weekly** — Read only. Include the plan versus actual comparison from references/weekly-planning.md when available. Run review for the requested cutoff. Report hull, period, sources, accomplishments, delayed milestones, next 14 days, procurement constraints, quality holds, cost exposure and decisions needed. Give owner, due date and ID for each action. Use history to reconstruct prior periods only where sufficient. Do not claim period changes from a snapshot alone.
 - **delivery** — For delivery or pre-delivery readiness, including natural-language requests, follow [pre-delivery review](references/pre-delivery.md). Accept pre-delivery as an alias. Route final-docking and docking-checklist to planning and open dock items, underwater-inspection to hull and running gear, final-painting to coating records, undocking-review to releases and afloat checks, cosmetic-review to finish and housekeeping. These are optional read-only topic shortcuts under this skill. Answer focused queries without expanding unrelated topics. For a full review reconcile 01, 03, 04 and 09–13 against the charter, approved test plan and contract. Trace open dependencies back to production registers. Separate confirmed blockers, documented carryovers with owners and dates, and missing evidence. List warranty triggers and notice dates. Return a readiness review only.
 
 ## Vessel profiles

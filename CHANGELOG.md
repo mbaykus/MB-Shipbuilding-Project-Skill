@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.7.0 · REV-07
+
+- Tek haftalık plana saha notlarından veri girişi, plan ve gerçekleşme karşılaştırması, açık iş devri ve görev odaklı günlük özet eklendi. Günlük dosya gerekmez.
+- Added one editable weekly plan, progress comparisons, carryovers and role-aware daily views with shift handover. No daily files required.
+
 ## v1.6.3 · REV-06C
 
 - Kalıcı revizyon planı ve Türkçe gemi inşa terminolojisi eklendi. Profil önizlemesinde İngilizce çıktı için `--lang en` kullanın.
