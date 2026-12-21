@@ -1,106 +1,210 @@
-# Sık sorulan sorular · REV-09
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-09A
 
-[Kullanım kılavuzu](KULLANIM-KILAVUZU.md) · [English FAQ](FAQ.md) · [Ana sayfa](../README.md)
+[Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
+
+### 1. Do I need programming experience?
+
+No. Ask “Show overdue class comments and owners.” Python is optional for offline profile previews.
 
 ### 1. Yazılım bilmem gerekiyor mu?
 
 Hayır. Kurulumdan sonra “Bu hafta geciken klas yorumlarını sorumlularıyla göster” diye yazabilirsiniz. Python yalnızca isteğe bağlı çevrimdışı profil önizlemesinde gerekir.
 
+### 2. What do I enter first?
+
+Use the [guided intake](USER-GUIDE.md#guided-intake). P0 covers hull, folder and edit scope. Your role is optional. The prompt requests one answer per turn.
+
 ### 2. İlk olarak hangi bilgileri vermeliyim?
 
 [Adım adım bilgi girişi](KULLANIM-KILAVUZU.md#adım-adım-bilgi-girişi) bölümündeki istemi kullanın. P0’da tekne, çalışma klasörü ve düzenleme kapsamı netleşir. Rol isteğe bağlıdır. Sonraki sorular tek tek gelir. Bu yöntem sohbet üzerinden uygulanır.
+
+### 3. What if I do not know an answer?
+
+Say “unknown” for TBD or “skip” to keep it pending. Explain N/A. Stay in draft mode with unresolved P0 items. Defer payment decisions until you have evidence.
 
 ### 3. Bir bilgiyi bilmiyorsam ne olur?
 
 “Bilmiyorum” deyin. Ajan TBD kaydeder. “Geç” derseniz soru beklemede kalır. N/A yalnızca uygulanmayan konular içindir. P0 eksikken taslak hazırlayın. Ödeme belgesi eksikse ödeme kararı vermeyin.
 
+### 4. Is P0 a safety classification?
+
+No. These are intake priorities. Use the project quality plan for defect severity and delivery blockers.
+
 ### 4. P0 bir emniyet sınıfı mı?
 
 Hayır. Bu kılavuzdaki P0, kayıt açmadan önce gereken bilgiyi gösterir. NCR ve teslim engellerini proje kalite planına göre sınıflandırın.
+
+### 5. Is engine boarding always a milestone?
+
+Check the contract, payment schedule and approved programme. If only an activity, track it in 06. See [milestones](USER-GUIDE.md#milestones).
 
 ### 5. Ana makinenin gemiye alınması her zaman milestone mu?
 
 Hayır. Sözleşmeyi, ödeme planını ve onaylı iş programını inceleyin. Sadece üretim faaliyeti ise 06’da izleyebilirsiniz. [Örnek](KULLANIM-KILAVUZU.md#kilometre-taşları)
 
+### 6. Can I turn off budget and procurement?
+
+Persistent switches are unavailable. Ask “Exclude prices and purchasing details from this report.” Restrict file access separately. See [modules](USER-GUIDE.md#modules).
+
 ### 6. Bütçe ve satın alma modüllerini kapatabilir miyim?
 
 Bu sürümde kalıcı anahtar yok. “Bu raporda fiyatları ve satın alma ayrıntılarını gösterme” diyebilirsiniz. Yetkisiz dosyalara erişimi ayrıca kısıtlayın. [Örnek](KULLANIM-KILAVUZU.md#modüller)
+
+### 7. How can I add customs status?
+
+Link a [supplementary table](USER-GUIDE.md#custom-fields) in 04 by PO ID. Specify allowed wording and request a consistency check. There is no enforced dropdown.
 
 ### 7. Gümrük durumu gibi özel alanları nasıl eklerim?
 
 [Ek tabloyu](KULLANIM-KILAVUZU.md#özel-alanlar) 04’te PO kimliğiyle bağlayın. “Tamam” ve “Tamamlandı” aynı anlamda kullanılıyorsa hangi değerin geçerli olduğunu belirtin. Otomatik seçim menüsü yoktur.
 
+### 8. Can I combine profiles?
+
+Yes. Try `profile preview 10 11`. Confirm common equipment boundaries before saving the full selection with `profile apply 10 11`.
+
 ### 8. Birden fazla gemi tipi seçebilir miyim?
 
 Evet. Önce `profile preview 10 11` deneyin. Ortak kontrolün aynı ekipmanı kapsadığını doğrulayın. Kaydetmek için tam seçimle `profile apply 10 11` kullanın.
+
+### 9. Where is memory and how do I continue?
+
+Look in the private nb-tracker/memory folder. Run checkpoint after manual edits and resume in the next session. Retain draft questions separately and ask to continue at the first pending answer.
 
 ### 9. Proje hafızası nerede? Yarım kalan girişe nasıl dönerim?
 
 Hafıza özel çalışma kopyasındaki nb-tracker/memory altında bulunur. Elle düzenlemeden sonra checkpoint kullanın. Sonraki oturumda resume çalıştırın. Taslakta kalan soru listesini ayrıca saklayıp “İlk bekleyen sorudan devam et” deyin.
 
+### 10. Why is the skill or template missing?
+
+Check that the assistant can read MB-Universal.txt or the full skill folder. If project instructions are not discovered automatically, point to SKILL.md directly.
+
 ### 10. Komut görünmüyor veya şablon bulunamıyor. Ne yapmalıyım?
 
 Asistanın MB-Universal.txt veya beceri klasörünün tamamını okuyabildiğini kontrol edin. Talimatlar kendiliğinden bulunmazsa doğrudan SKILL.md dosyasını gösterin.
+
+### 11. How do I upgrade safely?
+
+Back up the private project. Replace only the installed skill directory. Keep working records intact and run review.
 
 ### 11. Güncelleme sırasında proje verilerimi nasıl korurum?
 
 Özel klasörünüzü yedekleyin. Yalnızca kurulu beceri klasörünü güncelleyin. Eski çalışma kayıtlarının üzerine boş şablonları kopyalamayın. Güncelleme sonrası review çalıştırın.
 
+### 12. Should project records go on public GitHub?
+
+No. Keep private records outside the public repository. Check AI retention settings and sharing permissions. See [licensing](../LICENSING.md) and [safety](../DISCLAIMER.md).
+
 ### 12. Gerçek belgeleri veya ticari kayıtları GitHub’a koymalı mıyım?
 
 Hayır. Özel kayıtları açık depodan ayrı tutun. AI sağlayıcısının saklama ayarlarını ve paylaşım izinlerini kontrol edin. [Lisans](../LICENSING.md) ve [emniyet](../DISCLAIMER.md) belgelerine bakın.
+
+### 13. Can I upload a partially completed workbook?
+
+Yes. Use the [blank workbook](../templates/intake/MB-Form.xlsx). Flag unknowns and request a draft. No automatic import or access grant occurs.
 
 ### 13. Formu eksik doldurup gönderebilir miyim?
 
 Evet. [Boş formda](../templates/intake/MB-Form.xlsx) eksikleri Bilinmiyor olarak işaretleyip taslak isteyin. Dosyayı yüklemek otomatik kayıt veya yetki vermez.
 
+### 14. Must I complete all 81 activities?
+
+No. Ask “What comes next?” Only relevant records are reviewed.
+
 ### 14. 81 faaliyeti tek tek dolduracak mıyım?
 
 Hayır. “Sırada ne var?” demeniz yeterli. Ajan mevcut kayıtlardan ilgili işleri seçer.
+
+### 15. Do I need a docking checklist for every project?
+
+No. Ask “What blocks delivery?” A documented exclusion skips dock-only checks. Unknown scope is flagged once. Independent obligations still apply.
 
 ### 15. Her projede havuz listesi dolduracak mıyım?
 
 Hayır. “Teslimi ne engelliyor?” diye sorun. Belgeli kapsam dışı işlerde havuza özgü kontroller atlanır. Belirsiz kapsam tek başlıkta gösterilir. Bağımsız yükümlülükler korunur.
 
+### 16. Can I switch from ChatGPT to Gemini or another assistant?
+
+Yes. Bring the guide, a checkpoint and current records. [See the handover example](UNIVERSAL.md#english).
+
 ### 16. ChatGPT’den Gemini’ye veya başka bir asistana geçebilir miyim?
 
 Evet. Rehberi, devir özetini ve güncel kayıtları taşıyın. [Devir örneği](UNIVERSAL.md#türkçe).
+
+### 17. Do I need to pick a role?
+
+No. Use ordinary language, combine jobs or request a one-off perspective. Use `role reset` to clear it.
 
 ### 17. Rol seçmek zorunda mıyım?
 
 Hayır. Görevinizi kendi sözlerinizle anlatabilir, birden fazla görev belirtebilir veya yalnızca bir rapor için rol isteyebilirsiniz. Genel anlatıma dönmek için `role reset` yazın.
 
+### 18. Does my degree determine my project duties?
+
+No. A naval architect can handle piping design or class surveys. State the actual assignment if useful. “Piping” alone is enough for a piping focus. No access or acceptance rights follow from these statements.
+
 ### 18. Gemi inşa mühendisi olduğumu söylersem bana otomatik hesap veya onay görevi atanır mı?
 
 Hayır. Tasarım, saha veya klas görevlerinizi isterseniz tek cümleyle belirtin. “Borucuyum” demek boru işlerini öne çıkarmak için yeterlidir. Görev tanımı erişim veya kabul yetkisi vermez.
+
+### 19. Is P0-03 required to start?
+
+No. It is the first personalization input. Enter one sentence in Form!C7 or chat. A blank profile means general help. Excluding prices leaves relevant deadlines and critical obligations in scope. Use `role reset` to clear your preferences.
 
 ### 19. P0-03 öncelikliyse doldurmak zorunda mıyım?
 
 Hayır. Kişiselleştirme için ilk bakılan bilgidir. Form!C7 hücresine veya sohbete tek cümle yazın. Boşsa genel yardım alırsınız. Fiyatları hariç tutmak kritik yükümlülükleri ve ilgili tarihleri kaldırmaz. Tercihleri temizlemek için `role reset` yazın.
 
+### 20. Can I mix languages?
+
+Yes. Mixed Turkish-English prompts default to Turkish. Ask for English when required. See the [roadmap](../REV-PLAN.md) for planned features.
+
 ### 20. Türkçe ve İngilizce terimleri birlikte kullanabilir miyim?
 
 Evet. Örneğin “FAT sonrası punch list açıklarını göster” isteğine Türkçe yanıt verilir. İngilizce rapor da isteyebilirsiniz. [Revizyon planı](../REV-PLAN.md) her sürümde güncellenir.
+
+### 21. Do I need a file every day?
+
+No. Enter work once in the [weekly plan](USER-GUIDE.md#weekly-plan). “What is on today?” reads it with accessible records. Reminders are drafts on request.
 
 ### 21. Her gün yeni dosya doldurmam gerekiyor mu?
 
 Hayır. [Haftalık plana](KULLANIM-KILAVUZU.md#haftalık-plan) bir kez iş girin. “Bugün ne var?” aynı planı ve erişilebilir kayıtları okur. Hatırlatma ancak istediğinizde taslak olarak hazırlanır.
 
+### 22. What happens to unfinished work and the original deadline?
+
+Say “Carry the remaining work on WP-0001 into next week and save.” The original row and due date stay intact. Only the balance becomes the next target. In read-only chat save the proposed row yourself.
+
 ### 22. Hafta bitince kalan iş ve eski termin ne oluyor?
 
 “WP-0001 kalanını gelecek haftaya aktar ve kaydet” deyin. Önceki satır ve ilk termin korunur. Yeni haftada yalnızca kalan miktar hedeflenir. Yazma erişimi yoksa satırı kendiniz kaydedebilirsiniz.
+
+### 23. Do I need a settings file?
+
+No. [Settings](USER-GUIDE.md#settings) reuse available information. “Use English for this report” creates no permanent entry. Personal choices stay out of shared files.
 
 ### 23. Ayar dosyası açmak zorunlu mu?
 
 Hayır. [Ayarlar](KULLANIM-KILAVUZU.md#ayarlar) mevcut bilgilerle çalışır. “Bu raporu İngilizce ver” kalıcı kayıt oluşturmaz. Kişisel seçimler ortak dosyaya yazılmaz.
 
+### 24. How do reset and undo differ?
+
+Reset removes a selected override and uses the inherited value. Undo reverses a recorded change unless later edits conflict. Both retain history.
+
 ### 24. Sıfırlama ile geri alma arasında ne fark var?
 
 Sıfırlama seçili tercihi kaldırır ve altındaki geçerli değeri kullanır. Geri alma önceki işlemin etkisini tersine çevirir. Aynı alan sonradan değiştiyse işlem durur. Geçmiş korunur.
 
+### 25. Is engine boarding always a milestone?
+
+No. [Preview the impact](USER-GUIDE.md#milestones) against the contract, payments and approved schedule. Where discretionary, track boarding as an activity in 06.
+
 ### 25. Ana makinenin gemiye alınması her projede kilometre taşı mı?
 
 Hayır. [Kilometre taşı önizlemesi](KULLANIM-KILAVUZU.md#kilometre-taşları) ile bu teknenin sözleşmesini, ödeme koşullarını ve programını kontrol edin. Uygunsa iş 06’da faaliyet olarak izlenebilir.
+
+### 26. Does changing a selection erase dates?
+
+No. Existing IDs and dates remain traceable and the activity stays tracked. Repeating the same choice adds no duplicate entry.
 
 ### 26. Seçimi kaldırırsam eski tarihler silinir mi?
 

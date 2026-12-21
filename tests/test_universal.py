@@ -36,8 +36,8 @@ class Universal(unittest.TestCase):
         for field in ("profession", "organization", "project_roles", "disciplines"):
             self.assertIn("| " + field + " |", schema)
         self.assertNotIn("| Gemi inşa mühendisi / Naval architect |", topics)
-        self.assertIn("Classification surveyor | 03, 09, 11", topics)
-        self.assertIn("Stability and weight control | 02, 03, 10", topics)
+        self.assertIn("Classification surveyor / Klas sörveyörü | 03, 09, 11", topics)
+        self.assertIn("Stability and weight control / Stabilite ve ağırlık takibi | 02, 03, 10", topics)
         self.assertIn("Borucuyum. | Piping focus | Profession, employer, formal title", schema)
         self.assertIn("Machinery outfitting, degree", schema)
         self.assertIn("P0-03", schema)

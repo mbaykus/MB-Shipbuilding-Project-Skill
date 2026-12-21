@@ -30,6 +30,8 @@ def preview(ids, custom=()):
             if not line.startswith("|") or line.startswith(("| Key |", "|---")):
                 continue
             key, reg, check = [part.strip() for part in line.strip("|").split("|")]
+            if code in files:
+                check = check.partition("<br>")[0].strip()
             if not check or ROUTES.get(key) != reg or key in seen:
                 raise ValueError(f"Invalid row in {path}: {key}")
             seen.add(key)

@@ -1,75 +1,98 @@
-# MB Shipbuilding Project Skill · Revizyon planı
+# MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Güncel sürüm** — REV-09 · v1.9.0
+**Current release** — REV-09A · v1.9.1
+
+**Güncel sürüm** — REV-09A · v1.9.1
+
+**Next proposal** — REV-10 · v1.10.0 · Modules and custom fields
+
 **Sıradaki öneri** — REV-10 · v1.10.0 · Modüller ve özel alanlar
+
+**Decision** — REV-10 awaits scope approval.
+
 **Karar** — REV-10 kapsamı önerildi. Geliştirme için kullanıcı onayı bekleniyor.
 
-[GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Değişiklik günlüğü](CHANGELOG.md) · [Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
+[GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
+
+This roadmap covers software development. For a vessel schedule, see the master activity list. Summarize the current release, next proposal and pending decision first. Expand on request.
 
 Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş programı için [ana faaliyet listesine](skills/mb-shipbuilding-project-skill/references/activities.md) bakın. “Revizyon planını göster” dendiğinde önce güncel sürümü, sıradaki işi ve bekleyen kararı özetleyin. Ayrıntıları istenirse açın.
 
-## REV-10 · Modüller ve özel alanlar önerisi
+## REV-10 · Modules and custom fields / Modüller ve özel alanlar önerisi
+
+Users should be able to hide modules without losing data and validate custom fields. Critical obligations must remain visible.
 
 Kullanıcı ihtiyaç duymadığı modülleri veri kaybetmeden gizleyebilsin. Projeye özel alan ekleyip değerlerini denetleyebilsin. Kritik yükümlülükler görünür kalsın.
 
+Acceptance example — An owner’s site representative hides prices and adds a paint batch number to coating inspections. Existing records remain intact.
+
 Kabul örneği — Armatör saha temsilcisi fiyatları gizleyip boya kontrollerine “Boya parti no” alanı ekleyebilsin. Mevcut kayıtlar korunsun.
 
-## Sonraki işler
+## Next steps / Sonraki işler
+
+The order from REV-11 onward is provisional. Approval fixes the scope and numbering. Listing work authorizes no development, budget or deadline.
 
 REV-11 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
 
-| Aday revizyon | Kapsam | Tamamlandığında kullanıcı ne yapabilir? |
+| Candidate revision / Aday revizyon | Scope / Kapsam | Expected outcome / Tamamlandığında kullanıcı ne yapabilir? |
 |---|---|---|
-| REV-11 | İş akışları ve onay matrisi | Resim, üretici, ITP ve NCR için yetkili onay adımlarını tanımlar. |
-| REV-12 | Kurulum ve Excel aktarımı | Mevcut formu okuyup çelişkileri görür, kaldığı yerden devam eder ve onaylı farkları uygular. |
-| REV-13 | Proje belgelerinin incelenmesi | Sözleşme, şartname ve iş programı farklarını madde ve sayfa referansıyla görür. |
-| REV-14 | Şirket şablonları ve kardeş gemiler | Yapılandırmayı aktarır. Önceki teknenin gerçekleşmeleri ve özel kayıtları taşınmaz. |
-| REV-15 | İş kırılım yapısı ve kodlama | İş paketi, sistem, mahal, ekipman, maliyet ve sorumluyu ayrı kodlarla ilişkilendirir. Yetkili SFI eşleştirmesi yerelde kalır. |
-| REV-16 | Risk kaydı ve erken uyarı | Olasılık, etki, önlem ve kalan riski sorumlu ve terminle izler. |
-| REV-17 | Fiziksel ilerleme ve kazanılmış değer | Onaylı ağırlık ve gerçekleşmelerle ilerleme, SPI, CPI ve maliyet tahminini denetler. |
-| REV-18 | Kritik yol ve iş programı | Bağımlılıklar, süreler ve takvim yeterliyse kritik yolu, bollukları ve gecikme etkisini hesaplar. |
+| REV-11 | Workflows and approval matrix / İş akışları ve onay matrisi | Define approval steps for drawings, makers, ITPs and NCRs. / Resim, üretici, ITP ve NCR için yetkili onay adımlarını tanımlar. |
+| REV-12 | Setup and Excel import / Kurulum ve Excel aktarımı | Review conflicts, resume intake and apply approved differences. / Mevcut formu okuyup çelişkileri görür, kaldığı yerden devam eder ve onaylı farkları uygular. |
+| REV-13 | Project document review / Proje belgelerinin incelenmesi | Compare contract, specification and schedule by clause and page. / Sözleşme, şartname ve iş programı farklarını madde ve sayfa referansıyla görür. |
+| REV-14 | Company templates and sister ships / Şirket şablonları ve kardeş gemiler | Reuse settings without transferring actuals or private records. / Yapılandırmayı aktarır. Önceki teknenin gerçekleşmeleri ve özel kayıtları taşınmaz. |
+| REV-15 | Work breakdown and coding / İş kırılım yapısı ve kodlama | Link work packages, systems, areas, equipment, costs and owners. Keep licensed SFI mappings local. / İş paketi, sistem, mahal, ekipman, maliyet ve sorumluyu ayrı kodlarla ilişkilendirir. Yetkili SFI eşleştirmesi yerelde kalır. |
+| REV-16 | Risk register and early warning / Risk kaydı ve erken uyarı | Track likelihood, impact, mitigation and residual risk with owners and dates. / Olasılık, etki, önlem ve kalan riski sorumlu ve terminle izler. |
+| REV-17 | Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer | Check progress, SPI, CPI and cost forecasts against approved weights and actuals. / Onaylı ağırlık ve gerçekleşmelerle ilerleme, SPI, CPI ve maliyet tahminini denetler. |
+| REV-18 | Critical path and schedule / Kritik yol ve iş programı | Calculate critical path, float and delay impact where logic, durations and calendars permit. / Bağımlılıklar, süreler ve takvim yeterliyse kritik yolu, bollukları ve gecikme etkisini hesaplar. |
 
-## Daha sonraki öneriler
+## Future proposals / Daha sonraki öneriler
+
+Unnumbered proposals extend existing registers.
 
 Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 
-| Konu | Mevcut dayanak | Açık geliştirme |
+| Topic / Konu | Current basis / Mevcut dayanak | Potential extension / Açık geliştirme |
 |---|---|---|
-| Klas ve bayrak | 03 ve gemi profilleri | Mevzuatın uygulanabilirlik ve yürürlük matrisi |
-| Üretici ve satın alma | 04 | Uzun terminli ekipman, imalat ve sevkiyat takibi |
-| Sözleşme ve talepler | 12–13 | İhbar süreleri, süre uzatımı, teminat ve talep kayıtları |
-| Ağırlık ve stabilite | 02 ve 10 | Ağırlık değişimi, ağırlık merkezi ve onaylı hesap referansları |
-| Tank, blok ve mahal | 05–09 | Mahal bazında tamamlanma ve kapatma izinleri |
-| Sistem teslimi | 06, 09–11 | Mekanik tamamlama, devreye alma ve sistem devir paketleri |
-| Raporlama | Mevcut metin raporları | İsteğe bağlı Excel, PDF, Gantt ve yönetim görünümü |
-| Açık kaynak kalitesi | Testler ve katkı rehberi | Otomatik GitHub testleri, örnek proje, güvenlik ve katkı belgeleri |
-| Ticari kapsam | Lisanslama rehberi | Eğitim, destek, özel kütüphaneler ve ERP bağlantıları için ayrı hak ve kapsam incelemesi |
+| Class and flag / Klas ve bayrak | 03 and profiles / 03 ve gemi profilleri | Regulatory applicability and effective dates / Mevzuatın uygulanabilirlik ve yürürlük matrisi |
+| Makers and procurement / Üretici ve satın alma | 04 | Long-lead equipment, manufacturing and shipping / Uzun terminli ekipman, imalat ve sevkiyat takibi |
+| Contracts and claims / Sözleşme ve talepler | 12–13 | Notice periods, extensions, guarantees and claims / İhbar süreleri, süre uzatımı, teminat ve talep kayıtları |
+| Weight and stability / Ağırlık ve stabilite | 02 and 10 / 02 ve 10 | Weight changes, center of gravity and approved calculations / Ağırlık değişimi, ağırlık merkezi ve onaylı hesap referansları |
+| Tanks, blocks and spaces / Tank, blok ve mahal | 05–09 | Completion and closure permits by location / Mahal bazında tamamlanma ve kapatma izinleri |
+| System handover / Sistem teslimi | 06, 09–11 | Mechanical completion, commissioning and handover packages / Mekanik tamamlama, devreye alma ve sistem devir paketleri |
+| Reporting / Raporlama | Text reports / Mevcut metin raporları | Optional Excel, PDF, Gantt and management views / İsteğe bağlı Excel, PDF, Gantt ve yönetim görünümü |
+| Open source quality / Açık kaynak kalitesi | Tests and contribution guide / Testler ve katkı rehberi | GitHub checks, sample project, security and contribution documents / Otomatik GitHub testleri, örnek proje, güvenlik ve katkı belgeleri |
+| Commercial scope / Ticari kapsam | Licensing guide / Lisanslama rehberi | Separate rights and scope review for training, support, private libraries and ERP integrations / Eğitim, destek, özel kütüphaneler ve ERP bağlantıları için ayrı hak ve kapsam incelemesi |
 
-## Sürüm geçmişi
+## Release history / Sürüm geçmişi
 
-| Revizyon | Git etiketi | Teslim edilen kapsam |
+| Revision / Revizyon | Git tag / Git etiketi | Delivered scope / Teslim edilen kapsam |
 |---|---|---|
-| REV-00 | v1.0.0 | 14 takip dosyası ve ortak talimatlar |
-| REV-01 | v1.1.0 | Proje hafızası ve oturum devri |
-| REV-01A | v1.1.1 | Lisanslama, katkı ve emniyet belgeleri |
-| REV-02 | v1.2.0 | 17 gemi tipi ve özel profil |
-| REV-02A | v1.2.1 | İki dilde kullanım kılavuzu, SSS ve P0–P3 görüşmesi |
-| REV-02B | v1.2.2 | Excel başlangıç formu ve örnek tekne |
-| REV-03 | v1.3.0 | 81 faaliyet ve aşama incelemesi |
-| REV-04 | v1.4.0 | Son havuz ve teslim öncesi inceleme |
-| REV-05 | v1.5.0 | Tek dosyalık evrensel sürüm ve ajan girişleri |
-| REV-06 | v1.6.0 | Göreve göre yardım |
-| REV-06A | v1.6.1 | Meslek, organizasyon, görev ve disiplin ayrımı |
-| REV-06B | v1.6.2 | P0-03 profil önceliği ve kapsam tercihleri |
-| REV-06C | v1.6.3 | Kalıcı revizyon planı, Türkçe rapor dili ve profil önizlemesi |
-| REV-07 | v1.7.0 | [Haftalık plan](templates/weekly/HAFTALIK-PLAN.md), planlanan ve gerçekleşen iş takibi, dosyasız günlük özet ve vardiya devri |
-| REV-08 | v1.8.0 | [Proje ayarları](templates/settings/PROJECT-SETTINGS.md), tercih kaynakları, kişisel görünüm, geçmiş ve geri alma |
-| REV-09 | v1.9.0 | [Projeye özel kilometre taşları](templates/nb-tracker/01-milestones.md), etki kontrolü, faaliyet bağlantıları ve geçmiş |
+| REV-00 | v1.0.0 | Initial release / 14 takip dosyası ve ortak talimatlar |
+| REV-01 | v1.1.0 | Project memory and context / Proje hafızası ve oturum devri |
+| REV-01A | v1.1.1 | Community Edition licensing / Lisanslama, katkı ve emniyet belgeleri |
+| REV-02 | v1.2.0 | Vessel profiles / 17 gemi tipi ve özel profil |
+| REV-02A | v1.2.1 | User guides and FAQs / İki dilde kullanım kılavuzu, SSS ve P0–P3 görüşmesi |
+| REV-02B | v1.2.2 | Excel project intake / Excel başlangıç formu ve örnek tekne |
+| REV-03 | v1.3.0 | Master Newbuilding Activity List / 81 faaliyet ve aşama incelemesi |
+| REV-04 | v1.4.0 | Pre-delivery management / Son havuz ve teslim öncesi inceleme |
+| REV-05 | v1.5.0 | Universal AI support / Tek dosyalık evrensel sürüm ve ajan girişleri |
+| REV-06 | v1.6.0 | Role-aware assistance / Göreve göre yardım |
+| REV-06A | v1.6.1 | Project responsibilities and professional background / Meslek, organizasyon, görev ve disiplin ayrımı |
+| REV-06B | v1.6.2 | P0-03 personal context / P0-03 profil önceliği ve kapsam tercihleri |
+| REV-06C | v1.6.3 | Revision roadmap and shipbuilding terminology / Kalıcı revizyon planı, Türkçe rapor dili ve profil önizlemesi |
+| REV-07 | v1.7.0 | Weekly work plan and daily project assistant / [Haftalık plan](templates/weekly/HAFTALIK-PLAN.md), planlanan ve gerçekleşen iş takibi, dosyasız günlük özet ve vardiya devri |
+| REV-08 | v1.8.0 | Project settings and user preferences / [Proje ayarları](templates/settings/PROJECT-SETTINGS.md), tercih kaynakları, kişisel görünüm, geçmiş ve geri alma |
+| REV-09 | v1.9.0 | Project-specific milestones / [Projeye özel kilometre taşları](templates/nb-tracker/01-milestones.md), etki kontrolü, faaliyet bağlantıları ve geçmiş |
+| REV-09A | v1.9.1 | English-first bilingual documentation / Önce İngilizce, ardından Türkçe belgeler |
 
-## Her revizyonda
+## Release checklist / Her revizyonda
 
-1. Önce bu planı ve Git etiketlerini kontrol et. Önceki numaraları değiştirme. Yalnızca onaylanan kapsamı geliştir.
-2. Tamamlanan işi geçmişe taşı. Güncel sürüm, sıradaki öneri ve bekleyen kararı birlikte güncelle. Ertelenen işleri koru.
-3. VERSION, CHANGELOG, README, ortak talimatlar, kılavuzlar, SSS ve örnekleri eşleştir. Yalnızca gerekirse Excel’i değiştir. Evrensel dosyayı yeniden üret.
-4. Testleri çalıştır. Her revizyonu ayrı commit, etiket ve tam ZIP ile kaydet. Birleşik arşive önceki ZIP’leri ve Git geçmişini ekle. GitHub yayımını doğrula.
-5. Kullanıcıya sonucu ve sıradaki tek öneriyi bildir. Kapsam onayını ayrı al. Günlük proje sorularında bu planı kendiliğinden gösterme.
+1. Check this plan and Git tags first. Preserve numbering and implement only approved work.<br>Önce bu planı ve Git etiketlerini kontrol et. Önceki numaraları değiştirme. Yalnızca onaylanan kapsamı geliştir.
+2. Move delivered work to history. Update the release, proposal and decision together. Keep deferred items.<br>Tamamlanan işi geçmişe taşı. Güncel sürüm, sıradaki öneri ve bekleyen kararı birlikte güncelle. Ertelenen işleri koru.
+3. Align VERSION, CHANGELOG, README, core, guides, FAQs and examples. Change Excel only if necessary. Rebuild the universal file.<br>VERSION, CHANGELOG, README, ortak talimatlar, kılavuzlar, SSS ve örnekleri eşleştir. Yalnızca gerekirse Excel’i değiştir. Evrensel dosyayı yeniden üret.
+4. Run tests. Save each revision as a separate commit, tag and full ZIP. Include earlier ZIPs and Git history in the cumulative archive. Verify GitHub publication.<br>Testleri çalıştır. Her revizyonu ayrı commit, etiket ve tam ZIP ile kaydet. Birleşik arşive önceki ZIP’leri ve Git geçmişini ekle. GitHub yayımını doğrula.
+5. Report the outcome and one next proposal. Obtain separate approval. Omit the roadmap from daily project responses unless requested.<br>Kullanıcıya sonucu ve sıradaki tek öneriyi bildir. Kapsam onayını ayrı al. Günlük proje sorularında bu planı kendiliğinden gösterme.
+
+Write GitHub descriptions and release notes in English first, then Turkish.
+
+GitHub açıklamalarını ve sürüm notlarını önce İngilizce, ardından Türkçe yazın.

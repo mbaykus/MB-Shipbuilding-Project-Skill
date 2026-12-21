@@ -1,20 +1,20 @@
-# Projeye özel kilometre taşları / Project milestones
+# Project milestones / Projeye özel kilometre taşları
 
 Use plain Turkish or English for one verified hull. A project milestone is a selected event. A discipline activity remains in its own register even when its result is tracked as a milestone. A selection alone never establishes a contract obligation, payment entitlement, baseline or acceptance.
 
-## Requests
+## Requests / İstekler
 
 | Intent | Behavior |
 |---|---|
-| `milestones` | Read only. Show applicable milestones by ID with baseline, forecast, actual and variance where supported. Separate binding items, project choices and unresolved checks. Show activity-only choices on request. |
-| `milestones preview` | Draft a single before/after comparison for new or changed choices. No writes. |
-| `milestones impact` | Read only. Trace one event to obligations, payment references, predecessors, successors, discipline work, acceptance evidence and unresolved checks. |
-| `milestones apply` | Apply the explicitly authorized, unchanged preview using log. With no reviewed preview show it first. Never use a greeting, attachment or forecast as approval. |
-| `milestones history` | Read only. Trace a choice and its changes by event or ID from 01 History. Report missing history. |
+| `milestones` | Read only. Show applicable milestones by ID with baseline, forecast, actual and variance where supported. Separate binding items, project choices and unresolved checks. Show activity-only choices on request.<br>Onaylı, projeye özel ve kontrol bekleyen kilometre taşlarını tarih ve sapmalarıyla gösterir. |
+| `milestones preview` | Draft a single before/after comparison for new or changed choices. No writes.<br>Kayıt yapmadan mevcut ve önerilen durumu karşılaştırır. |
+| `milestones impact` | Read only. Trace one event to obligations, payment references, predecessors, successors, discipline work, acceptance evidence and unresolved checks.<br>Ödeme, sözleşme, öncül ve ardıl işler ile kabul kanıtlarını inceler. |
+| `milestones apply` | Apply the explicitly authorized, unchanged preview using log. With no reviewed preview show it first. Never use a greeting, attachment or forecast as approval.<br>Yalnızca gözden geçirilmiş, değişmemiş ve yetki verilmiş önizlemeyi uygular. |
+| `milestones history` | Read only. Trace a choice and its changes by event or ID from 01 History. Report missing history.<br>01 geçmişindeki değişiklikleri olay veya numaraya göre izler. |
 
 “Show only FAT in this report” is a temporary view. Never save it as scope. Keep critical alerts visible. Treat an Excel Olaylar entry, catalog activity, vessel profile or field note as a candidate. Do not ask users to classify the whole activity catalog.
 
-## Resolve once per event
+## Resolve once per event / Olay bazında inceleme
 
 1. Check charter 00, hull and access. Read 01 including the optional Selection table, source discipline and relevant linked rows. Match by hull, equipment tag or location, precise event and occurrence. Distinguish test attempts, split shipments and sister engines. A changed date or translated label alone does not create another event. Reuse a unique existing ID, including a prior selection. On ambiguity leave the affected item pending and ask at most one blocking question.
 2. Check applicable contract clauses and amendments, approved schedule revision, payment schedule and 12, decisions in 13, and relevant class, flag, safety and acceptance requirements. Trace outgoing and incoming references, including dependent dates, weekly work and predecessors in 01. Cite IDs and document locators. Mask restricted commercial figures. Never infer clearance from an empty register, a missing clause or an excluded module.
@@ -28,7 +28,7 @@ Use plain Turkish or English for one verified hull. A project milestone is a sel
 
 4. Show one compact preview before changing data. Use “Olay · Mevcut → Önerilen · Etki ve kaynak · Sonuç”. Give totals for additions, retained items, activity-only choices and blocked or pending changes. Explain how existing dates, IDs and commitments are affected. Never invent a revised delivery date or critical path. For a mixed batch identify the eligible subset and obtain one explicit instruction covering that subset. Never silently apply part of a requested batch.
 
-## Save in the existing tracker
+## Save in the existing tracker / Mevcut dosyaya kayıt
 
 Use the optional Selection table in 01. Older trackers without it work unchanged. Append only that section from the master on the first authorized choice. Never replace the tracker. No additional file or questionnaire. Use the discipline record ID as Event key where unique, otherwise a stable equipment and event reference with occurrence. Reuse the same key on later edits. Keep one selection row per event. Include source revision and locator, applicable links and approval reference in Basis. Do not count this table as work.
 
@@ -42,9 +42,9 @@ Before apply, re-read the relevant rows and sources. If the preview changed, sho
 
 | Event | Discipline | Requested selection | Evidence to check |
 |---|---|---|---|
-| Ana makine FAT / Factory acceptance test | 04 | Milestone | FAT report and acceptance criteria |
-| Tersaneye teslim / Yard receipt | 04 | Milestone | Goods receipt, not vessel delivery |
-| Gemiye alınma / Engine boarding | 06 | Activity | Lifting or placement record |
-| İlk çalıştırma / First start | 10 | Milestone | Signed test protocol |
+| Factory acceptance test / Ana makine FAT | 04 | Milestone | FAT report and acceptance criteria |
+| Yard receipt / Tersaneye teslim | 04 | Milestone | Goods receipt, not vessel delivery |
+| Engine boarding / Gemiye alınma | 06 | Activity | Lifting or placement record |
+| First start / İlk çalıştırma | 10 | Milestone | Signed test protocol |
 
 With all four choices cleared and a new tracker, preview three milestones and one activity. If boarding triggers an instalment, preserve its obligation and show the payment reference. If the schedule is unavailable, report the missing check. No case authorizes a payment or operation.

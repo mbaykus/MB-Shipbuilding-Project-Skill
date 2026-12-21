@@ -1,10 +1,12 @@
-# Gemi inşa rapor ve ekran dili / Shipbuilding reporting
-
-Türkçe ve Türkçe-İngilizce karışık isteklerde başlıkları, tabloları, uyarıları, takip sorularını ve özetleri Türkçe yaz. Dil belirsizse Türkçeyi seç. Kullanıcının açık dil tercihini, hedef alıcıyı ve proje rapor dilini gözet. Örneğin kullanıcı İngilizce bir tersane yazısı isterse yazıyı İngilizce hazırla. Kısa Türkçe bir açıklama yeterlidir.
+# Shipbuilding reporting / Gemi inşa rapor ve ekran dili
 
 Use Turkish for mixed Turkish and English shipyard requests and language-neutral commands by default. Honor explicit output language, applicable reporting preference and clearly different conversation language. Preserve controlled identifiers, units and quoted source text. Translate display labels only. Never rename stored keys, statuses or record IDs.
 
-## Yazım ilkeleri
+Türkçe ve Türkçe-İngilizce karışık isteklerde başlıkları, tabloları, uyarıları, takip sorularını ve özetleri Türkçe yaz. Dil belirsizse Türkçeyi seç. Kullanıcının açık dil tercihini, hedef alıcıyı ve proje rapor dilini gözet. Örneğin kullanıcı İngilizce bir tersane yazısı isterse yazıyı İngilizce hazırla. Kısa Türkçe bir açıklama yeterlidir.
+
+## Writing guidance / Yazım ilkeleri
+
+Lead with the hull, subject, cutoff and key finding. Omit empty sections. Expand abbreviations when helpful. Keep project terms, identifiers, units, measurements and quotations intact. Store ISO dates. Distinguish missing reports, failed tests and pending acceptance.
 
 - İlk satırda tekne, rapor konusu ve varsa durum tarihi yer alsın. Önce önemli bulguyu söyle. Boş bölümleri ve gereksiz İngilizce tekrarları çıkar.
 - Yerleşik kısaltmaları koru. Okuyucu için gerekliyse ilk kullanımda Türkçe açılımını ver. Örneğin “kuru film kalınlığı (DFT)”. Sonraki satırlarda DFT yeterlidir.
@@ -12,7 +14,7 @@ Use Turkish for mixed Turkish and English shipyard requests and language-neutral
 - Proje kayıtlarında tarih YYYY-AA-GG kalır. Türkçe ekranda 15.06.2027 veya 15 Haziran 2027 kullanılabilir. Birim dönüştürme veya ölçü değeri yuvarlama yapma.
 - “Rapora ulaşılamadı”, “test başarısız” ve “kabul bekleniyor” farklı durumlardır. Kanıt olmadan kabul, iş bitimi veya çıkış izni bildirme.
 
-| Kaynak terim | Tercih edilen ifade |
+| Source / Kaynak terim | Preferred wording / Tercih edilen ifade |
 |---|---|
 | Hull No. / Hull | Tekne no. / tekne veya gövde, bağlama göre |
 | Owner / Action owner | Armatör / işin sorumlusu |
@@ -42,7 +44,11 @@ Use Turkish for mixed Turkish and English shipyard requests and language-neutral
 | Pending review / Closed / Cancelled | İnceleme bekliyor / kapalı / iptal edildi |
 | TBD / N/A | Henüz belirlenmedi / uygulanmaz |
 
-## Kurgusal ekran örneği
+## Sample screen / Kurgusal ekran örneği
+
+**NB-DEMO · Commissioning · 15 June 2027**
+
+First start is planned for 17 June. The fuel circuit cleaning acceptance record is missing. Test performance is unconfirmed. The machinery team should check the cleaning report and acceptance record for SYS-0004 by 16 June. This example is fictional.
 
 **NB-DEMO · Devreye alma · 15 Haziran 2027**
 

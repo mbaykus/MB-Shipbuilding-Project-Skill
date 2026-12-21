@@ -1,24 +1,29 @@
 # Changelog / Sürüm geçmişi
 
+## v1.9.1 · REV-09A
+
+- GitHub descriptions, release notes and public guides now show English first and Turkish second.
+- GitHub açıklamaları, sürüm notları ve kullanıcı belgelerinde önce İngilizce, ardından Türkçe gösterilir.
+
 ## v1.9.0 · REV-09
 
-- Tekneye özel kilometre taşı seçimleri, kayıt öncesi etki kontrolü ve geçmiş takibi mevcut 01 dosyasına eklendi. Yeni zorunlu alan yok.
 - Added hull-specific milestone selection, impact preview and history in register 01. Existing trackers work without migration.
+- Tekneye özel kilometre taşı seçimleri, kayıt öncesi etki kontrolü ve geçmiş takibi mevcut 01 dosyasına eklendi. Yeni zorunlu alan yok.
 
 ## v1.8.0 · REV-08
 
-- Proje ayarları, kişisel görünüm, tek rapor için dil seçimi, ayar kaynağı, değişiklik geçmişi ve geri alma eklendi. Excel formu değişmedi.
 - Added layered settings, personal views, one-report language choices, source tracing, history and undo. The intake workbook is unchanged.
+- Proje ayarları, kişisel görünüm, tek rapor için dil seçimi, ayar kaynağı, değişiklik geçmişi ve geri alma eklendi. Excel formu değişmedi.
 
 ## v1.7.0 · REV-07
 
-- Tek haftalık plana saha notlarından veri girişi, plan ve gerçekleşme karşılaştırması, açık iş devri ve görev odaklı günlük özet eklendi. Günlük dosya gerekmez.
 - Added one editable weekly plan, progress comparisons, carryovers and role-aware daily views with shift handover. No daily files required.
+- Tek haftalık plana saha notlarından veri girişi, plan ve gerçekleşme karşılaştırması, açık iş devri ve görev odaklı günlük özet eklendi. Günlük dosya gerekmez.
 
 ## v1.6.3 · REV-06C
 
-- Kalıcı revizyon planı ve Türkçe gemi inşa terminolojisi eklendi. Profil önizlemesinde İngilizce çıktı için `--lang en` kullanın.
 - Added a maintained roadmap and Turkish shipyard reporting guidance. Use `--lang en` for English CLI previews.
+- Kalıcı revizyon planı ve Türkçe gemi inşa terminolojisi eklendi. Profil önizlemesinde İngilizce çıktı için `--lang en` kullanın.
 
 ## v1.6.2 · REV-06B
 
@@ -27,8 +32,8 @@
 
 ## v1.6.1 · REV-06A
 
-- Meslek, organizasyon, görev ve disiplin ayrıldı. Klas sörveyi ve stabilite takibi ayrı iş alanlarıdır. Excel P0-03 ve eski yanıtlar korunur.
 - Separate professional background, represented organization, duties and disciplines. Remove the profession-to-stability shortcut. No workbook migration required.
+- Meslek, organizasyon, görev ve disiplin ayrıldı. Klas sörveyi ve stabilite takibi ayrı iş alanlarıdır. Excel P0-03 ve eski yanıtlar korunur.
 
 ## v1.6.0 · REV-06
 
@@ -37,18 +42,18 @@
 
 ## v1.5.0 · REV-05
 
-- Tek dosyalık sohbet sürümü, ortak ajan talimatları, araçlar arası devir ve yazma erişimi olmayan ortamlar için taslak akışı eklendi.
 - Added a portable chat attachment, shared instruction entry points, cross-tool handovers and read-only draft behavior. Existing trackers and workbooks remain compatible.
+- Tek dosyalık sohbet sürümü, ortak ajan talimatları, araçlar arası devir ve yazma erişimi olmayan ortamlar için taslak akışı eklendi.
 
 ## v1.4.0 · REV-04
 
-- Teslim öncesi inceleme mevcut delivery komutuna bağlandı. Yeni zorunlu alan yok.
 - Integrated pre-delivery evidence review in delivery. No new required fields.
+- Teslim öncesi inceleme mevcut delivery komutuna bağlandı. Yeni zorunlu alan yok.
 
 ## v1.3.0 · REV-03
 
-- Ana faaliyet listesi, kısa aşama incelemesi ve örnekli komutlar eklendi.
 - Added a lifecycle reference, phase review and bilingual command examples.
+- Ana faaliyet listesi, kısa aşama incelemesi ve örnekli komutlar eklendi.
 
 ## v1.2.2 · REV-02B
 

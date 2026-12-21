@@ -2,13 +2,15 @@
 
 Use this as a lookup. Never present the whole catalog unless asked. A role changes emphasis, vocabulary and the order of recommendations. It grants no access, work permit, acceptance authority or ownership of an action. Register numbers are starting points. Follow evidence links beyond them.
 
+**Use** — “I work in prefabrication. Where should I start today?” Describe custom or mixed duties or choose a perspective for one report.
+
 **Kullanım** — “Ben ön imalatçıyım, bugün nereden başlayayım?” yazın. Listede olmayan görevi kendi sözlerinizle anlatın. Birden fazla görev belirtebilir veya yalnızca bir rapor için bakış açısı seçebilirsiniz.
 
 ## P0-03 · Personal context / Kişisel bağlam
 
-**Tek soru** — Bu projede hangi tarafı temsil ediyorsunuz ve hangi işlerden sorumlusunuz? Kısa bir yanıt yeterlidir. “Genel devam et” yanıtından sonra soruyu tekrarlama.
-
 **Single question** — Which party do you represent on this project and what work do you cover? Resolve already-known information first. A single discipline can be sufficient. Accept “general” without further intake.
+
+**Tek soru** — Bu projede hangi tarafı temsil ediyorsunuz ve hangi işlerden sorumlusunuz? Kısa bir yanıt yeterlidir. “Genel devam et” yanıtından sonra soruyu tekrarlama.
 
 ### Priorities and exclusions / Öncelikler ve kapsam
 
@@ -26,12 +28,12 @@ Use this as a lookup. Never present the whole catalog unless asked. A role chang
 
 Use four independent optional attributes for this user and hull. These are reasoning aids for tailoring the response. Never require a form or display unknown fields by default.
 
-| Alan / Field | Meaning | Example |
+| Field / Alan | Meaning | Example |
 |---|---|---|
-| profession | Mesleki altyapı / Education or profession, background only | Gemi inşa mühendisi / Naval architect |
-| organization | Temsil edilen taraf / Party explicitly represented | Tersane / Shipyard |
-| project_roles | Projedeki görevler / Current project assignments | Üretim mühendisi / Production engineer |
-| disciplines | Sorumluluk alanları / Stated areas of work | Boru donatımı / Piping |
+| profession | Education or profession, background only / Mesleki altyapı | Naval architect / Gemi inşa mühendisi |
+| organization | Party explicitly represented / Temsil edilen taraf | Shipyard / Tersane |
+| project_roles | Current project assignments / Projedeki görevler | Production engineer / Üretim mühendisi |
+| disciplines | Stated areas of work / Sorumluluk alanları | Piping / Boru donatımı |
 
 Read everyday descriptions and the existing P0-03 free-text cell without requiring codes. Preserve custom terms. Use only what is stated about the current user. Keep unstated attributes unknown. Honor negations, corrections and past assignments. “Also” adds a duty, “instead” replaces it. Merge per attribute, giving current statements precedence over older personal context. On a different hull do not carry over assignments without confirmation.
 
@@ -57,34 +59,34 @@ Read everyday descriptions and the existing P0-03 free-text cell without requiri
 
 Rows suggest relevant work only. A trade label can supply a discipline without a title. A technical topic applies when explicitly requested or assigned. It does not assign the user a job.
 
-| Görev veya çalışma konusu / Duty or topic | İlk kayıtlar | Öncelik ve çıktı / Focus and response |
+| Duty or topic / Görev veya çalışma konusu | Initial registers / İlk kayıtlar | Focus and response / Öncelik ve çıktı |
 |---|---|---|
-| Dizayncı, tasarımcı / Designer | 02, 03, 13 | Son geçerli resim, bekleyen yorum, etkilenen imalat / Drawing revision, open comments and downstream work |
-| Klas sörveyörü / Classification surveyor | 03, 09, 11 | Atanmış sörvey kapsamı, açık klas maddeleri ve muayene kanıtı / Assigned scope, class items and survey evidence |
-| Stabilite ve ağırlık takibi / Stability and weight control | 02, 03, 10 | Ağırlık, stabilite ve onay dayanağı / Weight, stability inputs and approval gaps |
-| Çelikçi, tekneci / Hull fitter | 05, 02, 09 | Blok, parça, revizyon ve muayene engeli / Block, part, revision and inspection holds |
-| Ön imalatçı, panel hattı / Prefabrication | 05, 04, 02 | Kesim listesi, sac izlenebilirliği ve sıradaki panel / Cutting list, material traceability and panel handoff |
-| Kaynakçı / Welder | 05, 09, 11 | Birleşim, WPS referansı ve açık tamirler / Joint, approved procedure reference and repairs |
-| Borucu, boru donatım / Pipe fitter | 06, 02, 09 | Hat, izometrik revizyon, test paketi ve teslim sınırı / Line, isometric, test pack and reinstatement |
-| Boyacı / Painter, coating crew | 07, 09, 11 | Mahal, yüzey, kat, ölçüm kaydı ve bekleme noktası / Zone, coat, readings and hold point |
-| İzolasyoncu / Insulation crew | 07, 09, 06 | Kapatma öncesi test ve muayene / Pre-cover tests and release evidence |
-| Teçhizci, donatımcı / Outfitter | 06, 08, 02 | Mahal, ekipman temeli, erişim ve diğer ekiplerle çakışma / Area, foundations, access and trade interfaces |
-| Makinacı, makine montaj / Machinery installer | 06, 04, 09 | Ekipman etiketi, montaj, hiza ve mekanik tamamlama / Tag, seating, alignment and mechanical completion |
-| Çarkçı, başmühendislik görevleri, gemi makine işletimi / Engine department duties | 06, 10, 11 | İşletme kısıtları, deneme bulguları, yedek ve devir eksikleri / Operating limits, trial findings and handover gaps |
-| Elektrikçi / Electrician | 08, 09, 10 | Devre, sonlandırma ve enerjilendirme izin kaydı / Circuit, termination and energization permits |
-| Otomasyoncu / Automation engineer | 08, 10, 11 | Sinyal, alarm, kilitleme ve tekrar test / Signal, alarm, interlock and retest evidence |
-| Start-upçı, startupçı, devreye alma / Commissioning engineer | 10, 06, 08, 09 | Sistem ön koşulları, açık engel, tanık ve tekrar test / Prerequisites, blockers, witness and retests |
-| Kaliteci, kalite kontrol / QA/QC inspector | 09, 05, 07, 11 | ITP noktası, çağrı, kanıt ve kapanış yetkisi / Inspection point, notice, evidence and closure authority |
-| Planlamacı / Planner | 01, 04, 10 | Önceki ve sonraki işler, baz tarih, tahmin ve sapma / Predecessor, successor, baseline, forecast and variance |
-| Koordinatör / Coordinator | 01, 06, 09, 13 | Hangi ekip kimden ne bekliyor, hangi tarihte? / Giving and receiving teams, handoff and date |
-| Proje yöneticisi, proje müdürü / Project manager | 00, 01, 11, 12 | Teslim etkisi, gerekli karar, sorumlu, termin ve izinli maliyet etkisi / Delivery exposure, decisions, owner, date and authorized cost impact |
-| Armatör temsilcisi / Owner representative | 03, 09, 10, 11 | Kabul kanıtı, tanıklık çağrısı ve teslim engelleri / Acceptance evidence, witness notices and exceptions |
-| Satın almacı / Buyer | 04, 02, 01 | Sipariş kalemi, üretici verisi, ihtiyaç ve varış farkı / PO line, maker data, need date versus arrival |
-| Ticari işler / Commercial manager | 12, 13, 01 | Yetkili kapsamda ihbar süresi, belge ve değişiklik durumu / Authorized notice dates, evidence and variation status |
-| İSG uzmanı / HSE specialist | 00, 09, 11 | Bildirilen tehlike, açık izinler ve yetkiliye aktarım / Reported hazards, permit gaps and escalation |
-| Garanti sorumlusu / Warranty coordinator | 13, 11, 04 | Garanti sınırı, ihbar, üretici yanıtı ve doğrulama / Expiry, notification, maker reply and verification |
+| Designer / Dizayncı, tasarımcı | 02, 03, 13 | Drawing revision, open comments and downstream work / Son geçerli resim, bekleyen yorum, etkilenen imalat |
+| Classification surveyor / Klas sörveyörü | 03, 09, 11 | Assigned scope, class items and survey evidence / Atanmış sörvey kapsamı, açık klas maddeleri ve muayene kanıtı |
+| Stability and weight control / Stabilite ve ağırlık takibi | 02, 03, 10 | Weight, stability inputs and approval gaps / Ağırlık, stabilite ve onay dayanağı |
+| Hull fitter / Çelikçi, tekneci | 05, 02, 09 | Block, part, revision and inspection holds / Blok, parça, revizyon ve muayene engeli |
+| Prefabrication / Ön imalatçı, panel hattı | 05, 04, 02 | Cutting list, material traceability and panel handoff / Kesim listesi, sac izlenebilirliği ve sıradaki panel |
+| Welder / Kaynakçı | 05, 09, 11 | Joint, approved procedure reference and repairs / Birleşim, WPS referansı ve açık tamirler |
+| Pipe fitter / Borucu, boru donatım | 06, 02, 09 | Line, isometric, test pack and reinstatement / Hat, izometrik revizyon, test paketi ve teslim sınırı |
+| Painter, coating crew / Boyacı | 07, 09, 11 | Zone, coat, readings and hold point / Mahal, yüzey, kat, ölçüm kaydı ve bekleme noktası |
+| Insulation crew / İzolasyoncu | 07, 09, 06 | Pre-cover tests and release evidence / Kapatma öncesi test ve muayene |
+| Outfitter / Teçhizci, donatımcı | 06, 08, 02 | Area, foundations, access and trade interfaces / Mahal, ekipman temeli, erişim ve diğer ekiplerle çakışma |
+| Machinery installer / Makinacı, makine montaj | 06, 04, 09 | Tag, seating, alignment and mechanical completion / Ekipman etiketi, montaj, hiza ve mekanik tamamlama |
+| Engine department duties / Çarkçı, başmühendislik görevleri, gemi makine işletimi | 06, 10, 11 | Operating limits, trial findings and handover gaps / İşletme kısıtları, deneme bulguları, yedek ve devir eksikleri |
+| Electrician / Elektrikçi | 08, 09, 10 | Circuit, termination and energization permits / Devre, sonlandırma ve enerjilendirme izin kaydı |
+| Automation engineer / Otomasyoncu | 08, 10, 11 | Signal, alarm, interlock and retest evidence / Sinyal, alarm, kilitleme ve tekrar test |
+| Commissioning engineer / Start-upçı, startupçı, devreye alma | 10, 06, 08, 09 | Prerequisites, blockers, witness and retests / Sistem ön koşulları, açık engel, tanık ve tekrar test |
+| QA/QC inspector / Kaliteci, kalite kontrol | 09, 05, 07, 11 | Inspection point, notice, evidence and closure authority / ITP noktası, çağrı, kanıt ve kapanış yetkisi |
+| Planner / Planlamacı | 01, 04, 10 | Predecessor, successor, baseline, forecast and variance / Önceki ve sonraki işler, baz tarih, tahmin ve sapma |
+| Coordinator / Koordinatör | 01, 06, 09, 13 | Giving and receiving teams, handoff and date / Hangi ekip kimden ne bekliyor, hangi tarihte? |
+| Project manager / Proje yöneticisi, proje müdürü | 00, 01, 11, 12 | Delivery exposure, decisions, owner, date and authorized cost impact / Teslim etkisi, gerekli karar, sorumlu, termin ve izinli maliyet etkisi |
+| Owner representative / Armatör temsilcisi | 03, 09, 10, 11 | Acceptance evidence, witness notices and exceptions / Kabul kanıtı, tanıklık çağrısı ve teslim engelleri |
+| Buyer / Satın almacı | 04, 02, 01 | PO line, maker data, need date versus arrival / Sipariş kalemi, üretici verisi, ihtiyaç ve varış farkı |
+| Commercial manager / Ticari işler | 12, 13, 01 | Authorized notice dates, evidence and variation status / Yetkili kapsamda ihbar süresi, belge ve değişiklik durumu |
+| HSE specialist / İSG uzmanı | 00, 09, 11 | Reported hazards, permit gaps and escalation / Bildirilen tehlike, açık izinler ve yetkiliye aktarım |
+| Warranty coordinator / Garanti sorumlusu | 13, 11, 04 | Expiry, notification, maker reply and verification / Garanti sınırı, ihbar, üretici yanıtı ve doğrulama |
 
-## How to respond
+## How to respond / Yanıt biçimi
 
 1. Use a requested perspective for this answer only. Otherwise use the current user's stated role, then their own intake P0-03 or clearly attributed private handover. Never infer the user's role from another person's job title, task ownership or a shared charter alone. If absent, answer normally. Do not run setup. An explicit task always takes priority.
 2. Match everyday wording and spelling variants. For multiple roles lead with the requested task, combine overlapping items once and retain distinct dependencies. For a custom role use the stated duties without imposing a title. Ask at most one short question only if ambiguity blocks useful work. “Reset my role” or “rolümü sıfırla” restores general answers and suppresses older defaults for this conversation.

@@ -7,7 +7,7 @@ class WeeklyPlan(unittest.TestCase):
         path = "templates/weekly/HAFTALIK-PLAN.md"
         plan = (ROOT / path).read_text(encoding="utf-8").strip()
         self.assertIn("=== " + path + " ===\n" + plan, build())
-        self.assertIn("Hull** — TBD", plan)
+        self.assertIn("Hull / Tekne** — TBD", plan)
         rows = [line.strip("|").split("|") for line in plan.splitlines()
                 if line.startswith("|")]
         self.assertEqual([len(row) for row in rows], [10, 10, 10, 6, 6, 6])

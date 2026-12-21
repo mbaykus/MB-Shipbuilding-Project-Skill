@@ -10,3 +10,11 @@ next proposal and pending decision together with VERSION and CHANGELOG.md.
 Preserve the distinction between proposed and delivered functionality.
 For repository maintenance, keep platform-specific setup outside the shared core.
 Regenerate MB-Universal.txt with `python3 tools/build_universal.py` after source edits and run the tests.
+
+Write public descriptions, release titles and notes in English first, followed by Turkish. Preserve identifiers and the user's preferred operational report language.
+
+Yeni gemi inşa işleri için proje kökündeki `skills/mb-shipbuilding-project-skill/SKILL.md` talimatlarını izleyin. Bağlantıları bu dosyanın konumuna göre açın. Doğal dil kullanın. Kaynak yoksa kullanıcının sağladığı MB-Universal.txt dosyasından yararlanın veya eksik bağlamı belirtin. Örnekleri ve şablonları gerçek kayıt saymayın. Mevcut proje talimatlarını koruyun.
+
+Her yazılım revizyonunda önce REV-PLAN.md dosyasını okuyun. Geçmişi, sıradaki öneriyi ve bekleyen kararı VERSION ve CHANGELOG.md ile birlikte güncelleyin. Önerilerle tamamlanan işleri ayırın. Platforma özel kurulumları ortak talimatlardan ayrı tutun. Kaynaklar değişince `python3 tools/build_universal.py` ile evrensel dosyayı yeniden üretip testleri çalıştırın.
+
+Herkese açık açıklamaları, sürüm başlıklarını ve notlarını önce İngilizce, ardından Türkçe yazın. Kimlikleri ve kullanıcının proje raporu dili tercihini koruyun.

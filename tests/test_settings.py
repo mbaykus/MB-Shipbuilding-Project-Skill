@@ -6,7 +6,7 @@ class Settings(unittest.TestCase):
     def test_blank_shared_template(self):
         path = "templates/settings/PROJECT-SETTINGS.md"
         template = (ROOT / path).read_text(encoding="utf-8")
-        self.assertIn("Hull** — TBD", template)
+        self.assertIn("Hull / Tekne** — TBD", template)
         self.assertIn("=== " + path + " ===\n" + template.strip(), build())
         rows = [line.strip("|").split("|") for line in template.splitlines()
                 if line.startswith("|")]

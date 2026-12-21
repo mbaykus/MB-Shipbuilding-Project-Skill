@@ -1,12 +1,20 @@
-# MB Shipbuilding Project Skill · User guide
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-09A
 
-[Türkçe](KULLANIM-KILAVUZU.md) · [FAQ](FAQ.md) · [Home](../README.md)
+[Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-09 · v1.9.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-09A · v1.9.1 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. The examples work without a prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
+
+**REV-09A · v1.9.1** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+
+[Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
+
+[Herhangi bir yapay zekâda başlayın](UNIVERSAL.md#türkçe) · [Tek dosya](../MB-Universal.txt)
+
+ChatGPT, Gemini, Claude veya başka bir asistana örnekleri doğrudan yazın. Ön ek gerekmez. Yazma sütunu izinli çalışma klasörü için geçerlidir. Salt okunur sohbetlerde değişiklikler taslak olarak verilir.
 
 ## P0-03 · Personalize the answer
 
@@ -36,9 +44,43 @@ Use `role` to check the interpretation. Corrections apply in this conversation. 
 
 A role changes emphasis only. Access and approval rights stay unchanged. Ask for a personal handover when switching tools.
 
+## P0-03 · Göreve göre yardım
+
+> Bu projede hangi tarafı temsil ediyorsunuz ve hangi işlerden sorumlusunuz?
+
+Kişisel yardım istediğinizde ajan önce mevcut bilgileri kullanır. Gerekirse yukarıdaki soruyu bir kez sorar. Sohbete veya Form sayfasındaki C7 hücresine tek cümle yazın. Boş bırakırsanız genel yardım devam eder ve özet bu alanı atlanmış sayar. Eski formlar da kullanılabilir.
+
+“Armatör adına makine ve boru işlerini takip ediyorum. Ticari ayrıntıları hariç tut.” Ajan muayene kanıtlarını ve açık testleri öne alır. Fiyat sormaz. Teslimi etkileyen bir bağımlılığı tutar vermeden belirtir. “Ödeme tarihlerini göster ama tutarları gizle” diyerek kapsamı daraltabilirsiniz. `role` tercihlerinizi gösterir. `role reset` bu sohbetteki profili ve kapsam dışı konuları temizler.
+
+“Ben borucuyum. Bugün neyi takip edeyim?” demeniz yeterli. Excel’deki kendi P0-03 yanıtınızı da kullanabilirsiniz. [Görev ve disiplin örnekleri](../skills/mb-shipbuilding-project-skill/references/roles.md) var. Listeden seçim zorunlu değildir. “Hem çarkçıyım hem devreye almayı takip ediyorum” gibi bir ifade de geçerlidir.
+
+Meslek, temsil ettiğiniz taraf, projedeki görevler ve disiplinler ayrı değerlendirilir. Sohbete veya Excel’deki mevcut P0-03 hücresine tek cümle yazabilirsiniz.
+
+- “Gemi inşa mühendisiyim.” Genel yardım alırsınız. Stabilite veya onay görevi varsayılmaz.
+- “Gemi inşa mühendisiyim, klas sörveyörüyüm.” Atanmış sörveyler ve açık klas maddeleri öne çıkar.
+- “Tersane adına boru donatımı üretim mühendisiyim.” Boru imalatı ve bağımlılıkları öne çıkar. Makine montajı ayrıca eklenmez.
+- “Devreye almayı da koordine ediyorum.” Bu görev eklenir. “Artık devreye almayı takip etmiyorum” diyerek çıkarabilirsiniz.
+
+`role` yazarak nasıl anlaşıldığınızı kontrol edin. Düzeltmeler bu sohbette geçerlidir. Önceki tek ifadeli yanıtlar da kullanılabilir.
+
+| Örnek | Sonuç |
+|---|---|
+| `role` | Şu anki bakış açısını gösterir |
+| `role start-upçı` | Bu sohbette test ön koşullarını öne alır |
+| `weekly sadece bu raporu planlamacı gözüyle hazırla` | Bir defaya mahsus tarih ve bağımlılıkları öne alır |
+| `role reset` | Genel anlatıma döner |
+
+Rol, dosya erişimi veya onay yetkisi vermez. Ortak proje kayıtlarına yazılmaz. Araç değiştirirken kişisel devir özetine rolünüzü eklemesini isteyebilirsiniz.
+
 ## Report language
 
 “Review open NCRs in English” selects English. Mixed Turkish-English requests default to Turkish while retaining equipment IDs, units and accepted abbreviations. Use `python3 skills/mb-shipbuilding-project-skill/preview.py 08 --lang en` for the English offline preview. Custom text remains as supplied. Ask “Show the [software roadmap](../REV-PLAN.md)” for the current and proposed revisions.
+
+## Rapor ve ekran dili
+
+“Main engine first start öncesi açık işleri göster” dediğinizde başlık “Ana makinenin ilk çalıştırması öncesi açık işler” olur. “Bu raporu armatöre İngilizce hazırla” diyerek tek raporun dilini değiştirebilirsiniz. [Terimler ve örnek ekran](../skills/mb-shipbuilding-project-skill/references/terminology.md).
+
+`python3 skills/mb-shipbuilding-project-skill/preview.py 08` römorkör önizlemesini Türkçe gösterir. İngilizce için sonuna `--lang en` ekleyin. Özel profil metinleri girildiği biçimde kalır. “Revizyon planını göster” isteği [yazılım sürümlerini](../REV-PLAN.md) özetler.
 
 ## Commands
 
@@ -61,6 +103,27 @@ Start with “What comes next?” The [81 activities](../skills/mb-shipbuilding-
 
 Authorized writes respect hull checks and handover settings. Optional terminal tool from repository root: `python3 skills/mb-shipbuilding-project-skill/preview.py 10 11` prints a read-only table. Append `--custom /private/X-barge.md` to include a local profile.
 
+## Komutlar
+
+“Sırada ne var?” diye başlayabilirsiniz. [81 faaliyet](../skills/mb-shipbuilding-project-skill/references/activities.md) başvuru listesidir. Excel ve adım adım görüşme isteğe bağlıdır. Örnek kimlik, yol ve tarihleri değiştirin. Dosya değişikliği istemiyorsanız “yalnızca taslak” deyin.
+
+| Örnek istek | Ne yapar, ne gösterir? | Nereye yazar? |
+|---|---|---|
+| `init /veri/templates/nb-tracker ile NB-DEMO kur` | Eksik takip dosyalarını kopyalar | Takip klasörü |
+| `profile` | Tipleri veya bilinen tipin önizlemesini gösterir | Yazmaz |
+| `profile preview 10 11` | Ro-Ro ve Ro-Pax kontrollerini birleştirir | Yazmaz |
+| `profile apply 10 11` | Tam seçimi ilk kod ana profil olacak şekilde kaydeder | 00 ve hafıza |
+| `profile custom X-barge` | Özel mavna şablonu oluşturur | profiles/ |
+| `log CL-17 madde 4 yorumunu 03’e ekle, sorumlu Tasarım, termin 2027-06-10` | Klas yorumunu kaydeder ve kimliğini verir | 03 ve hafıza |
+| `review 2027-06-11 itibarıyla kontrol et` | Gecikme, çelişki ve eksik kanıtları gösterir | Yazmaz |
+| `review activities denize indirme sonrası` | Kayda göre sıradaki işleri önerir | Yazmaz |
+| `weekly 2027-06-05 ile 2027-06-11 arası` | Haftayı ve varsayılan olarak sonraki 14 günü özetler | Yazmaz |
+| `delivery 2027-12-01 itibarıyla` | Teslim engellerini, devir maddelerini ve eksik kanıtları ayırır | Yazmaz |
+| `checkpoint elle yaptığım değişiklikleri özetle` | Devir kaydını günceller | Hafıza |
+| `resume ana makine teslimatı` | Son kararı ve sıradaki işi gösterir | Yazmaz |
+
+Yazma işlemlerinde tekne doğrulaması ve hafıza ayarları geçerlidir. İsteğe bağlı terminal aracı için depo kökünde `python3 skills/mb-shipbuilding-project-skill/preview.py 10 11` çalıştırın. Salt okunur tablo verir. Özel profil için sonuna `--custom /ozel/X-barge.md` ekleyin.
+
 ## Before delivery
 
 Ask “What blocks delivery?” or use `delivery`. No extra form. The [review](../skills/mb-shipbuilding-project-skill/references/pre-delivery.md) checks applicable evidence. A failed test linked to an NCR is one issue. A missing report alone is a gap. Only authorized personnel release work.
@@ -79,15 +142,43 @@ Optional read-only shortcuts work as plain text. Use only the one you need.
 
 Example: “No final dock is planned. What proof is missing?” Expect the relevant contract reference or accepted alternative to be checked first. No plan alone cannot establish an exemption.
 
+## Teslim öncesi
+
+“Teslimi ne engelliyor?” demek veya `delivery` yazmak yeterli. Yeni form gerekmez. [İnceleme](../skills/mb-shipbuilding-project-skill/references/pre-delivery.md) yalnızca ilgili kapsamı ele alır. Başarısız test ile ona bağlı NCR aynı sorun olarak gösterilir. Eksik rapor tek başına testin başarısız olduğunu göstermez. İzinleri yetkili kişiler verir.
+
+Aşağıdaki kısayollar isteğe bağlıdır. Hepsi salt okunur. Örneğin `final-painting iskele borda` yalnızca ilgili boya kayıtlarına odaklanır.
+
+| Örnek istek | Ne gösterir? |
+|---|---|
+| `pre-delivery 2027-12-01 itibarıyla` | delivery ile aynı inceleme, teslim engelleri ve sıradaki işler |
+| `final-docking tecrübeden önce` | Havuz rezervasyonu ve plan sırasının dayanaklarla uyumu |
+| `docking-checklist yalnız açık işler` | Eksik havuz işleri ve muayene çağrıları |
+| `underwater-inspection kıç bölge` | Şaft keçesi ve pervane bulgularının kanıtları |
+| `final-painting iskele borda` | Boya ölçümleri ve suya indirme aralığının şartnameye göre durumu |
+| `undocking-review açık bekleme noktaları` | Eksik çıkış izinleri ve ilgili su üstü kontrolleri |
+| `cosmetic-review personel kamaraları` | Hasar, temizlik ve kabul eksikleri |
+
+Örnek istek — “Son havuz planlanmadı. Hangi kanıt eksik?” Ajan önce sözleşmeyi ve varsa kabul edilmiş alternatif muayeneyi inceler. Takvimde havuz görünmemesi tek başına muafiyet sağlamaz.
+
 ## Excel intake
 
 Use the Turkish [blank workbook](../templates/intake/MB-Form.xlsx) for each hull. The [example](../templates/intake/MB-Ornek.xlsx) is fictional. In Form enter answers in C, status in D and source or reason in E. Select Bildirildi for supplied answers, Bilinmiyor for unknowns, Beklemede to defer or Uygulanmaz with justification where allowed. In Olaylar distinguish milestones (Kilometre taşı) from activities (Faaliyet) and indicate payment links separately. Başlangıç summarizes the 20 questions only.
 
 Upload the saved copy to an authorized private session with spreadsheet support. Ask “Review my intake, show conflicts and ask only unanswered questions one by one from P0. Show a draft before saving.” If the agent cannot read Excel, paste both input tables. Keep business records out of public GitHub.
 
+## Excel ile hızlı giriş
+
+Her tekneye ayrı bir [boş form](../templates/intake/MB-Form.xlsx) indirin. [Kurgusal örneği](../templates/intake/MB-Ornek.xlsx) rehber olarak kullanın. Form sayfasında C’ye yanıt, D’ye durum, E’ye dayanak veya gerekçe girin. Yanıt verdiğinizde Bildirildi seçin. Olaylar sayfasında faaliyet, kilometre taşı ve ödeme bağını ayrı belirtin. Başlangıç özeti yalnızca 20 soruyu sayar.
+
+Dosyayı tekne numarasıyla kaydedin ve Excel okuyabilen yetkili özel oturuma yükleyin. “Formu incele, çelişkileri göster, P0’dan başlayarak sadece eksik bilgileri tek tek sor. Kaydetmeden önce taslağı göster.” Excel desteği yoksa Form ve Olaylar tablolarını metin olarak yapıştırın. Dolu formu açık GitHub deposuna yüklemeyin.
+
 ## Installation
 
 For chat, attach MB-Universal.txt and ask your question. For workspace agents, extract the [release](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases), open the project and reference skills/mb-shipbuilding-project-skill/SKILL.md. Copy templates/nb-tracker into a private directory for each hull. Check files 00–13, complete charter 00 and try `profile preview 08` for a tug. Use `profile apply 08` only to save the confirmed selection. See the [profile catalog](../skills/mb-shipbuilding-project-skill/vessel-profiles/README.md).
+
+## Kurulum
+
+Sohbette MB-Universal.txt dosyasını ekleyip sorunuzu yazın. Proje dosyalarını yöneten ajanlarda [sürümü](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) açın ve skills/mb-shipbuilding-project-skill/SKILL.md dosyasını gösterin. Her tekne için özel bir klasöre templates/nb-tracker klasörünü kopyalayın. 00–13 dosyalarını kontrol edin. 00’a tekne bilgilerini girin. Römorkör için `profile preview 08` deneyin. Seçim kesinleşince kaydetmek için `profile apply 08` kullanın. [Profil kataloğu](../skills/mb-shipbuilding-project-skill/vessel-profiles/README.md)
 
 ## Guided intake
 
@@ -100,9 +191,9 @@ Copy the table with the prompt if your agent cannot read this guide. Replace 03 
 | Level | Question | Example | Target | Risk if missing |
 |---|---|---|---|---|
 | P0 | What is the hull ID? | NB-DEMO | 00 | Writing to the wrong hull |
-| P0 | Which tracker is in scope? | NB-DEMO/nb-tracker | Oturum / Session | Editing master templates |
+| P0 | Which tracker is in scope? | NB-DEMO/nb-tracker | Session / Oturum | Editing master templates |
 | P0 | Which party do you represent on this project and what work do you cover? | Piping for the owner | Session | General help |
-| P0 | Which files may be edited? | Yalnız taslak / Draft only | Oturum / Session | Unauthorized edits |
+| P0 | Which files may be edited? | Draft only / Yalnız taslak | Session / Oturum | Unauthorized edits |
 | P1 | What type of vessel is this? | ASD tug | 00 | Wrong profile |
 | P1 | Which contract revision governs? | C-01 Rev B §8 | 00 | Obligations unknown |
 | P1 | Which specification governs? | TS-01 Rev C | 00 | Scope unknown |
@@ -110,25 +201,81 @@ Copy the table with the prompt if your agent cannot read this guide. Replace 03 
 | P1 | Which class society applies? | Türk Loydu | 00 | Incomplete class review |
 | P1 | What is the approved delivery date? | 2027-12-15 | 00, 01 | No delivery variance |
 | P1 | Which schedule is approved? | PLN-01 Rev 2 | 00, 01 | Unverified baseline |
-| P1 | Who accepts this milestone? | Armatör PM / Owner PM | 00 | Acceptance pending |
+| P1 | Who accepts this milestone? | Owner PM / Armatör PM | 00 | Acceptance pending |
 | P1 | Which event triggers payment? | FAT, C-01 §8.2 | 01, 12 | Payment impact unknown |
-| P2 | Who owns this task? | Tasarım / Design | 03 | Missing owner |
+| P2 | Who owns this task? | Design / Tasarım | 03 | Missing owner |
 | P2 | When is it due? | 2027-06-10 | 03 | Unknown lateness |
 | P2 | Which document supports it? | CL-17 Rev A §4 | 03 | Evidence missing |
 | P2 | Which time zone applies? | Europe/Istanbul | 00 | Cutoff unclear |
 | P2 | What is the budget currency? | EUR | 00, 12 | No aggregation |
-| P3 | Which report language? | Türkçe / Turkish | Oturum / Session | Language unspecified |
-| P3 | Which sections should appear? | QA, Engineering | Oturum / Session | Filter unspecified |
+| P3 | Which report language? | Turkish / Türkçe | Session / Oturum | Language unspecified |
+| P3 | Which sections should appear? | QA, Engineering | Session / Oturum | Filter unspecified |
 
 **Example exchange** — Agent asks “Is engine boarding a milestone?” You answer “No, track it as an activity.” Agent then asks “Does the contract link a payment to boarding?” You answer “Unknown.” Keep the payment check pending, request the payment schedule and retain the activity. Never treat silence as a waiver.
 
 Track progress with one line per question, e.g. `P1 | Payment trigger | TBD | Missing schedule | Commercial team | Pending`. Resume by supplying this list and asking for the first pending item.
+
+## Adım adım bilgi girişi
+
+Kurulumdan sonra aşağıdaki istemle başlayın. Öncelikler bu kılavuzun önerdiği görüşme sırasıdır. Yazılım bunları otomatik olarak zorunlu kılmaz. Seviyeler veri ihtiyacını gösterir. Uygunsuzluk dereceleri ayrıca değerlendirilir.
+
+- **P0 · Kayıt öncesi zorunlu.** Tekne, klasör ve yazma kapsamı netleşmeden taslakta kalın. P0-03 kişiselleştirmede önceliklidir. Boş kalması genel yardımı engellemez.
+- **P1 · İlgili karar öncesi zorunlu.** Örneğin ödeme dayanağı yoksa ödeme koşulunu doğrulanmış saymayın. Diğer işlere devam edin.
+- **P2 · İşleme bağlı zorunlu.** Örneğin gecikme için termin, maliyet toplamı için para birimi gerekir.
+- **P3 · İsteğe bağlı.** Dil ve görünüm tercihlerini sonra değiştirebilirsiniz.
+
+> Taslak modunda başla. Aşağıdaki tabloyu kullan. Sadece izin verilen kaynakları oku. Doğrulanmış bilgileri kaynaklarıyla bir kez göster. Mevcut P0-03 yanıtımı kullan. Gerekirse bir kez sor. İlgisiz başlıkları atla ve her mesajda yalnızca ilgili bir eksik bilgiyi sor. Bir örnek ver ve bilgi eksik kalırsa neyin yapılamayacağını açıkla. Örnek değerleri kaydetme. “Bilmiyorum” için TBD yaz, “geç” dediğim soruyu beklemede tut, N/A için gerekçe al. Tekne, klasör veya yazma kapsamı eksikse dosyaya yazma. Bağımsız taslaklara devam et. Her kilometre taşını ve ödeme etkisini ayrı ayrı sor. Her seviye sonunda yanıtları, kanıtları ve eksikleri özetle. Sonunda dosya bazında değişiklik taslağını göster. Yalnızca “kaydet” dediğimde izin verdiğim değişiklikleri uygula. Sadece taslak izni verdiysem kapsamı değiştirene kadar yazma.
+
+Ajan kılavuzu okuyamıyorsa tabloyu da isteme ekleyin. 03 örneğini işin takip edildiği dosyayla değiştirin.
+
+| Seviye | Tek seferde bir soru | Örnek yanıt | Hedef | Eksik kalırsa |
+|---|---|---|---|---|
+| P0 | Tekne numarası nedir? | NB-DEMO | 00 | Yanlış tekneye yazma |
+| P0 | Çalışma klasörü hangisi? | NB-DEMO/nb-tracker | Session / Oturum | Ana şablonun değişmesi |
+| P0 | Bu projede hangi tarafı temsil ediyorsunuz ve hangi işlerden sorumlusunuz? | Armatör adına makine ve boru işlerini takip ediyorum. Fiyatları gösterme. | Oturum | Genel yardım |
+| P0 | Hangi dosyalarda değişiklik yapılabilir? | Draft only / Yalnız taslak | Session / Oturum | Yetkisiz değişiklik |
+| P1 | Gemi tipi nedir? | ASD tug | 00 | Yanlış profil |
+| P1 | Hangi sözleşme revizyonu geçerli? | C-01 Rev B §8 | 00 | Yükümlülük belirsiz |
+| P1 | Hangi teknik şartname geçerli? | TS-01 Rev C | 00 | Kapsam belirsiz |
+| P1 | Bayrak devleti hangisi? | Türkiye | 00 | Bayrak incelemesi eksik |
+| P1 | Klas kuruluşu hangisi? | Türk Loydu | 00 | Klas incelemesi eksik |
+| P1 | Onaylı teslim tarihi nedir? | 2027-12-15 | 00, 01 | Teslim sapması hesaplanamaz |
+| P1 | Hangi iş programı onaylı? | PLN-01 Rev 2 | 00, 01 | Baz tarihler belirsiz |
+| P1 | Kilometre taşını kim kabul eder? | Owner PM / Armatör PM | 00 | Kapanış bekler |
+| P1 | Ödeme hangi olaya bağlı? | FAT, C-01 §8.2 | 01, 12 | Ödeme etkisi bilinmez |
+| P2 | Bu işin sorumlusu kim? | Design / Tasarım | 03 | Takip sahibi eksik |
+| P2 | Son tarih nedir? | 2027-06-10 | 03 | Gecikme bilinmez |
+| P2 | Hangi belge kanıt sağlar? | CL-17 Rev A §4 | 03 | Doğrulama eksik |
+| P2 | Hangi saat dilimini kullanalım? | Europe/Istanbul | 00 | Rapor kesimi belirsiz |
+| P2 | Bütçe hangi para biriminde? | EUR | 00, 12 | Toplam alınamaz |
+| P3 | Rapor dili ne olsun? | Turkish / Türkçe | Session / Oturum | Dil tercihi açık |
+| P3 | Raporda hangi bölümler görünsün? | QA, Engineering | Session / Oturum | Filtre belirtilmedi |
+
+**Örnek görüşme**
+
+- Ajan — Ana makinenin gemiye alınması bir kilometre taşı mı?
+- Kullanıcı — Hayır, üretim faaliyeti olarak kalsın.
+- Ajan — Sözleşmede bu olaya bağlı bir ödeme var mı?
+- Kullanıcı — Bilmiyorum.
+- Ajan — Ödeme kontrolünü beklemede tutuyorum. Ödeme planının belge numarası nedir?
+
+Takip için her soruyu ayrı satırda saklayın. Örneğin `P1 | Ödeme koşulu | TBD | Plan eksik | Ticari ekip | Beklemede`. Sonraki oturumda bu listeyi verip ilk eksikten devam etmesini isteyin.
 
 ## First record
 
 > Log a class comment in 03 for NB-DEMO. CL-17 Rev A item 4 requests the revised main engine foundation drawing. Owner Design, due 2027-06-10. No acceptance yet.
 
 Run `review as of 2027-06-11`. Expect one day overdue if still open. Use the assigned TQ ID to link the drawing. Preserve the reply and obtain acceptance evidence before closure.
+
+## Kayıt örneği
+
+> NB-DEMO için 03’e klas yorumu ekle. CL-17 Rev A madde 4, ana makine temel resminin revizyonunu istiyor. Sorumlu Tasarım, son tarih 2027-06-10. Kabul belgesi yok.
+
+Boş tabloda ilk kayıt TQ-0001 olur. Dolu tabloda ajanın verdiği kimliği kullanın. Ardından şunu deneyin.
+
+> 2027-06-11 itibarıyla açık klas yorumlarını, sorumluları ve gecikme günlerini göster. Dosyaları değiştirme.
+
+Yorum hâlâ açıksa bir gün gecikmiştir. Yanıt gönderildiğinde cevabı kaydedin. Kapatmak için yetkili kabul kanıtını ekleyin. Aynı olayın çizim ve muayene kayıtlarını Related IDs ile bağlayın.
 
 ## Milestones
 
@@ -157,11 +304,56 @@ Only `milestones apply` can write. Without access expect a copyable draft. “Sh
 
 **Fictional check** — For an eligible boarding event a selection row could read `SYS-0007 | Engine boarding | Activity | N/A | Decision K-04, schedule R3`. Keep any existing MS-0003 instead of N/A. If payment clause 5 ties boarding to an instalment, block demotion. If the payment schedule is missing, keep the decision pending. To restore milestone tracking preview the same event and reuse its original ID.
 
+## Kilometre taşları
+
+> Bu projede ana makinenin gemiye alınmasını milestone olarak takip etme. Ana makine FAT, tersaneye teslim ve ilk çalıştırma tarihlerini kilometre taşı olarak takip et. Önce sözleşme ve ödeme planıyla çelişen noktaları göster. Henüz dosya değiştirme.
+
+[01 kilometre taşları](../templates/nb-tracker/01-milestones.md) için aşağıdaki taslağı bekleyin. FAT, fabrika kabul testidir. Tarihleri onaylı programdan alın.
+
+| Olay | Nerede takip edilir? | Örnek kanıt |
+|---|---|---|
+| Ana makine FAT | 01 ve 04 | İmzalı FAT raporu |
+| Tersaneye teslim | 01 ve 04 | Mal kabul tutanağı |
+| Gemiye alınma | 06 içinde faaliyet | Yerleştirme kaydı |
+| İlk çalıştırma | 01 ve 10 | İmzalı test protokolü |
+
+Sözleşmede gemiye alınma bir ödeme koşuluysa yükümlülüğü koruyun. Belge yoksa çelişki kontrolü tamamlanmamıştır. Var olan onaylı tarihi silmeyin. Yeni bir deneme projesinde kapsam doğrulandıktan sonra şu isteği kullanın.
+
+> 01’e yalnızca üç seçili kilometre taşını ekle. 06’da gemiye alınma faaliyetini koru. Bilinmeyen tarihleri TBD bırak. Mükerrer kayıt açma. Değişen satırları göster.
+
+**Elle düzenleme** için çalışma kopyasında 01’e olay başına bir satır girin. Baseline onaylı ilk tarih, Forecast güncel tahmin, Actual gerçekleşen tarihtir. Değişiklikleri History bölümüne yazın. Tekneye özel seçimler 01 içindeki isteğe bağlı **Proje seçimleri** tablosunda saklanır. Eski dosyanızda bu bölüm yoksa ilk yetkili kayıtta yalnızca bu tablo eklenir. Seçim satırları ayrıca iş olarak sayılmaz.
+
+| Komut | Örnek istek | Sonuç |
+|---|---|---|
+| `milestones` | Bu teknenin kilometre taşlarını göster. | Bağlayıcı ve projeye özel olayları, tarihleri ve sapmaları gösterir. |
+| `milestones preview` | Gemiye alınmayı faaliyet olarak izlemenin etkisini göster. | Mevcut ve önerilen takibi tek tabloda karşılaştırır. |
+| `milestones impact` | MS-0003 hangi ödemeye ve sonraki işlere bağlı? | İlgili maddeleri, kayıtları ve eksik kanıtları listeler. |
+| `milestones apply` | Önizlemedeki uygun üç seçimi kaydet. | Yetki ve güncel kaynaklar doğrulanırsa yalnızca belirtilen seçimleri işler. |
+| `milestones history` | MS-0003 daha önce nasıl izleniyordu? | Önceki seçimleri, gerekçeyi ve kaynağı gösterir. |
+
+Yalnızca `milestones apply` kayıt yapabilir. Dosya erişimi yoksa kopyalanabilir taslak alınır. “Bu raporda yalnızca FAT göster” isteği proje seçimini değiştirmez.
+
+**Kurgusal kontrol** — SYS-0007 gemiye alınma kaydı olsun. Kontroller uygunsa seçim satırı `SYS-0007 | Ana makinenin gemiye alınması | Activity | N/A | Karar K-04, program R3` olabilir. Önceden MS-0003 varsa N/A yerine o numara korunur. Ödeme eki madde 5 bu olayı taksite bağlıyorsa faaliyet olarak tek başına izleme engellenir. Ödeme eki görülemiyorsa karar bekler. Tekrar kilometre taşı yapmak için aynı olayın önizlemesini isteyin. Eski kimlik yeniden kullanılır.
+
 ## Modules
 
 > I represent the owner on site. Exclude budget and purchasing details from this weekly report. Show quality, engineering, production and commissioning. Mention delivery blockers without prices. Do not edit records.
 
 Check that costs and PO details are absent. To restore dates, ask “Include purchasing deadlines again while keeping prices hidden.” Permanent module switches are planned. A report filter does not restrict file access. Retain 04 and 12 and share only authorized data.
+
+## Modüller
+
+**Armatör saha temsilcisi için örnek**
+
+> Armatörün saha temsilcisiyim. Bu haftalık raporda bütçe ve satın alma ayrıntılarını dışarıda bırak. Kalite, mühendislik, üretim ve devreye alma konularını göster. Teslimi etkileyen engelleri fiyat vermeden özetle. Dosyaları değiştirme.
+
+Raporu kontrol edin. 12’deki tutarlar ve 04’teki sipariş ayrıntıları görünmemeli. Örneğin geciken pompanın test tarihine etkisi fiyat belirtilmeden gösterilebilir.
+
+**Yeniden dahil etmek için**
+
+> Bu rapora satın alma terminlerini yeniden ekle. Bütçe tutarlarını gizli tut.
+
+Bu sürümde seçim rapora özeldir. Kalıcı modül kapatma planlanıyor. “Bütçe ve satın alma modüllerini kapat” ifadesini bugün rapor kapsamıyla sınırlayın. 04 ve 12’yi silmeyin. Filtre dosya erişimini engellemez. Yetkisiz içeriği ajanla paylaşmayın.
 
 ## Custom fields
 
@@ -173,11 +365,46 @@ Check that costs and PO details are absent. To restore dates, ask “Include pur
 
 Replace the fictional ID. Add line number for multi-line orders. Paste the table into your working copy or explicitly request saving it. Ask “List unknown PO IDs and customs values outside the three choices. Do not edit.” Plain Markdown does not enforce dropdowns or types. Managed custom fields are planned.
 
+## Özel alanlar
+
+> Satın alma takibine menşe ülke, Incoterms teslim kuralı ve gümrük durumu eklemek istiyorum. Gümrük değerleri Bekliyor, İşlemde ve Tamamlandı olsun. PO kimliğiyle bağlı bir ek tablo tasarla. Ana tabloyu değiştirme.
+
+[04 satın alma](../templates/nb-tracker/04-procurement-makers.md) dosyasının çalışma kopyasında ayrı bir başlık altında aşağıdaki örneği kullanın. PO-0025’i gerçek bir kayıtla değiştirin.
+
+| PO ID | Menşe ülke | Incoterms kuralı, yer ve sürüm | Gümrük durumu | Kanıt |
+|---|---|---|---|---|
+| PO-0025 | TBD | TBD | Bekliyor | TBD |
+
+Elle ekleyebilir veya “Bu ek tabloyu 04’e kaydet, mevcut satırları koru” diyebilirsiniz. Bir siparişte çok sayıda kalem varsa satır numarasını da anahtara ekleyin. Sözleşmedeki teslim yerini tahmin etmeyin.
+
+> Ek tablodaki PO kimliklerini ana kayıtlarla karşılaştır. İzin verilen üç değer dışındaki gümrük durumlarını listele. Düzeltme yapma.
+
+Metin, tarih, sayı, yüzde, para birimi ve belge bağlantıları bu yöntemle tutulabilir. Markdown otomatik açılır liste veya veri tipi denetimi sağlamaz. Özel alan yönetimi planlanıyor.
+
 ## Handover
 
 Use `log` to update records and `review` to check them. Ask “Run weekly for 2027-06-05 through 2027-06-11. Show owners and due dates for the next 14 days.” Use `delivery` to review blockers. These reports are read-only. Run `checkpoint` after manual edits to save memory. In a new session use `resume` to verify the hull and next action. Closing the app does not save a handover. Compare with private backups before correcting records and retain history.
 
 [FAQ](FAQ.md) · [Safety](../DISCLAIMER.md)
+
+## Oturum devri
+
+| İstem | Ne yapar? |
+|---|---|
+| `init` | Eksik şablonları kopyalar |
+| `profile preview` / `profile apply` | Önizler / seçimi kaydeder |
+| `log` | İstenen kaydı ekler veya günceller |
+| `review` | Eksik kanıt ve gecikmeleri okur |
+| `weekly` | Dönem raporu ve varsayılan olarak 14 günlük görünüm verir |
+| `delivery` | Teslim engellerini ve eksik kanıtları listeler |
+| `checkpoint` | Yalnızca proje hafızasına devir kaydı yazar |
+| `resume` | Önceki durumu kayıtlarla karşılaştırarak özetler |
+
+> 2027-06-05 ile 2027-06-11 arasındaki haftayı özetle. Önümüzdeki 14 günün işlerini kimlik, sorumlu ve terminle göster. Geçmiş yoksa dönem değişimini bilinmiyor olarak işaretle.
+
+Elle düzenleme sonrasında `checkpoint` çalıştırın. Yeni oturumda aynı klasörde `resume` kullanın. Tekne numarasını ve sonraki işi doğrulayın. Uygulamayı kapatmak otomatik kayıt başlatmaz. Geri alma için önceden oluşturduğunuz özel yedekle karşılaştırın. Kayıt düzeltmelerini geçmişi koruyarak yapın.
+
+[SSS ve sorun giderme](SSS.md) · [Emniyet ve sorumluluk](../DISCLAIMER.md)
 
 ## Weekly plan
 
@@ -220,6 +447,47 @@ The first two requests can update the plan with explicit save instructions and a
 
 Quick is the default. Standard adds pending replies and Detailed includes dependencies and sources. Try “Port ballast tank 2 failed coating inspection. Recheck tomorrow.” The failed attempt stays on record and the recheck is proposed separately. No automatic NCR is issued.
 
+## Haftalık plan
+
+[Boş planı](../templates/weekly/HAFTALIK-PLAN.md) teknenin özel `nb-tracker/` klasörüne **bir kez** kopyalayın ve üstteki tekne bilgisini doldurun. Alternatif olarak “Bu tekne için haftalık planı oluştur ve kaydet” deyin. Tek dosyada her hafta için yeni satırlar kullanılır. Günlük dosya açılmaz. Sohbette dosya yazma izni yoksa taslak satırları kendi kopyanıza ekleyin. Sonraki oturumda güncel dosyayı paylaşın.
+
+### İlk hafta örneği
+
+1. “2027-06-07 haftasına makine dairesinde 10 boru devresi basınç testi ekle. Sorumlu boru ekibi, termin 11 Haziran. Haftalık plana kaydet.”
+2. “9 Haziran saha notuna göre WP-0001 için bu hafta toplam 6 devre test edildi. Yalnızca planı güncelle ve kaydet.”
+3. “10 Haziran tarihli saha notunda 2 devre daha test edildi. Plana işle ve kalanı göster.”
+
+| Hafta başı | İş no | İş ve mahal | Sorumlu | Termin | Plan | Gerçekleşen | Durum | Sonraki iş | Kaynak |
+|---|---|---|---|---|---|---|---|---|---|
+| 2027-06-07 | WP-0001 | Makine dairesi basınç testleri | Boru ekibi | 2027-06-11 | 10 devre | 8 devre | In progress | 2 devreyi test et | 9 ve 10 Haziran saha notları |
+
+“Kalanı 14 Haziran haftasına devret ve kaydet” derseniz aynı numarayla yeni satır açılır. Önceki hafta 8 olarak kalır. Yeni hedef 2 devredir. Gerçekleşen henüz bilinmiyor. İlk termin korunur. Testin yapılması kabul edildiği anlamına gelmez.
+
+Elle girişte hafta başlangıcı, iş numarası ve işi yazın. Bilinmeyenleri TBD bırakın. Değişiklikleri Geçmiş tablosunda kaynakla izleyin. Dosyayı yükleyip “Bu haftanın planıyla gerçekleşeni karşılaştır” deyin. Tekne ve kayıtlar eşleşmeden aktarım yapılmaz.
+
+### Komutlar ve örnekler
+
+İlk iki satırda açıkça kaydetme isteği ve yazma yetkisi varsa plan güncellenir. Diğer sorgular salt okunurdur. Gün sonu devrinin ayrıca kaydedilmesi istenebilir.
+
+| Komut | Söylemeniz yeterli | Sonuç |
+|---|---|---|
+| `weekly-plan` | Bu haftaya iki tank boya kontrolü ekle ve kaydet. | Haftalık hedef, gerçekleşme, kalan iş ve engeller |
+| `daily-update` | WP-0001 için bugün 2 devre daha test edildi. | İlgili satırları tek taslakta gösterir |
+| `daily` | Günaydın, ben boru işlerine bakıyorum. | Kritik engeller ve en fazla üç öncelikli iş |
+| `today` | Bugün hangi testler var? | Bugünkü işler ve ayrı gecikme uyarıları |
+| `tomorrow` | Yarınki ilk çalıştırma için bugün ne lazım? | Yarınki işler ve belgelenmiş ön koşullar |
+| `overdue` | Termini geçen işleri göster. | Açık işlerin kaç gün geciktiği |
+| `waiting` | Kimden ne bekliyorum? | Muhatap, beklenen cevap, termin ve kayıt |
+| `follow-up` | Tersaneye program için hatırlatma taslağı hazırla. | Takip tarihi ve gönderilmemiş taslak |
+| `blockers` | Denize inişi ne engelliyor? | Belgeli engeller ve bağlı işler |
+| `lookahead 14` | Bugünden itibaren 14 günü göster. | Bugün ve sonraki 13 gün, tarihsiz işler ayrı |
+| `missing` | Son havuz boya kontrollerinde hangi belgeler eksik? | Kapsama göre eksik kanıtlar ve doğrulanmış bulgular |
+| `my-tasks` | Bana atanmış işler hangileri? | Atamalar ve göreve uygun öneriler ayrı |
+| `end-day` | Bugünü kapatalım. | Tamamlananlar, yeni sorunlar, devredenler ve yarının ilk işi |
+| `weekly` | Haftalık raporu hazırla. | Plan ve gerçekleşme farklarıyla dönem raporu |
+
+Kısa görünüm varsayılandır. “Standart” ile bekleyen cevapları, “ayrıntılı” ile kaynak ve bağımlılıkları da görün. Örneğin “İskele 2 balast tankının boya kontrolü olumsuz. Yarın tekrar bakacağız.” İlk muayene korunur, tekrar kontrol ayrı bir deneme olarak önerilir. Kendiliğinden NCR açılmaz.
+
 ## Settings
 
 Start without a form. “I cover piping for the owner. We work half days on Saturdays. Use English for weekly reports.” To persist shared values say “Save Saturday half days and English weekly reports in project settings.” Other working days remain unknown.
@@ -244,3 +512,28 @@ Suppose the company uses Turkish and this hull's weekly reports use English. “
 Defaults apply in order from general to vessel type, company, project and personal view. One-off choices apply to the requested output only. Personal views preserve shared delivery obligations. Role and exclusions stay in chat. Request a private copyable summary if private storage is unavailable.
 
 For example, `weekly_language` can be `en` and `lookahead_days` can be `21`. Starting June 1, the view includes June 21. An explicit `lookahead 14` ends June 14 for that request only. A report day never triggers automatic delivery.
+
+## Ayarlar
+
+Form doldurmadan başlayın. “Armatör adına boru işlerini izliyorum. Cumartesi yarım gün çalışıyoruz. Haftalık rapor İngilizce olsun.” Bu cümle görev odağını ve çalışma tercihini bildirir. Ortak ayarları kalıcı yapmak için “Cumartesiyi yarım gün ve haftalık rapor dilini İngilizce olarak proje ayarlarına kaydet” deyin. Diğer günler hakkında varsayım yapılmaz.
+
+| Komut | Örnek | Beklenen sonuç |
+|---|---|---|
+| `settings` | Ayarlarımı kaynaklarıyla göster. | Geçerli değerleri gösterir. İsterseniz kopyalanabilir özet verir. |
+| `settings project` | Teknenin ortak ayarları neler? | Kişisel tercihler hariç proje görünümünü verir. |
+| `settings personal` | Bu sohbette hangi tercihlerim geçerli? | Size özel tercihleri ve sürelerini gösterir. |
+| `settings explain` | Haftalık rapor neden İngilizce? | Geçerli dilin kaynağını açıklar. |
+| `settings history` | Bu ay rapor günü değişti mi? | Tarih, kaynak ve önceki değerleri listeler. |
+| `settings update` | İleriye dönük takibi bu proje için 21 gün olarak kaydet. | Yetki varsa sonraki raporlarda 21 günlük dönem kullanır. |
+| `settings reset` | Projenin haftalık dil tercihini sıfırla ve kaydet. | Yalnız o tercihi kaldırır ve devralınan dili gösterir. |
+| `settings undo` | Projedeki SET-0002 işlemini geri al ve kaydet. | Sonraki düzenlemelerle çakışmıyorsa eski ayarı yeni işlemle geri getirir. |
+
+İlk beş komut kayıt yapmaz. Diğer üçünde proje dosyasına yazmak için açık kayıt isteği ve yetki gerekir. İlk kayıtta [boş şablondan](../templates/settings/PROJECT-SETTINGS.md) özel `nb-tracker/PROJECT-SETTINGS.md` oluşturulur. Dosya erişimi olmayan sohbette değişiklik taslağını kendi kopyanıza aktarın. Bir sonraki oturumda güncel kopyayı paylaşın.
+
+### Bir raporu Türkçe hazırlamak
+
+Şirketin genel dili Türkçe, teknenin haftalık rapor dili İngilizce olsun. “Yalnızca bu raporu Türkçe ver” dediğinizde o çıktı Türkçe olur. Bir sonraki haftalık rapor İngilizce hazırlanır. “Bu sohbet boyunca kısa yanıt ver” tercihi oturum bitince sona erer.
+
+Öncelik sırası genelden özele doğru genel ayarlar, gemi tipi, şirket, proje ve kişisel görünümdür. Tek seferlik talepler yalnızca ilgili çıktıya uygulanır. Kişisel görünüm ortak teslim şartlarını değiştirmez. Rol ve kapsam dışı konular sohbette kalır. Özel depolama yoksa kişisel tercihlerinizi kopyalanabilir özet olarak isteyin.
+
+Örnek proje kaydında `weekly_language` değeri `en` ve `lookahead_days` değeri `21` olabilir. 1 Haziran başlangıçlı görünüm 21 Haziran dahil sürer. `lookahead 14` yalnızca o sorguda 14 Haziran dahil gösterir. Rapor günü seçimi otomatik gönderim başlatmaz.

@@ -1,19 +1,19 @@
-# Proje ayarları / Project settings
+# Project settings / Proje ayarları
 
-**Tekne / Hull** — TBD
-
-Yalnızca bu teknenin ortak ayarlarını girin. Boş değerler üst düzeyden alınır. Kişisel tercihleri, yetkileri ve sözleşme verilerini eklemeyin.
+**Hull / Tekne** — TBD
 
 Enter only shared overrides for this hull. Blank values inherit. Keep personal preferences, permissions and contractual records outside this file.
 
-## Geçerli değerler / Current overrides
+Yalnızca bu teknenin ortak ayarlarını girin. Boş değerler üst düzeyden alınır. Kişisel tercihleri, yetkileri ve sözleşme verilerini eklemeyin.
 
-| Anahtar / Key | Değer / Value | Kaynak / Source | Son işlem / Change |
+## Current overrides / Geçerli değerler
+
+| Key / Anahtar | Value / Değer | Source / Kaynak | Change / Son işlem |
 |---|---|---|---|
 | | | | |
 
-## Geçmiş / History
+## History / Geçmiş
 
-| İşlem / Change | Zaman / Timestamp | Anahtar / Key | Önce / Before | Sonra / After | Kaynak / Source | Düzenleyen / Editor | Geri alınan işlem / Reverses |
+| Change / İşlem | Timestamp / Zaman | Key / Anahtar | Before / Önce | After / Sonra | Source / Kaynak | Editor / Düzenleyen | Reverses / Geri alınan işlem |
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |

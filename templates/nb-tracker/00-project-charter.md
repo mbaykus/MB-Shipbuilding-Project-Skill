@@ -2,6 +2,8 @@
 
 Confirm scope boundaries and escalation authority at kickoff. Review residual risk with the named owner.
 
+Başlangıçta kapsam sınırlarını ve konuyu üst makama taşıma yetkisini doğrulayın. Kalan riski ilgili sorumluyla inceleyin.
+
 ## Project basis / Proje esasları
 
 | Field | Value | Source and revision |
@@ -24,13 +26,19 @@ Confirm scope boundaries and escalation authority at kickoff. Review residual ri
 
 Use one row per record. Start with `RSK-0001`. Replace the blank row. Use ISO dates and cite the document, revision and page or clause in Evidence.
 
+Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numarayla doldurun. Tarihleri ISO biçiminde yazın. Evidence alanında belgeyi, revizyonu ve sayfa veya madde numarasını belirtin.
+
 | ID | Threat or opportunity | Cause | Impact | Probability | Mitigation | Residual risk | Owner | Due | Status | Next action | Related IDs | Evidence | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 
+Açık · Devam ediyor · Engellendi · İnceleme bekliyor · Kapalı · İptal edildi
+
 Use TBD for missing information and N/A for inapplicable fields. Keep closed records for traceability.
+
+Bilinmeyen değerler için TBD, uygulanmayanlar için N/A kullanın. İzlenebilirlik için kapanan kayıtları saklayın.
 
 ## History / Geçmiş
 
