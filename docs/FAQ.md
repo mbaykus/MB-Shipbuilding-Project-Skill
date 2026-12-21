@@ -1,4 +1,4 @@
-# Frequently asked questions · REV-02B
+# Frequently asked questions · REV-03
 
 [User guide](USER-GUIDE.md) · [Türkçe](SSS.md) · [Home](../README.md)
 
@@ -53,3 +53,7 @@ No. Keep private records outside the public repository. Check AI retention setti
 ### 13. Can I upload a partially completed workbook?
 
 Yes. Use the [blank workbook](../templates/intake/MB-Form.xlsx). Flag unknowns and request a draft. No automatic import or access grant occurs.
+
+### 14. Must I complete all 81 activities?
+
+No. Ask “What comes next?” Only relevant records are reviewed.

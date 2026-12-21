@@ -1,4 +1,4 @@
-# Sık sorulan sorular · REV-02B
+# Sık sorulan sorular · REV-03
 
 [Kullanım kılavuzu](KULLANIM-KILAVUZU.md) · [English FAQ](FAQ.md) · [Ana sayfa](../README.md)
 
@@ -53,3 +53,7 @@ Hayır. Özel kayıtları açık depodan ayrı tutun. AI sağlayıcısının sak
 ### 13. Formu eksik doldurup gönderebilir miyim?
 
 Evet. [Boş formda](../templates/intake/MB-Form.xlsx) eksikleri Bilinmiyor olarak işaretleyip taslak isteyin. Dosyayı yüklemek otomatik kayıt veya yetki vermez.
+
+### 14. 81 faaliyeti tek tek dolduracak mıyım?
+
+Hayır. “Sırada ne var?” demeniz yeterli. Ajan mevcut kayıtlardan ilgili işleri seçer.

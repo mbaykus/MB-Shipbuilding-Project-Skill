@@ -2,9 +2,30 @@
 
 [English](USER-GUIDE.md) · [Sık sorulan sorular](SSS.md) · [Ana sayfa](../README.md)
 
-**REV-02B · v1.2.2** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-03 · v1.3.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
+
+## Komutlar
+
+“Sırada ne var?” diye başlayabilirsiniz. [81 faaliyet](../skills/mb-shipbuilding-project-skill/references/activities.md) başvuru listesidir. Excel ve adım adım görüşme isteğe bağlıdır. Claude Code’da örneğin `/mb-shipbuilding-project-skill review activities` yazın. Aşağıdaki her örneğin başına aynı beceri adını ekleyin. Diğer editörlerde doğal dille isteyebilirsiniz. Örnek kimlik, yol ve tarihleri değiştirin. Dosya değişikliği istemiyorsanız “yalnızca taslak” deyin.
+
+| Beceri adından sonra yazılacak örnek | Ne yapar, ne gösterir? | Nereye yazar? |
+|---|---|---|
+| `init /veri/templates/nb-tracker ile NB-DEMO kur` | Eksik takip dosyalarını kopyalar | Takip klasörü |
+| `profile` | Tipleri veya bilinen tipin önizlemesini gösterir | Yazmaz |
+| `profile preview 10 11` | Ro-Ro ve Ro-Pax kontrollerini birleştirir | Yazmaz |
+| `profile apply 10 11` | Tam seçimi ilk kod ana profil olacak şekilde kaydeder | 00 ve hafıza |
+| `profile custom X-barge` | Özel mavna şablonu oluşturur | profiles/ |
+| `log CL-17 madde 4 yorumunu 03’e ekle, sorumlu Tasarım, termin 2027-06-10` | Klas yorumunu kaydeder ve kimliğini verir | 03 ve hafıza |
+| `review 2027-06-11 itibarıyla kontrol et` | Gecikme, çelişki ve eksik kanıtları gösterir | Yazmaz |
+| `review activities denize indirme sonrası` | Kayda göre sıradaki işleri önerir | Yazmaz |
+| `weekly 2027-06-05 ile 2027-06-11 arası` | Haftayı ve sonraki 14 günü özetler | Yazmaz |
+| `delivery 2027-12-01 itibarıyla` | Teslim engellerini, devir maddelerini ve eksik kanıtları ayırır | Yazmaz |
+| `checkpoint elle yaptığım değişiklikleri özetle` | Devir kaydını günceller | Hafıza |
+| `resume ana makine teslimatı` | Son kararı ve sıradaki işi gösterir | Yazmaz |
+
+Yazma işlemlerinde tekne doğrulaması ve hafıza ayarları geçerlidir. İsteğe bağlı terminal aracı için depo kökünde `python3 skills/mb-shipbuilding-project-skill/preview.py 10 11` çalıştırın. Salt okunur tablo verir. Özel profil için sonuna `--custom /ozel/X-barge.md` ekleyin.
 
 ## Excel ile hızlı giriş
 

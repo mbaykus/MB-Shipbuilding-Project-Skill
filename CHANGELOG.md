@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.3.0 · REV-03
+
+- Ana faaliyet listesi, kısa aşama incelemesi ve örnekli komutlar eklendi.
+- Added a lifecycle reference, phase review and bilingual command examples.
+
 ## v1.2.2 · REV-02B
 
 - Turkish Excel intake template, synthetic tug example and agent-assisted review before saving.

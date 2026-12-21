@@ -2,7 +2,28 @@
 
 [Türkçe](KULLANIM-KILAVUZU.md) · [FAQ](FAQ.md) · [Home](../README.md)
 
-REV-02B · v1.2.2 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-03 · v1.3.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+
+## Commands
+
+Start with “What comes next?” The [81 activities](../skills/mb-shipbuilding-project-skill/references/activities.md) are a reference. Skip the workbook and guided intake unless helpful. Send one line at a time in Claude Code, e.g. `/mb-shipbuilding-project-skill review activities`. Each example below follows that same skill name. Use natural language in other editors. Replace sample IDs, paths and dates. “Draft only” prevents edits.
+
+| Example after the skill name | Purpose and expected result | Writes |
+|---|---|---|
+| `init from /data/templates/nb-tracker for NB-DEMO` | Copy missing registers into a new project | Tracker |
+| `profile` | List types or preview the known type | No |
+| `profile preview 10 11` | Show combined Ro-Ro and Ro-Pax candidates | No |
+| `profile apply 10 11` | Save complete profile selection, primary first | 00 and memory |
+| `profile custom X-barge` | Create a private barge template | profiles/ |
+| `log Add CL-17 item 4 to 03, owner Design, due 2027-06-10` | Record a class comment and return its ID | 03 and memory |
+| `review as of 2027-06-11` | Find overdue work, conflicts and missing evidence | No |
+| `review activities after launch` | Match actual status to candidate next actions | No |
+| `weekly 2027-06-05 to 2027-06-11` | Summarize the week and next 14 days | No |
+| `delivery as of 2027-12-01` | Separate blockers, carryovers and missing proof | No |
+| `checkpoint after manual edits` | Save an evidence-based handover | Memory |
+| `resume engine delivery` | Recover the last decision and next step | No |
+
+Authorized writes respect hull checks and handover settings. Optional terminal tool from repository root: `python3 skills/mb-shipbuilding-project-skill/preview.py 10 11` prints a read-only table. Append `--custom /private/X-barge.md` to include a local profile.
 
 ## Excel intake
 
