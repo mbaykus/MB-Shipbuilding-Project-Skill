@@ -1,10 +1,37 @@
 # MB Shipbuilding Project Skill
 
+[![v1.1.0](https://img.shields.io/badge/v1.1.0-REV--01-blue)](CHANGELOG.md)
 [![License MIT](https://img.shields.io/badge/license-MIT-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
 
 [English](#english) · [Türkçe](#türkçe) · [SKILL.md](skills/mb-shipbuilding-project-skill/SKILL.md) · [Templates / Şablonlar](templates/nb-tracker)
+
+## Memory
+
+**REV-01 · v1.1.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
+
+| File | Purpose | İşlev |
+|---|---|---|
+| PROJECT_CONTEXT.md | Charter facts and references | Proje esasları ve kaynaklar |
+| DECISION_LOG.md | Decisions and superseded approvals | Kararlar ve değişen onaylar |
+| PROJECT_STATUS.md | Current priorities, owners and due dates | Öncelikler, sorumlular ve terminler |
+| LESSONS_LEARNED.md | Outcomes and suggested improvements | Sonuçlar ve alınan dersler |
+| SESSION_LOG.md | Changes and next steps | Değişiklikler ve sonraki adımlar |
+
+**Upgrade from REV-00.** Back up your installed skill and replace it with the complete new skill folder, including templates. Keep your working registers. Confirm the hull in 00, then run checkpoint once. Start a new session in the same project and run resume. Check cited IDs against the registers. A missing memory folder should produce a read-only summary. A different hull header should stop the handover.
+
+**REV-00’dan geçiş.** Kurulu beceriyi yedekleyip şablonları içeren yeni beceri klasörüyle değiştirin. Çalışma kayıtlarınızı koruyun. 00 dosyasında tekne numarasını doğrulayıp checkpoint çalıştırın. Aynı projede yeni bir oturum açıp resume ile kayıt kimliklerini kontrol edin. Hafıza yoksa ajan kayıtları salt okunur özetler. Tekne numaraları uyuşmazsa devir durur.
+
+```text
+/mb-shipbuilding-project-skill checkpoint
+/mb-shipbuilding-project-skill resume
+/mb-shipbuilding-project-skill resume Ana makine teslimatı ve açık klas yorumlarında nerede kaldık?
+```
+
+With a confirmed hull, init and log save a handover after successful writes. Use checkpoint after manual edits. Closing the app does not trigger a save. Keep nb-tracker/memory/ private. In a separate project repository add /nb-tracker/memory/ to its own .gitignore before staging files.
+
+Tekne doğrulandıktan sonra init ve log başarılı yazma işlemlerinin sonunda devir kaydı oluşturur. Elle düzenleme sonrası checkpoint kullanın. Uygulamayı kapatmak kaydı tetiklemez. Ayrı bir proje deposunda dosyaları Git’e eklemeden önce o deponun .gitignore dosyasına /nb-tracker/memory/ satırını ekleyin.
 
 ## English
 
@@ -21,7 +48,7 @@ Download the ZIP and extract it. On macOS, Linux or Git Bash run the block below
   dest="$HOME/.claude/skills/mb-shipbuilding-project-skill"
   mkdir -p "$HOME/.claude/skills"
   mkdir "$dest"
-  cp skills/mb-shipbuilding-project-skill/SKILL.md "$dest/"
+  cp -R skills/mb-shipbuilding-project-skill/. "$dest/"
   project="$HOME/ship-projects/NB-001"
   mkdir -p "$project"
   mkdir "$project/nb-tracker"
@@ -29,7 +56,7 @@ Download the ZIP and extract it. On macOS, Linux or Git Bash run the block below
 )
 ```
 
-After a successful copy, open Claude Code in `$HOME/ship-projects/NB-001`. Start a fresh session and look for the skill in the slash menu. For project-only installation, copy the skill directory into the target project's `.claude/skills/` instead of the personal location. On Windows you can copy both directories manually. For another AI editor, attach SKILL.md as project instructions and provide the working tracker. Use natural language if slash commands are unavailable.
+After a successful copy, open Claude Code in `$HOME/ship-projects/NB-001`. Start a fresh session and look for the skill in the slash menu. For project-only installation, copy the skill directory into the target project's `.claude/skills/` instead of the personal location. On Windows you can copy both directories manually. For another AI editor, provide the full skill folder and use SKILL.md as project instructions and provide the working tracker. Use natural language if slash commands are unavailable.
 
 ### Commands
 
@@ -80,7 +107,7 @@ Yeni inşa projesini sözleşmeden garanti sonuna kadar izleyin. Örneğin bir k
 
 ZIP dosyasını açın. [Kurulum bloğunda](#install-in-claude-code) NB-001 yerine tekne numaranızı yazın ve komutları depo kökünde macOS, Linux veya Git Bash ile bir kez çalıştırın. Mevcut beceri veya takip diziniyle karşılaşınca kopyalama durur. Sonraki gemiler için yalnızca şablon klasörünü yeni proje köküne nb-tracker adıyla kopyalayın.
 
-Windows’ta elle kurulum için `skills/mb-shipbuilding-project-skill` klasörünü kullanıcı dizininizdeki `.claude/skills/` altına, `templates/nb-tracker` klasörünü gemi projesi köküne kopyalayın. Yalnızca projede kullanmak için beceriyi proje içindeki `.claude/skills/` altına koyun. Gemi projesinde yeni bir Claude Code oturumu açın ve eğik çizgi menüsünü kontrol edin. Diğer AI editörlerinde SKILL.md dosyasını proje talimatı olarak tanıtın ve çalışma kopyasına erişim verin.
+Windows’ta elle kurulum için `skills/mb-shipbuilding-project-skill` klasörünü kullanıcı dizininizdeki `.claude/skills/` altına, `templates/nb-tracker` klasörünü gemi projesi köküne kopyalayın. Yalnızca projede kullanmak için beceriyi proje içindeki `.claude/skills/` altına koyun. Gemi projesinde yeni bir Claude Code oturumu açın ve eğik çizgi menüsünü kontrol edin. Diğer AI editörlerinde beceri klasörünün tamamını paylaşın, SKILL.md dosyasını proje talimatı olarak tanıtın ve çalışma kopyasına erişim verin.
 
 ### Komutlar ve örnek iş akışı
 
