@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.2.2 · REV-02B
+
+- Turkish Excel intake template, synthetic tug example and agent-assisted review before saving.
+- Excel başlangıç formu, örnek römorkör ve kayıt öncesi inceleme akışı eklendi.
+
 ## v1.2.1 · REV-02A
 
 - Add Turkish and English guides, FAQs and a 20-question P0–P3 intake prompt. Skill behavior remains at v1.2.0.

@@ -1,4 +1,4 @@
-# Frequently asked questions · REV-02A
+# Frequently asked questions · REV-02B
 
 [User guide](USER-GUIDE.md) · [Türkçe](SSS.md) · [Home](../README.md)
 
@@ -49,3 +49,7 @@ Back up the private project. Replace only the installed skill directory. Keep wo
 ### 12. Should project records go on public GitHub?
 
 No. Keep private records outside the public repository. Check AI retention settings and sharing permissions. See [licensing](../LICENSING.md) and [safety](../DISCLAIMER.md).
+
+### 13. Can I upload a partially completed workbook?
+
+Yes. Use the [blank workbook](../templates/intake/MB-Form.xlsx). Flag unknowns and request a draft. No automatic import or access grant occurs.

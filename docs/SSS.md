@@ -1,4 +1,4 @@
-# Sık sorulan sorular · REV-02A
+# Sık sorulan sorular · REV-02B
 
 [Kullanım kılavuzu](KULLANIM-KILAVUZU.md) · [English FAQ](FAQ.md) · [Ana sayfa](../README.md)
 
@@ -49,3 +49,7 @@ Hafıza özel çalışma kopyasındaki nb-tracker/memory altında bulunur. Elle 
 ### 12. Gerçek belgeleri veya ticari kayıtları GitHub’a koymalı mıyım?
 
 Hayır. Özel kayıtları açık depodan ayrı tutun. AI sağlayıcısının saklama ayarlarını ve paylaşım izinlerini kontrol edin. [Lisans](../LICENSING.md) ve [emniyet](../DISCLAIMER.md) belgelerine bakın.
+
+### 13. Formu eksik doldurup gönderebilir miyim?
+
+Evet. [Boş formda](../templates/intake/MB-Form.xlsx) eksikleri Bilinmiyor olarak işaretleyip taslak isteyin. Dosyayı yüklemek otomatik kayıt veya yetki vermez.

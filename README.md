@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.2.1](https://img.shields.io/badge/v1.2.1-REV--02A-blue)](CHANGELOG.md)
+[![v1.2.2](https://img.shields.io/badge/v1.2.2-REV--02B-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -12,6 +12,8 @@
 [Kullanım kılavuzu](docs/KULLANIM-KILAVUZU.md) · [P0–P3 adım adım giriş](docs/KULLANIM-KILAVUZU.md#adım-adım-bilgi-girişi) · [SSS](docs/SSS.md)
 
 [User guide](docs/USER-GUIDE.md) · [P0–P3 guided intake](docs/USER-GUIDE.md#guided-intake) · [FAQ](docs/FAQ.md)
+
+[Boş Excel formu / Blank form](templates/intake/MB-Form.xlsx) · [Doldurulmuş örnek / Worked example](templates/intake/MB-Ornek.xlsx)
 
 ## Community Edition
 
@@ -48,7 +50,7 @@ python3 skills/mb-shipbuilding-project-skill/preview.py 10 11
 
 ## Memory
 
-**REV-02A · v1.2.1** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
+**REV-02B · v1.2.2** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
 
 | File | Purpose | İşlev |
 |---|---|---|

@@ -2,7 +2,13 @@
 
 [Türkçe](KULLANIM-KILAVUZU.md) · [FAQ](FAQ.md) · [Home](../README.md)
 
-REV-02A · v1.2.1 also covers v1.2.0. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-02B · v1.2.2 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+
+## Excel intake
+
+Use the Turkish [blank workbook](../templates/intake/MB-Form.xlsx) for each hull. The [example](../templates/intake/MB-Ornek.xlsx) is fictional. In Form enter answers in C, status in D and source or reason in E. Select Bildirildi for supplied answers, Bilinmiyor for unknowns, Beklemede to defer or Uygulanmaz with justification where allowed. In Olaylar distinguish milestones (Kilometre taşı) from activities (Faaliyet) and indicate payment links separately. Başlangıç summarizes the 20 questions only.
+
+Upload the saved copy to an authorized private session with spreadsheet support. Ask “Review my intake, show conflicts and ask only unanswered questions one by one from P0. Show a draft before saving.” If the agent cannot read Excel, paste both input tables. Keep business records out of public GitHub.
 
 ## Installation
 
