@@ -1,4 +1,4 @@
-# Sık sorulan sorular · REV-06
+# Sık sorulan sorular · REV-06A
 
 [Kullanım kılavuzu](KULLANIM-KILAVUZU.md) · [English FAQ](FAQ.md) · [Ana sayfa](../README.md)
 
@@ -8,7 +8,7 @@ Hayır. Kurulumdan sonra “Bu hafta geciken klas yorumlarını sorumlularıyla 
 
 ### 2. İlk olarak hangi bilgileri vermeliyim?
 
-[Adım adım bilgi girişi](KULLANIM-KILAVUZU.md#adım-adım-bilgi-girişi) bölümündeki istemi kullanın. P0’da tekne, çalışma klasörü, rol ve düzenleme kapsamı netleşir. Sonraki sorular tek tek gelir. Bu yöntem sohbet üzerinden uygulanır.
+[Adım adım bilgi girişi](KULLANIM-KILAVUZU.md#adım-adım-bilgi-girişi) bölümündeki istemi kullanın. P0’da tekne, çalışma klasörü ve düzenleme kapsamı netleşir. Rol isteğe bağlıdır. Sonraki sorular tek tek gelir. Bu yöntem sohbet üzerinden uygulanır.
 
 ### 3. Bir bilgiyi bilmiyorsam ne olur?
 
@@ -69,3 +69,7 @@ Evet. Rehberi, devir özetini ve güncel kayıtları taşıyın. [Devir örneği
 ### 17. Rol seçmek zorunda mıyım?
 
 Hayır. Görevinizi kendi sözlerinizle anlatabilir, birden fazla görev belirtebilir veya yalnızca bir rapor için rol isteyebilirsiniz. Genel anlatıma dönmek için `role reset` yazın.
+
+### 18. Gemi inşa mühendisi olduğumu söylersem bana otomatik hesap veya onay görevi atanır mı?
+
+Hayır. Tasarım, saha veya klas görevlerinizi isterseniz tek cümleyle belirtin. “Borucuyum” demek boru işlerini öne çıkarmak için yeterlidir. Görev tanımı erişim veya kabul yetkisi vermez.

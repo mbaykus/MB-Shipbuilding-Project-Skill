@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.6.1 · REV-06A
+
+- Meslek, organizasyon, görev ve disiplin ayrıldı. Klas sörveyi ve stabilite takibi ayrı iş alanlarıdır. Excel P0-03 ve eski yanıtlar korunur.
+- Separate professional background, represented organization, duties and disciplines. Remove the profession-to-stability shortcut. No workbook migration required.
+
 ## v1.6.0 · REV-06
 
 - Optional role-aware reports and next steps, including mixed roles, one-off perspectives and reset. Reuses P0-03.

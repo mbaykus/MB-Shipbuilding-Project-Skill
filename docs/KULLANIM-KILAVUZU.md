@@ -2,7 +2,7 @@
 
 [English](USER-GUIDE.md) · [Sık sorulan sorular](SSS.md) · [Ana sayfa](../README.md)
 
-**REV-06 · v1.6.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-06A · v1.6.1** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -12,7 +12,16 @@ ChatGPT, Gemini, Claude veya başka bir asistana örnekleri doğrudan yazın. Ö
 
 ## Göreve göre yardım
 
-“Ben borucuyum. Bugün neyi takip edeyim?” demeniz yeterli. Excel’deki kendi P0-03 yanıtınızı da kullanabilirsiniz. [23 görev örneği](../skills/mb-shipbuilding-project-skill/references/roles.md) var. Listeden seçim zorunlu değildir. “Hem çarkçıyım hem devreye almayı takip ediyorum” gibi bir ifade de geçerlidir.
+“Ben borucuyum. Bugün neyi takip edeyim?” demeniz yeterli. Excel’deki kendi P0-03 yanıtınızı da kullanabilirsiniz. [Görev ve disiplin örnekleri](../skills/mb-shipbuilding-project-skill/references/roles.md) var. Listeden seçim zorunlu değildir. “Hem çarkçıyım hem devreye almayı takip ediyorum” gibi bir ifade de geçerlidir.
+
+Meslek, temsil ettiğiniz taraf, projedeki görevler ve disiplinler ayrı değerlendirilir. Sohbete veya Excel’deki mevcut P0-03 hücresine tek cümle yazabilirsiniz.
+
+- “Gemi inşa mühendisiyim.” Genel yardım alırsınız. Stabilite veya onay görevi varsayılmaz.
+- “Gemi inşa mühendisiyim, klas sörveyörüyüm.” Atanmış sörveyler ve açık klas maddeleri öne çıkar.
+- “Tersane adına boru donatımı üretim mühendisiyim.” Boru imalatı ve bağımlılıkları öne çıkar. Makine montajı ayrıca eklenmez.
+- “Devreye almayı da koordine ediyorum.” Bu görev eklenir. “Artık devreye almayı takip etmiyorum” diyerek çıkarabilirsiniz.
+
+`role` yazarak nasıl anlaşıldığınızı kontrol edin. Düzeltmeler bu sohbette geçerlidir. Önceki tek ifadeli yanıtlar da kullanılabilir.
 
 | Örnek | Sonuç |
 |---|---|
@@ -89,7 +98,7 @@ Ajan kılavuzu okuyamıyorsa tabloyu da isteme ekleyin. 03 örneğini işin taki
 |---|---|---|---|---|
 | P0 | Tekne numarası nedir? | NB-DEMO | 00 | Yanlış tekneye yazma |
 | P0 | Çalışma klasörü hangisi? | NB-DEMO/nb-tracker | Oturum / Session | Ana şablonun değişmesi |
-| P0 | Hangi roldesiniz? | Armatör temsilcisi / Owner rep. | 00 | Yetki belirsizliği |
+| P0 | Ne iş yapıyorsunuz? (isteğe bağlı) | Armatör temsilcisi | Oturum | Genel yardım |
 | P0 | Hangi dosyalarda değişiklik yapılabilir? | Yalnız taslak / Draft only | Oturum / Session | Yetkisiz değişiklik |
 | P1 | Gemi tipi nedir? | ASD tug | 00 | Yanlış profil |
 | P1 | Hangi sözleşme revizyonu geçerli? | C-01 Rev B §8 | 00 | Yükümlülük belirsiz |

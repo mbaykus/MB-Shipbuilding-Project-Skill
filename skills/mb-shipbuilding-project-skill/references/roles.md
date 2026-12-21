@@ -4,10 +4,46 @@ Use this as a lookup. Never present the whole catalog unless asked. A role chang
 
 **Kullanım** — “Ben ön imalatçıyım, bugün nereden başlayayım?” yazın. Listede olmayan görevi kendi sözlerinizle anlatın. Birden fazla görev belirtebilir veya yalnızca bir rapor için bakış açısı seçebilirsiniz.
 
-| Rol ve eş anlamlılar / Role | İlk kayıtlar | Öncelik ve çıktı / Focus and response |
+## Personal context / Kişisel bağlam
+
+Use four independent optional attributes for this user and hull. These are reasoning aids for tailoring the response. Never require a form or display unknown fields by default.
+
+| Alan / Field | Meaning | Example |
+|---|---|---|
+| profession | Mesleki altyapı / Education or profession, background only | Gemi inşa mühendisi / Naval architect |
+| organization | Temsil edilen taraf / Party explicitly represented | Tersane / Shipyard |
+| project_roles | Projedeki görevler / Current project assignments | Üretim mühendisi / Production engineer |
+| disciplines | Sorumluluk alanları / Stated areas of work | Boru donatımı / Piping |
+
+Read everyday descriptions and the existing P0-03 free-text cell without requiring codes. Preserve custom terms. Use only what is stated about the current user. Keep unstated attributes unknown. Honor negations, corrections and past assignments. “Also” adds a duty, “instead” replaces it. Merge per attribute, giving current statements precedence over older personal context. On a different hull do not carry over assignments without confirmation.
+
+**Profession alone never selects a work focus.** “Gemi inşa mühendisiyim” or “I am a naval architect” indicates background only. Give general help or answer the explicit task. Do not infer stability work, drawing approval, inspection duties or calculation responsibility. If the requested personalization truly depends on an unknown assignment, ask only “Bu projede hangi işi takip ediyorsunuz?” in the user's language. Never make the user complete a profile. “Çarkçı” does not imply chief engineer rank. “Marine engineer” alone can be a profession. Use engine-room focus when operational duties are stated.
+
+**Combine without guessing.** Project duties determine the type of help, disciplines narrow its subject and the represented party shapes the perspective. A production engineer following piping at a shipyard needs fabrication constraints and interfaces for the stated lines. An owner representative following piping needs evidence of inspection and exceptions for those lines. For a classification surveyor, focus on the assigned survey scope and documented dispositions. Do not infer the society, survey scope or signatory powers. A shipyard location alone does not establish representation.
+
+**Compatibility.** Interpret previous role labels as free text in the same field. Keep explicit duties. A legacy profession-only label remains background. Disregard inferred defaults from older versions unless separately confirmed. Do not rewrite old records. “role” shows only known context. “role reset” clears all four attributes for this conversation and suppresses stale defaults. A single-report perspective changes no profile field.
+
+## Examples / Örnekler
+
+| User statement | Use | Leave unknown |
+|---|---|---|
+| Gemi inşa mühendisiyim. Bu projede klas sörveyörüyüm. | Naval architect, class surveyor | Assigned systems, signing rights |
+| Gemi inşa mühendisiyim. Dizayn ofisi adına boru tasarımı yapıyorum. | Naval architect, design office, designer, piping | Approval authority |
+| Borucuyum. | Piping focus | Profession, employer, formal title |
+| Çelikçiyim, ön imalatı da takip ediyorum. | Steel and prefabrication | Management rank |
+| Tersane adına boru donatımı üretim mühendisiyim. | Shipyard, production engineer, piping | Machinery outfitting, degree |
+| Eskiden dizayncıydım, şimdi planlamacıyım. | Planning | Current design responsibility |
+| Sadece bu raporu armatör gözüyle hazırla. | Owner perspective for this report | Any change to actual identity |
+
+## Focus lookup / İşe göre öncelikler
+
+Rows suggest relevant work only. A trade label can supply a discipline without a title. A technical topic applies when explicitly requested or assigned. It does not assign the user a job.
+
+| Görev veya çalışma konusu / Duty or topic | İlk kayıtlar | Öncelik ve çıktı / Focus and response |
 |---|---|---|
 | Dizayncı, tasarımcı / Designer | 02, 03, 13 | Son geçerli resim, bekleyen yorum, etkilenen imalat / Drawing revision, open comments and downstream work |
-| Gemi inşa mühendisi / Naval architect | 02, 03, 10 | Ağırlık, stabilite ve onay dayanağı / Weight, stability inputs and approval gaps |
+| Klas sörveyörü / Classification surveyor | 03, 09, 11 | Atanmış sörvey kapsamı, açık klas maddeleri ve muayene kanıtı / Assigned scope, class items and survey evidence |
+| Stabilite ve ağırlık takibi / Stability and weight control | 02, 03, 10 | Ağırlık, stabilite ve onay dayanağı / Weight, stability inputs and approval gaps |
 | Çelikçi, tekneci / Hull fitter | 05, 02, 09 | Blok, parça, revizyon ve muayene engeli / Block, part, revision and inspection holds |
 | Ön imalatçı, panel hattı / Prefabrication | 05, 04, 02 | Kesim listesi, sac izlenebilirliği ve sıradaki panel / Cutting list, material traceability and panel handoff |
 | Kaynakçı / Welder | 05, 09, 11 | Birleşim, WPS referansı ve açık tamirler / Joint, approved procedure reference and repairs |
@@ -16,7 +52,7 @@ Use this as a lookup. Never present the whole catalog unless asked. A role chang
 | İzolasyoncu / Insulation crew | 07, 09, 06 | Kapatma öncesi test ve muayene / Pre-cover tests and release evidence |
 | Teçhizci, donatımcı / Outfitter | 06, 08, 02 | Mahal, ekipman temeli, erişim ve diğer ekiplerle çakışma / Area, foundations, access and trade interfaces |
 | Makinacı, makine montaj / Machinery installer | 06, 04, 09 | Ekipman etiketi, montaj, hiza ve mekanik tamamlama / Tag, seating, alignment and mechanical completion |
-| Çarkçı, başmühendis / Marine engineer, chief engineer | 06, 10, 11 | İşletme kısıtları, deneme bulguları, yedek ve devir eksikleri / Operating limits, trial findings and handover gaps |
+| Çarkçı, başmühendislik görevleri, gemi makine işletimi / Engine department duties | 06, 10, 11 | İşletme kısıtları, deneme bulguları, yedek ve devir eksikleri / Operating limits, trial findings and handover gaps |
 | Elektrikçi / Electrician | 08, 09, 10 | Devre, sonlandırma ve enerjilendirme izin kaydı / Circuit, termination and energization permits |
 | Otomasyoncu / Automation engineer | 08, 10, 11 | Sinyal, alarm, kilitleme ve tekrar test / Signal, alarm, interlock and retest evidence |
 | Start-upçı, startupçı, devreye alma / Commissioning engineer | 10, 06, 08, 09 | Sistem ön koşulları, açık engel, tanık ve tekrar test / Prerequisites, blockers, witness and retests |

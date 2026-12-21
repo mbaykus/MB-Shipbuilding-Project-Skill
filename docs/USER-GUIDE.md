@@ -2,7 +2,7 @@
 
 [Türkçe](KULLANIM-KILAVUZU.md) · [FAQ](FAQ.md) · [Home](../README.md)
 
-REV-06 · v1.6.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-06A · v1.6.1 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
@@ -10,7 +10,16 @@ Use ordinary text in ChatGPT, Gemini, Claude or another assistant. The examples 
 
 ## Personalize the answer
 
-Say “I’m a pipe fitter. What needs attention?” or use your own P0-03 in the Excel form. No selection is required. [Role examples](../skills/mb-shipbuilding-project-skill/references/roles.md) cover 23 jobs. Use your own wording or combine duties.
+Say “I’m a pipe fitter. What needs attention?” or use your own P0-03 in the Excel form. No selection is required. [Role examples](../skills/mb-shipbuilding-project-skill/references/roles.md) cover both duties and disciplines. Use your own wording or combine duties.
+
+Your profession, organization, project roles and disciplines are independent. Use one sentence in chat or in the existing P0-03 cell. No extra fields are required.
+
+- “I am a naval architect.” General help. No assumed stability or approval work.
+- “I am a naval architect working as a class surveyor.” Review assigned survey evidence and open class items.
+- “I represent the yard as production engineer for piping.” Prioritize pipe work and dependencies without adding machinery installation.
+- “I also coordinate commissioning.” Add that duty. “I no longer coordinate commissioning” removes it.
+
+Use `role` to check the interpretation. Corrections apply in this conversation. Existing single labels still work.
 
 | Example | Result |
 |---|---|
@@ -82,7 +91,7 @@ Copy the table with the prompt if your agent cannot read this guide. Replace 03 
 |---|---|---|---|---|
 | P0 | What is the hull ID? | NB-DEMO | 00 | Writing to the wrong hull |
 | P0 | Which tracker is in scope? | NB-DEMO/nb-tracker | Oturum / Session | Editing master templates |
-| P0 | What is your role? | Armatör temsilcisi / Owner rep. | 00 | Unclear authority |
+| P0 | What do you follow? (optional) | Owner representative | Session | General help |
 | P0 | Which files may be edited? | Yalnız taslak / Draft only | Oturum / Session | Unauthorized edits |
 | P1 | What type of vessel is this? | ASD tug | 00 | Wrong profile |
 | P1 | Which contract revision governs? | C-01 Rev B §8 | 00 | Obligations unknown |

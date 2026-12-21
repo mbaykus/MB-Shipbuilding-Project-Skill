@@ -1,4 +1,4 @@
-# Frequently asked questions · REV-06
+# Frequently asked questions · REV-06A
 
 [User guide](USER-GUIDE.md) · [Türkçe](SSS.md) · [Home](../README.md)
 
@@ -8,7 +8,7 @@ No. Ask “Show overdue class comments and owners.” Python is optional for off
 
 ### 2. What do I enter first?
 
-Use the [guided intake](USER-GUIDE.md#guided-intake). P0 covers hull, folder, role and edit scope. The prompt requests one answer per turn.
+Use the [guided intake](USER-GUIDE.md#guided-intake). P0 covers hull, folder and edit scope. Your role is optional. The prompt requests one answer per turn.
 
 ### 3. What if I do not know an answer?
 
@@ -69,3 +69,7 @@ Yes. Bring the guide, a checkpoint and current records. [See the handover exampl
 ### 17. Do I need to pick a role?
 
 No. Use ordinary language, combine jobs or request a one-off perspective. Use `role reset` to clear it.
+
+### 18. Does my degree determine my project duties?
+
+No. A naval architect can handle piping design or class surveys. State the actual assignment if useful. “Piping” alone is enough for a piping focus. No access or acceptance rights follow from these statements.

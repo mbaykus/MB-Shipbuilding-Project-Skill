@@ -22,9 +22,22 @@ class Universal(unittest.TestCase):
         import re
         roles = (ROOT / "skills/mb-shipbuilding-project-skill/references/roles.md").read_text(encoding="utf-8")
         rows = re.findall(r"^\| (.+?) \| ([0-9, ]+) \|", roles, re.M)
-        self.assertEqual(len(rows), 23)
+        self.assertEqual(len(rows), 24)
         for name, registers in rows:
             self.assertIn(name, build())
             self.assertTrue(all(0 <= int(reg) <= 13 for reg in registers.split(",")))
         for guide in ("KULLANIM-KILAVUZU.md", "USER-GUIDE.md"):
             self.assertIn("role reset", (ROOT / "docs" / guide).read_text(encoding="utf-8"))
+
+    def test_profile_separation(self):
+        text = build()
+        roles = text.split("=== references/roles.md ===", 1)[1].split("\n=== ", 1)[0]
+        schema, topics = roles.split("## Focus lookup", 1)
+        for field in ("profession", "organization", "project_roles", "disciplines"):
+            self.assertIn("| " + field + " |", schema)
+        self.assertNotIn("| Gemi inşa mühendisi / Naval architect |", topics)
+        self.assertIn("Classification surveyor | 03, 09, 11", topics)
+        self.assertIn("Stability and weight control | 02, 03, 10", topics)
+        self.assertIn("Borucuyum. | Piping focus | Profession, employer, formal title", schema)
+        self.assertIn("Machinery outfitting, degree", schema)
+        self.assertIn("P0-03", schema)
