@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.tmp
+*.log
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+/nb-tracker/
+/evidence/
+/private/
