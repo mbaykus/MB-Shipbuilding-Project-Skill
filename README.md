@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.1.1](https://img.shields.io/badge/v1.1.1-REV--01A-blue)](CHANGELOG.md)
+[![v1.2.0](https://img.shields.io/badge/v1.2.0-REV--02-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -15,9 +15,34 @@
 
 [Licensing and commercial inquiries / Lisans ve ticari talepler](LICENSING.md) · [Safety / Emniyet](DISCLAIMER.md) · [Contributions / Katkı](CONTRIBUTING.md) · [Brand / Marka](TRADEMARK.md)
 
+## Vessel profiles / Gemi profilleri
+
+[18 profiles / 18 profil](skills/mb-shipbuilding-project-skill/vessel-profiles/README.md) · [Custom template / Özel şablon](skills/mb-shipbuilding-project-skill/vessel-profiles/18-custom.md)
+
+Upgrade by replacing the installed skill folder with the complete new folder. Preserve your tracker. Confirm the hull in 00. Preview one or more profiles, then apply the full selection to save screening rows in 00 and update memory. Review the scope before logging actual work. All prompts start unverified.
+
+Kurulu beceri klasörünü yeni klasörün tamamıyla güncelleyin. Mevcut takip dosyalarını koruyun. 00 içinde tekneyi doğrulayın. İlk profil ana tiptir. Önizleme dosya yazmaz. Uygulama seçimin tamamını 00 dosyasına kaydeder ve hafızayı günceller. Her aday TBD ile başlar. İlgili dayanak doğrulanmadan zorunluluk veya kabul sonucu çıkarmayın.
+
+```text
+/mb-shipbuilding-project-skill profile preview 10 11
+/mb-shipbuilding-project-skill profile apply 10 11
+/mb-shipbuilding-project-skill profile custom X-research-barge
+/mb-shipbuilding-project-skill profile preview 15 X-research-barge
+```
+
+Edit the six checks in the private tracker’s profiles/X-research-barge.md before applying. Keep the table structure. Exact duplicates share a row. Verify equipment boundaries before linking evidence.
+
+Özel profilin altı kontrolünü uygulamadan önce çalışma klasörünüzdeki profiles/X-research-barge.md içinde düzenleyin. Tablo yapısını koruyun. Aynı satırlar birleşir. Ortak kanıt kullanmadan önce ekipman ve test kapsamını kontrol edin.
+
+Optional offline preview from the repository root / Depo kökünden isteğe bağlı çevrimdışı önizleme (Python 3.9+)
+
+```sh
+python3 skills/mb-shipbuilding-project-skill/preview.py 10 11
+```
+
 ## Memory
 
-**REV-01A · v1.1.1** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
+**REV-02 · v1.2.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
 
 | File | Purpose | İşlev |
 |---|---|---|
@@ -43,7 +68,7 @@ Tekne doğrulandıktan sonra init ve log başarılı yazma işlemlerinin sonunda
 
 ## English
 
-Track a new vessel from contract review through warranty. A project manager can trace a late drawing to a purchase order, an inspection hold and the affected milestone. The project runs as Markdown instructions and registers with no package dependencies or background service.
+Track a new vessel from contract review through warranty. A project manager can trace a late drawing to a purchase order, an inspection hold and the affected milestone. The project runs as Markdown instructions and registers with no required packages or background service.
 
 ### Install in Claude Code
 
