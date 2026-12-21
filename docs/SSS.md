@@ -1,4 +1,4 @@
-# Sık sorulan sorular · REV-06A
+# Sık sorulan sorular · REV-06B
 
 [Kullanım kılavuzu](KULLANIM-KILAVUZU.md) · [English FAQ](FAQ.md) · [Ana sayfa](../README.md)
 
@@ -73,3 +73,7 @@ Hayır. Görevinizi kendi sözlerinizle anlatabilir, birden fazla görev belirte
 ### 18. Gemi inşa mühendisi olduğumu söylersem bana otomatik hesap veya onay görevi atanır mı?
 
 Hayır. Tasarım, saha veya klas görevlerinizi isterseniz tek cümleyle belirtin. “Borucuyum” demek boru işlerini öne çıkarmak için yeterlidir. Görev tanımı erişim veya kabul yetkisi vermez.
+
+### 19. P0-03 öncelikliyse doldurmak zorunda mıyım?
+
+Hayır. Kişiselleştirme için ilk bakılan bilgidir. Form!C7 hücresine veya sohbete tek cümle yazın. Boşsa genel yardım alırsınız. Fiyatları hariç tutmak kritik yükümlülükleri ve ilgili tarihleri kaldırmaz. Tercihleri temizlemek için `role reset` yazın.

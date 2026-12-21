@@ -41,3 +41,20 @@ class Universal(unittest.TestCase):
         self.assertIn("Borucuyum. | Piping focus | Profession, employer, formal title", schema)
         self.assertIn("Machinery outfitting, degree", schema)
         self.assertIn("P0-03", schema)
+
+    def test_profile_intake(self):
+        from zipfile import ZipFile
+        from xml.etree import ElementTree as ET
+        text = build()
+        question = "Bu projede hangi tarafı temsil ediyorsunuz ve hangi işlerden sorumlusunuz?"
+        self.assertIn(question, text)
+        self.assertIn("excluded_scope", text)
+        self.assertIn("General help remains available", text)
+        for name, expected, missing in [("Form", "Genel yardım", "3"), ("Ornek", "Girildi", "0")]:
+            with ZipFile(ROOT / f"templates/intake/MB-{name}.xlsx") as z:
+                sheet = ET.fromstring(z.read("xl/worksheets/sheet2.xml"))
+                summary = ET.fromstring(z.read("xl/worksheets/sheet1.xml"))
+                self.assertEqual(sheet.find(".//{*}c[@r='F7']/{*}v").text, expected)
+                self.assertEqual(summary.find(".//{*}c[@r='F5']/{*}v").text, missing)
+                self.assertEqual(sheet.find(".//{*}c[@r='B7']/{*}v").text, question)
+                self.assertIsNotNone(sheet.find(".//{*}dataValidations"))

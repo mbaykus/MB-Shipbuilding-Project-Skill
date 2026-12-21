@@ -1,4 +1,4 @@
-# Frequently asked questions · REV-06A
+# Frequently asked questions · REV-06B
 
 [User guide](USER-GUIDE.md) · [Türkçe](SSS.md) · [Home](../README.md)
 
@@ -73,3 +73,7 @@ No. Use ordinary language, combine jobs or request a one-off perspective. Use `r
 ### 18. Does my degree determine my project duties?
 
 No. A naval architect can handle piping design or class surveys. State the actual assignment if useful. “Piping” alone is enough for a piping focus. No access or acceptance rights follow from these statements.
+
+### 19. Is P0-03 required to start?
+
+No. It is the first personalization input. Enter one sentence in Form!C7 or chat. A blank profile means general help. Excluding prices leaves relevant deadlines and critical obligations in scope. Use `role reset` to clear your preferences.

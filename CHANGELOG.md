@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.6.2 · REV-06B
+
+- Prioritize P0-03 with one contextual question. Support exclusions, task-specific ordering and general assistance with an empty profile. Updated both Excel files without new fields.
+- P0-03 tek soruyla önceliklendirildi. Kapsam dışı konular ve göreve göre sıralama eklendi. İki Excel dosyası yeni alan eklenmeden güncellendi.
+
 ## v1.6.1 · REV-06A
 
 - Meslek, organizasyon, görev ve disiplin ayrıldı. Klas sörveyi ve stabilite takibi ayrı iş alanlarıdır. Excel P0-03 ve eski yanıtlar korunur.

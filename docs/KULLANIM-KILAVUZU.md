@@ -2,7 +2,7 @@
 
 [English](USER-GUIDE.md) · [Sık sorulan sorular](SSS.md) · [Ana sayfa](../README.md)
 
-**REV-06A · v1.6.1** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-06B · v1.6.2** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -10,7 +10,13 @@
 
 ChatGPT, Gemini, Claude veya başka bir asistana örnekleri doğrudan yazın. Ön ek gerekmez. Yazma sütunu izinli çalışma klasörü için geçerlidir. Salt okunur sohbetlerde değişiklikler taslak olarak verilir.
 
-## Göreve göre yardım
+## P0-03 · Göreve göre yardım
+
+> Bu projede hangi tarafı temsil ediyorsunuz ve hangi işlerden sorumlusunuz?
+
+Kişisel yardım istediğinizde ajan önce mevcut bilgileri kullanır. Gerekirse yukarıdaki soruyu bir kez sorar. Sohbete veya Form sayfasındaki C7 hücresine tek cümle yazın. Boş bırakırsanız genel yardım devam eder ve özet bu alanı atlanmış sayar. Eski formlar da kullanılabilir.
+
+“Armatör adına makine ve boru işlerini takip ediyorum. Ticari ayrıntıları hariç tut.” Ajan muayene kanıtlarını ve açık testleri öne alır. Fiyat sormaz. Teslimi etkileyen bir bağımlılığı tutar vermeden belirtir. “Ödeme tarihlerini göster ama tutarları gizle” diyerek kapsamı daraltabilirsiniz. `role` tercihlerinizi gösterir. `role reset` bu sohbetteki profili ve kapsam dışı konuları temizler.
 
 “Ben borucuyum. Bugün neyi takip edeyim?” demeniz yeterli. Excel’deki kendi P0-03 yanıtınızı da kullanabilirsiniz. [Görev ve disiplin örnekleri](../skills/mb-shipbuilding-project-skill/references/roles.md) var. Listeden seçim zorunlu değildir. “Hem çarkçıyım hem devreye almayı takip ediyorum” gibi bir ifade de geçerlidir.
 
@@ -85,12 +91,12 @@ Sohbette MB-Universal.txt dosyasını ekleyip sorunuzu yazın. Proje dosyaların
 
 Kurulumdan sonra aşağıdaki istemle başlayın. Öncelikler bu kılavuzun önerdiği görüşme sırasıdır. Yazılım bunları otomatik olarak zorunlu kılmaz. Seviyeler veri ihtiyacını gösterir. Uygunsuzluk dereceleri ayrıca değerlendirilir.
 
-- **P0 · Kayıt öncesi zorunlu.** Tekne, klasör ve yazma kapsamı netleşmeden taslakta kalın. Excel boş P0-03 alanını eksik saysa da genel kullanımda rol isteğe bağlıdır.
+- **P0 · Kayıt öncesi zorunlu.** Tekne, klasör ve yazma kapsamı netleşmeden taslakta kalın. P0-03 kişiselleştirmede önceliklidir. Boş kalması genel yardımı engellemez.
 - **P1 · İlgili karar öncesi zorunlu.** Örneğin ödeme dayanağı yoksa ödeme koşulunu doğrulanmış saymayın. Diğer işlere devam edin.
 - **P2 · İşleme bağlı zorunlu.** Örneğin gecikme için termin, maliyet toplamı için para birimi gerekir.
 - **P3 · İsteğe bağlı.** Dil ve görünüm tercihlerini sonra değiştirebilirsiniz.
 
-> Taslak modunda başla. Aşağıdaki tabloyu kullan. Sadece izin verilen kaynakları oku. Doğrulanmış bilgileri kaynaklarıyla bir kez göster. P0’dan başlayarak her mesajda yalnızca bir eksik bilgiyi sor ve yanıtımı bekle. Bir örnek ver ve bilgi eksik kalırsa neyin yapılamayacağını açıkla. Örnek değerleri kaydetme. “Bilmiyorum” için TBD yaz, “geç” dediğim soruyu beklemede tut, N/A için gerekçe al. Tekne, klasör veya yazma kapsamı eksikse dosyaya yazma. Bağımsız taslaklara devam et. Her kilometre taşını ve ödeme etkisini ayrı ayrı sor. Her seviye sonunda yanıtları, kanıtları ve eksikleri özetle. Sonunda dosya bazında değişiklik taslağını göster. Yalnızca “kaydet” dediğimde izin verdiğim değişiklikleri uygula. Sadece taslak izni verdiysem kapsamı değiştirene kadar yazma.
+> Taslak modunda başla. Aşağıdaki tabloyu kullan. Sadece izin verilen kaynakları oku. Doğrulanmış bilgileri kaynaklarıyla bir kez göster. Mevcut P0-03 yanıtımı kullan. Gerekirse bir kez sor. İlgisiz başlıkları atla ve her mesajda yalnızca ilgili bir eksik bilgiyi sor. Bir örnek ver ve bilgi eksik kalırsa neyin yapılamayacağını açıkla. Örnek değerleri kaydetme. “Bilmiyorum” için TBD yaz, “geç” dediğim soruyu beklemede tut, N/A için gerekçe al. Tekne, klasör veya yazma kapsamı eksikse dosyaya yazma. Bağımsız taslaklara devam et. Her kilometre taşını ve ödeme etkisini ayrı ayrı sor. Her seviye sonunda yanıtları, kanıtları ve eksikleri özetle. Sonunda dosya bazında değişiklik taslağını göster. Yalnızca “kaydet” dediğimde izin verdiğim değişiklikleri uygula. Sadece taslak izni verdiysem kapsamı değiştirene kadar yazma.
 
 Ajan kılavuzu okuyamıyorsa tabloyu da isteme ekleyin. 03 örneğini işin takip edildiği dosyayla değiştirin.
 
@@ -98,7 +104,7 @@ Ajan kılavuzu okuyamıyorsa tabloyu da isteme ekleyin. 03 örneğini işin taki
 |---|---|---|---|---|
 | P0 | Tekne numarası nedir? | NB-DEMO | 00 | Yanlış tekneye yazma |
 | P0 | Çalışma klasörü hangisi? | NB-DEMO/nb-tracker | Oturum / Session | Ana şablonun değişmesi |
-| P0 | Ne iş yapıyorsunuz? (isteğe bağlı) | Armatör temsilcisi | Oturum | Genel yardım |
+| P0 | Bu projede hangi tarafı temsil ediyorsunuz ve hangi işlerden sorumlusunuz? | Armatör adına makine ve boru işlerini takip ediyorum. Fiyatları gösterme. | Oturum | Genel yardım |
 | P0 | Hangi dosyalarda değişiklik yapılabilir? | Yalnız taslak / Draft only | Oturum / Session | Yetkisiz değişiklik |
 | P1 | Gemi tipi nedir? | ASD tug | 00 | Yanlış profil |
 | P1 | Hangi sözleşme revizyonu geçerli? | C-01 Rev B §8 | 00 | Yükümlülük belirsiz |
