@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.6.3 · REV-06C
+
+- Kalıcı revizyon planı ve Türkçe gemi inşa terminolojisi eklendi. Profil önizlemesinde İngilizce çıktı için `--lang en` kullanın.
+- Added a maintained roadmap and Turkish shipyard reporting guidance. Use `--lang en` for English CLI previews.
+
 ## v1.6.2 · REV-06B
 
 - Prioritize P0-03 with one contextual question. Support exclusions, task-specific ordering and general assistance with an empty profile. Updated both Excel files without new fields.

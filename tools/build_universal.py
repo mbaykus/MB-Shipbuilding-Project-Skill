@@ -18,7 +18,7 @@ def build():
         core.strip(),
     ]
     for directory, count in [
-        (SKILL / "references", 3), (SKILL / "vessel-profiles", 19),
+        (SKILL / "references", 4), (SKILL / "vessel-profiles", 19),
         (SKILL / "templates/memory", 5), (ROOT / "templates/nb-tracker", 14)
     ]:
         files = sorted(directory.glob("*.md"))
@@ -28,7 +28,7 @@ def build():
             base = SKILL if SKILL in path.parents else ROOT
             sections.append("=== " + path.relative_to(base).as_posix() + " ===\n" +
                             path.read_text(encoding="utf-8").strip())
-    for name in ("DISCLAIMER.md", "LICENSING.md", "notices/MIT-v1.1.0.txt", "LICENSE"):
+    for name in ("REV-PLAN.md", "DISCLAIMER.md", "LICENSING.md", "notices/MIT-v1.1.0.txt", "LICENSE"):
         sections.append(f"=== {name} ===\n" + (ROOT / name).read_text(encoding="utf-8").strip())
     return "\n\n".join(sections) + "\n"
 

@@ -2,7 +2,7 @@
 
 [Türkçe](KULLANIM-KILAVUZU.md) · [FAQ](FAQ.md) · [Home](../README.md)
 
-REV-06B · v1.6.2 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-06C · v1.6.3 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
@@ -35,6 +35,10 @@ Use `role` to check the interpretation. Corrections apply in this conversation. 
 | `role reset` | Restore general answers |
 
 A role changes emphasis only. Access and approval rights stay unchanged. Ask for a personal handover when switching tools.
+
+## Report language
+
+“Review open NCRs in English” selects English. Mixed Turkish-English requests default to Turkish while retaining equipment IDs, units and accepted abbreviations. Use `python3 skills/mb-shipbuilding-project-skill/preview.py 08 --lang en` for the English offline preview. Custom text remains as supplied. Ask “Show the [software roadmap](../REV-PLAN.md)” for the current and proposed revisions.
 
 ## Commands
 

@@ -1,4 +1,4 @@
-# Sık sorulan sorular · REV-06B
+# Sık sorulan sorular · REV-06C
 
 [Kullanım kılavuzu](KULLANIM-KILAVUZU.md) · [English FAQ](FAQ.md) · [Ana sayfa](../README.md)
 
@@ -77,3 +77,7 @@ Hayır. Tasarım, saha veya klas görevlerinizi isterseniz tek cümleyle belirti
 ### 19. P0-03 öncelikliyse doldurmak zorunda mıyım?
 
 Hayır. Kişiselleştirme için ilk bakılan bilgidir. Form!C7 hücresine veya sohbete tek cümle yazın. Boşsa genel yardım alırsınız. Fiyatları hariç tutmak kritik yükümlülükleri ve ilgili tarihleri kaldırmaz. Tercihleri temizlemek için `role reset` yazın.
+
+### 20. Türkçe ve İngilizce terimleri birlikte kullanabilir miyim?
+
+Evet. Örneğin “FAT sonrası punch list açıklarını göster” isteğine Türkçe yanıt verilir. İngilizce rapor da isteyebilirsiniz. [Revizyon planı](../REV-PLAN.md) her sürümde güncellenir.

@@ -1,5 +1,6 @@
 """Read-only vessel profile preview. Python 3.9+, standard library."""
 import argparse
+import json
 import re
 from pathlib import Path
 
@@ -38,16 +39,41 @@ def preview(ids, custom=()):
     return merged
 
 
+def render(rows, lang="tr"):
+    labels = dict(RULE="Mevzuat", DESIGN="Tasarım", MAKER="Ekipman",
+                  ITP="Muayene", TEST="Test", DOC="Belge")
+    tr = lang == "tr"
+    translations = json.loads((ROOT.parent / "preview-tr.json").read_text(encoding="utf-8")) if tr else {}
+    yield ("| Profil | Konu | Kayıt | İncelenecek husus | Kapsam |" if tr else
+           "| Profiles | Key | Register | Candidate | Scope |")
+    yield "|---|---|---|---|---|"
+    for (key, reg, check), sources in rows.items():
+        label = labels[key] if tr else key
+        if tr and any(code.isdigit() for code in sources):
+            check = translations.get(check, check)
+        scope = "Henüz belirlenmedi" if tr else "TBD"
+        yield f"| {', '.join(sources)} | {label} | {reg} | {check} | {scope} |"
+
+
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("ids", nargs="*")
-    parser.add_argument("--custom", action="append", type=Path, default=[])
+    parser = argparse.ArgumentParser(description="Gemi profili önizlemesi / Vessel profile preview")
+    parser.add_argument("ids", nargs="*", help="Profil numaraları / Profile IDs")
+    parser.add_argument("--lang", choices=("tr", "en"), default="tr", help="Çıktı dili / Language")
+    parser.add_argument("--custom", action="append", type=Path, default=[], help="Özel profil / Custom profile")
     args = parser.parse_args()
     try:
         rows = preview(args.ids, args.custom)
+        print(*render(rows, args.lang), sep="\n")
     except (OSError, ValueError) as error:
-        parser.error(str(error))
-    print("| Profiles | Key | Register | Candidate | Scope |")
-    print("|---|---|---|---|---|")
-    for (key, reg, check), sources in rows.items():
-        print(f"| {', '.join(sources)} | {key} | {reg} | {check} | TBD |")
+        message = str(error)
+        if args.lang == "tr":
+            for src, dst in [
+                ("Unknown profile", "Bilinmeyen profil"),
+                ("Expected unique X-name.md", "Benzersiz X-ad.md dosyası bekleniyor"),
+                ("Duplicate custom ID", "Tekrarlanan özel profil kodu"),
+                ("Select at least one profile", "En az bir profil seçin"),
+                ("Invalid row in", "Geçersiz satır"),
+                ("Incomplete profile", "Eksik profil"),
+            ]:
+                message = message.replace(src, dst)
+        parser.error(message)

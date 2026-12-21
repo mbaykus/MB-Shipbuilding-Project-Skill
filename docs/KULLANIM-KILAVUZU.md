@@ -2,7 +2,7 @@
 
 [English](USER-GUIDE.md) · [Sık sorulan sorular](SSS.md) · [Ana sayfa](../README.md)
 
-**REV-06B · v1.6.2** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-06C · v1.6.3** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -37,6 +37,12 @@ Meslek, temsil ettiğiniz taraf, projedeki görevler ve disiplinler ayrı değer
 | `role reset` | Genel anlatıma döner |
 
 Rol, dosya erişimi veya onay yetkisi vermez. Ortak proje kayıtlarına yazılmaz. Araç değiştirirken kişisel devir özetine rolünüzü eklemesini isteyebilirsiniz.
+
+## Rapor ve ekran dili
+
+“Main engine first start öncesi açık işleri göster” dediğinizde başlık “Ana makinenin ilk çalıştırması öncesi açık işler” olur. “Bu raporu armatöre İngilizce hazırla” diyerek tek raporun dilini değiştirebilirsiniz. [Terimler ve örnek ekran](../skills/mb-shipbuilding-project-skill/references/terminology.md).
+
+`python3 skills/mb-shipbuilding-project-skill/preview.py 08` römorkör önizlemesini Türkçe gösterir. İngilizce için sonuna `--lang en` ekleyin. Özel profil metinleri girildiği biçimde kalır. “Revizyon planını göster” isteği [yazılım sürümlerini](../REV-PLAN.md) özetler.
 
 ## Komutlar
 

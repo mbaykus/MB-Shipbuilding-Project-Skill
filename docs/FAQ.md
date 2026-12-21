@@ -1,4 +1,4 @@
-# Frequently asked questions · REV-06B
+# Frequently asked questions · REV-06C
 
 [User guide](USER-GUIDE.md) · [Türkçe](SSS.md) · [Home](../README.md)
 
@@ -77,3 +77,7 @@ No. A naval architect can handle piping design or class surveys. State the actua
 ### 19. Is P0-03 required to start?
 
 No. It is the first personalization input. Enter one sentence in Form!C7 or chat. A blank profile means general help. Excluding prices leaves relevant deadlines and critical obligations in scope. Use `role reset` to clear your preferences.
+
+### 20. Can I mix languages?
+
+Yes. Mixed Turkish-English prompts default to Turkish. Ask for English when required. See the [roadmap](../REV-PLAN.md) for planned features.
