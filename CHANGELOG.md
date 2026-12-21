@@ -1,5 +1,11 @@
 # Changelog / Sürüm geçmişi
 
+## v1.1.1 · REV-01A · 2026-12-21
+
+- Community Edition now uses AGPL-3.0-only for the combined release. Preserve the original MIT notice. Review [licensing](LICENSING.md) before upgrading.
+- Add guidance for commercial licensing, contributions, branding, marine safety and public examples. No register migration required.
+- Lisans kapsamı, ticari talepler, katkı izinleri, marka, denizcilik emniyeti ve örnek veri paylaşımı açıklandı. Takip kayıtları değişmedi.
+
 ## v1.1.0 · REV-01
 
 - Add five hull-specific memory templates, read-only resume and explicit checkpoint.

@@ -1,15 +1,23 @@
 # MB Shipbuilding Project Skill
 
-[![v1.1.0](https://img.shields.io/badge/v1.1.0-REV--01-blue)](CHANGELOG.md)
-[![License MIT](https://img.shields.io/badge/license-MIT-126959)](LICENSE)
+[![v1.1.1](https://img.shields.io/badge/v1.1.1-REV--01A-blue)](CHANGELOG.md)
+[![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
 
 [English](#english) · [Türkçe](#türkçe) · [SKILL.md](skills/mb-shipbuilding-project-skill/SKILL.md) · [Templates / Şablonlar](templates/nb-tracker)
 
+## Community Edition
+
+**License change in v1.1.1** — AGPL-3.0-only for the combined release. Earlier MIT rights remain available. Commercial use is permitted. Review the terms before upgrading or distributing. For redistribution include the applicable notices and licenses.
+
+**v1.1.1 lisans değişikliği** — Sürümün bütünü AGPL-3.0-only kapsamındadır. Önceki MIT hakları korunur. Ticari kullanım serbesttir. Güncellemeden veya dağıtımdan önce koşulları inceleyin. Dağıtımda ilgili bildirim ve lisansları ekleyin.
+
+[Licensing and commercial inquiries / Lisans ve ticari talepler](LICENSING.md) · [Safety / Emniyet](DISCLAIMER.md) · [Contributions / Katkı](CONTRIBUTING.md) · [Brand / Marka](TRADEMARK.md)
+
 ## Memory
 
-**REV-01 · v1.1.0** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
+**REV-01A · v1.1.1** · [Changes / Değişiklikler](CHANGELOG.md) · [Templates / Şablonlar](skills/mb-shipbuilding-project-skill/templates/memory)
 
 | File | Purpose | İşlev |
 |---|---|---|
@@ -135,4 +143,4 @@ Open a pull request with synthetic examples, keep all 14 templates blank and che
 
 Katkı talebinde kurgusal örnekler kullanın. 14 şablonu boş tutun ve kimlikleri SKILL.md ile karşılaştırın. Geçici bir projede gecikmiş bir kayıt ve eksik bir belge referansıyla kontrol yapın.
 
-[MIT License / MIT Lisansı](LICENSE)
+[GNU AGPL v3](LICENSE) · [MIT legacy notice / Önceki MIT bildirimi](notices/MIT-v1.1.0.txt)
