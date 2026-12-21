@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.2.1 · REV-02A
+
+- Add Turkish and English guides, FAQs and a 20-question P0–P3 intake prompt. Skill behavior remains at v1.2.0.
+- Türkçe ve İngilizce kılavuzlar, SSS ve 20 soruluk P0–P3 görüşme istemi eklendi. Beceri davranışı değişmedi.
+
 ## v1.2.0 · REV-02
 
 - Add 17 vessel types, a custom template, multi-profile scope in charter 00 and an optional read-only Python preview. No tracker migration required.

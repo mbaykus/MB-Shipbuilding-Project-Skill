@@ -1,0 +1,51 @@
+# Frequently asked questions · REV-02A
+
+[User guide](USER-GUIDE.md) · [Türkçe](SSS.md) · [Home](../README.md)
+
+### 1. Do I need programming experience?
+
+No. Ask “Show overdue class comments and owners.” Python is optional for offline profile previews.
+
+### 2. What do I enter first?
+
+Use the [guided intake](USER-GUIDE.md#guided-intake). P0 covers hull, folder, role and edit scope. The prompt requests one answer per turn.
+
+### 3. What if I do not know an answer?
+
+Say “unknown” for TBD or “skip” to keep it pending. Explain N/A. Stay in draft mode with unresolved P0 items. Defer payment decisions until you have evidence.
+
+### 4. Is P0 a safety classification?
+
+No. These are intake priorities. Use the project quality plan for defect severity and delivery blockers.
+
+### 5. Is engine boarding always a milestone?
+
+Check the contract, payment schedule and approved programme. If only an activity, track it in 06. See [milestones](USER-GUIDE.md#milestones).
+
+### 6. Can I turn off budget and procurement?
+
+Persistent switches are unavailable. Ask “Exclude prices and purchasing details from this report.” Restrict file access separately. See [modules](USER-GUIDE.md#modules).
+
+### 7. How can I add customs status?
+
+Link a [supplementary table](USER-GUIDE.md#custom-fields) in 04 by PO ID. Specify allowed wording and request a consistency check. There is no enforced dropdown.
+
+### 8. Can I combine profiles?
+
+Yes. Try `profile preview 10 11`. Confirm common equipment boundaries before saving the full selection with `profile apply 10 11`.
+
+### 9. Where is memory and how do I continue?
+
+Look in the private nb-tracker/memory folder. Run checkpoint after manual edits and resume in the next session. Retain draft questions separately and ask to continue at the first pending answer.
+
+### 10. Why is the skill or template missing?
+
+Check .claude/skills/mb-shipbuilding-project-skill/SKILL.md and its adjacent vessel-profiles folder. Start a new session. Provide init with the absolute path to the source templates/nb-tracker.
+
+### 11. How do I upgrade safely?
+
+Back up the private project. Replace only the installed skill directory. Keep working records intact and run review.
+
+### 12. Should project records go on public GitHub?
+
+No. Keep private records outside the public repository. Check AI retention settings and sharing permissions. See [licensing](../LICENSING.md) and [safety](../DISCLAIMER.md).

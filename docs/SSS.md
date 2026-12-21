@@ -1,0 +1,51 @@
+# Sık sorulan sorular · REV-02A
+
+[Kullanım kılavuzu](KULLANIM-KILAVUZU.md) · [English FAQ](FAQ.md) · [Ana sayfa](../README.md)
+
+### 1. Yazılım bilmem gerekiyor mu?
+
+Hayır. Kurulumdan sonra “Bu hafta geciken klas yorumlarını sorumlularıyla göster” diye yazabilirsiniz. Python yalnızca isteğe bağlı çevrimdışı profil önizlemesinde gerekir.
+
+### 2. İlk olarak hangi bilgileri vermeliyim?
+
+[Adım adım bilgi girişi](KULLANIM-KILAVUZU.md#adım-adım-bilgi-girişi) bölümündeki istemi kullanın. P0’da tekne, çalışma klasörü, rol ve düzenleme kapsamı netleşir. Sonraki sorular tek tek gelir. Bu yöntem sohbet üzerinden uygulanır.
+
+### 3. Bir bilgiyi bilmiyorsam ne olur?
+
+“Bilmiyorum” deyin. Ajan TBD kaydeder. “Geç” derseniz soru beklemede kalır. N/A yalnızca uygulanmayan konular içindir. P0 eksikken taslak hazırlayın. Ödeme belgesi eksikse ödeme kararı vermeyin.
+
+### 4. P0 bir emniyet sınıfı mı?
+
+Hayır. Bu kılavuzdaki P0, kayıt açmadan önce gereken bilgiyi gösterir. NCR ve teslim engellerini proje kalite planına göre sınıflandırın.
+
+### 5. Ana makinenin gemiye alınması her zaman milestone mu?
+
+Hayır. Sözleşmeyi, ödeme planını ve onaylı iş programını inceleyin. Sadece üretim faaliyeti ise 06’da izleyebilirsiniz. [Örnek](KULLANIM-KILAVUZU.md#kilometre-taşları)
+
+### 6. Bütçe ve satın alma modüllerini kapatabilir miyim?
+
+Bu sürümde kalıcı anahtar yok. “Bu raporda fiyatları ve satın alma ayrıntılarını gösterme” diyebilirsiniz. Yetkisiz dosyalara erişimi ayrıca kısıtlayın. [Örnek](KULLANIM-KILAVUZU.md#modüller)
+
+### 7. Gümrük durumu gibi özel alanları nasıl eklerim?
+
+[Ek tabloyu](KULLANIM-KILAVUZU.md#özel-alanlar) 04’te PO kimliğiyle bağlayın. “Tamam” ve “Tamamlandı” aynı anlamda kullanılıyorsa hangi değerin geçerli olduğunu belirtin. Otomatik seçim menüsü yoktur.
+
+### 8. Birden fazla gemi tipi seçebilir miyim?
+
+Evet. Önce `profile preview 10 11` deneyin. Ortak kontrolün aynı ekipmanı kapsadığını doğrulayın. Kaydetmek için tam seçimle `profile apply 10 11` kullanın.
+
+### 9. Proje hafızası nerede? Yarım kalan girişe nasıl dönerim?
+
+Hafıza özel çalışma kopyasındaki nb-tracker/memory altında bulunur. Elle düzenlemeden sonra checkpoint kullanın. Sonraki oturumda resume çalıştırın. Taslakta kalan soru listesini ayrıca saklayıp “İlk bekleyen sorudan devam et” deyin.
+
+### 10. Komut görünmüyor veya şablon bulunamıyor. Ne yapmalıyım?
+
+.claude/skills/mb-shipbuilding-project-skill/SKILL.md yolunu ve yanındaki vessel-profiles klasörünü kontrol edin. Yeni oturum açın. init için kaynak depodaki templates/nb-tracker klasörünün tam yolunu verin.
+
+### 11. Güncelleme sırasında proje verilerimi nasıl korurum?
+
+Özel klasörünüzü yedekleyin. Yalnızca kurulu beceri klasörünü güncelleyin. Eski çalışma kayıtlarının üzerine boş şablonları kopyalamayın. Güncelleme sonrası review çalıştırın.
+
+### 12. Gerçek belgeleri veya ticari kayıtları GitHub’a koymalı mıyım?
+
+Hayır. Özel kayıtları açık depodan ayrı tutun. AI sağlayıcısının saklama ayarlarını ve paylaşım izinlerini kontrol edin. [Lisans](../LICENSING.md) ve [emniyet](../DISCLAIMER.md) belgelerine bakın.

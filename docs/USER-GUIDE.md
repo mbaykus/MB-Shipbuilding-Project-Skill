@@ -1,0 +1,88 @@
+# MB Shipbuilding Project Skill · User guide
+
+[Türkçe](KULLANIM-KILAVUZU.md) · [FAQ](FAQ.md) · [Home](../README.md)
+
+REV-02A · v1.2.1 also covers v1.2.0. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+
+## Installation
+
+1. Download a [release](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases). Copy the complete skills/mb-shipbuilding-project-skill folder under ~/.claude/skills/ or follow the [terminal instructions](../README.md#install-in-claude-code).
+2. Copy templates/nb-tracker into a private NB-DEMO directory. Verify files 00–13. Alternatively use `init` with an absolute template path. Use one tracker per hull.
+3. Open Claude Code in NB-DEMO. For other agents load [SKILL.md](../skills/mb-shipbuilding-project-skill/SKILL.md) and make its resources available. Complete charter 00 using the intake below. Record document revision and locator. Use TBD for unknowns and N/A for inapplicable fields.
+4. Try `/mb-shipbuilding-project-skill profile preview 08` for a tug. Expect six candidate checks. After verifying scope, `profile apply 08` saves the selection in 00. For several [profiles](../skills/mb-shipbuilding-project-skill/vessel-profiles/README.md), give the entire set, primary first, e.g. `profile apply 10 11`.
+
+## Guided intake
+
+Use this prompt after installation. This is a conversation pattern. The software does not enforce these priorities. P0 covers safe identification before saving. P1 is required before relying on the relevant project decision. P2 is needed for the specific calculation or task. P3 is optional. These levels concern missing inputs, not defect severity.
+
+> Work in draft mode. Use the intake table below. Read only permitted sources. Show confirmed answers and their references once. Ask one unanswered question at a time in priority order and wait. Give one example and explain what depends on it. Never copy example values. Accept “unknown” as TBD, “skip” as pending and N/A only with a reason. Never skip an unresolved P0 to write. Keep working on independent drafts. Ask about each milestone separately, including whether it affects payments. After each tier show answers, evidence and gaps. At the end show a proposed diff by file. Save only explicitly authorized changes after I say “save”. Respect draft-only scope until I change it.
+
+Copy the table with the prompt if your agent cannot read this guide. Replace 03 with the register for the current task.
+
+| Level | Question | Example | Target | Risk if missing |
+|---|---|---|---|---|
+| P0 | What is the hull ID? | NB-DEMO | 00 | Writing to the wrong hull |
+| P0 | Which tracker is in scope? | NB-DEMO/nb-tracker | Oturum / Session | Editing master templates |
+| P0 | What is your role? | Armatör temsilcisi / Owner rep. | 00 | Unclear authority |
+| P0 | Which files may be edited? | Yalnız taslak / Draft only | Oturum / Session | Unauthorized edits |
+| P1 | What type of vessel is this? | ASD tug | 00 | Wrong profile |
+| P1 | Which contract revision governs? | C-01 Rev B §8 | 00 | Obligations unknown |
+| P1 | Which specification governs? | TS-01 Rev C | 00 | Scope unknown |
+| P1 | Which flag state applies? | Türkiye | 00 | Incomplete flag review |
+| P1 | Which class society applies? | Türk Loydu | 00 | Incomplete class review |
+| P1 | What is the approved delivery date? | 2027-12-15 | 00, 01 | No delivery variance |
+| P1 | Which schedule is approved? | PLN-01 Rev 2 | 00, 01 | Unverified baseline |
+| P1 | Who accepts this milestone? | Armatör PM / Owner PM | 00 | Acceptance pending |
+| P1 | Which event triggers payment? | FAT, C-01 §8.2 | 01, 12 | Payment impact unknown |
+| P2 | Who owns this task? | Tasarım / Design | 03 | Missing owner |
+| P2 | When is it due? | 2027-06-10 | 03 | Unknown lateness |
+| P2 | Which document supports it? | CL-17 Rev A §4 | 03 | Evidence missing |
+| P2 | Which time zone applies? | Europe/Istanbul | 00 | Cutoff unclear |
+| P2 | What is the budget currency? | EUR | 00, 12 | No aggregation |
+| P3 | Which report language? | Türkçe / Turkish | Oturum / Session | Language unspecified |
+| P3 | Which sections should appear? | QA, Engineering | Oturum / Session | Filter unspecified |
+
+**Example exchange** — Agent asks “Is engine boarding a milestone?” You answer “No, track it as an activity.” Agent then asks “Does the contract link a payment to boarding?” You answer “Unknown.” Keep the payment check pending, request the payment schedule and retain the activity. Never treat silence as a waiver.
+
+Track progress with one line per question, e.g. `P1 | Payment trigger | TBD | Missing schedule | Commercial team | Pending`. Resume by supplying this list and asking for the first pending item.
+
+## First record
+
+> Log a class comment in 03 for NB-DEMO. CL-17 Rev A item 4 requests the revised main engine foundation drawing. Owner Design, due 2027-06-10. No acceptance yet.
+
+Run `review as of 2027-06-11`. Expect one day overdue if still open. Use the assigned TQ ID to link the drawing. Preserve the reply and obtain acceptance evidence before closure.
+
+## Milestones
+
+> Keep engine boarding as an activity. Track factory acceptance testing (FAT), arrival at the yard and first start as milestones. Check contract and payment conflicts before drafting. Do not edit yet.
+
+| Event | Registers | Example evidence |
+|---|---|---|
+| Engine FAT | 01, 04 | Signed FAT report |
+| Yard receipt | 01, 04 | Receipt note |
+| Boarding | 06 | Placement record |
+| First start | 01, 10 | Test protocol |
+
+Preserve any payment obligation. Without the agreement the conflict check remains pending. After verification, ask “Add only the three selected milestones to 01, keep boarding in 06, avoid duplicates and show changes.” For manual edits use one row per event. Keep approved baseline, forecast and actual dates separate. Update History.
+
+## Modules
+
+> I represent the owner on site. Exclude budget and purchasing details from this weekly report. Show quality, engineering, production and commissioning. Mention delivery blockers without prices. Do not edit records.
+
+Check that costs and PO details are absent. To restore dates, ask “Include purchasing deadlines again while keeping prices hidden.” Permanent module switches are planned. A report filter does not restrict file access. Retain 04 and 12 and share only authorized data.
+
+## Custom fields
+
+> Draft a separate table in 04 linked by PO ID. Include origin, Incoterms and customs status. Allow Pending, Processing and Cleared. Preserve the main table.
+
+| PO ID | Origin | Incoterms rule, place and edition | Customs | Evidence |
+|---|---|---|---|---|
+| PO-0025 | TBD | TBD | Pending | TBD |
+
+Replace the fictional ID. Add line number for multi-line orders. Paste the table into your working copy or explicitly request saving it. Ask “List unknown PO IDs and customs values outside the three choices. Do not edit.” Plain Markdown does not enforce dropdowns or types. Managed custom fields are planned.
+
+## Handover
+
+Use `log` to update records and `review` to check them. Ask “Run weekly for 2027-06-05 through 2027-06-11. Show owners and due dates for the next 14 days.” Use `delivery` to review blockers. These reports are read-only. Run `checkpoint` after manual edits to save memory. In a new session use `resume` to verify the hull and next action. Closing the app does not save a handover. Compare with private backups before correcting records and retain history.
+
+[FAQ](FAQ.md) · [Safety](../DISCLAIMER.md)
