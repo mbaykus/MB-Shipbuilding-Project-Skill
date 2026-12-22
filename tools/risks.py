@@ -138,3 +138,62 @@ def actions(row,cutoff):
     timing=('Undated' if days is None else 'Overdue' if days<0 else
             'Today' if days==0 else 'Next 7 days' if days<=7 else 'Later')
     return dict(missing=missing,timing=timing)
+
+
+def weekly(root, hull, cutoff, scale=False):
+    """Return current open records and screening signals, never issue a release."""
+    day=date.fromisoformat(cutoff)
+    rows=charter(root,hull)
+    result=dict(hull=hull,cutoff=cutoff,through=(day+timedelta(days=7)).isoformat(),
+                risks=[],candidates=[],coverage=['00'],unavailable=[],escalations=[])
+    if scale:
+        result['matrix']=matrix(rows)
+    linked={}
+    for row in rows:
+        action=actions(row,cutoff)
+        if not active(row) and action['timing']=='Inactive':
+            continue
+        item=dict(id=row['ID'],related=row['Related IDs'],event=row['Threat or opportunity'],owner=row['Owner'],
+                  due=row['Due'],evidence=row['Evidence'],next_action=row['Next action'],
+                  remaining=row['Residual risk'],**action)
+        if scale and active(row):
+            value=score(row['Probability'],row['Impact'])
+            item.update(score=value,level=band(value))
+        result['risks'].append(item)
+        if active(row):
+            for ref in re.findall(r'\b[A-Z]+-\d+\b',row['Related IDs']):
+                linked.setdefault(ref,[]).append(row['ID'])
+    for number in (1,2,3,4,9,11):
+        try:
+            entries=register(root,number)
+        except (OSError,ValueError) as error:
+            result['unavailable'].append(f'{number:02} {error}')
+            continue
+        result['coverage'].append(f'{number:02}')
+        for row in entries:
+            try:
+                signal=(schedule(row) if number==1 else supply(row) if number==4
+                        else technical(number,row))
+                due=gap(row.get('Due'),cutoff)
+            except ValueError:
+                signal='Verify date fields'
+                due=None
+            if not signal and active(row) and due is not None and due<0:
+                signal='Overdue item'
+            if signal:
+                item=dict(source=row['ID'],signal=signal,owner=row.get('Owner'),due=row.get('Due'),
+                          evidence=row['Evidence'],linked=linked.get(row['ID'],[]))
+                result['escalations' if signal.startswith('Escalate') else 'candidates'].append(item)
+    result['risks'].sort(key=lambda r:(-(r.get('score') or 0),r['due'] or '9999',r['id']))
+    return result
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('tracker',type=Path)
+    parser.add_argument('hull')
+    parser.add_argument('cutoff')
+    parser.add_argument('--five-level',action='store_true',help='Use the optional 5 x 5 scale')
+    args=parser.parse_args()
+    print(json.dumps(weekly(args.tracker,args.hull,args.cutoff,args.five_level),
+                     indent=2,ensure_ascii=False))

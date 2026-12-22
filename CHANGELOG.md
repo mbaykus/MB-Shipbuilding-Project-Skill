@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.16.7 · REV-16.7
+
+- Weekly early warning. Show urgent holds before ranked risks and the next seven days of actions.
+- Haftalık erken uyarı. Önce acil engelleri, ardından öncelikli riskleri ve yedi günlük aksiyonları göster.
+
 ## v1.16.6 · REV-16.6
 
 - Mitigation actions. Link each intervention to an owner, due date, trigger, fallback and evidence in 00.

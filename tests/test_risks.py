@@ -48,3 +48,33 @@ class Risks(unittest.TestCase):
             result=r.actions(dict(Due='2027-05-'+due),'2027-05-01')
             self.assertEqual(result['timing'],expected)
             self.assertIn('Residual risk',result['missing'])
+
+    def test_weekly_sister(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from tools import create_sister_ship as ship
+        from tools import wbs
+        with TemporaryDirectory() as tmp:
+            template=dict(name='Basic',revision='1.0',definitions={'reports':['Weekly']})
+            args=(template,'NB-025','NB-026',['reports'])
+            root=ship.create(Path(tmp).resolve(),*args,ship.plan(*args))/'nb-tracker'
+            wbs.publish(root/'WBS.json',[dict(Hull='NB-026',Code='01',Title='Engine',Package='WP-20',Discipline='Pipe')])
+            def add(number, **values):
+                f=next(root.glob(f'{number:02}-*.md'))
+                lines=f.read_text().splitlines()
+                i=next(i for i,line in enumerate(lines) if line.startswith('| ID |') and 'Evidence' in line)
+                lines[i+2]='| '+' | '.join(values.get(k,'') for k in r.cells(lines[i]))+' |'
+                f.write_text('\n'.join(lines)+'\n')
+            add(0,ID='RSK-0001',Probability='4',Impact='5',Due='2027-01-03',Status='Open',
+                **{'Related IDs':'WP-20, PO-0001','Threat or opportunity':'Late pump'})
+            add(4,ID='PO-0001',Status='Open',**{'Promised arrival':'2027-01-08','Required on site':'2027-01-05'})
+            add(9,ID='ITP-0001',Status='Closed',**{'Point type':'Hold'})
+            before={f:f.read_bytes() for f in root.rglob('*') if f.is_file()}
+            out=r.weekly(root,'NB-026','2027-01-04',True)
+            self.assertEqual(out['unavailable'],[])
+            self.assertIn('WP-20',out['risks'][0]['related'])
+            self.assertEqual(out['risks'][0]['level'],'Critical')
+            self.assertEqual(out['risks'][0]['timing'],'Overdue')
+            self.assertEqual(out['candidates'][0]['linked'],['RSK-0001'])
+            self.assertEqual(len(out['escalations']),1)
+            self.assertEqual(before,{f:f.read_bytes() for f in root.rglob('*') if f.is_file()})

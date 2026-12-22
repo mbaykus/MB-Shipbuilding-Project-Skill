@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.6
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.7
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -537,3 +537,11 @@ Use `mb risks actions`. Link each intervention to an owner, due date, trigger, f
 ### 67. Hangi risk azaltma işleri gecikti?
 
 `mb risks actions` kullanın. Her önlemi sorumlu, termin, tetikleyici, yedek plan ve dayanakla 00 kaydına bağla.
+
+### 68. What needs attention this week?
+
+Use `mb risks weekly`. Show urgent holds before ranked risks and the next seven days of actions.
+
+### 68. Bu hafta hangi işlere öncelik vermeliyim?
+
+`mb risks weekly` kullanın. Önce acil engelleri, ardından öncelikli riskleri ve yedi günlük aksiyonları göster.

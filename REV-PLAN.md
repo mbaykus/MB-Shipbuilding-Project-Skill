@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-16.6 · v1.16.6
+**Current release** — REV-16.7 · v1.16.7
 
-**Güncel sürüm** — REV-16.6 · v1.16.6
+**Güncel sürüm** — REV-16.7 · v1.16.7
 
-**Next proposal** — REV-16.7 · v1.16.7 · Weekly early warning
+**Next proposal** — REV-17 · v1.17.0 · Progress and earned value
 
-**Sıradaki öneri** — REV-16.7 · v1.16.7 · Haftalık erken uyarı
+**Sıradaki öneri** — REV-17 · v1.17.0 · İlerleme ve kazanılmış değer
 
-**Decision** — Approved for this package. No further decision required.
+**Decision** — REV-17 awaits scope approval.
 
-**Karar** — Bu paket kapsamında onaylandı. Yeni karar gerekmiyor.
+**Karar** — REV-17 için kapsam onayı bekleniyor.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -112,6 +112,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-16.4 | v1.16.4 | [Supply exposure / Tedarik riski](docs/USER-GUIDE.md#risks) |
 | REV-16.5 | v1.16.5 | [Technical and class risks / Teknik riskler ve klas](docs/USER-GUIDE.md#risks) |
 | REV-16.6 | v1.16.6 | [Mitigation actions / Önleyici aksiyonlar](docs/USER-GUIDE.md#risks) |
+| REV-16.7 | v1.16.7 | [Weekly early warning / Haftalık erken uyarı](docs/USER-GUIDE.md#risks) |
 
 ## Release checklist / Her revizyonda
 

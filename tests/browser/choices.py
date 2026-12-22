@@ -27,10 +27,25 @@ with sync_playwright() as pw:
   assert p.locator('#group-equipment input:checked').count()==3
   p.click('#lang')
   assert 'Main engine' in p.locator('#result').input_value()
-  for topic in ['weekly','milestones','settings','setup','docs','delivery','sister']:
+  for topic in ['templates','wbs','risks','weekly','milestones','settings','setup','docs','delivery','sister']:
    p.select_option('#topic',topic)
    assert p.locator('fieldset').count()==p.locator('fieldset textarea').count()>0
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),topic
+  p.select_option('#topic','risks')
+  assert not p.locator('#group-p').count()
+  p.check('#scale-1')
+  p.check('#p-3')
+  p.check('#i-4')
+  p.check('#riskTopics-0')
+  p.check('#riskTopics-1')
+  p.fill('#note-riskTopics','B12')
+  assert 'B12' in p.locator('#result').input_value()
+  p.check('#scale-0')
+  assert not p.locator('#group-p').count()
+  p.select_option('#topic','wbs')
+  p.check('#teams-0')
+  p.check('#teams-1')
+  assert p.locator('#group-teams input:checked').count()==2
   print(w,'preset checks passed')
   p.set_input_files('#file','templates/selection/Example-Questions.json')
   p.check('#q1-1')

@@ -45,3 +45,15 @@ Cross-check drawing release, open class comments, hold points, inspection result
 Link each intervention to an owner, due date, trigger, fallback and evidence in 00. Record the residual assessment separately after verifying the control. Preserve the initial rating and change history. Use existing weekly action IDs and require authorized disposition for closure.
 
 Her önlemi sorumlu, termin, tetikleyici, yedek plan ve dayanakla 00 kaydına bağla. Önlemi doğruladıktan sonra kalan riski ayrı değerlendir. İlk puanı ve geçmişi koru. Haftalık aksiyon kodlarını kullan. Kapanış için yetkili karar ara.
+
+## Weekly integration / Haftalık bağlantı
+
+Review 00 and linked 01–13 rows, WBS and weekly entries within the user’s authorized scope. The optional local screen covers 00, 01, 02, 03, 04, 09 and 11 only. Identify source coverage, unresolved release holds, critical risks, actions due through cutoff + 7 calendar days and missing owners. Distinguish future risk from current delay. Use one line per risk with package, source, trigger, action, owner, due date and residual assessment. Show all critical blockers, then no more than three next actions unless expanded. Use the existing weekly plan for selected writes. No daily file, scheduled scan or outgoing notice.
+
+Yetkili kapsamda 00, ilişkili 01–13, WBS ve haftalık planı incele. İsteğe bağlı yerel tarama yalnız 00, 01, 02, 03, 04, 09 ve 11’i okur. Kaynak kapsamını, izni bekleyen işleri, kritik riskleri, rapor tarihinden sonraki yedi takvim gününe kadar aksiyonları ve eksik sorumluları göster. Mevcut gecikme ile olası riski ayır. Her risk için paket, kaynak, tetikleyici, aksiyon, sorumlu, termin ve kalan riski tek satırda ver. Tüm kritik engelleri ve ardından en fazla üç aksiyonu özetle. Seçilen kayıtlar için mevcut haftalık planı kullan. Günlük dosya oluşturma ve bildirim gönderme.
+
+## Weekly early warning / Haftalık erken uyarı · `mb risks weekly`
+
+Show urgent holds before ranked risks and the next seven days of actions. Reuse existing IDs and flag unavailable sources. Do not add duplicate daily or weekly files.
+
+Önce acil engelleri, ardından öncelikli riskleri ve yedi günlük aksiyonları göster. Mevcut kodları kullan ve okunamayan kaynakları belirt. Yeni günlük veya haftalık dosya açma.

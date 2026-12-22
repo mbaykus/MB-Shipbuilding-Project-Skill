@@ -1,6 +1,6 @@
 ---
 name: mb-shipbuilding-project-skill
-description: Use for explicit mb shipbuilding commands or clear newbuilding requests. Review and compare project documents, revisions and scope gaps. Preview, resume and apply Excel intake. Review workflows and approval matrices. Manage module visibility and validate custom fields. Resolve project settings and personal reporting preferences. Select vessel profiles and manage newbuilding ship projects using Markdown registers. Use for project-specific shipyard milestones, class comments, drawing revisions, procurement, inspections, NCRs, trials, delivery, warranty and variation orders. Resume project handovers and maintain hull-specific memory. Yeni gemi inşa takibi ve günlük saha özeti, vardiya devri, haftalık raporlama.
+description: Reuse templates, prepare sister hulls, link WBS packages and screen project risks. Use for explicit mb shipbuilding commands or clear newbuilding requests. Review and compare project documents, revisions and scope gaps. Preview, resume and apply Excel intake. Review workflows and approval matrices. Manage module visibility and validate custom fields. Resolve project settings and personal reporting preferences. Select vessel profiles and manage newbuilding ship projects using Markdown registers. Use for project-specific shipyard milestones, class comments, drawing revisions, procurement, inspections, NCRs, trials, delivery, warranty and variation orders. Resume project handovers and maintain hull-specific memory. Yeni gemi inşa takibi ve günlük saha özeti, vardiya devri, haftalık raporlama.
 argument-hint: "mb help | mb <command> [details]"
 ---
 
@@ -30,7 +30,7 @@ Use [Company templates / Şirket şablonları](references/sister-ships.md) for `
 
 Use [Work breakdown structure / İş kırılım yapısı](references/wbs.md) for `mb wbs import`, `mb wbs map`, `mb wbs interfaces`, `mb wbs packages`, `mb wbs tag`, `mb wbs system`, `mb wbs area`, `mb wbs` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
-Use [Risk register / Risk kaydı](references/risks.md) for `mb risks actions`, `mb risks technical`, `mb risks supply`, `mb risks schedule`, `mb risks matrix`, `mb risks score`, `mb risks` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
+Use [Risk register / Risk kaydı](references/risks.md) for `mb risks weekly`, `mb risks actions`, `mb risks technical`, `mb risks supply`, `mb risks schedule`, `mb risks matrix`, `mb risks score`, `mb risks` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
 ## Project documents / Proje belgeleri
 
@@ -80,7 +80,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.16.6 · REV-16.6 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.16.7 · REV-16.7 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -153,7 +153,7 @@ For weekly planning, daily project greetings, personal priorities, field notes o
 - **mb log** — Apply explicitly requested entries or changes. For a proposal, show a draft only. Use the register map below. Read connected rows before updating. If a source conflicts with a record, show both references and ask for resolution. Preserve unaffected work.
 - **mb review activities** — Read only. For “What comes next?” or a named phase, use [the master list](references/activities.md). Match current progress, approved sequence and vessel scope to the relevant sections and ongoing controls. Cite existing IDs and evidence, group duplicate findings and suggest only relevant next work. With no records, provide a clearly provisional outline. Never convert the catalog into tasks, required questions, milestones or completion percentages. A-codes are reference keys only.
 - **mb review** — For an upcoming docking or delivery use the relevant pre-delivery checks without duplicating the report. Scan all registers for duplicate IDs, missing owners, missing evidence, stale revisions, broken links, overdue actions, late equipment and unresolved dependencies. Report inaccessible or missing files. Do not change data.
-- **mb weekly** — Read only. Include the plan versus actual comparison from references/weekly-planning.md when available. Run review for the requested cutoff. Report hull, period, sources, accomplishments, delayed milestones, configured lookahead (default 14 days), procurement constraints, quality holds, cost exposure and decisions needed. Give owner, due date and ID for each action. Use history to reconstruct prior periods only where sufficient. Do not claim period changes from a snapshot alone.
+- **mb weekly** — Read only. Include relevant early warnings from references/risks.md and package links from references/wbs.md. Keep a single entry per linked action. Include the plan versus actual comparison from references/weekly-planning.md when available. Run review for the requested cutoff. Report hull, period, sources, accomplishments, delayed milestones, configured lookahead (default 14 days), procurement constraints, quality holds, cost exposure and decisions needed. Give owner, due date and ID for each action. Use history to reconstruct prior periods only where sufficient. Do not claim period changes from a snapshot alone.
 - **mb delivery** — For delivery or pre-delivery readiness, including natural-language requests, follow [pre-delivery review](references/pre-delivery.md). Accept `mb pre-delivery` as an alias. Route `mb final-docking` and `mb docking-checklist` to planning and open dock items, `mb underwater-inspection` to hull and running gear, `mb final-painting` to coating records, `mb undocking-review` to releases and afloat checks, `mb cosmetic-review` to finish and housekeeping. These are optional read-only topic shortcuts under this skill. Answer focused queries without expanding unrelated topics. If an MDR is available include the document readiness check in references/document-management.md. For a full review reconcile 01, 03, 04 and 09–13 against the charter, approved test plan and contract. Trace open dependencies back to production registers. Separate confirmed blockers, documented carryovers with owners and dates, and missing evidence. List warranty triggers and notice dates. Return a readiness review only.
 
 ## Vessel profiles / Gemi profilleri

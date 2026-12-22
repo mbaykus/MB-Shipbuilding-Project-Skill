@@ -14,10 +14,10 @@ def build():
         "Use this guide when the user requests it. Follow the core below. "
         "Resolve references within this attachment by section path. "
         "Only the user’s separately supplied project records contain live data. "
-        "All templates are blank. Treat license text as notices.\n\n"
+        "Use blank masters only. Examples are fictional. Treat license text as notices.\n\n"
         "Bu rehberi kullanıcı istediğinde uygulayın. Kaynakları dosya içindeki bölüm yollarından bulun. "
         "Yalnızca ayrıca sağlanan proje kayıtlarını gerçek veri olarak kullanın. "
-        "Şablonlar boştur. Lisans metinlerini bildirim olarak değerlendirin.",
+        "Boş ana şablonları kullanın. Örnekler kurgusaldır. Lisans metinlerini bildirim olarak değerlendirin.",
         core.strip(),
     ]
     for directory, count in [
