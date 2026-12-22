@@ -112,6 +112,19 @@ def related(links, key):
     return [r for r in links if key in (r.get('B'), r.get('D'), r.get('E'))]
 
 
+def release_review(records, number, field_revision=None):
+    """Screen candidates, never authorize manufacturing."""
+    issues = {k:r for k,r in records.items() if r.get('A') == number}
+    active = [k for k,r in issues.items() if r.get('E') == 'Yes']
+    result = dict(issues=list(issues), marked_active=active, review='Verify release')
+    if len(active) == 1:
+        row = issues[active[0]]
+        if row.get('D') in ('AFC','IFC') and all(row.get(c) for c in 'CUVW'):
+            result['review'] = ('Revision mismatch' if field_revision and row['C'] != field_revision
+                                else 'Check release scope and open holds')
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)

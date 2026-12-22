@@ -66,3 +66,11 @@ class Filing(unittest.TestCase):
                {'A':'S2','G':'Not due'}, {'A':'S3','G':'Complete'}]
         self.assertEqual(requirements(req,ids),{'Complete':['S1'],'Not due':['S2'],'Verify':['S3']})
         self.assertEqual(len(related([{'B':'MDR-002','D':'S1'}],'S1')),1)
+
+    def test_release(self):
+        from tools.document_control import release_review
+        records={'A':dict(A='GA', C='04', D='AFC', E='Yes', U='123', V='Yard', W='REF'),
+                 'B':dict(A='GA', C='05', D='For Approval', E='No')}
+        self.assertEqual(release_review(records,'GA','03')['review'],'Revision mismatch')
+        records['B']['E']='Yes'
+        self.assertEqual(release_review(records,'GA')['review'],'Verify release')

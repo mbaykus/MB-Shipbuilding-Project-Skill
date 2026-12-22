@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.4
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.5
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -297,3 +297,11 @@ Check the PO and due trigger before marking it missing.
 ### 37. Her bulunamayan el kitabı gecikmiş midir?
 
 Eksik saymadan önce sipariş ve termin koşulunu kontrol edin.
+
+### 38. Can the newest file authorize production?
+
+Verify the release scope, hold points and distribution first.
+
+### 38. Son gelen resim imalat izni verir mi?
+
+Önce yayın kapsamını, bekleme noktalarını ve dağıtımı doğrulayın.

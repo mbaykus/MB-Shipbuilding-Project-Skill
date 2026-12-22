@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.13.5 · REV-13.5
+
+- Revision impact and field drawings. Verify the release scope, hold points and distribution first.
+- Revizyon etkisi ve saha resimleri. Önce yayın kapsamını, bekleme noktalarını ve dağıtımı doğrulayın.
+
 ## v1.13.4 · REV-13.4
 
 - Document links and requirements. Check the PO and due trigger before marking it missing.
