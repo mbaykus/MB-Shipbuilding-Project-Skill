@@ -93,3 +93,31 @@ class Filing(unittest.TestCase):
         from tools.document_control import photo_pairs
         rows=[dict(B='M1',C='Before',D='NCR-1'),dict(B='M2',C='After',D='NCR-2')]
         self.assertEqual(photo_pairs(rows,'NCR-1'),{'Before':['M1'],'After':[]})
+
+    def test_delivery(self):
+        from tools.delivery_package import preview, stage, local
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve()
+            (root/'Plans').mkdir()
+            book=root/'sample'
+            book.write_text('template')
+            src=root/'Plans/a.pdf'
+            src.write_bytes(b'demo')
+            row=dict(A='GA',C='04',D='As-Built',E='Yes',F='a.pdf',G='Plans/',L='M1',M='H',U='1',V='QA',W='rel')
+            req=dict(A='R1',F='M1',G='Complete',I='ok')
+            with patch('tools.delivery_package.read_rows',side_effect=lambda b,k:[row] if k=='Register' else [req]):
+                plan=preview(root,book,'H',{'M1':'01-As-Built-Drawings'})
+                stage(root,book,plan,root/'new')
+                self.assertEqual((root/'new/01-As-Built-Drawings/a.pdf').read_bytes(),src.read_bytes())
+                self.assertTrue((root/'new/00-Document-Index/Index.json').exists())
+                with self.assertRaises(ValueError):
+                    stage(root,book,plan,root/'new')
+                src.write_bytes(b'changed')
+                with self.assertRaises(ValueError):
+                    stage(root,book,plan,root/'stale')
+                req['G']='Pending'
+                with self.assertRaises(ValueError):
+                    preview(root,book,'H',{'M1':'01-As-Built-Drawings'})
+                with self.assertRaises(ValueError):
+                    local(root,dict(F='out',G='../'))

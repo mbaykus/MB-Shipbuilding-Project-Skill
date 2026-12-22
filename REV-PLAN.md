@@ -1,8 +1,8 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-13.8 · v1.13.8
+**Current release** — REV-13.9 · v1.13.9
 
-**Güncel sürüm** — REV-13.8 · v1.13.8
+**Güncel sürüm** — REV-13.9 · v1.13.9
 
 **Next proposal** — REV-14 · v1.14.0 · Company templates and sister ships
 
@@ -89,6 +89,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-13.6 | v1.13.6 | [Transmittals and owners / Gönderimler ve sorumlular](docs/USER-GUIDE.md#document-control) |
 | REV-13.7 | v1.13.7 | [Search and technical answers / Arama ve teknik yanıtlar](docs/USER-GUIDE.md#document-control) |
 | REV-13.8 | v1.13.8 | [Field photos and video / Saha fotoğraf ve videoları](docs/USER-GUIDE.md#document-control) |
+| REV-13.9 | v1.13.9 | [Delivery evidence and controlled copies / Teslim kanıtları ve kontrollü kopyalar](docs/USER-GUIDE.md#document-control) |
 
 ## Release checklist / Her revizyonda
 

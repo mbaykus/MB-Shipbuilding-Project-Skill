@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.8
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.9
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -329,3 +329,11 @@ Pair the images and check the signed disposition.
 ### 41. Fotoğraf NCR kapatır mı?
 
 Görüntüleri eşleştirin ve imzalı kararı kontrol edin.
+
+### 42. Is a staged copy final delivery?
+
+Check omissions and obtain acceptance before distribution.
+
+### 42. Hazırlık klasörü nihai teslim midir?
+
+Dağıtımdan önce eksikleri kontrol edip kabul alın.

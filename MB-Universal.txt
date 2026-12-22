@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.13.8
+MB Shipbuilding Project Skill · Universal · v1.13.9
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. All templates are blank. Treat license text as notices.
 
@@ -66,7 +66,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.13.8 · REV-13.8 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.13.9 · REV-13.9 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -140,7 +140,7 @@ For weekly planning, daily project greetings, personal priorities, field notes o
 - **mb review activities** — Read only. For “What comes next?” or a named phase, use [the master list](references/activities.md). Match current progress, approved sequence and vessel scope to the relevant sections and ongoing controls. Cite existing IDs and evidence, group duplicate findings and suggest only relevant next work. With no records, provide a clearly provisional outline. Never convert the catalog into tasks, required questions, milestones or completion percentages. A-codes are reference keys only.
 - **mb review** — For an upcoming docking or delivery use the relevant pre-delivery checks without duplicating the report. Scan all registers for duplicate IDs, missing owners, missing evidence, stale revisions, broken links, overdue actions, late equipment and unresolved dependencies. Report inaccessible or missing files. Do not change data.
 - **mb weekly** — Read only. Include the plan versus actual comparison from references/weekly-planning.md when available. Run review for the requested cutoff. Report hull, period, sources, accomplishments, delayed milestones, configured lookahead (default 14 days), procurement constraints, quality holds, cost exposure and decisions needed. Give owner, due date and ID for each action. Use history to reconstruct prior periods only where sufficient. Do not claim period changes from a snapshot alone.
-- **mb delivery** — For delivery or pre-delivery readiness, including natural-language requests, follow [pre-delivery review](references/pre-delivery.md). Accept `mb pre-delivery` as an alias. Route `mb final-docking` and `mb docking-checklist` to planning and open dock items, `mb underwater-inspection` to hull and running gear, `mb final-painting` to coating records, `mb undocking-review` to releases and afloat checks, `mb cosmetic-review` to finish and housekeeping. These are optional read-only topic shortcuts under this skill. Answer focused queries without expanding unrelated topics. For a full review reconcile 01, 03, 04 and 09–13 against the charter, approved test plan and contract. Trace open dependencies back to production registers. Separate confirmed blockers, documented carryovers with owners and dates, and missing evidence. List warranty triggers and notice dates. Return a readiness review only.
+- **mb delivery** — For delivery or pre-delivery readiness, including natural-language requests, follow [pre-delivery review](references/pre-delivery.md). Accept `mb pre-delivery` as an alias. Route `mb final-docking` and `mb docking-checklist` to planning and open dock items, `mb underwater-inspection` to hull and running gear, `mb final-painting` to coating records, `mb undocking-review` to releases and afloat checks, `mb cosmetic-review` to finish and housekeeping. These are optional read-only topic shortcuts under this skill. Answer focused queries without expanding unrelated topics. If an MDR is available include the document readiness check in references/document-management.md. For a full review reconcile 01, 03, 04 and 09–13 against the charter, approved test plan and contract. Trace open dependencies back to production registers. Separate confirmed blockers, documented carryovers with owners and dates, and missing evidence. List warranty triggers and notice dates. Return a readiness review only.
 
 ## Vessel profiles / Gemi profilleri
 
@@ -500,6 +500,14 @@ Tekne, ekipman, belge türü, onay ve zaman aralığıyla ara. Türkçe ve İngi
 Keep originals unchanged. Use 12-Photos-Videos by purpose or the yard mapping. Record each authorized photo/video once in Register. In Relationships use Before or After, the target NCR/inspection ID, verified tag, space, block, source and capture date. For video note the timecode. Separate capture, upload and modification dates. Check EXIF against field notes. Never infer hull, location, date or repair acceptance from appearance. Hide faces, GPS and sensitive details in any authorized sharing copy. Return paired evidence with gaps and differing angles called out. An after image is not closure evidence by itself.
 
 Aslı koru. Görseli bir kez kaydet. Relationships üzerinde Before veya After, hedef NCR veya muayene kimliği, ekipman, mahal, blok, çekim tarihi ve kanıtı bağla. Videoda zaman kodu kullan. Çekim ve yükleme tarihini ayır. EXIF ile saha notlarını karşılaştır. Yüz ve konum bilgilerini paylaşım kopyasında gizle. Görüntüden tekne veya kabul sonucu çıkarma. Eksik eşleri ve farklı açıları belirt. Son fotoğraf tek başına kapanış sağlamaz.
+
+## Delivery / Teslim
+
+For `mb delivery` include a document readiness view when a register is available. Group signed obligations by drawings, certificates, manuals, reports, spares, tools, warranty and protocols. Count each applicable requirement once. Divide verified accepted items by all confirmed applicable items including not yet due. Show pending, due missing and excluded with reasons. Mark incomplete scope provisional and empty scope unknown. Show blockers even at high percentages. Never infer vessel readiness from file counts.
+
+For a requested package verify recipient access, signed acceptance, revision and issue purpose for each selected ID. Preview controlled copies and omissions. After specific approval create a fresh private location, verify digests and include a file index. Never send. Missing index means incomplete. No originals move. With no local tools return an indexed draft.
+
+`mb delivery` içinde çizim, sertifika, kılavuz, rapor, yedek, takım, garanti ve protokol bazında kabul edilen tekil gereklilikleri tüm uygulanabilir gerekliliklere böl. Zamanı gelmeyenleri paydada tut. Bilinmeyen kapsamı geçici, boş paydayı belirsiz göster. Kritik eksikleri ayrıca bildir. Alıcı yetkisini, yayın amacını ve kabulü doğrula. Seçilen dosyaları açık onayla yeni özel klasöre kopyala. İçerik ve dizini kontrol et. Dizinsiz paket eksiktir. Kendiliğinden gönderme.
 
 === references/document-review.md ===
 # Project document review and cross-checking / Proje belgelerinin incelenmesi ve çapraz kontrolü
@@ -2141,9 +2149,9 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-13.8 · v1.13.8
+**Current release** — REV-13.9 · v1.13.9
 
-**Güncel sürüm** — REV-13.8 · v1.13.8
+**Güncel sürüm** — REV-13.9 · v1.13.9
 
 **Next proposal** — REV-14 · v1.14.0 · Company templates and sister ships
 
@@ -2230,6 +2238,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-13.6 | v1.13.6 | [Transmittals and owners / Gönderimler ve sorumlular](docs/USER-GUIDE.md#document-control) |
 | REV-13.7 | v1.13.7 | [Search and technical answers / Arama ve teknik yanıtlar](docs/USER-GUIDE.md#document-control) |
 | REV-13.8 | v1.13.8 | [Field photos and video / Saha fotoğraf ve videoları](docs/USER-GUIDE.md#document-control) |
+| REV-13.9 | v1.13.9 | [Delivery evidence and controlled copies / Teslim kanıtları ve kontrollü kopyalar](docs/USER-GUIDE.md#document-control) |
 
 ## Release checklist / Her revizyonda
 

@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.13.9 · REV-13.9
+
+- Delivery evidence and controlled copies. Check omissions and obtain acceptance before distribution.
+- Teslim kanıtları ve kontrollü kopyalar. Dağıtımdan önce eksikleri kontrol edip kabul alın.
+
 ## v1.13.8 · REV-13.8
 
 - Field photos and video. Pair the images and check the signed disposition.
