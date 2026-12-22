@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.32.0
+MB Shipbuilding Project Skill · Universal · v1.32.1
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.32.0 · REV-32 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.32.1 · REV-32.1 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -2659,9 +2659,9 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-32 · v1.32.0
+**Current release** — REV-32.1 · v1.32.1
 
-**Güncel sürüm** — REV-32 · v1.32.0
+**Güncel sürüm** — REV-32.1 · v1.32.1
 
 **Next proposal** — No pending proposal
 
@@ -2764,6 +2764,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-30 | v1.30.0 | [Choices and navigation / Seçimler ve gezinme](docs/USER-GUIDE.md#qa30) |
 | REV-31 | v1.31.0 | [Context and session continuity / Bağlam ve oturum sürekliliği](docs/USER-GUIDE.md#qa31) |
 | REV-32 | v1.32.0 | [Regression and portability / Regresyon ve taşınabilirlik](docs/USER-GUIDE.md#qa32) |
+| REV-32.1 | v1.32.1 | Browser test setup / Tarayıcı testi kurulumu |
 
 ## Release checklist / Her revizyonda
 

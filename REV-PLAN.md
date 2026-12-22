@@ -1,8 +1,8 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-32 · v1.32.0
+**Current release** — REV-32.1 · v1.32.1
 
-**Güncel sürüm** — REV-32 · v1.32.0
+**Güncel sürüm** — REV-32.1 · v1.32.1
 
 **Next proposal** — No pending proposal
 
@@ -105,6 +105,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-30 | v1.30.0 | [Choices and navigation / Seçimler ve gezinme](docs/USER-GUIDE.md#qa30) |
 | REV-31 | v1.31.0 | [Context and session continuity / Bağlam ve oturum sürekliliği](docs/USER-GUIDE.md#qa31) |
 | REV-32 | v1.32.0 | [Regression and portability / Regresyon ve taşınabilirlik](docs/USER-GUIDE.md#qa32) |
+| REV-32.1 | v1.32.1 | Browser test setup / Tarayıcı testi kurulumu |
 
 ## Release checklist / Her revizyonda
 

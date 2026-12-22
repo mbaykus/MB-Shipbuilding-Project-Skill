@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.32.1 · REV-32.1
+
+- Use the GitHub runner’s Chrome for browser tests. No change to project data or skill behavior.
+- Tarayıcı testinde GitHub ortamındaki Chrome kullanılır. Proje verileri ve skill davranışı değişmedi.
+
 ## v1.32.0 · REV-32
 
 - Check portable entry points, UTF-8 workspaces, the task index and browser workflows. Publish a separate host pilot.

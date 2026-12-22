@@ -32,5 +32,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.51.0
-      - run: python -m playwright install --with-deps chromium
-      - run: python tests/browser/choices.py
+      - name: Test choices with the runner's Chrome
+        run: |
+          export MB_CHROMIUM="$(command -v google-chrome)"
+          test -x "$MB_CHROMIUM"
+          python tests/browser/choices.py
