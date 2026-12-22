@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.14.2 · REV-14.2
+
+- Design differences. Accept both changes without reopening the form.
+- Tasarım farkları. İki değişikliği form açmadan al.
+
 ## v1.14.1 · REV-14.1
 
 - Sister ship setup. Verify both hulls independently and keep the source read-only.

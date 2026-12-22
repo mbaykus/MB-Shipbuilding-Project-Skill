@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.1
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.2
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -369,3 +369,11 @@ Use `mb sister`. Verify both hulls independently and keep the source read-only.
 ### 46. NB-025 üzerinden NB-026 için maker verisi olmadan taslak hazırla.
 
 `mb sister` kullanın. İki tekneyi ayrı doğrula ve kaynağı salt okunur tut.
+
+### 47. Only the main engine and BWTS change.
+
+Use `mb sister compare`. Accept both changes without reopening the form.
+
+### 47. Yalnızca ana makine ve BWTS değişiyor.
+
+`mb sister compare` kullanın. İki değişikliği form açmadan al.

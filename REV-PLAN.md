@@ -1,12 +1,12 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-14.1 · v1.14.1
+**Current release** — REV-14.2 · v1.14.2
 
-**Güncel sürüm** — REV-14.1 · v1.14.1
+**Güncel sürüm** — REV-14.2 · v1.14.2
 
-**Next proposal** — REV-14.2 · v1.14.2 · Design differences
+**Next proposal** — REV-14.3 · v1.14.3 · Historical durations
 
-**Sıradaki öneri** — REV-14.2 · v1.14.2 · Tasarım farkları
+**Sıradaki öneri** — REV-14.3 · v1.14.3 · Geçmiş süreler
 
 **Decision** — Approved for this package. No further decision required.
 
@@ -91,6 +91,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-13.11 | v1.13.11 | [Universal interactive selections / Evrensel etkileşimli seçimler](docs/USER-GUIDE.md#choices) |
 | REV-14 | v1.14.0 | [Company templates / Şirket şablonları](docs/USER-GUIDE.md#sister-ships) |
 | REV-14.1 | v1.14.1 | [Sister ship setup / Kardeş gemi kurulumu](docs/USER-GUIDE.md#sister-ships) |
+| REV-14.2 | v1.14.2 | [Design differences / Tasarım farkları](docs/USER-GUIDE.md#sister-ships) |
 
 ## Release checklist / Her revizyonda
 

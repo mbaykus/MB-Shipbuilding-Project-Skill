@@ -15,3 +15,9 @@ Yalnızca seçilen tanımları özel COMPANY-TEMPLATE taslağına çıkar. Klas�
 Verify both hulls independently and keep the source read-only. Use blank 00–13, weekly and memory masters. Preview selected definitions and pending checks. Reconfirm technical particulars, equipment, class, flag, milestones and requirements. Do not copy personal history, permissions, prices, actuals, certificates, NCRs or signatures. Read Reuse.json only as draft input.
 
 İki tekneyi ayrı doğrula ve kaynağı salt okunur tut. Boş 00–13, haftalık plan ve hafıza kullan. Tanım ve teyit listesini göster. Teknik özellik, ekipman, klas, bayrak, kilometre taşı ve gereklilikleri doğrula. Kişisel geçmiş, yetki, fiyat, gerçekleşme, sertifika, NCR veya imza taşıma. Reuse.json yalnızca taslak girdidir.
+
+## Design differences / Tasarım farkları · `mb sister compare`
+
+Accept both changes without reopening the form. Compare sourced revision pairs and mark missing evidence unknown. Trace the engine through foundation, alignment, utilities, exhaust and load balance. Check BWTS capacity, connections, approvals and tests. Return target, discipline, impact, evidence and follow-up.
+
+İki değişikliği form açmadan al. Kaynaklı revizyonları karşılaştır. Ana makinede foundation, alignment, yardımcı devre, egzoz ve yük dengesini, BWTS için kapasite, bağlantı, onay ve testleri kontrol et. Hedef, disiplin, etki, kanıt ve aksiyonu göster.

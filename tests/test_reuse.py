@@ -34,3 +34,7 @@ class Reuse(unittest.TestCase):
                 ship.create(root,*args,plan)
             with self.assertRaises(ValueError):
                 ship.plan(self.data,'A','a',['folders'])
+
+    def test_compare(self):
+        from tools.reuse import compare
+        self.assertEqual(compare({'ME':'A','flag':'TR'}, {'ME':'B'}),{'ME':'changed','flag':'verify'})
