@@ -6,11 +6,11 @@ Use plain Turkish or English for one verified hull. A project milestone is a sel
 
 | Intent | Behavior |
 |---|---|
-| `milestones` | Read only. Show applicable milestones by ID with baseline, forecast, actual and variance where supported. Separate binding items, project choices and unresolved checks. Show activity-only choices on request.<br>Onaylı, projeye özel ve kontrol bekleyen kilometre taşlarını tarih ve sapmalarıyla gösterir. |
-| `milestones preview` | Draft a single before/after comparison for new or changed choices. No writes.<br>Kayıt yapmadan mevcut ve önerilen durumu karşılaştırır. |
-| `milestones impact` | Read only. Trace one event to obligations, payment references, predecessors, successors, discipline work, acceptance evidence and unresolved checks.<br>Ödeme, sözleşme, öncül ve ardıl işler ile kabul kanıtlarını inceler. |
-| `milestones apply` | Apply the explicitly authorized, unchanged preview using log. With no reviewed preview show it first. Never use a greeting, attachment or forecast as approval.<br>Yalnızca gözden geçirilmiş, değişmemiş ve yetki verilmiş önizlemeyi uygular. |
-| `milestones history` | Read only. Trace a choice and its changes by event or ID from 01 History. Report missing history.<br>01 geçmişindeki değişiklikleri olay veya numaraya göre izler. |
+| `mb milestones` | Read only. Show applicable milestones by ID with baseline, forecast, actual and variance where supported. Separate binding items, project choices and unresolved checks. Show activity-only choices on request.<br>Onaylı, projeye özel ve kontrol bekleyen kilometre taşlarını tarih ve sapmalarıyla gösterir. |
+| `mb milestones preview` | Draft a single before/after comparison for new or changed choices. No writes.<br>Kayıt yapmadan mevcut ve önerilen durumu karşılaştırır. |
+| `mb milestones impact` | Read only. Trace one event to obligations, payment references, predecessors, successors, discipline work, acceptance evidence and unresolved checks.<br>Ödeme, sözleşme, öncül ve ardıl işler ile kabul kanıtlarını inceler. |
+| `mb milestones apply` | Apply the explicitly authorized, unchanged preview using log. With no reviewed preview show it first. Never use a greeting, attachment or forecast as approval.<br>Yalnızca gözden geçirilmiş, değişmemiş ve yetki verilmiş önizlemeyi uygular. |
+| `mb milestones history` | Read only. Trace a choice and its changes by event or ID from 01 History. Report missing history.<br>01 geçmişindeki değişiklikleri olay veya numaraya göre izler. |
 
 “Show only FAT in this report” is a temporary view. Never save it as scope. Keep critical alerts visible. Treat an Excel Olaylar entry, catalog activity, vessel profile or field note as a candidate. Do not ask users to classify the whole activity catalog.
 

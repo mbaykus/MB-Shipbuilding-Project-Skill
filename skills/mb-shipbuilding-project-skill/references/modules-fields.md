@@ -6,16 +6,16 @@ Mevcut takip dosyalarını ve PROJECT-SETTINGS.md dosyasını kullanın. Kayıtl
 
 | Request / İstek | Effect / Etki |
 |---|---|
-| `modules` | Show effective filters, scope and source on request.<br>Etkin filtreleri, kapsamı ve kaynağı gösterir. |
-| `modules hide` | Suppress routine detail and related prompts.<br>Rutin ayrıntıları ve ilgili soruları gizler. |
-| `modules show` | Restore named content within access limits.<br>Seçilen içeriği yetki sınırlarında yeniden gösterir. |
-| `modules focus` | Group a discipline or subtopic separately.<br>Disiplini veya alt konuyu ayrı gruplar. |
-| `fields` | List matching built-in and custom fields.<br>İlgili mevcut ve özel alanları listeler. |
-| `fields add` | Reuse, expose or define a field.<br>Mevcut alanı kullanır, ayrı gösterir veya yeni alan tanımlar. |
-| `fields set` | Check the value and source before recording.<br>Kayıttan önce değeri ve kaynağı denetler. |
-| `fields check` | Read-only consistency check by record.<br>Kayıt bazında salt okunur tutarlılık kontrolü yapar. |
-| `fields archive` | Retire a field while preserving values.<br>Değerleri koruyarak alanı kullanımdan kaldırır. |
-| `fields restore` | Reactivate the same field and recheck values.<br>Aynı alanı yeniden etkinleştirip değerleri denetler. |
+| `mb modules` | Show effective filters, scope and source on request.<br>Etkin filtreleri, kapsamı ve kaynağı gösterir. |
+| `mb modules hide` | Suppress routine detail and related prompts.<br>Rutin ayrıntıları ve ilgili soruları gizler. |
+| `mb modules show` | Restore named content within access limits.<br>Seçilen içeriği yetki sınırlarında yeniden gösterir. |
+| `mb modules focus` | Group a discipline or subtopic separately.<br>Disiplini veya alt konuyu ayrı gruplar. |
+| `mb fields` | List matching built-in and custom fields.<br>İlgili mevcut ve özel alanları listeler. |
+| `mb fields add` | Reuse, expose or define a field.<br>Mevcut alanı kullanır, ayrı gösterir veya yeni alan tanımlar. |
+| `mb fields set` | Check the value and source before recording.<br>Kayıttan önce değeri ve kaynağı denetler. |
+| `mb fields check` | Read-only consistency check by record.<br>Kayıt bazında salt okunur tutarlılık kontrolü yapar. |
+| `mb fields archive` | Retire a field while preserving values.<br>Değerleri koruyarak alanı kullanımdan kaldırır. |
+| `mb fields restore` | Reactivate the same field and recheck values.<br>Aynı alanı yeniden etkinleştirip değerleri denetler. |
 
 ## Views / Görünümler
 

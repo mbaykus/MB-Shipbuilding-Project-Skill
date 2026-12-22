@@ -12,7 +12,7 @@ class Release(unittest.TestCase):
     def test_version_and_roadmap(self):
         version = (ROOT / "VERSION").read_text().strip()
         plan = (ROOT / "REV-PLAN.md").read_text(encoding="utf-8")
-        history = re.findall(r"^\| (REV-\d+[A-Z]?) \| (v[\d.]+) \|", plan, re.M)
+        history = re.findall(r"^\| (REV-\d+(?:[A-Z]|\.\d+)?) \| (v[\d.]+) \|", plan, re.M)
         self.assertEqual(len(history), len(set(k for k, v in history)))
         self.assertEqual(len(history), len(set(v for k, v in history)))
         rev, tag = history[-1]

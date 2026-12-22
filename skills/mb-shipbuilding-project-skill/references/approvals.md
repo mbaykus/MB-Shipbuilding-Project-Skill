@@ -31,18 +31,18 @@ Yalnızca ilgili satırı kullanın. Örnek sıralar tek başına onay zorunlulu
 
 | Intent / İstek | Result / Sonuç |
 |---|---|
-| `workflow` | Current step, prerequisites, next party and downstream effects / Mevcut adım, ön koşullar, sıradaki taraf ve bağlı işler |
-| `workflow preview` | One before/after diff with affected IDs, conflicts and pending work / Etkilenen kayıtlar, çelişkiler ve açık işler için tek değişiklik özeti |
-| `workflow apply` | Save confirmed definitions only / Yalnız doğrulanmış akış tanımlarını kaydet |
-| `approval matrix` | Verified assignments and proposed or unknown rules separately / Doğrulanmış görevlendirmeleri öneri ve belirsizliklerden ayır |
-| `approvals` | Open steps grouped by party, incoming and outgoing / Tarafa göre bizden ve karşı taraftan beklenen adımlar |
-| `approvals overdue` | Open steps past a verified due date / Doğrulanmış termini geçen açık adımlar |
-| `approvals mine` | Explicit assignments to this user only / Yalnız kullanıcıya açıkça atanan işler |
-| `approval history` | Dated submissions, returns, revisions and decision references / Tarihli sunum, iade, revizyon ve karar kaynakları |
-| `hold points` | Open H points, evidence and release authority / Açık H noktaları, kanıtlar ve devam izni yetkilisi |
-| `inspection request` | Unsent inspection invitation / Gönderilmemiş muayene çağrısı |
-| `release check` | Evidence review for proceeding, never operational permission / Devam koşulu incelemesi, operasyon izni vermez |
-| `closure check` | Outstanding acceptance and closure conditions, no status change / Kalan kabul ve kapanış koşulları, durum değişmez |
+| `mb workflow` | Current step, prerequisites, next party and downstream effects / Mevcut adım, ön koşullar, sıradaki taraf ve bağlı işler |
+| `mb workflow preview` | One before/after diff with affected IDs, conflicts and pending work / Etkilenen kayıtlar, çelişkiler ve açık işler için tek değişiklik özeti |
+| `mb workflow apply` | Save confirmed definitions only / Yalnız doğrulanmış akış tanımlarını kaydet |
+| `mb approval matrix` | Verified assignments and proposed or unknown rules separately / Doğrulanmış görevlendirmeleri öneri ve belirsizliklerden ayır |
+| `mb approvals` | Open steps grouped by party, incoming and outgoing / Tarafa göre bizden ve karşı taraftan beklenen adımlar |
+| `mb approvals overdue` | Open steps past a verified due date / Doğrulanmış termini geçen açık adımlar |
+| `mb approvals mine` | Explicit assignments to this user only / Yalnız kullanıcıya açıkça atanan işler |
+| `mb approval history` | Dated submissions, returns, revisions and decision references / Tarihli sunum, iade, revizyon ve karar kaynakları |
+| `mb hold points` | Open H points, evidence and release authority / Açık H noktaları, kanıtlar ve devam izni yetkilisi |
+| `mb inspection request` | Unsent inspection invitation / Gönderilmemiş muayene çağrısı |
+| `mb release check` | Evidence review for proceeding, never operational permission / Devam koşulu incelemesi, operasyon izni vermez |
+| `mb closure check` | Outstanding acceptance and closure conditions, no status change / Kalan kabul ve kapanış koşulları, durum değişmez |
 
 ## Evidence and sequence / Kanıt ve sıra
 
@@ -74,9 +74,9 @@ For each open obligation calculate elapsed calendar days from documented submiss
 
 Her açık yükümlülük için belgeli sunum veya alım tarihinden itibaren geçen takvim günlerini ve doğrulanmış terminden teknenin yerel durum tarihine kadar geciken günleri ayrı hesaplayın. Bugün terminli iş gecikmemiştir. Bilinmeyen tarihler TBD kalır. İş günü, duraklama ve yeniden başlangıç için belge arayın. Denemeleri ayrı tutun. Tekne, kayıt, revizyon, adım, taraf ve deneme başına bir kez sayın. Eşleşmeyen veya gelecekteki başlangıçları belirtin. Günlük ve haftalık görünümde önce tüm kritik riskleri, sonra göreve göre en fazla üç işi taraf, termin ve kaynakla verin. İlgili çağrıları, taraf bazında adetleri ve engellenen ardıl işleri ekleyin. Fiyat filtrelerini koruyun. Kanıtı, engeli, eksik belgeyi ve izinli istisnayı ayırın. Onay veya izin vermeyin, otomatik bildirim göndermeyin.
 
-Only `workflow apply` writes definitions. For an explicit authorized save recheck the reviewed preview, source and hull. On first save copy templates/approvals/APPROVAL-MATRIX.md to the selected tracker and bind its header. Reject mismatched or populated unbound matrices. Assign unique stable AP-0001 style IDs. Keep previous rules traceable in History with effective revision and affected records. Do not change pending decisions retroactively. Reject cycles and unresolved authority. Re-read after saving. Identical retries do nothing. Apply core log and handover rules once per saved batch. Actual decisions require separate evidenced log entries in existing registers. In chat or without write access return unsaved draft rows only. Manual edits require the same checks.
+Only `mb workflow apply` writes definitions. For an explicit authorized save recheck the reviewed preview, source and hull. On first save copy templates/approvals/APPROVAL-MATRIX.md to the selected tracker and bind its header. Reject mismatched or populated unbound matrices. Assign unique stable AP-0001 style IDs. Keep previous rules traceable in History with effective revision and affected records. Do not change pending decisions retroactively. Reject cycles and unresolved authority. Re-read after saving. Identical retries do nothing. Apply core log and handover rules once per saved batch. Actual decisions require separate evidenced log entries in existing registers. In chat or without write access return unsaved draft rows only. Manual edits require the same checks.
 
-Tanımları yalnız `workflow apply` yazar. Açık yetkili kayıtta incelenen önizlemeyi, dayanağı ve tekneyi yeniden doğrulayın. İlk kayıtta şablonu seçilen takip klasörüne kopyalayıp tekne numarasını girin. Teknesi uyuşmayan veya dolu olup tekne bilgisi eksik matrisi kullanmayın. AP-0001 biçiminde sabit kimlik verin. Eski kuralları yürürlük revizyonu ve etkilenen kayıtlarla geçmişte saklayın. Açık kararları geriye dönük değiştirmeyin. Döngü veya belirsiz yetki varsa kaydetmeyin. Yazdıktan sonra tekrar okuyun. Aynı işlem yeni kayıt oluşturmaz. Her kayıt grubunda bir kez günlük ve devir kurallarını uygulayın. Gerçek kararları ayrı kanıtlarla mevcut kayıtlara işleyin. Yazma erişimi olmayan ortamda yalnız taslak verin. Elle düzenlemelerde de aynı kontroller geçerlidir.
+Tanımları yalnız `mb workflow apply` yazar. Açık yetkili kayıtta incelenen önizlemeyi, dayanağı ve tekneyi yeniden doğrulayın. İlk kayıtta şablonu seçilen takip klasörüne kopyalayıp tekne numarasını girin. Teknesi uyuşmayan veya dolu olup tekne bilgisi eksik matrisi kullanmayın. AP-0001 biçiminde sabit kimlik verin. Eski kuralları yürürlük revizyonu ve etkilenen kayıtlarla geçmişte saklayın. Açık kararları geriye dönük değiştirmeyin. Döngü veya belirsiz yetki varsa kaydetmeyin. Yazdıktan sonra tekrar okuyun. Aynı işlem yeni kayıt oluşturmaz. Her kayıt grubunda bir kez günlük ve devir kurallarını uygulayın. Gerçek kararları ayrı kanıtlarla mevcut kayıtlara işleyin. Yazma erişimi olmayan ortamda yalnız taslak verin. Elle düzenlemelerde de aynı kontroller geçerlidir.
 
 ## Optional offline helper / İsteğe bağlı çevrimdışı yardımcı
 

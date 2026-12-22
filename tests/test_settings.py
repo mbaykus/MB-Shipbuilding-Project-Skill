@@ -23,7 +23,7 @@ class Settings(unittest.TestCase):
             guide = (ROOT / "docs" / name).read_text(encoding="utf-8")
             for action in ("", " project", " personal", " explain", " history",
                            " update", " reset", " undo"):
-                command = "`settings" + action + "`"
+                command = "`mb settings" + action + "`"
                 with self.subTest(guide=name, command=command):
                     self.assertIn(command, core)
                     self.assertIn("| " + command + " |", ref)

@@ -45,6 +45,6 @@ class ModuleChecks(unittest.TestCase):
         for req in ("modules", "modules hide", "modules show", "modules focus",
                     "fields", "fields add", "fields set", "fields check",
                     "fields archive", "fields restore"):
-            self.assertIn(f"`{req}`", core)
-            self.assertIn(f"| `{req}` |", ref)
-            self.assertGreaterEqual(guide.count(f"| `{req}` |"), 2)
+            self.assertIn(f"`mb {req}`", core)
+            self.assertIn(f"| `mb {req}` |", ref)
+            self.assertGreaterEqual(guide.count(f"| `mb {req}` |"), 2)

@@ -22,4 +22,4 @@ class References(unittest.TestCase):
                           "pre-delivery final-docking docking-checklist underwater-inspection "
                           "final-painting undocking-review cosmetic-review").split():
                 self.assertIn(topic, skill)
-                self.assertIn("| `" + topic, guide)
+                self.assertIn("| `mb " + topic, guide)

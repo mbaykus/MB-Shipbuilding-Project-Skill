@@ -38,14 +38,14 @@ Use the same effective values in daily, weekly and delivery summaries where appl
 
 | Intent | Action |
 |---|---|
-| `settings` | Read-only compact effective values with scope and source. Offer a copyable export on request. Separate private preferences from shareable project values.<br>Geçerli ayarları kaynaklarıyla gösterir. Özel tercihleri ayrı tutar. |
-| `settings project` | Show shared values and origins without personal or temporary overrides.<br>Ortak proje ayarlarını kişisel tercihler olmadan gösterir. |
-| `settings personal` | Show only the current user's preferences, duration and any active temporary exceptions.<br>Kişisel tercihleri ve geçerlilik sürelerini gösterir. |
-| `settings explain` | Trace the requested value through applicable sources, citing the winning key, reference and any temporary exception.<br>Geçerli değerin kaynağını ve geçici istisnaları açıklar. |
-| `settings history` | Show accessible changes by scope, key or date with before, after and source. Do not reconstruct missing history.<br>Erişilebilen değişiklikleri önceki değer ve kaynakla listeler. |
-| `settings update` | Parse plain language into one proposed batch. Show affected scope, old and new values and effect. Apply the save rules below.<br>İstenen ayarların etkisini toplu olarak gösterir. Kayıt kurallarını uygular. |
-| `settings reset` | Remove only named overrides in the specified scope. Show the inherited value and source. Preserve history and unrelated keys.<br>Yalnız seçilen ayarı kaldırır. Devralınan değeri ve kaynağı gösterir. |
-| `settings undo` | Reverse the latest unambiguous change batch in the requested scope or a named batch after conflict checks.<br>Çakışma denetiminden sonra belirtilen işlemi veya son açıkça belirlenebilen işlemi geri alır. |
+| `mb settings` | Read-only compact effective values with scope and source. Offer a copyable export on request. Separate private preferences from shareable project values.<br>Geçerli ayarları kaynaklarıyla gösterir. Özel tercihleri ayrı tutar. |
+| `mb settings project` | Show shared values and origins without personal or temporary overrides.<br>Ortak proje ayarlarını kişisel tercihler olmadan gösterir. |
+| `mb settings personal` | Show only the current user's preferences, duration and any active temporary exceptions.<br>Kişisel tercihleri ve geçerlilik sürelerini gösterir. |
+| `mb settings explain` | Trace the requested value through applicable sources, citing the winning key, reference and any temporary exception.<br>Geçerli değerin kaynağını ve geçici istisnaları açıklar. |
+| `mb settings history` | Show accessible changes by scope, key or date with before, after and source. Do not reconstruct missing history.<br>Erişilebilen değişiklikleri önceki değer ve kaynakla listeler. |
+| `mb settings update` | Parse plain language into one proposed batch. Show affected scope, old and new values and effect. Apply the save rules below.<br>İstenen ayarların etkisini toplu olarak gösterir. Kayıt kurallarını uygular. |
+| `mb settings reset` | Remove only named overrides in the specified scope. Show the inherited value and source. Preserve history and unrelated keys.<br>Yalnız seçilen ayarı kaldırır. Devralınan değeri ve kaynağı gösterir. |
+| `mb settings undo` | Reverse the latest unambiguous change batch in the requested scope or a named batch after conflict checks.<br>Çakışma denetiminden sonra belirtilen işlemi veya son açıkça belirlenebilen işlemi geri alır. |
 
 “This report” is one output. “This chat” or “from now on for me” stays in this chat unless explicitly saved. For unclear shared changes return a draft. If scope is ambiguous for reset or undo, identify the candidate and ask before modifying anything. Keep session changes reversible within available context. Only save personal preferences in a user-approved private location with verified isolation, never in shared settings, memory or project history. Without private storage give a private copyable export marked unsaved. Do not save role or exclusions outside the chat. Reuse private values only for that user and hull.
 

@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.12.1 · REV-12.1
+
+- Breaking change. Prefix all chat shortcuts with `mb`. Use `mb help` for examples. Plain language, project records and Python commands remain unchanged.
+- Kısa sohbet komutları artık `mb` ön eki gerektirir. Eski kısaltmalar kaldırıldı. Örnekler için `mb help` yazın. Doğal dil, proje kayıtları ve Python komutları korunur.
+
 ## v1.12.0 · REV-12
 
 - Compare intake data, resume from verified records and apply selected changes. The optional Python helper fills five supported blank charter fields. Existing workbooks remain compatible.

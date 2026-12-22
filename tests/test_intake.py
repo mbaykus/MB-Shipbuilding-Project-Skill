@@ -117,5 +117,5 @@ class Intake(unittest.TestCase):
         self.assertIn(ref.strip(), build())
         guide = (ROOT / "docs/USER-GUIDE.md").read_text(encoding="utf-8")
         for name in ("preview", "apply", "resume"):
-            self.assertIn(f"| `intake {name}` |", ref)
-            self.assertEqual(guide.count(f"| `intake {name}` |"), 2)
+            self.assertIn(f"| `mb intake {name}` |", ref)
+            self.assertEqual(guide.count(f"| `mb intake {name}` |"), 2)

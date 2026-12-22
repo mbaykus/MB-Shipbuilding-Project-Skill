@@ -89,6 +89,6 @@ class Approvals(unittest.TestCase):
         for command in ("workflow", "workflow preview", "workflow apply", "approval matrix",
                         "approvals", "approvals overdue", "approvals mine", "approval history",
                         "hold points", "inspection request", "release check", "closure check"):
-            self.assertIn(f"`{command}`", core)
-            self.assertIn(f"| `{command}` |", ref)
-            self.assertEqual(guide.count(f"| `{command}` |"), 2)
+            self.assertIn(f"`mb {command}`", core)
+            self.assertIn(f"| `mb {command}` |", ref)
+            self.assertEqual(guide.count(f"| `mb {command}` |"), 2)

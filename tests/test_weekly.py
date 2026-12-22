@@ -26,6 +26,6 @@ class WeeklyPlan(unittest.TestCase):
                             "waiting", "follow-up", "blockers", "lookahead 14",
                             "missing", "my-tasks", "daily-update", "end-day", "weekly"):
                 with self.subTest(guide=name, command=command):
-                    self.assertIn("`" + command + "`", ref)
-                    self.assertIn("| `" + command + "` |", guide)
+                    self.assertIn("`mb " + command + "`", ref)
+                    self.assertIn("| `mb " + command + "` |", guide)
                     self.assertIn(command, core)

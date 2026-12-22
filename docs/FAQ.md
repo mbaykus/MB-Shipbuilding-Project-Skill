@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-12
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-12.1
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -52,19 +52,19 @@ Evet. “Bu sohbette 04 ve 12’yi gizle” deyin veya açıkça proje ayarı ol
 
 ### 7. Can I validate a custom field?
 
-Yes. Define its type and allowed values. Ask `fields check` to identify inconsistencies. Archiving preserves prior values. See [custom fields](USER-GUIDE.md#custom-fields).
+Yes. Define its type and allowed values. Ask `mb fields check` to identify inconsistencies. Archiving preserves prior values. See [custom fields](USER-GUIDE.md#custom-fields).
 
 ### 7. Özel alan değerlerini denetleyebilir miyim?
 
-Evet. Türü ve izinli değerleri belirtin. Tutarsızlıkları görmek için `fields check` isteyin. Arşivleme eski değerleri korur. [Özel alanlar](KULLANIM-KILAVUZU.md#özel-alanlar)
+Evet. Türü ve izinli değerleri belirtin. Tutarsızlıkları görmek için `mb fields check` isteyin. Arşivleme eski değerleri korur. [Özel alanlar](KULLANIM-KILAVUZU.md#özel-alanlar)
 
 ### 8. Can I combine profiles?
 
-Yes. Try `profile preview 10 11`. Confirm common equipment boundaries before saving the full selection with `profile apply 10 11`.
+Yes. Try `mb profile preview 10 11`. Confirm common equipment boundaries before saving the full selection with `mb profile apply 10 11`.
 
 ### 8. Birden fazla gemi tipi seçebilir miyim?
 
-Evet. Önce `profile preview 10 11` deneyin. Ortak kontrolün aynı ekipmanı kapsadığını doğrulayın. Kaydetmek için tam seçimle `profile apply 10 11` kullanın.
+Evet. Önce `mb profile preview 10 11` deneyin. Ortak kontrolün aynı ekipmanı kapsadığını doğrulayın. Kaydetmek için tam seçimle `mb profile apply 10 11` kullanın.
 
 ### 9. Where is memory and how do I continue?
 
@@ -132,11 +132,11 @@ Evet. Rehberi, devir özetini ve güncel kayıtları taşıyın. [Devir örneği
 
 ### 17. Do I need to pick a role?
 
-No. Use ordinary language, combine jobs or request a one-off perspective. Use `role reset` to clear it.
+No. Use ordinary language, combine jobs or request a one-off perspective. Use `mb role reset` to clear it.
 
 ### 17. Rol seçmek zorunda mıyım?
 
-Hayır. Görevinizi kendi sözlerinizle anlatabilir, birden fazla görev belirtebilir veya yalnızca bir rapor için rol isteyebilirsiniz. Genel anlatıma dönmek için `role reset` yazın.
+Hayır. Görevinizi kendi sözlerinizle anlatabilir, birden fazla görev belirtebilir veya yalnızca bir rapor için rol isteyebilirsiniz. Genel anlatıma dönmek için `mb role reset` yazın.
 
 ### 18. Does my degree determine my project duties?
 
@@ -148,11 +148,11 @@ Hayır. Tasarım, saha veya klas görevlerinizi isterseniz tek cümleyle belirti
 
 ### 19. Is P0-03 required to start?
 
-No. It is the first personalization input. Enter one sentence in Form!C7 or chat. A blank profile means general help. Excluding prices leaves relevant deadlines and critical obligations in scope. Use `role reset` to clear your preferences.
+No. It is the first personalization input. Enter one sentence in Form!C7 or chat. A blank profile means general help. Excluding prices leaves relevant deadlines and critical obligations in scope. Use `mb role reset` to clear your preferences.
 
 ### 19. P0-03 öncelikliyse doldurmak zorunda mıyım?
 
-Hayır. Kişiselleştirme için ilk bakılan bilgidir. Form!C7 hücresine veya sohbete tek cümle yazın. Boşsa genel yardım alırsınız. Fiyatları hariç tutmak kritik yükümlülükleri ve ilgili tarihleri kaldırmaz. Tercihleri temizlemek için `role reset` yazın.
+Hayır. Kişiselleştirme için ilk bakılan bilgidir. Form!C7 hücresine veya sohbete tek cümle yazın. Boşsa genel yardım alırsınız. Fiyatları hariç tutmak kritik yükümlülükleri ve ilgili tarihleri kaldırmaz. Tercihleri temizlemek için `mb role reset` yazın.
 
 ### 20. Can I mix languages?
 
@@ -228,11 +228,11 @@ Hayır. İlgili ITP adımını ve yetkili tarafın belgeli devam iznini kontrol 
 
 ### 29. Can I resume after a partial import?
 
-Yes. Supply the latest workbook, tracker and any saved handover. Use `intake resume`. Recheck changed rows before approving them again. A blank value never erases an existing entry.
+Yes. Supply the latest workbook, tracker and any saved handover. Use `mb intake resume`. Recheck changed rows before approving them again. A blank value never erases an existing entry.
 
 ### 29. Yarım kalan aktarıma devam edebilir miyim?
 
-Evet. Güncel formu, takip dosyalarını ve varsa devir özetini verip `intake resume` isteyin. Değişen satırları tekrar onaylamadan önce inceleyin. Boş değer mevcut kaydı silmez.
+Evet. Güncel formu, takip dosyalarını ve varsa devir özetini verip `mb intake resume` isteyin. Değişen satırları tekrar onaylamadan önce inceleyin. Boş değer mevcut kaydı silmez.
 
 ### 30. Can I use my yard’s spreadsheet?
 
@@ -241,3 +241,11 @@ Ask for a proposed column mapping in chat. The optional local tool reads only th
 ### 30. Tersanemin Excel tablosunu kullanabilir miyim?
 
 Sohbette sütun eşleştirme taslağı isteyin. İsteğe bağlı yerel araç yalnız standart MB formunu okur. Kurgusal örnek her zaman salt okunurdur. [Aktarım ve devam](KULLANIM-KILAVUZU.md#aktarım-ve-devam)
+
+### 31. How do I avoid conflicts with other skills?
+
+Start short commands with `mb`. Use `mb help` for examples. If another assistant also uses this prefix, name MB Shipbuilding Project Skill explicitly. A clear request such as “List open hull inspections” still works.
+
+### 31. Diğer skill’lerle komut karışıklığını nasıl önlerim?
+
+Kısa komutlara `mb` ile başlayın. Örnekler için `mb help` yazın. Başka bir araç da bu ön eki kullanıyorsa MB Shipbuilding Project Skill adını açıkça belirtin. “Açık tekne yapı muayenelerini listele” gibi doğal dil taleplerini de kullanabilirsiniz.

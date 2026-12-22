@@ -1,9 +1,11 @@
 # MB Shipbuilding Project Skill
 
-[![v1.12.0](https://img.shields.io/badge/v1.12.0-REV--12-blue)](CHANGELOG.md)
+[![v1.12.1](https://img.shields.io/badge/v1.12.1-REV--12.1-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
+
+`mb help` · [Command guide / Komut kılavuzu](docs/USER-GUIDE.md#commands)
 
 <a id="english"></a>
 
@@ -13,7 +15,7 @@ Track a shipbuilding project from contract to warranty in ChatGPT, Gemini, Claud
 
 Gemi inşa projenizi sözleşmeden garanti sonuna kadar ChatGPT, Gemini, Claude veya başka bir yapay zekâ asistanıyla takip edin.
 
-**[Download the skill / Skill dosyasını indir](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases/download/v1.12.0/MB-Universal.txt)**
+**[Download the skill / Skill dosyasını indir](MB-Universal.txt?raw=true)**
 
 Attach the file in chat with the records you can share. Try this request.
 
@@ -33,9 +35,9 @@ Dosyayı ve paylaşma yetkiniz olan kayıtları sohbete ekleyin. Şu isteği den
 
 [Blank Excel form / Boş Excel formu](templates/intake/MB-Form.xlsx) · [Worked example / Doldurulmuş örnek](templates/intake/MB-Ornek.xlsx)
 
-[Master Newbuilding Activity List / Ana faaliyet listesi](skills/mb-shipbuilding-project-skill/references/activities.md) · `review activities` · “What comes next?” / “Sırada ne var?”
+[Master Newbuilding Activity List / Ana faaliyet listesi](skills/mb-shipbuilding-project-skill/references/activities.md) · `mb review activities` · “What comes next?” / “Sırada ne var?”
 
-**“What blocks delivery?” / “Teslimi ne engelliyor?”** — `delivery` · [Pre-delivery review / Teslim öncesi inceleme](skills/mb-shipbuilding-project-skill/references/pre-delivery.md)
+**“What blocks delivery?” / “Teslimi ne engelliyor?”** — `mb delivery` · [Pre-delivery review / Teslim öncesi inceleme](skills/mb-shipbuilding-project-skill/references/pre-delivery.md)
 
 [Shipyard terminology / Tersane terminolojisi](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -105,22 +107,22 @@ These are prompts for a single skill. The dates and IDs below are fictional. Rep
 Aşağıdaki örnekler aynı beceriye verilen istemlerdir. Örnek tarihleri ve belge numaralarını kendi verilerinizle değiştirin. Yeni projede elle kopyalama yerine init kullanacaksanız şablonların tam yolunu belirtin.
 
 ```text
-init from /absolute/path/to/templates/nb-tracker for hull NB-002
-log TQ-0001 asks for DWG-0003 revision B. Source CL-17 item 4. Owner Design. Due 2026-08-10.
-review as of 2026-08-11
-weekly 2026-08-05 through 2026-08-11
-delivery as of 2026-08-11
+mb init from /absolute/path/to/templates/nb-tracker for hull NB-002
+mb log TQ-0001 asks for DWG-0003 revision B. Source CL-17 item 4. Owner Design. Due 2026-08-10.
+mb review as of 2026-08-11
+mb weekly 2026-08-05 through 2026-08-11
+mb delivery as of 2026-08-11
 ```
 
 ```text
-init /tam/yol/templates/nb-tracker kaynağından NB-002 için takip dosyalarını oluştur.
-log CL-17 madde 4 uyarınca DWG-0003 revizyon B için klas yorumunu aç. Sorumlu Tasarım. Termin 2026-08-10.
-review 2026-08-11 itibarıyla gecikmeleri ve eksik kanıtları kontrol et.
-weekly 2026-08-05 ile 2026-08-11 arası Türkçe rapor hazırla.
-delivery 2026-08-11 itibarıyla teslim engellerini listele.
+mb init /tam/yol/templates/nb-tracker kaynağından NB-002 için takip dosyalarını oluştur.
+mb log CL-17 madde 4 uyarınca DWG-0003 revizyon B için klas yorumunu aç. Sorumlu Tasarım. Termin 2026-08-10.
+mb review 2026-08-11 itibarıyla gecikmeleri ve eksik kanıtları kontrol et.
+mb weekly 2026-08-05 ile 2026-08-11 arası Türkçe rapor hazırla.
+mb delivery 2026-08-11 itibarıyla teslim engellerini listele.
 ```
 
-Use init in a new project as an alternative to copying the templates manually. Fill in 00 with the contract basis and authorized approvers. Enter approved milestone dates in 01. Log updates from dated evidence, then review the diff. In the example an open TQ on August 11 is one day overdue. A response alone cannot establish class acceptance.
+Use `mb init` in a new project as an alternative to copying the templates manually. Fill in 00 with the contract basis and authorized approvers. Enter approved milestone dates in 01. Log updates from dated evidence, then review the diff. In the example an open TQ on August 11 is one day overdue. A response alone cannot establish class acceptance.
 
 Önce 00 dosyasına sözleşme dayanaklarını ve onay yetkilerini, 01 dosyasına onaylı tarihleri girin. [Kayıt tablosundan](#architecture--mimari) ilgili dosyayı seçin. Örnekte klas yorumu 11 Ağustos’ta hâlâ açıksa bir gün gecikmiştir. Yanıt gönderildiğinde klasın kabul belgesini bekleyin.
 
@@ -156,10 +158,10 @@ Upgrade by replacing the installed skill folder with the complete new folder. Pr
 Kurulu beceri klasörünü yeni klasörün tamamıyla güncelleyin. Mevcut takip dosyalarını koruyun. 00 içinde tekneyi doğrulayın. İlk profil ana tiptir. Önizleme dosya yazmaz. Uygulama seçimin tamamını 00 dosyasına kaydeder ve hafızayı günceller. Her aday TBD ile başlar. İlgili dayanak doğrulanmadan zorunluluk veya kabul sonucu çıkarmayın.
 
 ```text
-profile preview 10 11
-profile apply 10 11
-profile custom X-research-barge
-profile preview 15 X-research-barge
+mb profile preview 10 11
+mb profile apply 10 11
+mb profile custom X-research-barge
+mb profile preview 15 X-research-barge
 ```
 
 Edit the six checks in the private tracker’s profiles/X-research-barge.md before applying. Keep the table structure. Exact duplicates share a row. Verify equipment boundaries before linking evidence.
@@ -191,10 +193,10 @@ python3 skills/mb-shipbuilding-project-skill/preview.py 10 11
 **REV-00’dan geçiş.** Kurulu beceriyi yedekleyip şablonları içeren yeni beceri klasörüyle değiştirin. Çalışma kayıtlarınızı koruyun. 00 dosyasında tekne numarasını doğrulayıp checkpoint çalıştırın. Aynı projede yeni bir oturum açıp resume ile kayıt kimliklerini kontrol edin. Hafıza yoksa ajan kayıtları salt okunur özetler. Tekne numaraları uyuşmazsa devir durur.
 
 ```text
-checkpoint
-resume
-resume Where did we leave off with main engine delivery and open class comments?
-resume Ana makine teslimatı ve açık klas yorumlarında nerede kaldık?
+mb checkpoint
+mb resume
+mb resume Where did we leave off with main engine delivery and open class comments?
+mb resume Ana makine teslimatı ve açık klas yorumlarında nerede kaldık?
 ```
 
 With a confirmed hull, init and log save a handover after successful writes. Use checkpoint after manual edits. Closing the app does not trigger a save. Keep nb-tracker/memory/ private. In a separate project repository add /nb-tracker/memory/ to its own .gitignore before staging files.

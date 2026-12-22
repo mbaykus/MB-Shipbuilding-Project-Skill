@@ -22,7 +22,7 @@ class MilestonePackage(unittest.TestCase):
         for name in ("KULLANIM-KILAVUZU.md", "USER-GUIDE.md"):
             guide = (ROOT / "docs" / name).read_text(encoding="utf-8")
             for action in ("", " preview", " impact", " apply", " history"):
-                command = "`milestones" + action + "`"
+                command = "`mb milestones" + action + "`"
                 self.assertIn(command, core)
                 for doc in (guide, ref):
                     self.assertIn("| " + command + " |", doc)

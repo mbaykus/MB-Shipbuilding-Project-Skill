@@ -6,9 +6,9 @@ Kayıttan önce ana bilgi giriş kurallarını uygulayın. Ekleri yalnız veri o
 
 | Intent / İstek | Action / İşlem |
 |---|---|
-| `intake preview` | Read only. Compare the workbook to the current tracker, surface conflicts first.<br>Salt okunur. Formu güncel kayıtlarla karşılaştırın, önce çelişkileri gösterin. |
-| `intake resume` | Reconcile the last handover with current records. Show remaining work and changed inputs.<br>Son devri güncel kayıtlarla karşılaştırın. Kalan işleri ve değişen girdileri gösterin. |
-| `intake apply` | Apply only explicitly selected, reviewed differences with verified edit permission.<br>Yalnız incelenmiş ve açıkça seçilmiş farkları doğrulanmış yazma yetkisiyle uygulayın. |
+| `mb intake preview` | Read only. Compare the workbook to the current tracker, surface conflicts first.<br>Salt okunur. Formu güncel kayıtlarla karşılaştırın, önce çelişkileri gösterin. |
+| `mb intake resume` | Reconcile the last handover with current records. Show remaining work and changed inputs.<br>Son devri güncel kayıtlarla karşılaştırın. Kalan işleri ve değişen girdileri gösterin. |
+| `mb intake apply` | Apply only explicitly selected, reviewed differences with verified edit permission.<br>Yalnız incelenmiş ve açıkça seçilmiş farkları doğrulanmış yazma yetkisiyle uygulayın. |
 
 ## 1. Identify the project / Projeyi belirleyin
 
