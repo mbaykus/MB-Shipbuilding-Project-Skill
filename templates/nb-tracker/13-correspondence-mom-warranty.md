@@ -8,9 +8,11 @@ Use one row per record. Start with `COR-0001`. Replace the blank row. Use ISO da
 
 Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numarayla doldurun. Tarihleri ISO biçiminde yazın. Evidence alanında belgeyi, revizyonu ve sayfa veya madde numarasını belirtin.
 
-| ID | Type | Date | Parties | Subject and ref | Decision or defect | Notice deadline | Warranty end | Remedy and acceptance | Owner | Due | Status | Next action | Related IDs | Evidence | Updated |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+Optional evidence / İsteğe bağlı kanıt · `mb claims` · Record contractual service separately from dispatch. Keep renewal and guarantee expiry distinct from warranty. / Sözleşmeye göre tebliği gönderimden ayrı kaydedin. Teminat yenileme ve bitişini garanti süresinden ayrı tutun.
+
+| ID | Type | Date | Parties | Subject and ref | Decision or defect | Notice deadline | Warranty end | Remedy and acceptance | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Service date | Service proof | Guarantee expiry | Renew by |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 

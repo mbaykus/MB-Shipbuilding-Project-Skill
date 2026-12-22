@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-21 · v1.21.0
+**Current release** — REV-22 · v1.22.0
 
-**Güncel sürüm** — REV-21 · v1.21.0
+**Güncel sürüm** — REV-22 · v1.22.0
 
-**Next proposal** — Contracts and claims
+**Next proposal** — Weight and stability
 
-**Sıradaki öneri** — Sözleşme ve talepler
+**Sıradaki öneri** — Ağırlık ve stabilite
 
-**Decision** — Scope and numbering await approval.
+**Decision** — Approved within Package 2.
 
-**Karar** — Kapsam ve numara için onay bekleniyor.
+**Karar** — Paket 2 kapsamında onaylandı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -20,9 +20,9 @@ Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş program
 
 ## Package scope / Paket kapsamı
 
-Package 1 · REV-19 dashboard, REV-20 rule applicability, REV-21 procurement. See history for completed work.
+Package 2 · REV-22 contracts and claims, REV-23 weight and stability records.
 
-Paket 1 · REV-19 raporlama, REV-20 mevzuat uygulanabilirliği, REV-21 tedarik. Tamamlanan işler geçmişte listelenir.
+Paket 2 · REV-22 sözleşme ve talepler, REV-23 ağırlık ve stabilite kayıtları.
 
 ## Future proposals / Daha sonraki öneriler
 
@@ -32,7 +32,6 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 
 | Topic / Konu | Current basis / Mevcut dayanak | Potential extension / Açık geliştirme |
 |---|---|---|
-| Contracts and claims / Sözleşme ve talepler | 12–13 | Notice periods, extensions, guarantees and claims / İhbar süreleri, süre uzatımı, teminat ve talep kayıtları |
 | Weight and stability / Ağırlık ve stabilite | 02 and 10 / 02 ve 10 | Weight changes, center of gravity and approved calculations / Ağırlık değişimi, ağırlık merkezi ve onaylı hesap referansları |
 | Tanks, blocks and spaces / Tank, blok ve mahal | 05–09 | Completion and closure permits by location / Mahal bazında tamamlanma ve kapatma izinleri |
 | System handover / Sistem teslimi | 06, 09–11 | Mechanical completion, commissioning and handover packages / Mekanik tamamlama, devreye alma ve sistem devir paketleri |
@@ -105,6 +104,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-19 | v1.19.0 | [Management dashboard / Yönetim raporu](docs/USER-GUIDE.md#dashboard) |
 | REV-20 | v1.20.0 | [Class and flag applicability / Klas ve bayrak uygulanabilirliği](docs/USER-GUIDE.md#rules) |
 | REV-21 | v1.21.0 | [Maker and logistics tracking / Üretici ve sevkiyat takibi](docs/USER-GUIDE.md#supply) |
+| REV-22 | v1.22.0 | [Contracts and claims / Sözleşme ve talepler](docs/USER-GUIDE.md#claims) |
 
 ## Release checklist / Her revizyonda
 

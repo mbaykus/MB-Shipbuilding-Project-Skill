@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.21.0
+MB Shipbuilding Project Skill · Universal · v1.22.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -39,6 +39,8 @@ Use [`mb dashboard`](references/package-one.md) — Management dashboard / Yöne
 Use [`mb rules`](references/package-one.md) — Class and flag applicability / Klas ve bayrak uygulanabilirliği.
 
 Use [`mb supply`](references/package-one.md) — Maker and logistics tracking / Üretici ve sevkiyat takibi.
+
+Use [`mb claims`](references/package-two.md) — Contracts and claims / Sözleşme ve talepler.
 
 Use [critical path](references/schedule.md) for `mb cpm` and `mb cpm delay`. / Kritik yol ve gecikme senaryolarında çalışma takvimini doğrula.
 
@@ -90,7 +92,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.21.0 · REV-21 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.22.0 · REV-22 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -899,6 +901,25 @@ Use the exact charter hull and yard value. The helper reads one local tracker an
 Use the exact charter hull and yard value. For this calculation Required on site means the installation need date. If your register uses a goods receipt deadline instead, reconcile it before calculating. Use actual release first. Otherwise estimate readiness from receipt, then ETA, then promised arrival in that order plus inspection calendar days. Unknown days stay unknown. Positive margin is spare time. Verify stale forecasts before relying on them. Mark nonrequired evidence N/A only with a documented basis. No automatic supplier updates.
 
 00 dosyasındaki tekne ve tersane değerini aynen kullanın. Bu hesapta Required on site montaj ihtiyaç tarihidir. Alan mal kabul terminini gösteriyorsa önce tarih anlamını netleştirin. Fiilî kullanım izni varsa onu esas alın. Yoksa sırasıyla fiilî varış, ETA veya taahhüt tarihinden ilk mevcut olana muayene süresini takvim günü olarak ekleyin. Bilinmeyen süreyi sıfır saymayın. Pozitif pay kalan süredir. Eski tahminleri teyit edin. Gerekmeyen belgeler için yalnız dayanak varsa N/A kullanın. Tedarikçiden otomatik veri çekilmez.
+
+=== references/package-two.md ===
+# Package 2 / Paket 2
+
+## Contracts and claims / Sözleşme ve talepler
+
+`mb claims` — “Which notices and guarantees need action this week?” Reuse authorized registers 12 and 13. Link a claim to a correspondence ID using Notice ID. Report each obligation once, earliest disputed dates first, with owner, clause, evidence, action and remaining calendar days. Separate requested and decision-backed extensions from schedule impact. Keep commercial amounts restricted. Do not send letters, alter delivery, declare rights lost or renew guarantees.
+
+`mb claims` — “Bu hafta hangi ihbar ve teminatlara işlem gerekiyor?” Yetki kapsamındaki 12 ve 13 kayıtlarını kullan. Talebi Notice ID ile yazışmaya bağla. Aynı yükümlülüğü bir kez göster. Çelişkili tarihlerde erken olanı öne al. Sorumlu, madde, kanıt, işlem ve kalan takvim gününü belirt. Talep edilen ve karara bağlanan süreleri program etkisinden ayrı tut. Ticari tutarları koru. İhbar gönderme, teslimi değiştirme, hak kaybı ilan etme veya teminat yenileme.
+
+`python3 tools/claims.py path/to/nb-tracker "NB-DEMO" 2028-03-01`
+
+Use the exact charter hull and yard. For calendar days enter Clause, Trigger date, Notice days and Counting. Include counts the trigger as day one. Exclude starts the next day. For business days, time zones or special service rules use a reviewed Notice deadline and leave Counting blank. Confirm recipient, method and time against the contract. Service date needs Service proof. Granted EOT requires Decision ref. Renew by and Guarantee expiry are independent of Warranty end. Check status, including historical closed rows. This is a review aid only.
+
+00 kaydındaki tekne ve tersane değerini aynen kullanın. Takvim günü hesabında maddeyi, başlangıcı, süreyi ve sayım yöntemini girin. Include başlangıcı ilk gün sayar. Exclude ertesi gün başlar. İş günü, saat dilimi veya özel tebliğ koşullarında doğrulanmış Notice deadline girip Counting alanını boş bırakın. Muhatap, yöntem ve saati sözleşmeden doğrulayın. Tebliğ için kanıt, verilen süre için karar referansı gerekir. Teminat yenileme ve bitişini garanti sonundan ayrı tutun. Kapalı geçmiş kayıtların durumunu kontrol edin. Çıktı yalnızca inceleme desteğidir.
+
+Apply choices.md to both workflows. Reuse clear answers. For unresolved items offer single choice for counting, multiple IDs for scope, Other / Your note and text fallback such as A+C with a note. Never use defaults for evidence or approval.
+
+İki iş akışında choices.md geçerlidir. Açık yanıtı tekrar sorma. Belirsizlikte sayım için tekli, kapsam için çoklu seçim, Diğer / Notunuz ve A+C ile not gibi metin alternatifi sun. Kanıt ve onay varsayma.
 
 === references/pre-delivery.md ===
 # Pre-delivery review / Teslim öncesi inceleme
@@ -2315,9 +2336,11 @@ Use one row per record. Start with `VO-0001`. Replace the blank row. Use ISO dat
 
 Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numarayla doldurun. Tarihleri ISO biçiminde yazın. Evidence alanında belgeyi, revizyonu ve sayfa veya madde numarasını belirtin.
 
-| ID | Cost code | Change and basis | Currency | Proposed delta | Approved delta | Time impact days | Decision ref | Notice deadline | Owner | Due | Status | Next action | Related IDs | Evidence | Updated |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+Optional claim / İsteğe bağlı talep · `mb claims` · Counting = Include or Exclude trigger day / başlangıç günü dahil veya hariç. Notice ID → 13. EOT = extension in days / gün cinsinden süre uzatımı.
+
+| ID | Cost code | Change and basis | Currency | Proposed delta | Approved delta | Time impact days | Decision ref | Notice deadline | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Clause | Trigger date | Notice days | Counting | Notice ID | Requested EOT | Granted EOT |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 
@@ -2344,9 +2367,11 @@ Use one row per record. Start with `COR-0001`. Replace the blank row. Use ISO da
 
 Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numarayla doldurun. Tarihleri ISO biçiminde yazın. Evidence alanında belgeyi, revizyonu ve sayfa veya madde numarasını belirtin.
 
-| ID | Type | Date | Parties | Subject and ref | Decision or defect | Notice deadline | Warranty end | Remedy and acceptance | Owner | Due | Status | Next action | Related IDs | Evidence | Updated |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+Optional evidence / İsteğe bağlı kanıt · `mb claims` · Record contractual service separately from dispatch. Keep renewal and guarantee expiry distinct from warranty. / Sözleşmeye göre tebliği gönderimden ayrı kaydedin. Teminat yenileme ve bitişini garanti süresinden ayrı tutun.
+
+| ID | Type | Date | Parties | Subject and ref | Decision or defect | Notice deadline | Warranty end | Remedy and acceptance | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Service date | Service proof | Guarantee expiry | Renew by |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 
@@ -2532,17 +2557,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-21 · v1.21.0
+**Current release** — REV-22 · v1.22.0
 
-**Güncel sürüm** — REV-21 · v1.21.0
+**Güncel sürüm** — REV-22 · v1.22.0
 
-**Next proposal** — Contracts and claims
+**Next proposal** — Weight and stability
 
-**Sıradaki öneri** — Sözleşme ve talepler
+**Sıradaki öneri** — Ağırlık ve stabilite
 
-**Decision** — Scope and numbering await approval.
+**Decision** — Approved within Package 2.
 
-**Karar** — Kapsam ve numara için onay bekleniyor.
+**Karar** — Paket 2 kapsamında onaylandı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2552,9 +2577,9 @@ Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş program
 
 ## Package scope / Paket kapsamı
 
-Package 1 · REV-19 dashboard, REV-20 rule applicability, REV-21 procurement. See history for completed work.
+Package 2 · REV-22 contracts and claims, REV-23 weight and stability records.
 
-Paket 1 · REV-19 raporlama, REV-20 mevzuat uygulanabilirliği, REV-21 tedarik. Tamamlanan işler geçmişte listelenir.
+Paket 2 · REV-22 sözleşme ve talepler, REV-23 ağırlık ve stabilite kayıtları.
 
 ## Future proposals / Daha sonraki öneriler
 
@@ -2564,7 +2589,6 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 
 | Topic / Konu | Current basis / Mevcut dayanak | Potential extension / Açık geliştirme |
 |---|---|---|
-| Contracts and claims / Sözleşme ve talepler | 12–13 | Notice periods, extensions, guarantees and claims / İhbar süreleri, süre uzatımı, teminat ve talep kayıtları |
 | Weight and stability / Ağırlık ve stabilite | 02 and 10 / 02 ve 10 | Weight changes, center of gravity and approved calculations / Ağırlık değişimi, ağırlık merkezi ve onaylı hesap referansları |
 | Tanks, blocks and spaces / Tank, blok ve mahal | 05–09 | Completion and closure permits by location / Mahal bazında tamamlanma ve kapatma izinleri |
 | System handover / Sistem teslimi | 06, 09–11 | Mechanical completion, commissioning and handover packages / Mekanik tamamlama, devreye alma ve sistem devir paketleri |
@@ -2637,6 +2661,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-19 | v1.19.0 | [Management dashboard / Yönetim raporu](docs/USER-GUIDE.md#dashboard) |
 | REV-20 | v1.20.0 | [Class and flag applicability / Klas ve bayrak uygulanabilirliği](docs/USER-GUIDE.md#rules) |
 | REV-21 | v1.21.0 | [Maker and logistics tracking / Üretici ve sevkiyat takibi](docs/USER-GUIDE.md#supply) |
+| REV-22 | v1.22.0 | [Contracts and claims / Sözleşme ve talepler](docs/USER-GUIDE.md#claims) |
 
 ## Release checklist / Her revizyonda
 

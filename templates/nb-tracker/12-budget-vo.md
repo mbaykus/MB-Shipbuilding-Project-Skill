@@ -20,9 +20,11 @@ Use one row per record. Start with `VO-0001`. Replace the blank row. Use ISO dat
 
 Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numarayla doldurun. Tarihleri ISO biçiminde yazın. Evidence alanında belgeyi, revizyonu ve sayfa veya madde numarasını belirtin.
 
-| ID | Cost code | Change and basis | Currency | Proposed delta | Approved delta | Time impact days | Decision ref | Notice deadline | Owner | Due | Status | Next action | Related IDs | Evidence | Updated |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+Optional claim / İsteğe bağlı talep · `mb claims` · Counting = Include or Exclude trigger day / başlangıç günü dahil veya hariç. Notice ID → 13. EOT = extension in days / gün cinsinden süre uzatımı.
+
+| ID | Cost code | Change and basis | Currency | Proposed delta | Approved delta | Time impact days | Decision ref | Notice deadline | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Clause | Trigger date | Notice days | Counting | Notice ID | Requested EOT | Granted EOT |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 

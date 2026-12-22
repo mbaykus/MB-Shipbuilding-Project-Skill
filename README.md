@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.21.0](https://img.shields.io/badge/v1.21.0-REV--21-blue)](CHANGELOG.md)
+[![v1.22.0](https://img.shields.io/badge/v1.22.0-REV--22-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -20,6 +20,8 @@
 [Class and flag applicability / Klas ve bayrak uygulanabilirliği](docs/USER-GUIDE.md#rules) · `mb rules`
 
 [Maker and logistics tracking / Üretici ve sevkiyat takibi](docs/USER-GUIDE.md#supply) · `mb supply`
+
+[Contracts and claims / Sözleşme ve talepler](docs/USER-GUIDE.md#claims) · `mb claims`
 
 `mb help` · [Command guide / Komut kılavuzu](docs/USER-GUIDE.md#commands)
 

@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-21
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-22
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-21 · v1.21.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-22 · v1.22.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-21 · v1.21.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-22 · v1.22.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1089,3 +1089,21 @@ Use the exact charter hull and yard value. The helper reads one local tracker an
 Use the exact charter hull and yard value. For this calculation Required on site means the installation need date. If your register uses a goods receipt deadline instead, reconcile it before calculating. Use actual release first. Otherwise estimate readiness from receipt, then ETA, then promised arrival in that order plus inspection calendar days. Unknown days stay unknown. Positive margin is spare time. Verify stale forecasts before relying on them. Mark nonrequired evidence N/A only with a documented basis. No automatic supplier updates.
 
 00 dosyasındaki tekne ve tersane değerini aynen kullanın. Bu hesapta Required on site montaj ihtiyaç tarihidir. Alan mal kabul terminini gösteriyorsa önce tarih anlamını netleştirin. Fiilî kullanım izni varsa onu esas alın. Yoksa sırasıyla fiilî varış, ETA veya taahhüt tarihinden ilk mevcut olana muayene süresini takvim günü olarak ekleyin. Bilinmeyen süreyi sıfır saymayın. Pozitif pay kalan süredir. Eski tahminleri teyit edin. Gerekmeyen belgeler için yalnız dayanak varsa N/A kullanın. Tedarikçiden otomatik veri çekilmez.
+
+<a id="claims"></a>
+
+## Contracts and claims / Sözleşme ve talepler
+
+`mb claims` — “Which notices and guarantees need action this week?” Reuse authorized registers 12 and 13. Link a claim to a correspondence ID using Notice ID. Report each obligation once, earliest disputed dates first, with owner, clause, evidence, action and remaining calendar days. Separate requested and decision-backed extensions from schedule impact. Keep commercial amounts restricted. Do not send letters, alter delivery, declare rights lost or renew guarantees.
+
+`mb claims` — “Bu hafta hangi ihbar ve teminatlara işlem gerekiyor?” Yetki kapsamındaki 12 ve 13 kayıtlarını kullan. Talebi Notice ID ile yazışmaya bağla. Aynı yükümlülüğü bir kez göster. Çelişkili tarihlerde erken olanı öne al. Sorumlu, madde, kanıt, işlem ve kalan takvim gününü belirt. Talep edilen ve karara bağlanan süreleri program etkisinden ayrı tut. Ticari tutarları koru. İhbar gönderme, teslimi değiştirme, hak kaybı ilan etme veya teminat yenileme.
+
+`python3 tools/claims.py path/to/nb-tracker "NB-DEMO" 2028-03-01`
+
+Use the exact charter hull and yard. For calendar days enter Clause, Trigger date, Notice days and Counting. Include counts the trigger as day one. Exclude starts the next day. For business days, time zones or special service rules use a reviewed Notice deadline and leave Counting blank. Confirm recipient, method and time against the contract. Service date needs Service proof. Granted EOT requires Decision ref. Renew by and Guarantee expiry are independent of Warranty end. Check status, including historical closed rows. This is a review aid only.
+
+00 kaydındaki tekne ve tersane değerini aynen kullanın. Takvim günü hesabında maddeyi, başlangıcı, süreyi ve sayım yöntemini girin. Include başlangıcı ilk gün sayar. Exclude ertesi gün başlar. İş günü, saat dilimi veya özel tebliğ koşullarında doğrulanmış Notice deadline girip Counting alanını boş bırakın. Muhatap, yöntem ve saati sözleşmeden doğrulayın. Tebliğ için kanıt, verilen süre için karar referansı gerekir. Teminat yenileme ve bitişini garanti sonundan ayrı tutun. Kapalı geçmiş kayıtların durumunu kontrol edin. Çıktı yalnızca inceleme desteğidir.
+
+Apply choices.md to both workflows. Reuse clear answers. For unresolved items offer single choice for counting, multiple IDs for scope, Other / Your note and text fallback such as A+C with a note. Never use defaults for evidence or approval.
+
+İki iş akışında choices.md geçerlidir. Açık yanıtı tekrar sorma. Belirsizlikte sayım için tekli, kapsam için çoklu seçim, Diğer / Notunuz ve A+C ile not gibi metin alternatifi sun. Kanıt ve onay varsayma.

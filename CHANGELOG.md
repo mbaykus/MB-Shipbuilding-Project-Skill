@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.22.0 · REV-22
+
+- Review notices, claims, time extensions and guarantee deadlines using registers 12 and 13.
+- 12 ve 13 kayıtlarından ihbar, talep, süre uzatımı ve teminat tarihlerini inceleyin.
+
 ## v1.21.0 · REV-21
 
 - Track long-lead equipment through manufacturing, dispatch, receipt and release in register 04.
