@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.13.3 · REV-13.3
+
+- Register and duplicates. Compare names and SHA-256 locally. Keep both originals.
+- Belge takibi ve mükerrer dosyalar. Ad ve SHA-256 değerlerini yerelde karşılaştırın. İki asıl dosyayı da koruyun.
+
 ## v1.13.2 · REV-13.2
 
 - Project folders and classification. Reuse existing paths and preview only needed folders.

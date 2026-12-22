@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.2
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.3
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -281,3 +281,11 @@ Reuse existing paths and preview only needed folders.
 ### 35. Tersane arşivini değiştirmem gerekir mi?
 
 Mevcut yolları koruyup yalnızca gereken klasörleri önerin.
+
+### 36. Will matching files disappear?
+
+Compare names and SHA-256 locally. Keep both originals.
+
+### 36. Mükerrer dosya silinir mi?
+
+Ad ve SHA-256 değerlerini yerelde karşılaştırın. İki asıl dosyayı da koruyun.
