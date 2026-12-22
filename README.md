@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.9.1](https://img.shields.io/badge/v1.9.1-REV--09A-blue)](CHANGELOG.md)
+[![v1.10.0](https://img.shields.io/badge/v1.10.0-REV--10-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -13,7 +13,7 @@ Track a shipbuilding project from contract to warranty in ChatGPT, Gemini, Claud
 
 Gemi inşa projenizi sözleşmeden garanti sonuna kadar ChatGPT, Gemini, Claude veya başka bir yapay zekâ asistanıyla takip edin.
 
-**[Download the skill / Skill dosyasını indir](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases/download/v1.9.1/MB-Universal.txt)**
+**[Download the skill / Skill dosyasını indir](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases/download/v1.10.0/MB-Universal.txt)**
 
 Attach the file in chat with the records you can share. Try this request.
 
@@ -41,6 +41,8 @@ Dosyayı ve paylaşma yetkiniz olan kayıtları sohbete ekleyin. Şu isteği den
 
 ## Examples / Örnekler
 
+- [Modules / Modüller](docs/USER-GUIDE.md#modules) — “Hide prices but flag delivery risks.” / “Fiyatları gizle, teslim risklerini bildir.”
+- [Custom fields / Özel alanlar](docs/USER-GUIDE.md#custom-fields) — “Add a welder ID and preserve leading zeros.” / “Kaynakçı numarası ekle, baştaki sıfırları koru.”
 - [Weekly plan / Haftalık plan](templates/weekly/HAFTALIK-PLAN.md) — “Six of ten circuits have been tested. What remains?” / “On devreden altısı test edildi. Ne kaldı?”
 - [Milestones / Kilometre taşları](docs/USER-GUIDE.md#milestones) — “Check whether engine boarding triggers a payment.” / “Ana makinenin gemiye alınması bir ödeme koşulu mu?”
 - [Settings / Ayarlar](docs/USER-GUIDE.md#settings) — “Use English for this report only.” / “Yalnızca bu raporu İngilizce hazırla.”

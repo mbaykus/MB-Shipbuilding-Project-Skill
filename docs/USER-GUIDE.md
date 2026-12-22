@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-09A
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-10
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-09A · v1.9.1 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-10 · v1.10.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. The examples work without a prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-09A · v1.9.1** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-10 · v1.10.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -337,49 +337,63 @@ Yalnızca `milestones apply` kayıt yapabilir. Dosya erişimi yoksa kopyalanabil
 
 ## Modules
 
-> I represent the owner on site. Exclude budget and purchasing details from this weekly report. Show quality, engineering, production and commissioning. Mention delivery blockers without prices. Do not edit records.
+> I represent the owner on site. Hide budget and procurement. Keep quality, engineering, production and commissioning. Show delivery risks without prices.
 
-Check that costs and PO details are absent. To restore dates, ask “Include purchasing deadlines again while keeping prices hidden.” Permanent module switches are planned. A report filter does not restrict file access. Retain 04 and 12 and share only authorized data.
+The assistant omits routine details from 04 and 12. A late pump that blocks trials stays visible without the price. To bring back deadlines, say “Show procurement dates again. Keep prices hidden.” Visibility does not change file permissions. The default scope is this chat and hull. Say “for this report only” for a temporary filter or “save as the project default” for a shared setting.
+
+| Command | Example | Result |
+|---|---|---|
+| `modules` | What is hidden and why? | Effective filters, scope and source |
+| `modules hide` | Save a project default hiding prices. | Hides amounts across reports with write access |
+| `modules show` | Show procurement again. | Restores 04 while preserving separate price restrictions |
+| `modules focus` | Track insulation separately. | Groups linked insulation work from 07 without copying rows |
 
 ## Modüller
 
-**Armatör saha temsilcisi için örnek**
+> Armatörün saha temsilcisiyim. Bütçe ve satın almayı gizle. Kalite, mühendislik, üretim ve devreye alma işlerini göster. Teslim risklerini fiyat vermeden bildir.
 
-> Armatörün saha temsilcisiyim. Bu haftalık raporda bütçe ve satın alma ayrıntılarını dışarıda bırak. Kalite, mühendislik, üretim ve devreye alma konularını göster. Teslimi etkileyen engelleri fiyat vermeden özetle. Dosyaları değiştirme.
+04 ve 12’deki rutin ayrıntılar görünmez. Geciken pompa tecrübeyi engelliyorsa etkisi fiyat verilmeden gösterilir. “Satın alma terminlerini tekrar göster. Fiyatlar gizli kalsın” diyebilirsiniz. Görünüm dosya yetkilerini değiştirmez. Seçim bu sohbet ve tekne için geçerlidir. Geçici filtre için “yalnız bu raporda”, ortak ayar için “proje varsayılanı olarak kaydet” deyin.
 
-Raporu kontrol edin. 12’deki tutarlar ve 04’teki sipariş ayrıntıları görünmemeli. Örneğin geciken pompanın test tarihine etkisi fiyat belirtilmeden gösterilebilir.
-
-**Yeniden dahil etmek için**
-
-> Bu rapora satın alma terminlerini yeniden ekle. Bütçe tutarlarını gizli tut.
-
-Bu sürümde seçim rapora özeldir. Kalıcı modül kapatma planlanıyor. “Bütçe ve satın alma modüllerini kapat” ifadesini bugün rapor kapsamıyla sınırlayın. 04 ve 12’yi silmeyin. Filtre dosya erişimini engellemez. Yetkisiz içeriği ajanla paylaşmayın.
+| Komut | Örnek | Sonuç |
+|---|---|---|
+| `modules` | Neleri gizledik, neden? | Etkin filtreleri, kapsamı ve kaynağı gösterir |
+| `modules hide` | Fiyatları gizlemeyi proje ayarı olarak kaydet. | Yetki varsa raporlardaki tutarları gizler |
+| `modules show` | Satın almayı tekrar göster. | 04’ü gösterir, bağımsız fiyat kısıtını korur |
+| `modules focus` | İzolasyonu ayrı takip et. | 07’deki ilgili işleri çoğaltmadan gruplar |
 
 ## Custom fields
 
-> Draft a separate table in 04 linked by PO ID. Include origin, Incoterms and customs status. Allow Pending, Processing and Cleared. Preserve the main table.
+> Show paint batch, relative humidity and dew point separately for coating inspections. Add a welder ID to welding records.
 
-| PO ID | Origin | Incoterms rule, place and edition | Customs | Evidence |
-|---|---|---|---|---|
-| PO-0025 | TBD | TBD | Pending | TBD |
+Register 07 already contains the coating values. Separate them in the view and link inspection 09 to the coating record. In 05, distinguish a welder ID such as `0042` from the qualification reference. Preserve leading zeros. Reuse the WPS reference if it already identifies the procedure.
 
-Replace the fictional ID. Add line number for multi-line orders. Paste the table into your working copy or explicitly request saving it. Ask “List unknown PO IDs and customs values outside the three choices. Do not edit.” Plain Markdown does not enforce dropdowns or types. Managed custom fields are planned.
+| Command | Example | Result |
+|---|---|---|
+| `fields` | Which coating fields already exist? | Built-in columns and custom definitions |
+| `fields add` | Save Customs status in 04 with choices Pending, Processing, Cleared. | One project definition, no duplicate column |
+| `fields set` | Save Pending for PO-0025 line 2, source A-17. | One validated value linked to the order line |
+| `fields check` | Check 04 without edits. | Flags unknown orders, duplicates and invalid choices |
+| `fields archive` | Archive Customs status and save. | Retains existing values and stops new entries |
+| `fields restore` | Restore Customs status and save. | Reuses the key and rechecks prior values |
+
+Replace the fictional order and source. “Done” is outside the allowed choices. Entering 105% humidity fails the range check. A valid number alone cannot establish coating acceptance. For origin or Incoterms, include the agreed place and edition where applicable. Use one row per item. Without write access, copy the proposed definition into the private settings and the row into the target register. Markdown checks run on request or before assistant edits. Manual edits are not monitored.
 
 ## Özel alanlar
 
-> Satın alma takibine menşe ülke, Incoterms teslim kuralı ve gümrük durumu eklemek istiyorum. Gümrük değerleri Bekliyor, İşlemde ve Tamamlandı olsun. PO kimliğiyle bağlı bir ek tablo tasarla. Ana tabloyu değiştirme.
+> Boya kontrollerinde parti numarasını, bağıl nemi ve çiğ noktasını ayrı göster. Kaynak takibine kaynakçı numarası ekle.
 
-[04 satın alma](../templates/nb-tracker/04-procurement-makers.md) dosyasının çalışma kopyasında ayrı bir başlık altında aşağıdaki örneği kullanın. PO-0025’i gerçek bir kayıtla değiştirin.
+07’de boya değerleri zaten bulunur. Bunları görünümde ayırın ve 09’daki muayeneyi boya kaydına bağlayın. 05’te `0042` gibi bir kaynakçı numarasını yeterlilik belgesinden ayrı tutun. Baştaki sıfırları koruyun. WPS referansı prosedürü belirtiyorsa mevcut alanı kullanın.
 
-| PO ID | Menşe ülke | Incoterms kuralı, yer ve sürüm | Gümrük durumu | Kanıt |
-|---|---|---|---|---|
-| PO-0025 | TBD | TBD | Bekliyor | TBD |
+| Komut | Örnek | Sonuç |
+|---|---|---|
+| `fields` | Hangi boya alanları zaten var? | Mevcut sütunları ve özel tanımları listeler |
+| `fields add` | 04’e Gümrük durumu alanını Bekliyor, İşlemde, Tamamlandı seçenekleriyle kaydet. | Tek proje tanımı oluşturur, mükerrer sütun açmaz |
+| `fields set` | PO-0025 kalem 2 için Bekliyor kaydet. Kaynak A-17. | Sipariş kalemine bağlı tek doğrulanmış değer |
+| `fields check` | 04’ü değiştirmeden kontrol et. | Bilinmeyen siparişleri, tekrarları ve geçersiz seçenekleri bildirir |
+| `fields archive` | Gümrük durumunu arşivle ve kaydet. | Değerleri korur, yeni girişi durdurur |
+| `fields restore` | Gümrük durumunu geri aç ve kaydet. | Aynı anahtarla eski değerleri yeniden denetler |
 
-Elle ekleyebilir veya “Bu ek tabloyu 04’e kaydet, mevcut satırları koru” diyebilirsiniz. Bir siparişte çok sayıda kalem varsa satır numarasını da anahtara ekleyin. Sözleşmedeki teslim yerini tahmin etmeyin.
-
-> Ek tablodaki PO kimliklerini ana kayıtlarla karşılaştır. İzin verilen üç değer dışındaki gümrük durumlarını listele. Düzeltme yapma.
-
-Metin, tarih, sayı, yüzde, para birimi ve belge bağlantıları bu yöntemle tutulabilir. Markdown otomatik açılır liste veya veri tipi denetimi sağlamaz. Özel alan yönetimi planlanıyor.
+Kurgusal sipariş ve kaynak yerine kendi bilgilerinizi kullanın. “Bitti” izinli seçeneklerin dışındadır. %105 bağıl nem aralık kontrolünden geçmez. Geçerli bir sayı tek başına boya kabulü sağlamaz. Menşe ve Incoterms alanlarında ilgili teslim yerini ve sürümü sözleşmeden alın. Her kalemi ayrı satırda tutun. Yazma erişimi yoksa önerilen tanımı özel proje ayarlarına, değer satırını ilgili kayıt dosyasına kopyalayın. Markdown kontrolleri istek üzerine veya asistan kaydetmeden önce çalışır. Elle yapılan değişiklikler arka planda izlenmez.
 
 ## Handover
 

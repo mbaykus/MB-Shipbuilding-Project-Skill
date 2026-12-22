@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-09A · v1.9.1
+**Current release** — REV-10 · v1.10.0
 
-**Güncel sürüm** — REV-09A · v1.9.1
+**Güncel sürüm** — REV-10 · v1.10.0
 
-**Next proposal** — REV-10 · v1.10.0 · Modules and custom fields
+**Next proposal** — REV-11 · v1.11.0 · Workflows and approval matrix
 
-**Sıradaki öneri** — REV-10 · v1.10.0 · Modüller ve özel alanlar
+**Sıradaki öneri** — REV-11 · v1.11.0 · İş akışları ve onay matrisi
 
-**Decision** — REV-10 awaits scope approval.
+**Decision** — REV-11 awaits scope approval.
 
-**Karar** — REV-10 kapsamı önerildi. Geliştirme için kullanıcı onayı bekleniyor.
+**Karar** — REV-11 kapsamı önerildi. Geliştirme için kullanıcı onayı bekleniyor.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -18,25 +18,20 @@ This roadmap covers software development. For a vessel schedule, see the master 
 
 Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş programı için [ana faaliyet listesine](skills/mb-shipbuilding-project-skill/references/activities.md) bakın. “Revizyon planını göster” dendiğinde önce güncel sürümü, sıradaki işi ve bekleyen kararı özetleyin. Ayrıntıları istenirse açın.
 
-## REV-10 · Modules and custom fields / Modüller ve özel alanlar önerisi
+## REV-11 · Workflows and approval matrix / İş akışları ve onay matrisi önerisi
 
-Users should be able to hide modules without losing data and validate custom fields. Critical obligations must remain visible.
+Define who reviews and approves drawings, makers, ITP steps and NCR dispositions. A response alone cannot release a hold point.
 
-Kullanıcı ihtiyaç duymadığı modülleri veri kaybetmeden gizleyebilsin. Projeye özel alan ekleyip değerlerini denetleyebilsin. Kritik yükümlülükler görünür kalsın.
-
-Acceptance example — An owner’s site representative hides prices and adds a paint batch number to coating inspections. Existing records remain intact.
-
-Kabul örneği — Armatör saha temsilcisi fiyatları gizleyip boya kontrollerine “Boya parti no” alanı ekleyebilsin. Mevcut kayıtlar korunsun.
+Resimleri, üreticileri, ITP adımlarını ve NCR kararlarını kimin inceleyip onaylayacağını tanımlayın. Yanıt gelmesi tek başına bekleme noktasını kaldırmaz.
 
 ## Next steps / Sonraki işler
 
-The order from REV-11 onward is provisional. Approval fixes the scope and numbering. Listing work authorizes no development, budget or deadline.
+The order from REV-12 onward is provisional. Approval fixes the scope and numbering. Listing work authorizes no development, budget or deadline.
 
-REV-11 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
+REV-12 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
 
 | Candidate revision / Aday revizyon | Scope / Kapsam | Expected outcome / Tamamlandığında kullanıcı ne yapabilir? |
 |---|---|---|
-| REV-11 | Workflows and approval matrix / İş akışları ve onay matrisi | Define approval steps for drawings, makers, ITPs and NCRs. / Resim, üretici, ITP ve NCR için yetkili onay adımlarını tanımlar. |
 | REV-12 | Setup and Excel import / Kurulum ve Excel aktarımı | Review conflicts, resume intake and apply approved differences. / Mevcut formu okuyup çelişkileri görür, kaldığı yerden devam eder ve onaylı farkları uygular. |
 | REV-13 | Project document review / Proje belgelerinin incelenmesi | Compare contract, specification and schedule by clause and page. / Sözleşme, şartname ve iş programı farklarını madde ve sayfa referansıyla görür. |
 | REV-14 | Company templates and sister ships / Şirket şablonları ve kardeş gemiler | Reuse settings without transferring actuals or private records. / Yapılandırmayı aktarır. Önceki teknenin gerçekleşmeleri ve özel kayıtları taşınmaz. |
@@ -84,6 +79,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-08 | v1.8.0 | Project settings and user preferences / [Proje ayarları](templates/settings/PROJECT-SETTINGS.md), tercih kaynakları, kişisel görünüm, geçmiş ve geri alma |
 | REV-09 | v1.9.0 | Project-specific milestones / [Projeye özel kilometre taşları](templates/nb-tracker/01-milestones.md), etki kontrolü, faaliyet bağlantıları ve geçmiş |
 | REV-09A | v1.9.1 | English-first bilingual documentation / Önce İngilizce, ardından Türkçe belgeler |
+| REV-10 | v1.10.0 | [Modules and custom fields / Modüller ve özel alanlar](docs/USER-GUIDE.md#modules) |
 
 ## Release checklist / Her revizyonda
 

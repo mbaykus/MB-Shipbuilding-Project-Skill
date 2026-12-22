@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.10.0 · REV-10
+
+- Hide routine module details, group insulation work and preserve critical alerts. Reuse existing columns or define and check custom fields without replacing register tables.
+- Modüllerin rutin ayrıntılarını gizleyin, izolasyonu ayrı gruplayın ve kritik uyarıları koruyun. Ana tabloları değiştirmeden mevcut sütunları kullanın veya özel alan tanımlayıp denetleyin.
+
 ## v1.9.1 · REV-09A
 
 - GitHub descriptions, release notes and public guides now show English first and Turkish second.

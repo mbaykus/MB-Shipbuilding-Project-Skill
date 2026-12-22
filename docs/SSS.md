@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-09A
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-10
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -42,21 +42,21 @@ Check the contract, payment schedule and approved programme. If only an activity
 
 Hayır. Sözleşmeyi, ödeme planını ve onaylı iş programını inceleyin. Sadece üretim faaliyeti ise 06’da izleyebilirsiniz. [Örnek](KULLANIM-KILAVUZU.md#kilometre-taşları)
 
-### 6. Can I turn off budget and procurement?
+### 6. Can I hide budget and procurement?
 
-Persistent switches are unavailable. Ask “Exclude prices and purchasing details from this report.” Restrict file access separately. See [modules](USER-GUIDE.md#modules).
+Yes. Ask “Hide 04 and 12 for this chat” or explicitly save a shared project default. Critical dependencies remain visible without prices. Restrict file permissions separately. See [modules](USER-GUIDE.md#modules).
 
-### 6. Bütçe ve satın alma modüllerini kapatabilir miyim?
+### 6. Bütçe ve satın almayı gizleyebilir miyim?
 
-Bu sürümde kalıcı anahtar yok. “Bu raporda fiyatları ve satın alma ayrıntılarını gösterme” diyebilirsiniz. Yetkisiz dosyalara erişimi ayrıca kısıtlayın. [Örnek](KULLANIM-KILAVUZU.md#modüller)
+Evet. “Bu sohbette 04 ve 12’yi gizle” deyin veya açıkça proje ayarı olarak kaydedin. Kritik bağlantılar fiyat açıklanmadan gösterilir. Dosya yetkilerini ayrıca sınırlayın. [Modüller](KULLANIM-KILAVUZU.md#modüller)
 
-### 7. How can I add customs status?
+### 7. Can I validate a custom field?
 
-Link a [supplementary table](USER-GUIDE.md#custom-fields) in 04 by PO ID. Specify allowed wording and request a consistency check. There is no enforced dropdown.
+Yes. Define its type and allowed values. Ask `fields check` to identify inconsistencies. Archiving preserves prior values. See [custom fields](USER-GUIDE.md#custom-fields).
 
-### 7. Gümrük durumu gibi özel alanları nasıl eklerim?
+### 7. Özel alan değerlerini denetleyebilir miyim?
 
-[Ek tabloyu](KULLANIM-KILAVUZU.md#özel-alanlar) 04’te PO kimliğiyle bağlayın. “Tamam” ve “Tamamlandı” aynı anlamda kullanılıyorsa hangi değerin geçerli olduğunu belirtin. Otomatik seçim menüsü yoktur.
+Evet. Türü ve izinli değerleri belirtin. Tutarsızlıkları görmek için `fields check` isteyin. Arşivleme eski değerleri korur. [Özel alanlar](KULLANIM-KILAVUZU.md#özel-alanlar)
 
 ### 8. Can I combine profiles?
 

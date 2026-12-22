@@ -28,6 +28,8 @@ Within each level prefer a matching report-specific key over a general key. Blan
 | detail | P2 | quick, standard or detailed. Default quick. Preserve every critical alert. |
 | lookahead_days | P2 | Positive whole calendar days, default 14. From cutoff through cutoff + N − 1 inclusive, even across non-working days. Explicit lookahead 14 always uses 14. |
 | date_display | P3 | Default DD.MM.YYYY for Turkish views. Allow ISO or an explicit unambiguous display format. Store ISO dates and preserve source quotations. |
+| module.* | P3 | Visibility by module, topic or price per references/modules-fields.md. / Modül, konu veya fiyat görünümü. |
+| field.* | P3 | Shared definitions only. Check stored values before reset or undo. / Ortak alan tanımları. Sıfırlama ve geri alma öncesi değerleri denetleyin. |
 | personal_view | P3 | Private only. Default role-based focus. Can include terminology preferences. Never hide critical obligations. |
 
 Use the same effective values in daily, weekly and delivery summaries where applicable. Do not change approved baselines, payment links, class or flag requirements, ITP hold points, safety warnings, acceptance authority, delivery blockers or audit history. Requests to change operational facts use their own controlled workflow.
