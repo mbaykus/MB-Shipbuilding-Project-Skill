@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13.1
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-13 · v1.13.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-13.1 · v1.13.1 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-13 · v1.13.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-13.1 · v1.13.1** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -670,3 +670,15 @@ Paylaşmaya yetkili olduğunuz dosyaları veya ilgili bölümleri ekleyin. “Bo
 Kapsam incelemesi için “Chocking ve ilk yağ dolumu kimin kapsamında?” diye sorun. Maker hariç tutmuş, tersane kapsamı belirtilmemişse konu teyit bekler. Revizyon incelemesi için “Yalnızca testlerimi etkileyen farkları göster” yazın. Kayıttan önce dayanaklı önizlemeyi inceleyin. Kaynak değişirse fark tekrar gösterilir. Aynı seçim tekrarlandığında değişmeyen kayıtlar atlanır.
 
 **Teslim örneği, NB-DEMO** — Sözleşme C1 madde 7 s.18 teslimi 2028-09-15 olarak belirliyor. Onaylı program R2 MS-09 tarihi 2028-09-30. Güncel tahmin R5 MS-09 tarihi 2028-10-12. Tahmin sözleşmeden 27 takvim günü, onaylı programdan 12 takvim günü sonra. Gecikme riskini değerlendirirken imzalı süre uzatımlarını kontrol edin. Önizlemede üç tarihi ayrı tutun.
+
+<a id="mdr"></a>
+
+## Master Document Register / Ana belge takip tablosu
+
+Copy the [workbook](../templates/project-structure/Master-Document-Register.xlsx) into the private hull root. Use Register for live records. Filter by document number to compare versions. Example is fictional. Version identifies the file issue, revision follows the document. Start with known fields. Use the first empty row and extend the Excel table after 100 entries. The workbook does not monitor folders.
+
+[Çalışma kitabını](../templates/project-structure/Master-Document-Register.xlsx) teknenin özel ana klasörüne kopyalayın. Register sayfasında belge numarasını süzün. Example kurgusaldır. Sürüm dosyanın dağıtımını, revizyon belgenin üzerindeki kodu gösterir. İlk boş satırdan başlayın. 100 kayıttan sonra Excel tablosunu genişletin. Klasörler kendiliğinden taranmaz.
+
+`mb docs` — “Find the released GA-001 and show its path.” / “GA-001’in imalata esas sürümünü ve dosya yolunu göster.”
+
+`mb docs apply` — “Add only the reviewed R05 row and keep R04 in use.” / “Yalnızca incelediğim R05 satırını ekle. R04 geçerli kalsın.”

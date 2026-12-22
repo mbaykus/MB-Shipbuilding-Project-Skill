@@ -1,8 +1,8 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-13 · v1.13.0
+**Current release** — REV-13.1 · v1.13.1
 
-**Güncel sürüm** — REV-13 · v1.13.0
+**Güncel sürüm** — REV-13.1 · v1.13.1
 
 **Next proposal** — REV-14 · v1.14.0 · Company templates and sister ships
 
@@ -81,6 +81,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-12 | v1.12.0 | [Setup and Excel import / Kurulum ve Excel aktarımı](docs/USER-GUIDE.md#import-and-resume) |
 | REV-12.1 | v1.12.1 | [Chat command prefix and help / Sohbet komutlarında ön ek ve yardım](docs/USER-GUIDE.md#commands) |
 | REV-13 | v1.13.0 | [Project document review and cross-checking / Proje belgelerinin incelenmesi ve çapraz kontrolü](docs/USER-GUIDE.md#document-review) |
+| REV-13.1 | v1.13.1 | [Master Document Register / Ana belge takip tablosu](docs/USER-GUIDE.md#mdr) |
 
 ## Release checklist / Her revizyonda
 

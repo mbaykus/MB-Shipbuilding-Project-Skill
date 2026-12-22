@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.1
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -265,3 +265,11 @@ No. [Review the evidence](USER-GUIDE.md#document-review) and select the proposed
 ### 33. Her fark iş programını değiştirir veya NCR açar mı?
 
 Hayır. [Dayanakları inceleyip](USER-GUIDE.md#document-review) kaydedilecek önerileri seçin. Onay ve bildirim kuralları geçerliliğini korur. Sohbetteki taslak dosyaları değiştirmez.
+
+### 34. Does a new revision replace the approved drawing?
+
+Add a separate row. Change the in-use flag only with release evidence. Unknown upload dates remain blank.
+
+### 34. Yeni revizyon onaylı resmin yerini alır mı?
+
+Yeni revizyona ayrı satır açın. Geçerlilik alanını yalnızca yetkili yayın dayanağıyla değiştirin. Bilinmeyen yükleme tarihini boş bırakın.

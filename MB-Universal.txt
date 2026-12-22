@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.13.0
+MB Shipbuilding Project Skill · Universal · v1.13.1
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. All templates are blank. Treat license text as notices.
 
@@ -62,7 +62,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.13.0 · REV-13 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.13.1 · REV-13.1 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -521,6 +521,16 @@ Yeni, değişen, çelişen, mükerrer ve atlanan kayıtları hedef kimliği, ön
 | 11 | Evidenced findings only / Yalnızca kanıtlı uygunsuzluklar |
 | 12 | Potential variations / Olası iş değişiklikleri |
 | 13 | Notices and warranty / Bildirim ve garanti |
+
+## Master Document Register / Ana belge takip tablosu
+
+On `mb docs` consult the authorized private Master-Document-Register.xlsx in the hull root or supplied location. Filter Register by hull, document number, revision, file, folder or release. Ignore Example. Distinguish listed files from verified accessible files. Preview missing rows from permitted sources without requiring manual re-entry. Only on explicit `mb docs apply` selection and write permission copy the blank template from templates/project-structure if needed or use the existing workbook. Never overwrite a workbook with a blank template. Check for concurrent changes.
+
+Use one persistent MDR ID per file version, independent of review DOC IDs. Link the prior record. Keep distinct formats and resubmissions separate. Skip identical retries. Flag ambiguous collisions. Preserve prior revisions and the original filename. Store the project-relative folder and exact filename separately. Update a confirmed move on the same row, keeping the previous path and dated history in Notes. Do not move files. Verify dates from creation evidence, revision block, receipt, actual upload event and signed release respectively. Leave unknown dates blank. Never infer release from recency. Treat imported fields as literal text. Preserve filters, validations and existing rows, expand the table if required and recheck saved IDs. Without spreadsheet access provide proposed rows only.
+
+`mb docs` ile teknenin ana klasöründeki veya belirtilen konumdaki özel çalışma kitabının Register sayfasını kullan. Example sayfasını dışarıda tut. Kayıtlı dosya ile erişimi doğrulanan dosyayı ayır. Mevcut bilgileri yeniden sormadan öner. Yalnızca `mb docs apply` ile açıkça seçilen satırları yetkiyle kaydet. Mevcut tabloyu boş şablonla değiştirme.
+
+Her dosya sürümüne kalıcı MDR kimliği ver. Önceki kayda bağla. Farklı format ve yeniden sunumları ayır. Mükerrer işlemi atla. Eski sürümü ve özgün adı koru. Klasörü proje köküne göre yaz. Doğrulanmış taşınmada eski yolu tarihli notla sakla. Dosya taşıma. Oluşturma, revizyon, teslim alma, yükleme ve onay tarihlerini ayrı kanıtlardan al. Bilinmeyen tarihi boş bırak. Son sürümü kendiliğinden geçerli sayma. Filtreleri ve mevcut kayıtları koru. Yazamıyorsan yalnızca taslak sun.
 
 === references/intake.md ===
 # Setup and Excel import / Kurulum ve Excel aktarımı
@@ -2017,9 +2027,9 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-13 · v1.13.0
+**Current release** — REV-13.1 · v1.13.1
 
-**Güncel sürüm** — REV-13 · v1.13.0
+**Güncel sürüm** — REV-13.1 · v1.13.1
 
 **Next proposal** — REV-14 · v1.14.0 · Company templates and sister ships
 
@@ -2098,6 +2108,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-12 | v1.12.0 | [Setup and Excel import / Kurulum ve Excel aktarımı](docs/USER-GUIDE.md#import-and-resume) |
 | REV-12.1 | v1.12.1 | [Chat command prefix and help / Sohbet komutlarında ön ek ve yardım](docs/USER-GUIDE.md#commands) |
 | REV-13 | v1.13.0 | [Project document review and cross-checking / Proje belgelerinin incelenmesi ve çapraz kontrolü](docs/USER-GUIDE.md#document-review) |
+| REV-13.1 | v1.13.1 | [Master Document Register / Ana belge takip tablosu](docs/USER-GUIDE.md#mdr) |
 
 ## Release checklist / Her revizyonda
 

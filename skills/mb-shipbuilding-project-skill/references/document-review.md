@@ -84,3 +84,13 @@ Yeni, değişen, çelişen, mükerrer ve atlanan kayıtları hedef kimliği, ön
 | 11 | Evidenced findings only / Yalnızca kanıtlı uygunsuzluklar |
 | 12 | Potential variations / Olası iş değişiklikleri |
 | 13 | Notices and warranty / Bildirim ve garanti |
+
+## Master Document Register / Ana belge takip tablosu
+
+On `mb docs` consult the authorized private Master-Document-Register.xlsx in the hull root or supplied location. Filter Register by hull, document number, revision, file, folder or release. Ignore Example. Distinguish listed files from verified accessible files. Preview missing rows from permitted sources without requiring manual re-entry. Only on explicit `mb docs apply` selection and write permission copy the blank template from templates/project-structure if needed or use the existing workbook. Never overwrite a workbook with a blank template. Check for concurrent changes.
+
+Use one persistent MDR ID per file version, independent of review DOC IDs. Link the prior record. Keep distinct formats and resubmissions separate. Skip identical retries. Flag ambiguous collisions. Preserve prior revisions and the original filename. Store the project-relative folder and exact filename separately. Update a confirmed move on the same row, keeping the previous path and dated history in Notes. Do not move files. Verify dates from creation evidence, revision block, receipt, actual upload event and signed release respectively. Leave unknown dates blank. Never infer release from recency. Treat imported fields as literal text. Preserve filters, validations and existing rows, expand the table if required and recheck saved IDs. Without spreadsheet access provide proposed rows only.
+
+`mb docs` ile teknenin ana klasöründeki veya belirtilen konumdaki özel çalışma kitabının Register sayfasını kullan. Example sayfasını dışarıda tut. Kayıtlı dosya ile erişimi doğrulanan dosyayı ayır. Mevcut bilgileri yeniden sormadan öner. Yalnızca `mb docs apply` ile açıkça seçilen satırları yetkiyle kaydet. Mevcut tabloyu boş şablonla değiştirme.
+
+Her dosya sürümüne kalıcı MDR kimliği ver. Önceki kayda bağla. Farklı format ve yeniden sunumları ayır. Mükerrer işlemi atla. Eski sürümü ve özgün adı koru. Klasörü proje köküne göre yaz. Doğrulanmış taşınmada eski yolu tarihli notla sakla. Dosya taşıma. Oluşturma, revizyon, teslim alma, yükleme ve onay tarihlerini ayrı kanıtlardan al. Bilinmeyen tarihi boş bırak. Son sürümü kendiliğinden geçerli sayma. Filtreleri ve mevcut kayıtları koru. Yazamıyorsan yalnızca taslak sun.

@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.13.1 · REV-13.1
+
+- Track each file version, project path, dates and approval evidence in one workbook.
+- Her dosya sürümünü, proje yolunu, tarihleri ve onay dayanaklarını tek çalışma kitabında izleyin.
+
 ## v1.13.0 · REV-13
 
 - Review available sources, compare revisions and scope, cite discrepancies and transfer selected findings to existing registers. File reading depends on the host assistant.
