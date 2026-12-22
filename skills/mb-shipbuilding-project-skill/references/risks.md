@@ -33,3 +33,9 @@ Onaylı plan, tahmin ve gerçekleşmeyi rapor tarihiyle ayrı karşılaştır. T
 Compare promised arrival with required-on-site date and actual receipt. Check vendor drawings, maker approval, FAT notice, transport, certificates, spares and service slot. Flag zero buffer and link the affected package. An order alone cannot prove readiness.
 
 Vaat edilen tarihi sahada ihtiyaç tarihi ve gerçek teslimle karşılaştır. Maker resmi, onay, FAT bildirimi, lojistik, sertifika, yedek ve servis tarihini kontrol et. Sıfır tamponu işaretle ve pakete bağla. Sipariş tek başına hazır olunduğunu göstermez.
+
+## Technical and class risks / Teknik riskler ve klas · `mb risks technical`
+
+Cross-check drawing release, open class comments, hold points, inspection results and NCR verification by linked ID. Escalate missing releases even when marked closed. Distinguish routine review from a confirmed blocker. Never release work.
+
+İlgili kimliklerle resim yayını, açık klas yorumları, bekleme noktası, muayene ve NCR doğrulamasını kontrol et. Kapalı görünse de eksik izni sorumluya ilet. Rutin inceleme ile doğrulanmış engeli ayır. İş izni verme.

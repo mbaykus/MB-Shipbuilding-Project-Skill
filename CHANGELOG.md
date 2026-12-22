@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.16.5 · REV-16.5
+
+- Technical and class risks. Cross-check drawing release, open class comments, hold points, inspection results and NCR verification by linked ID.
+- Teknik riskler ve klas. İlgili kimliklerle resim yayını, açık klas yorumları, bekleme noktası, muayene ve NCR doğrulamasını kontrol et.
+
 ## v1.16.4 · REV-16.4
 
 - Supply exposure. Compare promised arrival with required-on-site date and actual receipt.

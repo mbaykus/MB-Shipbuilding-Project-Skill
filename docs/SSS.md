@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.4
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.5
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -521,3 +521,11 @@ Use `mb risks supply`. Compare promised arrival with required-on-site date and a
 ### 65. Jeneratör zamanında gelecek mi?
 
 `mb risks supply` kullanın. Vaat edilen tarihi sahada ihtiyaç tarihi ve gerçek teslimle karşılaştır.
+
+### 66. Which holds may prevent testing?
+
+Use `mb risks technical`. Cross-check drawing release, open class comments, hold points, inspection results and NCR verification by linked ID.
+
+### 66. Hangi bekleme noktaları testi engelleyebilir?
+
+`mb risks technical` kullanın. İlgili kimliklerle resim yayını, açık klas yorumları, bekleme noktası, muayene ve NCR doğrulamasını kontrol et.

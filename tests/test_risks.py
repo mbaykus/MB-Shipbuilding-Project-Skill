@@ -35,3 +35,10 @@ class Risks(unittest.TestCase):
         self.assertIn('1 day',r.supply(row))
         row['Required on site']='2027-03-02'
         self.assertEqual(r.supply(row),'No arrival buffer')
+
+    def test_hold(self):
+        row={'Status':'Closed','Point type':'Hold','Release ref':'TBD'}
+        self.assertIn('Escalate',r.technical(9,row))
+        row['Release ref']='REL-123'
+        self.assertIsNone(r.technical(9,row))
+        self.assertTrue(r.technical(11,row))

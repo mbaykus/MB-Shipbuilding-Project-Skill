@@ -116,3 +116,14 @@ def supply(row):
         return f'Promised {"1 day" if days==1 else str(days)+" days"} after need. Verify receipt'
     if days==0:
         return 'No arrival buffer'
+
+
+def technical(number,row):
+    if number==9 and row.get('Point type','').casefold() in ('h','hp','hold','hold point'):
+        if not known(row.get('Release ref')):
+            return 'Escalate: hold without release evidence'
+    if number==11 and row.get('Status')=='Closed' and not known(row.get('Verification and approver')):
+        return 'Verify closure evidence'
+    if active(row):
+        return {2:'Check drawing release and distribution',3:'Check class or TQ disposition',
+                9:'Check inspection and attendance',11:'Check finding and containment'}[number]
