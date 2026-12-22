@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.13.2 · REV-13.2
+
+- Project folders and classification. Reuse existing paths and preview only needed folders.
+- Proje klasörleri ve sınıflandırma. Mevcut yolları koruyup yalnızca gereken klasörleri önerin.
+
 ## v1.13.1 · REV-13.1
 
 - Track each file version, project path, dates and approval evidence in one workbook.

@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13.1
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13.2
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-13.1 · v1.13.1 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-13.2 · v1.13.2 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-13.1 · v1.13.1** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-13.2 · v1.13.2** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -682,3 +682,25 @@ Copy the [workbook](../templates/project-structure/Master-Document-Register.xlsx
 `mb docs` — “Find the released GA-001 and show its path.” / “GA-001’in imalata esas sürümünü ve dosya yolunu göster.”
 
 `mb docs apply` — “Add only the reviewed R05 row and keep R04 in use.” / “Yalnızca incelediğim R05 satırını ekle. R04 geçerli kalsın.”
+
+<a id="document-control"></a>
+
+## Document control / Doküman yönetimi
+
+See the [folder catalogue](../templates/project-structure/FOLDER-STRUCTURE.md) and [yard mapping](../templates/project-structure/FOLDER-MAPPING.md). Use a private project root. Chat without file access returns a plan.
+
+[Klasör kataloğunu](../templates/project-structure/FOLDER-STRUCTURE.md) ve [tersane eşleştirmesini](../templates/project-structure/FOLDER-MAPPING.md) özel proje klasörünüzde kullanın. Dosya erişimi yoksa sohbet plan sunar.
+
+| Command / Komut | Example / Örnek | Result / Sonuç |
+|---|---|---|
+| `mb docs folders` | Plan only coating folders. / Yalnız boya klasörlerini öner. | Needed paths / Gereken yollar |
+| `mb docs organize` | Sort the new FAT reports. / Yeni FAT raporlarını sınıflandır. | Filing preview / Taşıma önizlemesi |
+| `mb docs find` | Locate GA-001. / GA-001’i bul. | Path and release evidence / Yol ve yayın kanıtı |
+| `mb docs check` | Compare inbox and register. / Gelenleri tabloyla karşılaştır. | Exceptions / Farklar |
+| `mb docs apply` (filing / taşıma) | Move only the reviewed GA file. / Yalnızca incelediğim GA dosyasını taşı. | Authorized changes or draft / Yetkili işlem veya taslak |
+
+### Project folders and classification / Proje klasörleri ve sınıflandırma
+
+Preview `python3 tools/create_project.py /private/NB-025 90-Inbox 02-Engineering/General-Arrangement`. Append `--apply` to create those paths under an existing hull root. The helper only creates folders.
+
+Mevcut tekne kökünde üstteki komutla yolları inceleyin. Sonuna `--apply` ekleyince yalnızca seçilen klasörler oluşturulur.

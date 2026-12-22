@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.1
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.2
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -273,3 +273,11 @@ Add a separate row. Change the in-use flag only with release evidence. Unknown u
 ### 34. Yeni revizyon onaylı resmin yerini alır mı?
 
 Yeni revizyona ayrı satır açın. Geçerlilik alanını yalnızca yetkili yayın dayanağıyla değiştirin. Bilinmeyen yükleme tarihini boş bırakın.
+
+### 35. Must I reorganize the yard archive?
+
+Reuse existing paths and preview only needed folders.
+
+### 35. Tersane arşivini değiştirmem gerekir mi?
+
+Mevcut yolları koruyup yalnızca gereken klasörleri önerin.

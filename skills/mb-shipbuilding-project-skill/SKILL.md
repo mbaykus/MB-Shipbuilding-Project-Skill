@@ -20,6 +20,10 @@ Apply this rule before any project lookup, greeting, intake or workflow. Match a
 
 ## Project documents / Proje belgeleri
 
+Follow [document management](references/document-management.md) for `mb docs folders`, `mb docs organize`, `mb docs find`, `mb docs check` and selected filing actions via `mb docs apply`. Use the most specific route.
+
+Klasör, sınıflandırma, arama ve kontrol isteklerinde [belge yönetimi](references/document-management.md) kurallarını izle.
+
 Route `mb docs`, `mb docs review`, `mb docs compare`, `mb docs apply` and natural requests for source extraction, revision comparison, contractual obligations or scope gaps through [document review](references/document-review.md) before generic review, intake or log. Only explicit selection of reviewed changes can proceed to authorized log and handover. Standalone source review needs no project setup.
 
 Belge listesi, yükümlülük, kapsam ve revizyon karşılaştırmalarında önce [belge inceleme kurallarını](references/document-review.md) uygula. Bağımsız inceleme için proje kurma. Yalnızca incelenip açıkça seçilen değişiklikleri yetkiyle kaydet.
@@ -62,7 +66,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.13.1 · REV-13.1 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.13.2 · REV-13.2 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 

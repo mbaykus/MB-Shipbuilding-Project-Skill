@@ -1,11 +1,13 @@
 # MB Shipbuilding Project Skill
 
-[![v1.13.1](https://img.shields.io/badge/v1.13.1-REV--13.1-blue)](CHANGELOG.md)
+[![v1.13.2](https://img.shields.io/badge/v1.13.2-REV--13.2-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
 
 `mb help` · [Command guide / Komut kılavuzu](docs/USER-GUIDE.md#commands)
+
+[Document control / Doküman yönetimi](docs/USER-GUIDE.md#document-control) · `mb docs organize` · `mb docs check`
 
 [Master Document Register / Ana belge takip tablosu](templates/project-structure/Master-Document-Register.xlsx)
 
