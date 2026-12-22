@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-24
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-25
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -609,3 +609,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 **All welds are closed. Can we close the tank?** Check the complete scope. For example a reopened coating NCR or missing hold release still needs review, even with a recorded permit.
 
 **Kaynaklar kapandı. Tankı kapatabilir miyiz?** Kapsamın tamamını kontrol edin. Örneğin yeniden açılan boya NCR’ı veya eksik bekleme noktası izni, kayıtlı bir izin olsa bile inceleme gerektirir.
+
+<a id="handover"></a>
+
+## System handover / Sistem teslimi
+
+**Does a successful retest erase the failure?** No. Keep both protocols. Confirm the retest resolves the original finding, then check the signed transfer and remaining exceptions.
+
+**Başarılı tekrar deneyi ilk başarısızlığı siler mi?** Hayır. İki protokolü de saklayın. İlk bulgunun giderildiğini doğrulayıp imzalı devir belgesini ve kalan eksikleri inceleyin.

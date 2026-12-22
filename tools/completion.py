@@ -23,6 +23,7 @@ def findings(number, row, cutoff):
     required = {
         5: ['Report and result'], 6: ['Installation check'], 7: ['Spec and result'],
         8: ['Test result and units'], 9: ['Plan rev and step','Result'],
+        10: ['Procedure rev','Witness and verdict'],
         11: ['Verification and approver']
     }.get(number, [])
     if number == 9:
@@ -44,7 +45,7 @@ def findings(number, row, cutoff):
 def collect(records, anchors, scope, cutoff):
     selected = set(anchors)
     for key in anchors:
-        selected.update(links(records[key][1]))
+        selected.update(links(records[key][1], ('Related IDs','Prerequisite IDs','Retest ID')))
     for key,(num,row) in records.items():
         if num == 11 and row.get('Location') == scope:
             selected.add(key)
@@ -61,7 +62,10 @@ def collect(records, anchors, scope, cutoff):
         num,row = records[key]
         index.append(dict(id=key,register=num,issues=findings(num,row,cutoff),
                           fields={k:row.get(k) for k in ('Status','Evidence','Updated','Owner','Due',
-                                  'Next action','Result','Release ref','Severity','Verification and approver')
+                                  'Next action','Package ID','Stage','Stage date','Signed ref',
+                                  'Receiving party','Dossier ref','Witness and verdict','Retest ID',
+                                  'Procedure rev','Prerequisite IDs','Test pack','Reinstatement',
+                                  'Turnover','Related IDs','Result','Release ref','Severity','Verification and approver')
                                   if k in row}))
     return index
 
@@ -87,7 +91,66 @@ def spaces(records, scope, cutoff):
                 closed_with_fields=sum(not r['issues'] for r in work),issues=issues,index=index)
 
 
-MODES = {'spaces':((5,6,7,8,9,11),spaces)}
+def handover(records, scope, cutoff):
+    anchors = [k for k,(num,r) in records.items() if num==10 and r.get('Package ID')==scope]
+    index = collect(records,anchors,scope,cutoff)
+    by_id = {r['id']:r for r in index}
+    issues = []
+    for item in index:
+        if item.get('register')==6:
+            for field in ('Test pack','Reinstatement'):
+                if not known(item['fields'].get(field)):
+                    item['issues'].append('Check applicability / Uygulanabilirliği incele · '+field)
+    stages = {'MC':[], 'COM':[], 'HO':[]}
+    dates = {k:[] for k in stages}
+    for key in anchors:
+        row = records[key][1]
+        stage = row.get('Stage')
+        gaps = by_id[key]['issues']
+        if stage not in stages:
+            gaps.append('Verify stage / Aşamayı doğrula')
+            continue
+        stages[stage].append(key)
+        needed = ['Stage date','Signed ref']
+        if stage=='HO':
+            needed += ['Receiving party','Dossier ref']
+        if stage=='COM':
+            needed += ['Measured','Target and units']
+        for field in needed:
+            if not known(row.get(field)):
+                gaps.append('Missing / Eksik · '+field)
+        if known(row.get('Stage date')):
+            when = date.fromisoformat(row['Stage date'])
+            dates[stage].append(when)
+            if when>cutoff:
+                gaps.append('Future stage / Gelecek aşama')
+        for target in links(row,('Prerequisite IDs','Retest ID','Related IDs')):
+            if target not in records:
+                continue
+            num,linked = records[target]
+            if num==10 and linked.get('Package ID')!=scope:
+                gaps.append('Check package boundary / Paket sınırını incele · '+target)
+            if target==key:
+                gaps.append('Self link / Kendi kaydına bağlantı')
+        if known(row.get('Retest ID')):
+            target = row['Retest ID']
+            if target not in anchors:
+                gaps.append('Check retest link / Tekrar deneyini doğrula')
+            elif records[target][1].get('Stage')!=stage:
+                gaps.append('Different retest stage / Tekrar deneyi aşaması farklı')
+    for stage, ids in stages.items():
+        if not ids:
+            issues.append('Missing stage / Eksik aşama · '+stage)
+    for left,right in [('MC','COM'),('COM','HO'),('MC','HO')]:
+        if dates[left] and dates[right] and max(dates[left])>min(dates[right]):
+            issues.append('Check sequence / Sırayı incele · '+left+' → '+right)
+    for num in (6,9):
+        if not any(item.get('register')==num for item in index):
+            issues.append(f'Check links / Bağlantıları incele · {num:02}')
+    return dict(stages=stages,issues=issues,index=index)
+
+
+MODES = {'spaces':((5,6,7,8,9,11),spaces), 'handover':((6,9,10,11),handover)}
 
 
 def review(root,hull,cutoff,mode,scopes):

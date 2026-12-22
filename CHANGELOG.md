@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.25.0 · REV-25
+
+- Index mechanical completion, commissioning, retest evidence and signed system handover.
+- Mekanik tamamlama, devreye alma, tekrar deneyi ve imzalı sistem devir kayıtlarını bir arada inceleyin.
+
 ## v1.24.0 · REV-24
 
 - Review tank, block and space closure evidence, outstanding work and permit records.

@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-24
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-25
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-24 · v1.24.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-25 · v1.25.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-24 · v1.24.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-25 · v1.25.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1143,3 +1143,21 @@ Use the exact charter hull and yard. In 09 mark one final inspection per locatio
 Apply choices.md throughout Package 3. Skip questions for clear requests. Offer unresolved scopes together with multiple selection, Other / Your note and a text fallback like A+C. For older records, show an evidence draft with gaps. Never require a new form. A selection cannot grant approval.
 
 Paket 3 boyunca choices.md kurallarını uygula. Açık isteği tekrar sorma. Belirsiz kapsamları tek seferde çoklu seçim, Diğer / Notunuz ve A+C gibi metin seçeneğiyle sun. Eski kayıtlarda eksikleri gösteren kanıt taslağı hazırla. Yeni form zorunluluğu getirme. Seçim onay sağlamaz.
+
+<a id="handover"></a>
+
+## System handover / Sistem teslimi
+
+`mb handover` — “What is missing from the SW-01 seawater system turnover package?” Review system transfer, separate from shift notes and session checkpoints. Build a draft evidence index from authorized records. Start with the package boundary and revision. List MC, COM and HO, signed protocols, open punch items by assigned severity, owners, dates and next actions. Cross-check the approval matrix. Escalate missing releases or disputed applicability. Never infer start-up permission, energization, acceptance or custody from this index.
+
+`mb handover` — “SW-01 deniz suyu sistemi devir paketinde ne eksik?” Sistem devrini vardiya ve oturum devrinden ayrı incele. İzinli kayıtlardan taslak kanıt dizini oluştur. Önce paket sınırını ve revizyonu göster. MC, COM ve HO aşamalarını, imzalı protokolleri, önem derecesine göre açık punch maddelerini, sorumluları, tarihleri ve sonraki işleri listele. Onay matrisiyle karşılaştır. Eksik izin veya tartışmalı kapsamı yetkiliye ilet. Dizinden start-up, enerjilendirme, kabul veya sorumluluk devri sonucu çıkarma.
+
+`python3 tools/completion.py handover path/to/nb-tracker "NB-DEMO" 2028-03-02 SW-01 FW-02`
+
+Use the exact charter hull and yard. Tag existing rows in 10 with Package ID, Stage, Stage date and Signed ref. In Related IDs link 06 installation, test pack and reinstatement, 09 ITP releases and 11 exceptions. Keep prerequisites and retests in their own ID fields. For example, MC row TR-0001 links SYS-0001 and ITP-0001. COM row TR-0002 cites TR-0001, target, measured values and verdict. HO row TR-0003 cites TR-0002, receiving party and signed dossier reference. Preserve failed attempts. Verify the retest, redlines, manuals, spares and any signed carryover agreement independently.
+
+00’daki tekne ve tersane değerini aynen kullanın. 10’daki mevcut satırlara paket kodu, aşama, tarih ve imzalı belge referansını ekleyin. Related IDs üzerinden 06 montaj, test paketi ve eski duruma getirme kayıtlarını, 09 ITP izinlerini ve 11 eksiklerini bağlayın. Ön koşul ve tekrar deneylerini kendi kimlik alanlarında tutun. Örneğin MC satırı TR-0001, SYS-0001 ve ITP-0001’e bağlanır. COM satırı TR-0002’de TR-0001 ön koşulu, hedef, ölçüm ve sonuç bulunur. HO satırı TR-0003’te TR-0002, teslim alan taraf ve imzalı dosya referansı yer alır. Başarısız denemeleri koruyun. Tekrar testini, saha revizyonlarını, kılavuzları, yedekleri ve imzalı devreden iş mutabakatlarını ayrıca inceleyin.
+
+The helper reads 06, 09–11 and follows direct links plus reverse NCR references. It checks populated fields and dates, not document authenticity. Adapt the three-stage checklist to the approved scope. Review missing or nonapplicable items and unlinked work manually. Use choices.md for unresolved package selections, multiple IDs and custom notes.
+
+Araç 06 ve 09–11 kayıtlarını, doğrudan bağlantıları ve ters NCR atıflarını tarar. Alanları ve tarihleri kontrol eder. Belge doğruluğunu yetkili kişi teyit eder. Üç aşamalı listeyi onaylı kapsama uyarlayın. Eksik, uygulanmayan veya bağlantısız işleri ayrıca inceleyin. Belirsiz paket seçimi, çoklu kimlik ve notlar için choices.md kullanın.

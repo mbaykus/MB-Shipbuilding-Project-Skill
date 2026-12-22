@@ -20,9 +20,11 @@ Use one row per record. Start with `TR-0001`. Replace the blank row. Use ISO dat
 
 Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numarayla doldurun. Tarihleri ISO biçiminde yazın. Evidence alanında belgeyi, revizyonu ve sayfa veya madde numarasını belirtin.
 
-| ID | Phase and system | Procedure rev | Prerequisite IDs | Conditions | Target and units | Measured | Witness and verdict | Retest ID | Owner | Due | Status | Next action | Related IDs | Evidence | Updated |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+Optional system package / İsteğe bağlı sistem paketi · `mb handover` · Use one Package ID across MC (mechanical completion), COM (commissioning) and HO (handover). Link signed evidence by stage. / Mekanik tamamlama (MC), devreye alma (COM) ve sistem devri (HO) için ortak paket kodu kullanın. Her aşamayı imzalı kanıtıyla ilişkilendirin.
+
+| ID | Phase and system | Procedure rev | Prerequisite IDs | Conditions | Target and units | Measured | Witness and verdict | Retest ID | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Package ID | Stage | Stage date | Signed ref | Receiving party | Dossier ref |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 
