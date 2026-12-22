@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.31.0 · REV-31
+
+- Add a compact read-only guide and a portable handover format. Exclude private hull folders from Git by default.
+- Kısa salt okunur rehber ve taşınabilir devir biçimi eklendi. Özel tekne klasörleri varsayılan olarak Git dışında tutulur.
+
 ## v1.30.0 · REV-30
 
 - Preserve deferred selections privately and add a task index to the guide.

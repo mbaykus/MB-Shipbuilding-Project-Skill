@@ -21,3 +21,23 @@ Desktop.ini
 
 __pycache__/
 *.pyc
+
+# Private hull data / Özel tekne verileri
+nb-tracker/
+!templates/nb-tracker/
+!templates/nb-tracker/*.md
+01-Project-Management/
+02-Engineering/
+03-Class-Flag/
+04-Equipment-Suppliers/
+05-Production/
+06-Quality-Control/
+07-Commissioning-Trials/
+08-Pre-Delivery/
+09-Delivery/
+10-Warranty/
+11-Correspondence/
+12-Photos-Videos/
+13-Reports/
+90-Inbox/
+99-Archive/

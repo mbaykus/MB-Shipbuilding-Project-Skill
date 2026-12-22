@@ -58,3 +58,12 @@ class Universal(unittest.TestCase):
                 self.assertEqual(summary.find(".//{*}c[@r='F5']/{*}v").text, missing)
                 self.assertEqual(sheet.find(".//{*}c[@r='B7']/{*}v").text, question)
                 self.assertIsNotNone(sheet.find(".//{*}dataValidations"))
+
+    def test_quick(self):
+        from tools.build_universal import quick
+        text=quick()
+        self.assertEqual(text,(ROOT/'MB-Quick.txt').read_text(encoding='utf8'))
+        self.assertLess(len(text),len(build())/30)
+        for phrase in ('one verified hull','No automatic synchronization','HP','mb resume',
+                       'Taslakta kal','MB-Universal.txt','Other / Your note'):
+            self.assertIn(phrase,text)

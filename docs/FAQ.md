@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-30
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-31
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -657,3 +657,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 **Does deferring clear selections?** No. Download JSON to keep drafts across sessions. Clear explicitly to discard.
 
 **Erteleme seçimleri siler mi?** Hayır. Oturumlar arasında taslakları korumak için JSON indirin. Silmek için temizleyin.
+
+<a id="qa31"></a>
+
+## Context and session continuity / Bağlam ve oturum sürekliliği
+
+**Which attachment?** Quick covers today, weekly review and resuming. Use Universal for other workflows. Keep live records outside the public repository.
+
+**Hangi dosya?** Bugün, haftalık inceleme ve kaldığınız yerden devam için Quick yeterlidir. Diğer işlerde Universal kullanın. Canlı kayıtları açık depo dışında tutun.

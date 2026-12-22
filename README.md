@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.30.0](https://img.shields.io/badge/v1.30.0-REV--30-blue)](CHANGELOG.md)
+[![v1.31.0](https://img.shields.io/badge/v1.31.0-REV--31-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -14,6 +14,8 @@ Track a shipbuilding project from contract to warranty in ChatGPT, Gemini, Claud
 Gemi inşa projenizi sözleşmeden garanti sonuna kadar ChatGPT, Gemini, Claude veya başka bir yapay zekâ asistanıyla takip edin.
 
 **[Download the skill / Skill dosyasını indir](MB-Universal.txt?raw=true)**
+
+[Quick read-only review / Hızlı salt okunur inceleme](MB-Quick.txt?raw=true) · `mb today` · `mb weekly` · `mb resume`
 
 Attach the file in chat with the records you can share. Try this request.
 

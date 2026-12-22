@@ -38,5 +38,13 @@ def build():
     return "\n\n".join(sections) + "\n"
 
 
+def quick():
+    version = (ROOT / "VERSION").read_text().strip()
+    section = (ROOT / "docs/UNIVERSAL.md").read_text(encoding="utf8").split("## Short review / Kısa inceleme", 1)[1]
+    return (f"MB · v{version} · Read only / Salt okunur · AGPL-3.0-only\n"
+            "https://github.com/mbaykus/MB-Shipbuilding-Project-Skill\n" + section)
+
+
 if __name__ == "__main__":
+    (ROOT / "MB-Quick.txt").write_bytes(quick().encode("utf8"))
     OUTPUT.write_bytes(build().encode("utf-8"))
