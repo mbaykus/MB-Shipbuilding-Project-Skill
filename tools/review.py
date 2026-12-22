@@ -74,7 +74,8 @@ def supply(row, cutoff):
     if not ready and arrival and days is not None:
         ready = arrival + timedelta(days=days)
     buffer = (need-ready).days if need and ready else None
-    if not dates['Build complete'] and dates['Build due'] and dates['Build due']<cutoff:
+    if not dates['Build complete'] and dates['Build due'] and (
+            dates['Build due']<cutoff or (arrival and arrival<dates['Build due'])):
         flags.append('check manufacturing / imalatı doğrula')
     if dates['Shipped'] and not known(row.get('Shipment ref')):
         flags.append('missing shipment reference / sevk belgesi eksik')

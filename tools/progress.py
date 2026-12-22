@@ -6,13 +6,15 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 if __package__:
+    from .risks import known
     from .wbs import validate, canonical
 else:
+    from risks import known
     from wbs import validate, canonical
 
 
 def required(value, key):
-    if not isinstance(value, str) or value.strip().casefold() in ('', 'unknown', 'tbd', 'n/a'):
+    if not isinstance(value, str) or not known(value):
         raise ValueError('Missing ' + key)
     return value.strip()
 

@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.29.0 · REV-29
+
+- Align supply margins and validate evidence, dependencies, baseline context and dates.
+- Tedarik paylarını eşleştir, kanıtları, bağımlılıkları, baz verileri ve tarihleri doğrula.
+
 ## v1.28.0 · REV-28
 
 - Read past blank lines, unify hold checks and flag failed or unclear trial verdicts.

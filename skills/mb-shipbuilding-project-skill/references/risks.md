@@ -57,3 +57,7 @@ Yetkili kapsamda 00, ilişkili 01–13, WBS ve haftalık planı incele. İsteğe
 Show urgent holds before ranked risks and the next seven days of actions. Reuse existing IDs and flag unavailable sources. Do not add duplicate daily or weekly files.
 
 Önce acil engelleri, ardından öncelikli riskleri ve yedi günlük aksiyonları göster. Mevcut kodları kullan ve okunamayan kaynakları belirt. Yeni günlük veya haftalık dosya açma.
+
+Use the same receipt, ETA, promise and inspection basis as `mb supply`. Show one action per ID with the margin and any contradictory dates. Flag loops in handover prerequisites. Pending evidence cannot support physical progress, service or an extension. Reject inconsistent baseline units.
+
+`mb supply` ile aynı varış, ETA, taahhüt ve muayene esasını kullanın. Kimlik başına tek aksiyonda süre payını ve çelişen tarihleri gösterin. Devir ön koşulu döngülerini belirtin. Bekleyen kanıtla ilerleme, tebliğ veya süre uzatımı doğrulanmaz. Çelişen baz birimlerini reddedin.

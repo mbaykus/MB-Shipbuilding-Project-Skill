@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.28.0](https://img.shields.io/badge/v1.28.0-REV--28-blue)](CHANGELOG.md)
+[![v1.29.0](https://img.shields.io/badge/v1.29.0-REV--29-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)

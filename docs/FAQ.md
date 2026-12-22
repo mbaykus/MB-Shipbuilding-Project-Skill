@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-28
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-29
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -641,3 +641,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 **Is Closed sufficient?** An unclear or failed trial still needs review. Blank lines within a table no longer hide later NCRs.
 
 **Closed yeterli mi?** Belirsiz veya başarısız deney yine incelenir. Tablo içindeki boş satırlar sonraki NCR’ları gizlemez.
+
+<a id="qa29"></a>
+
+## Consistent reports / Tutarlı raporlar
+
+**Does Pending count as evidence?** No. Check references before crediting work, service or extensions.
+
+**Bekleniyor kanıt sayılır mı?** Hayır. İlerleme, tebliğ ve süre uzatımı için dayanağı kontrol edin.

@@ -1,5 +1,6 @@
 """Read-only evidence index. A register review can never release field work."""
 import argparse
+from graphlib import CycleError, TopologicalSorter
 from datetime import date
 import json
 from pathlib import Path
@@ -145,6 +146,15 @@ def handover(records, scope, cutoff):
                 gaps.append('Check retest link / Tekrar deneyini doğrula')
             elif records[target][1].get('Stage')!=stage:
                 gaps.append('Different retest stage / Tekrar deneyi aşaması farklı')
+    graph = {key:sorted(links(records[key][1],('Prerequisite IDs',)) & set(anchors))
+             for key in sorted(anchors)}
+    try:
+        TopologicalSorter(graph).prepare()
+    except CycleError as err:
+        chain = err.args[1]
+        issues.append('Prerequisite cycle / Ön koşul döngüsü · '+' → '.join(chain))
+        for key in set(chain):
+            by_id[key]['issues'].append('Cyclic dependency / Döngüsel bağımlılık')
     for stage, ids in stages.items():
         if not ids:
             issues.append('Missing stage / Eksik aşama · '+stage)

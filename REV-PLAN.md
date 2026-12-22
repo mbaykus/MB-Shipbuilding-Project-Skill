@@ -1,12 +1,12 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-28 · v1.28.0
+**Current release** — REV-29 · v1.29.0
 
-**Güncel sürüm** — REV-28 · v1.28.0
+**Güncel sürüm** — REV-29 · v1.29.0
 
-**Next proposal** — Consistent reports
+**Next proposal** — Choices and navigation
 
-**Sıradaki öneri** — Tutarlı raporlar
+**Sıradaki öneri** — Seçimler ve gezinme
 
 **Decision** — Approved
 
@@ -23,7 +23,7 @@ Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş program
 Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 
 - REV-28 · Closure evidence / Kapatma kanıtları · Delivered / Tamamlandı
-- REV-29 · Consistent reports / Tutarlı raporlar · Approved / Onaylandı
+- REV-29 · Consistent reports / Tutarlı raporlar · Delivered / Tamamlandı
 - REV-30 · Choices and navigation / Seçimler ve gezinme · Approved / Onaylandı
 - REV-31 · Context and session continuity / Bağlam ve oturum sürekliliği · Approved / Onaylandı
 - REV-32 · Regression and portability / Regresyon ve taşınabilirlik · Approved / Onaylandı
@@ -101,6 +101,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-26 | v1.26.0 | [Open source quality / Açık kaynak kalitesi](docs/USER-GUIDE.md#demo) |
 | REV-27 | v1.27.0 | [Commercial scope / Ticari kapsam](docs/USER-GUIDE.md#commercial) |
 | REV-28 | v1.28.0 | [Closure evidence / Kapatma kanıtları](docs/USER-GUIDE.md#qa28) |
+| REV-29 | v1.29.0 | [Consistent reports / Tutarlı raporlar](docs/USER-GUIDE.md#qa29) |
 
 ## Release checklist / Her revizyonda
 

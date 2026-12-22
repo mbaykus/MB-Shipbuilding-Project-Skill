@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-28
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-29
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-28 · v1.28.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-29 · v1.29.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-28 · v1.28.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-29 · v1.29.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1185,3 +1185,11 @@ Araç 06 ve 09–11 kayıtlarını, doğrudan bağlantıları ve ters NCR atıfl
 For `mb handover` and `mb spaces` check every flagged ID. H, HP, Hold and Hold Point all require release evidence. Record a clear final verdict such as “QC • Pass”. Inspect every attempt and reconcile record counts before any release.
 
 `mb handover` ve `mb spaces` için işaretlenen kimlikleri kontrol edin. H, HP, Hold ve Hold Point aynı izin kontrolünden geçer. “KK • Başarılı” gibi açık sonuç yazın. İzin öncesi her denemeyi ve kayıt sayısını doğrulayın.
+
+<a id="qa29"></a>
+
+## Consistent reports / Tutarlı raporlar
+
+`mb risks weekly` and `mb supply` compare readiness with installation need. A 12 March need and 11 March ETA plus three inspection days gives −2 calendar days. Review arrivals before planned manufacture. `mb handover` flags circular prerequisites within the package. Reconcile baseline units before `mb weight`.
+
+`mb risks weekly` ve `mb supply` montaj ihtiyacıyla hazır olma tarihini karşılaştırır. 12 Mart ihtiyacı, 11 Mart ETA ve üç gün muayene için pay −2 takvim günüdür. İmalat hedefinden erken varışı teyit edin. `mb handover` paket içindeki ön koşul döngülerini gösterir. `mb weight` öncesi baz birimlerini uzlaştırın.

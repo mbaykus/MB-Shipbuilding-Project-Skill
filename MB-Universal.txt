@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.28.0
+MB Shipbuilding Project Skill · Universal · v1.29.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -102,7 +102,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.28.0 · REV-28 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.29.0 · REV-29 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -1127,6 +1127,10 @@ Yetkili kapsamda 00, ilişkili 01–13, WBS ve haftalık planı incele. İsteğe
 Show urgent holds before ranked risks and the next seven days of actions. Reuse existing IDs and flag unavailable sources. Do not add duplicate daily or weekly files.
 
 Önce acil engelleri, ardından öncelikli riskleri ve yedi günlük aksiyonları göster. Mevcut kodları kullan ve okunamayan kaynakları belirt. Yeni günlük veya haftalık dosya açma.
+
+Use the same receipt, ETA, promise and inspection basis as `mb supply`. Show one action per ID with the margin and any contradictory dates. Flag loops in handover prerequisites. Pending evidence cannot support physical progress, service or an extension. Reject inconsistent baseline units.
+
+`mb supply` ile aynı varış, ETA, taahhüt ve muayene esasını kullanın. Kimlik başına tek aksiyonda süre payını ve çelişen tarihleri gösterin. Devir ön koşulu döngülerini belirtin. Bekleyen kanıtla ilerleme, tebliğ veya süre uzatımı doğrulanmaz. Çelişen baz birimlerini reddedin.
 
 === references/roles.md ===
 # Role guide / Göreve göre yardım
@@ -2641,13 +2645,13 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-28 · v1.28.0
+**Current release** — REV-29 · v1.29.0
 
-**Güncel sürüm** — REV-28 · v1.28.0
+**Güncel sürüm** — REV-29 · v1.29.0
 
-**Next proposal** — Consistent reports
+**Next proposal** — Choices and navigation
 
-**Sıradaki öneri** — Tutarlı raporlar
+**Sıradaki öneri** — Seçimler ve gezinme
 
 **Decision** — Approved
 
@@ -2664,7 +2668,7 @@ Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş program
 Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 
 - REV-28 · Closure evidence / Kapatma kanıtları · Delivered / Tamamlandı
-- REV-29 · Consistent reports / Tutarlı raporlar · Approved / Onaylandı
+- REV-29 · Consistent reports / Tutarlı raporlar · Delivered / Tamamlandı
 - REV-30 · Choices and navigation / Seçimler ve gezinme · Approved / Onaylandı
 - REV-31 · Context and session continuity / Bağlam ve oturum sürekliliği · Approved / Onaylandı
 - REV-32 · Regression and portability / Regresyon ve taşınabilirlik · Approved / Onaylandı
@@ -2742,6 +2746,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-26 | v1.26.0 | [Open source quality / Açık kaynak kalitesi](docs/USER-GUIDE.md#demo) |
 | REV-27 | v1.27.0 | [Commercial scope / Ticari kapsam](docs/USER-GUIDE.md#commercial) |
 | REV-28 | v1.28.0 | [Closure evidence / Kapatma kanıtları](docs/USER-GUIDE.md#qa28) |
+| REV-29 | v1.29.0 | [Consistent reports / Tutarlı raporlar](docs/USER-GUIDE.md#qa29) |
 
 ## Release checklist / Her revizyonda
 

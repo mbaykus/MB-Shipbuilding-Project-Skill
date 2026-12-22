@@ -7,7 +7,9 @@ import re
 
 
 def known(value):
-    return (value or '').strip().casefold() not in ('','tbd','unknown','n/a','-','bilinmiyor')
+    return (value or '').strip().casefold().replace('i\u0307','i') not in (
+        '', 'tbd', 'unknown', 'n/a', '-', '—', '–', 'bilinmiyor', 'pending', 'bekleniyor',
+        'onay bekliyor', 'beklemede', 'awaiting approval', 'not provided', 'yok')
 
 
 def hold_point(row):
@@ -114,9 +116,25 @@ def schedule(row):
         return f'Forecast +{days} calendar days'
 
 
-def supply(row):
+def supply(row, cutoff=None):
     if not active(row):
         return None
+    # Import lazily because review also uses the register reader.
+    if cutoff is not None or any(known(row.get(k)) for k in ('ETA','Inspection days','Received','Released')):
+        if __package__:
+            from .review import supply as readiness
+        else:
+            from review import supply as readiness
+        detail = readiness(row,cutoff or date.today())
+        margin = detail['margin_days']
+        if margin is not None:
+            if margin <= 0:
+                return " · ".join([f"Installation margin / Montaj payı {margin} d", *detail["review"]])
+            return ' · '.join(detail['review']) or None
+        if detail['review'] and len(detail['review'])>1:
+            return ' · '.join(detail['review'])
+        if known(row.get('ETA')) or known(row.get('Received')):
+            return 'Verify inspection margin / Muayene payını doğrula'
     days=gap(row.get('Promised arrival'),row.get('Required on site'))
     if days is None:
         return 'Verify supply dates'
@@ -124,6 +142,9 @@ def supply(row):
         return f'Promised {"1 day" if days==1 else str(days)+" days"} after need. Verify receipt'
     if days==0:
         return 'No arrival buffer'
+
+
+    return 'Verify inspection margin / Muayene payını doğrula'
 
 
 def technical(number,row):
@@ -180,10 +201,10 @@ def weekly(root, hull, cutoff, scale=False):
         result['coverage'].append(f'{number:02}')
         for row in entries:
             try:
-                signal=(schedule(row) if number==1 else supply(row) if number==4
+                signal=(schedule(row) if number==1 else supply(row,day) if number==4
                         else technical(number,row))
                 due=gap(row.get('Due'),cutoff)
-            except ValueError:
+            except (ValueError,OverflowError):
                 signal='Verify date fields'
                 due=None
             if not signal and active(row) and due is not None and due<0:

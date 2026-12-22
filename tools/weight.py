@@ -46,6 +46,9 @@ def calculate(data, root=None):
     hull = stated(data,'hull')
     cutoff = date.fromisoformat(data['cutoff'])
     base = data['baseline']
+    for field in ('hull','units','condition','datum'):
+        if field in base and base[field]!=data.get(field):
+            raise ValueError('Mixed baseline '+field)
     start = date.fromisoformat(base['date'])
     ref = stated(base,'ref')
     if start>cutoff or data['units']!='t,m':

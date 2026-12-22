@@ -153,3 +153,12 @@ class Handover(Tracker):
         path.write_text(path.read_text().replace('|N1|','\n  \n|N1|'))
         out=review(self.root,'DEMO',date(2028,3,2),self.mode,[self.key])
         self.assertEqual(out['reviews'][0]['attention_ids'],['N1'])
+
+    def test_cycle(self):
+        self.trial['Prerequisite IDs']='HO1'
+        self.transfer['Prerequisite IDs']='COM1'
+        data=self.run_check()[0]
+        self.assertIn('COM1 → HO1 → COM1',' '.join(data['issues']))
+        self.trial['Prerequisite IDs']='MC1'
+        self.trial['Related IDs']='HO1'
+        self.assertFalse(self.run_check()[0]['issues'])
