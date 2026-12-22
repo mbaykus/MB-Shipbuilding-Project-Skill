@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.26.0 · REV-26
+
+- Add GitHub checks, a disposable example project, security reporting and contribution checks.
+- GitHub testleri, geçici örnek proje, güvenlik bildirimi ve katkı kontrolleri eklendi.
+
 ## v1.25.0 · REV-25
 
 - Index mechanical completion, commissioning, retest evidence and signed system handover.

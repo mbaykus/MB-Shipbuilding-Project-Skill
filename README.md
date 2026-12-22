@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.25.0](https://img.shields.io/badge/v1.25.0-REV--25-blue)](CHANGELOG.md)
+[![v1.26.0](https://img.shields.io/badge/v1.26.0-REV--26-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -28,6 +28,10 @@
 [Tanks, blocks and spaces / Tank, blok ve mahal](docs/USER-GUIDE.md#spaces) · `mb spaces`
 
 [System handover / Sistem teslimi](docs/USER-GUIDE.md#handover) · `mb handover`
+
+[Open source quality / Açık kaynak kalitesi](docs/USER-GUIDE.md#demo) · `mb demo`
+
+[Security / Güvenlik](SECURITY.md) · [Contributing / Katkı](CONTRIBUTING.md)
 
 `mb help` · [Command guide / Komut kılavuzu](docs/USER-GUIDE.md#commands)
 

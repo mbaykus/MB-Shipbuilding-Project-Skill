@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-25
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-26
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -617,3 +617,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 **Does a successful retest erase the failure?** No. Keep both protocols. Confirm the retest resolves the original finding, then check the signed transfer and remaining exceptions.
 
 **Başarılı tekrar deneyi ilk başarısızlığı siler mi?** Hayır. İki protokolü de saklayın. İlk bulgunun giderildiğini doğrulayıp imzalı devir belgesini ve kalan eksikleri inceleyin.
+
+<a id="demo"></a>
+
+## Open source quality / Açık kaynak kalitesi
+
+**Can I try this without project data?** Yes. The demo defaults to a temporary directory and refuses to reuse an existing destination.
+
+**Proje verisi olmadan deneyebilir miyim?** Evet. Demo varsayılan olarak geçici klasör kullanır. Mevcut klasörün üzerine yazmaz.

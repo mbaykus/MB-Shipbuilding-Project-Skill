@@ -48,6 +48,8 @@ Use [`mb spaces`](references/package-three.md) — Tanks, blocks and spaces / Ta
 
 Use [`mb handover`](references/package-three.md) — System handover / Sistem teslimi.
 
+Use [`mb demo`](references/package-four.md) — Open source quality / Açık kaynak kalitesi.
+
 Use [critical path](references/schedule.md) for `mb cpm` and `mb cpm delay`. / Kritik yol ve gecikme senaryolarında çalışma takvimini doğrula.
 
 ## Project documents / Proje belgeleri
@@ -98,7 +100,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.25.0 · REV-25 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.26.0 · REV-26 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 

@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-25
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-26
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-25 · v1.25.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-26 · v1.26.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-25 · v1.25.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-26 · v1.26.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1161,3 +1161,11 @@ Use the exact charter hull and yard. Tag existing rows in 10 with Package ID, St
 The helper reads 06, 09–11 and follows direct links plus reverse NCR references. It checks populated fields and dates, not document authenticity. Adapt the three-stage checklist to the approved scope. Review missing or nonapplicable items and unlinked work manually. Use choices.md for unresolved package selections, multiple IDs and custom notes.
 
 Araç 06 ve 09–11 kayıtlarını, doğrudan bağlantıları ve ters NCR atıflarını tarar. Alanları ve tarihleri kontrol eder. Belge doğruluğunu yetkili kişi teyit eder. Üç aşamalı listeyi onaylı kapsama uyarlayın. Eksik, uygulanmayan veya bağlantısız işleri ayrıca inceleyin. Belirsiz paket seçimi, çoklu kimlik ve notlar için choices.md kullanın.
+
+<a id="demo"></a>
+
+## Open source quality / Açık kaynak kalitesi
+
+`mb demo` — “Show me an example of a blocked tank and an incomplete handover.” Use fictional NB-DEMO only. Keep real project memory separate. Run `python3 tools/demo.py` locally for a temporary 14-register example. To retain it use `python3 tools/demo.py --save ../NB-DEMO` with a new directory. Review TK-01 for pending coating, inspection and NCR records. SW-01 lacks a handover signature. Without tools describe the example in chat. Never write it to a real tracker.
+
+`mb demo` — “Kapatılamayan bir tank ve eksik sistem devri örneği göster.” Yalnız kurgusal NB-DEMO kullan. Gerçek proje hafızasından ayrı tut. Geçici 14 kayıtlı örnek için `python3 tools/demo.py` çalıştır. Saklamak için yeni bir klasörde `python3 tools/demo.py --save ../NB-DEMO` kullan. TK-01’de boya, muayene ve NCR açıktır. SW-01’de devir imzası eksiktir. Araç yoksa sohbette anlat. Gerçek proje kayıtlarına yazma.
