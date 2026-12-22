@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.2
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.3
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -441,3 +441,11 @@ Use `mb wbs system`. Link subsystem to its parent system across all locations.
 ### 55. Soğutma hatları hangi bloklardan geçiyor?
 
 `mb wbs system` kullanın. Alt sistemi tüm mahallerde ana sisteme bağla.
+
+### 56. Where is P-001 used?
+
+Use `mb wbs tag`. Use hull and equipment tag together as the asset key.
+
+### 56. P-001 hangi işlerde kullanılıyor?
+
+`mb wbs tag` kullanın. Varlık anahtarı olarak tekne ile ekipman kodunu birlikte kullan.

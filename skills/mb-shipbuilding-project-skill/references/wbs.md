@@ -21,3 +21,9 @@ Blok, bölge ve mahali ayrı süz. Aynı alanda seçilenleri birleştir, alanlar
 Link subsystem to its parent system across all locations. Cross-check P&IDs and test boundaries. Group packages by system without duplicating shared activities.
 
 Alt sistemi tüm mahallerde ana sisteme bağla. P&ID ve test sınırlarını doğrula. Ortak işleri çoğaltmadan sistem bazında göster.
+
+## Equipment tags / Ekipman kodları · `mb wbs tag`
+
+Use hull and equipment tag together as the asset key. Permit several work steps for one tag. Flag conflicting primary systems, link MDR and PO references and preserve vendor aliases.
+
+Varlık anahtarı olarak tekne ile ekipman kodunu birlikte kullan. Tek ekipmana birden fazla adım bağla. Çakışan ana sistemleri işaretle. MDR ve sipariş bağlantılarını, üretici kodlarını koru.

@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.15.3 · REV-15.3
+
+- Equipment tags. Use hull and equipment tag together as the asset key.
+- Ekipman kodları. Varlık anahtarı olarak tekne ile ekipman kodunu birlikte kullan.
+
 ## v1.15.2 · REV-15.2
 
 - Systems and subsystems. Link subsystem to its parent system across all locations.

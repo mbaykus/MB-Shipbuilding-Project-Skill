@@ -1,12 +1,12 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-15.2 · v1.15.2
+**Current release** — REV-15.3 · v1.15.3
 
-**Güncel sürüm** — REV-15.2 · v1.15.2
+**Güncel sürüm** — REV-15.3 · v1.15.3
 
-**Next proposal** — REV-15.3 · v1.15.3 · Equipment tags
+**Next proposal** — REV-15.4 · v1.15.4 · Work packages
 
-**Sıradaki öneri** — REV-15.3 · v1.15.3 · Ekipman kodları
+**Sıradaki öneri** — REV-15.4 · v1.15.4 · İş paketleri
 
 **Decision** — Approved for this package. No further decision required.
 
@@ -100,6 +100,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-15 | v1.15.0 | [Work breakdown structure / İş kırılım yapısı](docs/USER-GUIDE.md#wbs) |
 | REV-15.1 | v1.15.1 | [Blocks, zones and spaces / Blok, bölge ve mahal](docs/USER-GUIDE.md#wbs) |
 | REV-15.2 | v1.15.2 | [Systems and subsystems / Sistem ve alt sistem](docs/USER-GUIDE.md#wbs) |
+| REV-15.3 | v1.15.3 | [Equipment tags / Ekipman kodları](docs/USER-GUIDE.md#wbs) |
 
 ## Release checklist / Her revizyonda
 

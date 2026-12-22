@@ -24,3 +24,9 @@ class Work(unittest.TestCase):
             wbs.validate(self.rows,'NB-026')
         self.part.update(System='SW')
         wbs.validate(self.rows,'NB-026')
+
+    def test_tag(self):
+        self.part.update(Tag='P-001',System='SW')
+        self.root.update(Tag='p-001',System='FW')
+        with self.assertRaises(ValueError):
+            wbs.validate(self.rows,'NB-026')
