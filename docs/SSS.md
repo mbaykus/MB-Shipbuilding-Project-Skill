@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-20
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-21
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -577,3 +577,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 **Does an effective rule apply automatically?** No. A fictional keel threshold of 1 May 2026 is met by a keel laid that day, but vessel scope and written authority decisions still matter.
 
 **Yürürlükteki kural otomatik uygulanır mı?** Hayır. Kurgusal örnekte 1 Mayıs 2026 dahil omurga eşiğini aynı gün karşılayan teknede bile kapsam ve makamın yazılı kararı incelenir.
+
+<a id="supply"></a>
+
+## Maker and logistics tracking / Üretici ve sevkiyat takibi
+
+**Can an early arrival still be late for installation?** Yes. An ETA of 12 January plus three inspection days means readiness on 15 January. A 13 January installation has a two-day shortfall.
+
+**Erken gelen ekipman montaja gecikebilir mi?** Evet. 12 Ocak varış tahminine üç günlük muayene eklenince ekipman 15 Ocak’ta hazır olur. 13 Ocak montajı için iki gün eksik kalır.

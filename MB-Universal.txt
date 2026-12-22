@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.20.0
+MB Shipbuilding Project Skill · Universal · v1.21.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -37,6 +37,8 @@ Use [progress](references/progress.md) for `mb progress` and `mb evm` before gen
 Use [`mb dashboard`](references/package-one.md) — Management dashboard / Yönetim raporu.
 
 Use [`mb rules`](references/package-one.md) — Class and flag applicability / Klas ve bayrak uygulanabilirliği.
+
+Use [`mb supply`](references/package-one.md) — Maker and logistics tracking / Üretici ve sevkiyat takibi.
 
 Use [critical path](references/schedule.md) for `mb cpm` and `mb cpm delay`. / Kritik yol ve gecikme senaryolarında çalışma takvimini doğrula.
 
@@ -88,7 +90,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.20.0 · REV-20 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.21.0 · REV-21 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -885,6 +887,18 @@ Paket boyunca choices.md kurallarını uygula. Açık yanıtı tekrar sorma. Eks
 Use the exact charter hull and yard value. The helper reads one local tracker and skips cancelled rows. It only compares a single inclusive lower bound for contract, keel or delivery. Other triggers, multiple conditions and uncertain dates need manual review. No live regulatory feed. For older tables, map optional fields by name, keep unknowns as TBD. Use shared choices for missing decisions.
 
 00 dosyasındaki tekne ve tersane değerini aynen kullanın. Araç tek proje klasörünü okur, iptal edilen kayıtları atlar. Yalnız contract, keel veya delivery için dahil alt sınırı karşılaştırır. Diğer koşullar, birleşik hükümler ve belirsiz tarihler elle incelenir. Canlı mevzuat bağlantısı yoktur. Eski tablolarda isteğe bağlı alanları adlarıyla eşleyin, bilinmeyenleri TBD bırakın. Eksik kararlarda ortak seçim kurallarını kullanın.
+
+## Maker and logistics tracking / Üretici ve sevkiyat takibi
+
+`mb supply` — “Which long-lead packages threaten installation?” Use 04, one ID per shipment lot linked to its PO line and installation activity. Lead with overdue and uncertain releases, negative margins, long-lead items, owner and next action. Keep maker approval, vendor documents, build, FAT, shipment, receipt, certificates and release separate. Never infer acceptance from dates. Respect disabled modules and read permissions. Apply shared choices for unresolved lots, multiple selections and notes.
+
+`mb supply` — “Hangi uzun terminli ekipmanlar montajı riske atıyor?” 04 kaydında her sevkiyat partisine ayrı kimlik verin, sipariş satırı ve montaj işiyle ilişkilendirin. Geciken ve teyitsiz serbest bırakmaları, eksi süre paylarını, uzun terminli kalemleri, sorumluyu ve sonraki işi öne alın. Maker onayı, üretici dokümanları, imalat, FAT, sevk, mal kabul, sertifika ve kullanım iznini ayrı izleyin. Tarihten kabul sonucu çıkarmayın. Kapalı modüllere ve erişim izinlerine uyun. Belirsiz partiler için ortak çoklu seçim ve not kurallarını uygulayın.
+
+`python3 tools/review.py supply path/to/nb-tracker "NB-DEMO" 2027-01-08`
+
+Use the exact charter hull and yard value. For this calculation Required on site means the installation need date. If your register uses a goods receipt deadline instead, reconcile it before calculating. Use actual release first. Otherwise estimate readiness from receipt, then ETA, then promised arrival in that order plus inspection calendar days. Unknown days stay unknown. Positive margin is spare time. Verify stale forecasts before relying on them. Mark nonrequired evidence N/A only with a documented basis. No automatic supplier updates.
+
+00 dosyasındaki tekne ve tersane değerini aynen kullanın. Bu hesapta Required on site montaj ihtiyaç tarihidir. Alan mal kabul terminini gösteriyorsa önce tarih anlamını netleştirin. Fiilî kullanım izni varsa onu esas alın. Yoksa sırasıyla fiilî varış, ETA veya taahhüt tarihinden ilk mevcut olana muayene süresini takvim günü olarak ekleyin. Bilinmeyen süreyi sıfır saymayın. Pozitif pay kalan süredir. Eski tahminleri teyit edin. Gerekmeyen belgeler için yalnız dayanak varsa N/A kullanın. Tedarikçiden otomatik veri çekilmez.
 
 === references/pre-delivery.md ===
 # Pre-delivery review / Teslim öncesi inceleme
@@ -2043,9 +2057,11 @@ Use one row per record. Start with `PO-0001`. Replace the blank row. Use ISO dat
 
 Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numarayla doldurun. Tarihleri ISO biçiminde yazın. Evidence alanında belgeyi, revizyonu ve sayfa veya madde numarasını belirtin.
 
-| ID | Package and tag | Maker approval | PO and line | Vendor data | FAT record | Promised arrival | Required on site | Receipt and certificates | Owner | Due | Status | Next action | Related IDs | Evidence | Updated |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+Optional supply review / İsteğe bağlı tedarik incelemesi · `mb supply` · Long lead = Yes, No, TBD / uzun termin. Build due and complete = target and actual production finish / hedef ve fiilî imalat bitişi. Shipped, Received, Released = actual dispatch, receipt and release dates / fiilî sevk, varış ve kullanıma serbest bırakma tarihleri. Inspection days = calendar days / takvim günü.
+
+| ID | Package and tag | Maker approval | PO and line | Vendor data | FAT record | Promised arrival | Required on site | Receipt and certificates | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Maker | Long lead | Build due | Build complete | Shipment ref | Shipped | ETA | Received | Inspection days | Released |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 
@@ -2516,17 +2532,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-20 · v1.20.0
+**Current release** — REV-21 · v1.21.0
 
-**Güncel sürüm** — REV-20 · v1.20.0
+**Güncel sürüm** — REV-21 · v1.21.0
 
-**Next proposal** — Maker and logistics tracking
+**Next proposal** — Contracts and claims
 
-**Sıradaki öneri** — Üretici ve sevkiyat takibi
+**Sıradaki öneri** — Sözleşme ve talepler
 
-**Decision** — Approved within Package 1.
+**Decision** — Scope and numbering await approval.
 
-**Karar** — Paket 1 kapsamında onaylandı.
+**Karar** — Kapsam ve numara için onay bekleniyor.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2548,7 +2564,6 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 
 | Topic / Konu | Current basis / Mevcut dayanak | Potential extension / Açık geliştirme |
 |---|---|---|
-| Makers and procurement / Üretici ve satın alma | 04 | Long-lead equipment, manufacturing and shipping / Uzun terminli ekipman, imalat ve sevkiyat takibi |
 | Contracts and claims / Sözleşme ve talepler | 12–13 | Notice periods, extensions, guarantees and claims / İhbar süreleri, süre uzatımı, teminat ve talep kayıtları |
 | Weight and stability / Ağırlık ve stabilite | 02 and 10 / 02 ve 10 | Weight changes, center of gravity and approved calculations / Ağırlık değişimi, ağırlık merkezi ve onaylı hesap referansları |
 | Tanks, blocks and spaces / Tank, blok ve mahal | 05–09 | Completion and closure permits by location / Mahal bazında tamamlanma ve kapatma izinleri |
@@ -2621,6 +2636,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-18 | v1.18.0 | [Critical path and schedule / Kritik yol ve iş programı](docs/USER-GUIDE.md#schedule) |
 | REV-19 | v1.19.0 | [Management dashboard / Yönetim raporu](docs/USER-GUIDE.md#dashboard) |
 | REV-20 | v1.20.0 | [Class and flag applicability / Klas ve bayrak uygulanabilirliği](docs/USER-GUIDE.md#rules) |
+| REV-21 | v1.21.0 | [Maker and logistics tracking / Üretici ve sevkiyat takibi](docs/USER-GUIDE.md#supply) |
 
 ## Release checklist / Her revizyonda
 

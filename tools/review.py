@@ -1,6 +1,6 @@
 """Screen authorized tracker rows locally without changing the project."""
 import argparse
-from datetime import date
+from datetime import date, timedelta
 import json
 from pathlib import Path
 
@@ -53,7 +53,58 @@ def rules(row, cutoff):
         'missing':missing, 'review':flags}
 
 
-MODES = {'rules':(3,rules)}
+def supply(row, cutoff):
+    actuals = ['Build complete','Shipped','Received','Released']
+    dates = {k:day(row,k) for k in actuals + ['Build due','Promised arrival','ETA','Required on site']}
+    flags = []
+    actual = [dates[k] for k in actuals if dates[k]]
+    if any(d > cutoff for d in actual) or actual != sorted(actual):
+        raise ValueError(row['ID']+' · inconsistent actual dates / fiilî tarihleri kontrol edin')
+    value = row.get('Inspection days')
+    days = None
+    if known(value):
+        if not value.isascii() or not value.isdigit() or int(value)>36500:
+            raise ValueError(row['ID']+' · invalid inspection days')
+        days = int(value)
+    basis = next((k for k in ['Received','ETA','Promised arrival'] if dates[k]),None)
+    arrival = dates.get(basis)
+    need = dates['Required on site']
+    promise = dates['Promised arrival']
+    ready = dates['Released']
+    if not ready and arrival and days is not None:
+        ready = arrival + timedelta(days=days)
+    buffer = (need-ready).days if need and ready else None
+    if not dates['Build complete'] and dates['Build due'] and dates['Build due']<cutoff:
+        flags.append('check manufacturing / imalatı doğrula')
+    if dates['Shipped'] and not known(row.get('Shipment ref')):
+        flags.append('missing shipment reference / sevk belgesi eksik')
+    if not dates['Received'] and arrival and arrival<cutoff:
+        flags.append('reconfirm arrival / varışı teyit et')
+    if not dates['Received'] and dates['Shipped'] and arrival and arrival<dates['Shipped']:
+        flags.append('arrival precedes dispatch / varış sevkten önce')
+    if not dates['Released'] and ready and ready<cutoff:
+        flags.append('release unconfirmed / serbest bırakma teyitsiz')
+    if dates['Released'] and not dates['Received']:
+        flags.append('missing receipt date / varış tarihi eksik')
+    if buffer is None:
+        flags.append('unknown margin / süre payı belirsiz')
+    elif buffer<0:
+        flags.append('late for installation / montaja gecikme')
+    if row.get('Status')=='Closed' and not dates['Released']:
+        flags.append('check closure / kapanışı doğrula')
+    missing = [k for k in ('Maker','Maker approval','PO and line','Vendor data','FAT record',
+                           'Receipt and certificates','Evidence') if not known(row.get(k))
+               and (row.get(k) or '').strip().upper()!='N/A']
+    fields = ['Package and tag','Maker','Long lead','Maker approval','PO and line','Vendor data',
+              'FAT record','Shipment ref','Receipt and certificates','Inspection days',*dates]
+    return common(row,cutoff) | {k:row.get(k) or 'TBD' for k in fields} | {
+        'arrival_basis':basis,'arrival_slip_days':(arrival-promise).days if arrival and promise else None,
+        'ready_date':ready.isoformat() if ready else None,
+        'ready_basis':'recorded release' if dates['Released'] else 'estimate' if ready else None,
+        'margin_days':buffer,'missing':missing,'review':flags}
+
+
+MODES = {'rules':(3,rules), 'supply':(4,supply)}
 
 
 def screen(root, hull, cutoff, mode):

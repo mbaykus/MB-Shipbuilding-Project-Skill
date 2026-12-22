@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-20 · v1.20.0
+**Current release** — REV-21 · v1.21.0
 
-**Güncel sürüm** — REV-20 · v1.20.0
+**Güncel sürüm** — REV-21 · v1.21.0
 
-**Next proposal** — Maker and logistics tracking
+**Next proposal** — Contracts and claims
 
-**Sıradaki öneri** — Üretici ve sevkiyat takibi
+**Sıradaki öneri** — Sözleşme ve talepler
 
-**Decision** — Approved within Package 1.
+**Decision** — Scope and numbering await approval.
 
-**Karar** — Paket 1 kapsamında onaylandı.
+**Karar** — Kapsam ve numara için onay bekleniyor.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -32,7 +32,6 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 
 | Topic / Konu | Current basis / Mevcut dayanak | Potential extension / Açık geliştirme |
 |---|---|---|
-| Makers and procurement / Üretici ve satın alma | 04 | Long-lead equipment, manufacturing and shipping / Uzun terminli ekipman, imalat ve sevkiyat takibi |
 | Contracts and claims / Sözleşme ve talepler | 12–13 | Notice periods, extensions, guarantees and claims / İhbar süreleri, süre uzatımı, teminat ve talep kayıtları |
 | Weight and stability / Ağırlık ve stabilite | 02 and 10 / 02 ve 10 | Weight changes, center of gravity and approved calculations / Ağırlık değişimi, ağırlık merkezi ve onaylı hesap referansları |
 | Tanks, blocks and spaces / Tank, blok ve mahal | 05–09 | Completion and closure permits by location / Mahal bazında tamamlanma ve kapatma izinleri |
@@ -105,6 +104,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-18 | v1.18.0 | [Critical path and schedule / Kritik yol ve iş programı](docs/USER-GUIDE.md#schedule) |
 | REV-19 | v1.19.0 | [Management dashboard / Yönetim raporu](docs/USER-GUIDE.md#dashboard) |
 | REV-20 | v1.20.0 | [Class and flag applicability / Klas ve bayrak uygulanabilirliği](docs/USER-GUIDE.md#rules) |
+| REV-21 | v1.21.0 | [Maker and logistics tracking / Üretici ve sevkiyat takibi](docs/USER-GUIDE.md#supply) |
 
 ## Release checklist / Her revizyonda
 

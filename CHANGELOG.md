@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.21.0 · REV-21
+
+- Track long-lead equipment through manufacturing, dispatch, receipt and release in register 04.
+- 04 kaydında uzun terminli ekipmanları imalattan sevke, mal kabule ve kullanım iznine kadar izleyin.
+
 ## v1.20.0 · REV-20
 
 - Compare rule entry into force and vessel event dates separately in register 03.

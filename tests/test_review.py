@@ -54,3 +54,46 @@ class Rules(unittest.TestCase):
             self.assertEqual(screen(root,'NB-DEMO',CUT,'rules')['rows'][0]['review'],[])
             with self.assertRaises(ValueError):
                 screen(root,'NB-OTHER',CUT,'rules')
+
+
+class Supply(unittest.TestCase):
+    def setUp(self):
+        from tools.review import supply
+        self.run_row=lambda: supply(self.row,CUT)
+        self.row={'ID':'PO-01','Promised arrival':'2027-01-10','ETA':'2027-01-12',
+                  'Required on site':'2027-01-13','Inspection days':'3','Long lead':'Yes'}
+
+    def test_installation(self):
+        out=self.run_row()
+        self.assertEqual(out['margin_days'],-2)
+        self.assertEqual(out['arrival_slip_days'],2)
+        self.assertEqual(out['ready_basis'],'estimate')
+
+    def test_release(self):
+        self.row.update(Received='2027-01-06',Released='2027-01-08')
+        out=self.run_row()
+        self.assertEqual(out['margin_days'],5)
+        self.assertEqual(out['arrival_basis'],'Received')
+        self.assertIn('FAT record',out['missing'])
+
+    def test_old_tracker(self):
+        del self.row['Inspection days']
+        self.assertIsNone(self.run_row()['margin_days'])
+        self.row['Inspection days']='0'
+        self.assertEqual(self.run_row()['margin_days'],1)
+        self.row['Inspection days']='-1'
+        with self.assertRaises(ValueError):
+            self.run_row()
+
+    def test_sequence(self):
+        self.row.update(Shipped='2027-01-06',Received='2027-01-05')
+        with self.assertRaises(ValueError):
+            self.run_row()
+        self.row['Received']='2027-01-09'
+        with self.assertRaises(ValueError):
+            self.run_row()
+
+    def test_stale(self):
+        self.row.update(ETA='2026-12-31',Shipped='2027-01-01')
+        self.row['Build due']='2026-12-15'
+        self.assertGreaterEqual(len(self.run_row()['review']),4)
