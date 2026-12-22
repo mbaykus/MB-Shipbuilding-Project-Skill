@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.18.0
+MB Shipbuilding Project Skill · Universal · v1.19.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -33,6 +33,8 @@ Use [Work breakdown structure / İş kırılım yapısı](references/wbs.md) for
 Use [Risk register / Risk kaydı](references/risks.md) for `mb risks weekly`, `mb risks actions`, `mb risks technical`, `mb risks supply`, `mb risks schedule`, `mb risks matrix`, `mb risks score`, `mb risks` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
 Use [progress](references/progress.md) for `mb progress` and `mb evm` before generic reporting. / Fiziksel ilerleme ve kazanılmış değer için önce ilgili ölçüm kurallarını uygula.
+
+Use [`mb dashboard`](references/package-one.md) — Management dashboard / Yönetim raporu.
 
 Use [critical path](references/schedule.md) for `mb cpm` and `mb cpm delay`. / Kritik yol ve gecikme senaryolarında çalışma takvimini doğrula.
 
@@ -84,7 +86,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.18.0 · REV-18 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.19.0 · REV-19 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -849,6 +851,26 @@ Tek değişiklik özeti gösterin. Yazma yetkisi yoksa kaydedilmemiş taslak ver
 Optional Python integrations may call `module_checks.py` with pre-authorized data. No installation is needed for chat. Use types `text`, `number`, `percent`, `money`, `date`, `choice` or `document`. Pass values as strings with a decimal point, unit separately, money with a three-letter currency code and documents as `ID#locator`. The helper checks individual values and selects pre-redacted summaries. Apply the full access, source and cross-record checks above separately.
 
 İsteğe bağlı Python entegrasyonları önceden izin verilmiş verilerle `module_checks.py` kullanabilir. Sohbet için kurulum gerekmez. Metin, sayı, yüzde, para, tarih, seçenek veya belge türünü kullanın. Değeri metin olarak, ondalık ayırıcı nokta ve birimi ayrı verin. Para için üç harfli kod, belge için `ID#konum` kullanın. Yardımcı işlev tekil değerleri denetler ve önceden hassas bilgileri çıkarılmış özetleri seçer. Yukarıdaki erişim, kaynak ve kayıtlar arası kontrolleri ayrıca uygulayın.
+
+=== references/package-one.md ===
+## Management dashboard / Yönetim raporu
+
+`mb dashboard` — “Show only critical work and give me Excel and PDF.” Reuse the approved schedule, optional progress and role. Lead with finish and variance for managers, critical links for planners or assigned IDs for field staff. Keep project dates based on the full network. Never infer assignments or permissions. If the network is missing, show a text summary from available records and label gaps. Never invent a file.
+
+`mb dashboard` — “Kritik işleri göster, Excel ve PDF ver.” Onaylı programı, varsa ilerleme kayıtlarını ve görev profilini kullan. Yöneticiye bitiş ve sapmayı, planlamacıya kritik bağlantıları, sahaya atanmış işleri önce göster. Proje bitişini tüm ağdan hesapla. Görev ve yetki varsayma. Ağ eksikse mevcut kayıtlardan metin özeti ver, eksikleri belirt. Üretilmeyen dosyayı hazır gösterme.
+
+```bash
+python3 tools/dashboard.py templates/planning/Schedule-Example.json Review.html --progress templates/planning/Progress-Example.json
+python3 tools/dashboard.py templates/planning/Schedule-Example.json Critical.xlsx --critical
+```
+
+Open HTML locally and print to PDF in landscape. Excel requires `python3 -m pip install XlsxWriter`. Use a new output name. D1 is the first working day. For long schedules each Excel column starts at the indicated working day and ends before the next. ES and EF are working-day offsets. Only combine matching hull, cutoff and baseline. Keep progress scope visible. The files show the full network or all critical rows, so check access before sharing.
+
+HTML dosyasını yerel açıp yatay PDF olarak yazdırın. Excel için XlsxWriter kurun. Yeni dosya adı kullanın. D1 ilk iş günüdür. Uzun programlarda Excel sütunu belirtilen iş gününden sonraki sütunun başlangıcına kadar uzanır. ES ve EF başlangıçtan itibaren iş günü sayılarıdır. Tekne, kesim tarihi ve baz plan eşleşmelidir. İlerleme kapsamını belirtin. Dosyalar tüm ağı veya tüm kritik işleri içerir. Paylaşmadan önce erişimi kontrol edin.
+
+Apply choices.md across this package. Skip resolved questions. For unresolved choices use single or multiple selection as appropriate, Other / Your note and a text fallback (A Excel, B PDF, X note, e.g. A+B). Never change records from a selection alone.
+
+Paket boyunca choices.md kurallarını uygula. Açık yanıtı tekrar sorma. Eksik kararlarda tekli veya çoklu seçim, Diğer / Notunuz ve metin alternatifi sun (A Excel, B PDF, X not, örneğin A+B). Seçim tek başına kayıt değiştirmez.
 
 === references/pre-delivery.md ===
 # Pre-delivery review / Teslim öncesi inceleme
@@ -2478,17 +2500,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-18 · v1.18.0
+**Current release** — REV-19 · v1.19.0
 
-**Güncel sürüm** — REV-18 · v1.18.0
+**Güncel sürüm** — REV-19 · v1.19.0
 
-**Next proposal** — Project reporting views (proposed)
+**Next proposal** — Class and flag applicability
 
-**Sıradaki öneri** — Proje rapor görünümleri (öneri)
+**Sıradaki öneri** — Klas ve bayrak uygulanabilirliği
 
-**Decision** — Scope and numbering await approval.
+**Decision** — Approved within Package 1.
 
-**Karar** — Kapsam ve numara için onay bekleniyor.
+**Karar** — Paket 1 kapsamında onaylandı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2498,9 +2520,9 @@ Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş program
 
 ## Package scope / Paket kapsamı
 
-Progress and earned value, followed by critical path and delay scenarios.
+Package 1 · REV-19 dashboard, REV-20 rule applicability, REV-21 procurement. See history for completed work.
 
-Fiziksel ilerleme ve kazanılmış değerin ardından kritik yol ve gecikme senaryoları.
+Paket 1 · REV-19 raporlama, REV-20 mevzuat uygulanabilirliği, REV-21 tedarik. Tamamlanan işler geçmişte listelenir.
 
 ## Future proposals / Daha sonraki öneriler
 
@@ -2516,7 +2538,6 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | Weight and stability / Ağırlık ve stabilite | 02 and 10 / 02 ve 10 | Weight changes, center of gravity and approved calculations / Ağırlık değişimi, ağırlık merkezi ve onaylı hesap referansları |
 | Tanks, blocks and spaces / Tank, blok ve mahal | 05–09 | Completion and closure permits by location / Mahal bazında tamamlanma ve kapatma izinleri |
 | System handover / Sistem teslimi | 06, 09–11 | Mechanical completion, commissioning and handover packages / Mekanik tamamlama, devreye alma ve sistem devir paketleri |
-| Reporting / Raporlama | Text reports / Mevcut metin raporları | Optional Excel, PDF, Gantt and management views / İsteğe bağlı Excel, PDF, Gantt ve yönetim görünümü |
 | Open source quality / Açık kaynak kalitesi | Tests and contribution guide / Testler ve katkı rehberi | GitHub checks, sample project, security and contribution documents / Otomatik GitHub testleri, örnek proje, güvenlik ve katkı belgeleri |
 | Commercial scope / Ticari kapsam | Licensing guide / Lisanslama rehberi | Separate rights and scope review for training, support, private libraries and ERP integrations / Eğitim, destek, özel kütüphaneler ve ERP bağlantıları için ayrı hak ve kapsam incelemesi |
 
@@ -2583,6 +2604,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-16.7 | v1.16.7 | [Weekly early warning / Haftalık erken uyarı](docs/USER-GUIDE.md#risks) |
 | REV-17 | v1.17.0 | [Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer](docs/USER-GUIDE.md#progress) |
 | REV-18 | v1.18.0 | [Critical path and schedule / Kritik yol ve iş programı](docs/USER-GUIDE.md#schedule) |
+| REV-19 | v1.19.0 | [Management dashboard / Yönetim raporu](docs/USER-GUIDE.md#dashboard) |
 
 ## Release checklist / Her revizyonda
 

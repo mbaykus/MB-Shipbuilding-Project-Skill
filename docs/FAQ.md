@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-18
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-19
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -561,3 +561,11 @@ No. Recalculate the network. Available float, competing branches and nonworking 
 ### 70. Dört iş günü uzayan iş teslimi dört gün geciktirir mi?
 
 Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan günler sonucu etkiler.
+
+<a id="dashboard"></a>
+
+## Management dashboard / Yönetim raporu
+
+**Is 54% the whole vessel?** In the example it covers B12 assembly and piping only. The Gantt covers remaining work through delivery.
+
+**%54 geminin tamamı mı?** Örnekte yalnız B12 montaj ve boru işlerini kapsar. Gantt teslimata kadar kalan işleri gösterir.

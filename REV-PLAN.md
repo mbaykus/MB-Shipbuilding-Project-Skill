@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-18 · v1.18.0
+**Current release** — REV-19 · v1.19.0
 
-**Güncel sürüm** — REV-18 · v1.18.0
+**Güncel sürüm** — REV-19 · v1.19.0
 
-**Next proposal** — Project reporting views (proposed)
+**Next proposal** — Class and flag applicability
 
-**Sıradaki öneri** — Proje rapor görünümleri (öneri)
+**Sıradaki öneri** — Klas ve bayrak uygulanabilirliği
 
-**Decision** — Scope and numbering await approval.
+**Decision** — Approved within Package 1.
 
-**Karar** — Kapsam ve numara için onay bekleniyor.
+**Karar** — Paket 1 kapsamında onaylandı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -20,9 +20,9 @@ Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş program
 
 ## Package scope / Paket kapsamı
 
-Progress and earned value, followed by critical path and delay scenarios.
+Package 1 · REV-19 dashboard, REV-20 rule applicability, REV-21 procurement. See history for completed work.
 
-Fiziksel ilerleme ve kazanılmış değerin ardından kritik yol ve gecikme senaryoları.
+Paket 1 · REV-19 raporlama, REV-20 mevzuat uygulanabilirliği, REV-21 tedarik. Tamamlanan işler geçmişte listelenir.
 
 ## Future proposals / Daha sonraki öneriler
 
@@ -38,7 +38,6 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | Weight and stability / Ağırlık ve stabilite | 02 and 10 / 02 ve 10 | Weight changes, center of gravity and approved calculations / Ağırlık değişimi, ağırlık merkezi ve onaylı hesap referansları |
 | Tanks, blocks and spaces / Tank, blok ve mahal | 05–09 | Completion and closure permits by location / Mahal bazında tamamlanma ve kapatma izinleri |
 | System handover / Sistem teslimi | 06, 09–11 | Mechanical completion, commissioning and handover packages / Mekanik tamamlama, devreye alma ve sistem devir paketleri |
-| Reporting / Raporlama | Text reports / Mevcut metin raporları | Optional Excel, PDF, Gantt and management views / İsteğe bağlı Excel, PDF, Gantt ve yönetim görünümü |
 | Open source quality / Açık kaynak kalitesi | Tests and contribution guide / Testler ve katkı rehberi | GitHub checks, sample project, security and contribution documents / Otomatik GitHub testleri, örnek proje, güvenlik ve katkı belgeleri |
 | Commercial scope / Ticari kapsam | Licensing guide / Lisanslama rehberi | Separate rights and scope review for training, support, private libraries and ERP integrations / Eğitim, destek, özel kütüphaneler ve ERP bağlantıları için ayrı hak ve kapsam incelemesi |
 
@@ -105,6 +104,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-16.7 | v1.16.7 | [Weekly early warning / Haftalık erken uyarı](docs/USER-GUIDE.md#risks) |
 | REV-17 | v1.17.0 | [Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer](docs/USER-GUIDE.md#progress) |
 | REV-18 | v1.18.0 | [Critical path and schedule / Kritik yol ve iş programı](docs/USER-GUIDE.md#schedule) |
+| REV-19 | v1.19.0 | [Management dashboard / Yönetim raporu](docs/USER-GUIDE.md#dashboard) |
 
 ## Release checklist / Her revizyonda
 

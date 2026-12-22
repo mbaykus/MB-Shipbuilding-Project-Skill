@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.19.0 · REV-19
+
+- Export a schedule dashboard and Gantt to HTML, printable PDF and Excel.
+- Yönetim raporunu ve Gantt çizelgesini HTML, yazdırılabilir PDF ve Excel olarak alın.
+
 ## v1.18.0 · REV-18
 
 - Critical path and schedule. Compare delivery scenarios against a working calendar.
