@@ -42,3 +42,8 @@ class Reuse(unittest.TestCase):
     def test_days(self):
         from tools.reuse import durations
         self.assertEqual(durations([('2027-01-01','2027-01-04')],holidays=['2027-01-01']),[1])
+
+    def test_lesson(self):
+        from tools.reuse import preventive_checks
+        row=dict(tag='ME',check='alignment',basis='QA',approved_for_reuse=True)
+        self.assertEqual(preventive_checks([row,row,dict(row,check='private',approved_for_reuse=False)],['ME']),[('ME','alignment')])

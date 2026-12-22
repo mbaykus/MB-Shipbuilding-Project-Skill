@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.14.4 · REV-14.4
+
+- Lessons and prevention. Filter authorized LESSONS_LEARNED by phase, cause and relevant equipment.
+- Dersler ve önleyici kontroller. Yetkili LESSONS_LEARNED kaydını aşama, neden ve ekipmana göre süz.
+
 ## v1.14.3 · REV-14.3
 
 - Historical durations. Show planned versus actual working days for comparable work.

@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.3
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.4
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -385,3 +385,11 @@ Use `mb sister schedule`. Show planned versus actual working days for comparable
 ### 48. Önceki tekneye göre blok montaj süresini tahmin et.
 
 `mb sister schedule` kullanın. Eşdeğer işlerin planlanan ve gerçekleşen iş günlerini göster.
+
+### 49. What should we check before engine seating?
+
+Use `mb lessons`. Filter authorized LESSONS_LEARNED by phase, cause and relevant equipment.
+
+### 49. Ana makine oturtma öncesi nelere dikkat edelim?
+
+`mb lessons` kullanın. Yetkili LESSONS_LEARNED kaydını aşama, neden ve ekipmana göre süz.

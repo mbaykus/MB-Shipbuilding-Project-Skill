@@ -23,3 +23,9 @@ def durations(days, weekdays=(0,1,2,3,4), holidays=()):
         result.append(sum(x.weekday() in weekdays and x.isoformat() not in holidays
                           for x in (a+timedelta(days=i) for i in range((b-a).days+1))))
     return result
+
+
+def preventive_checks(lessons, tags):
+    return sorted({(r['tag'],r['check']) for r in lessons
+                   if r.get('approved_for_reuse') is True and r.get('tag') in tags
+                   and r.get('check') and r.get('basis')})

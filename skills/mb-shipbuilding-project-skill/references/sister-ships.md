@@ -27,3 +27,9 @@ Accept both changes without reopening the form. Compare sourced revision pairs a
 Show planned versus actual working days for comparable work. State calendar, shifts and stoppages. Estimate hours divided by verified daily crew capacity, rounding up, or use an explicit range when uncertain. Keep predecessor links and target dates provisional. Never import actual dates as new progress.
 
 Eşdeğer işlerin planlanan ve gerçekleşen iş günlerini göster. Takvim, vardiya ve duruşları açıkla. Adam-saati günlük doğrulanmış kapasiteye bölüp yukarı yuvarla. Belirsizlikte aralık ver. Öncül ve terminleri taslak tut. Eski tarihleri ilerleme sayma.
+
+## Lessons and prevention / Dersler ve önleyici kontroller · `mb lessons`
+
+Filter authorized LESSONS_LEARNED by phase, cause and relevant equipment. Convert approved anonymized lessons into preventive checks with stage, owner role and required evidence. For a late maker drawing check release before cutting. Never reopen or copy a previous NCR.
+
+Yetkili LESSONS_LEARNED kaydını aşama, neden ve ekipmana göre süz. Paylaşıma uygun anonim dersleri aşama, sorumlu görev ve kanıtla önleyici kontrole dönüştür. Geciken maker resminde kesim öncesi yayını doğrula. Eski NCR kaydını açma veya kopyalama.
