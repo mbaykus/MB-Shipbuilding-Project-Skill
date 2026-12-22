@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.20.0 · REV-20
+
+- Compare rule entry into force and vessel event dates separately in register 03.
+- 03 kaydında mevzuat yürürlüğünü ve tekne olay tarihini ayrı değerlendirin.
+
 ## v1.19.0 · REV-19
 
 - Export a schedule dashboard and Gantt to HTML, printable PDF and Excel.

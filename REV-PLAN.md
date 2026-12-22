@@ -1,12 +1,12 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-19 · v1.19.0
+**Current release** — REV-20 · v1.20.0
 
-**Güncel sürüm** — REV-19 · v1.19.0
+**Güncel sürüm** — REV-20 · v1.20.0
 
-**Next proposal** — Class and flag applicability
+**Next proposal** — Maker and logistics tracking
 
-**Sıradaki öneri** — Klas ve bayrak uygulanabilirliği
+**Sıradaki öneri** — Üretici ve sevkiyat takibi
 
 **Decision** — Approved within Package 1.
 
@@ -32,7 +32,6 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 
 | Topic / Konu | Current basis / Mevcut dayanak | Potential extension / Açık geliştirme |
 |---|---|---|
-| Class and flag / Klas ve bayrak | 03 and profiles / 03 ve gemi profilleri | Regulatory applicability and effective dates / Mevzuatın uygulanabilirlik ve yürürlük matrisi |
 | Makers and procurement / Üretici ve satın alma | 04 | Long-lead equipment, manufacturing and shipping / Uzun terminli ekipman, imalat ve sevkiyat takibi |
 | Contracts and claims / Sözleşme ve talepler | 12–13 | Notice periods, extensions, guarantees and claims / İhbar süreleri, süre uzatımı, teminat ve talep kayıtları |
 | Weight and stability / Ağırlık ve stabilite | 02 and 10 / 02 ve 10 | Weight changes, center of gravity and approved calculations / Ağırlık değişimi, ağırlık merkezi ve onaylı hesap referansları |
@@ -105,6 +104,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-17 | v1.17.0 | [Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer](docs/USER-GUIDE.md#progress) |
 | REV-18 | v1.18.0 | [Critical path and schedule / Kritik yol ve iş programı](docs/USER-GUIDE.md#schedule) |
 | REV-19 | v1.19.0 | [Management dashboard / Yönetim raporu](docs/USER-GUIDE.md#dashboard) |
+| REV-20 | v1.20.0 | [Class and flag applicability / Klas ve bayrak uygulanabilirliği](docs/USER-GUIDE.md#rules) |
 
 ## Release checklist / Her revizyonda
 

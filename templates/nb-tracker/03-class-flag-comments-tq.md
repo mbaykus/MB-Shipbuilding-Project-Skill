@@ -8,9 +8,11 @@ Use one row per record. Start with `TQ-0001`. Replace the blank row. Use ISO dat
 
 Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numarayla doldurun. Tarihleri ISO biçiminde yazın. Evidence alanında belgeyi, revizyonu ve sayfa veya madde numarasını belirtin.
 
-| ID | Authority | Comment ref | Rule or spec and edition | Drawing rev | Question | Reply | Disposition | Owner | Due | Status | Next action | Related IDs | Evidence | Updated |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+Optional rule review / İsteğe bağlı mevzuat incelemesi · `mb rules` · Effective = entry into force / yürürlük. Trigger = contract, keel or delivery / sözleşme, omurga veya teslim. Threshold = inclusive event threshold / olay için dahil alt sınır. Applicability = Applies, Excluded, TBD / uygulanır, kapsam dışı, belirsiz. Written ref = authority decision / makam kararı.
+
+| ID | Authority | Comment ref | Rule or spec and edition | Drawing rev | Question | Reply | Disposition | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Effective | Trigger | Threshold | Event date | Applicability | Written ref |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 

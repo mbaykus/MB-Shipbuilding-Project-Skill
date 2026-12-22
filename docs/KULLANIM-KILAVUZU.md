@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-19
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-20
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-19 · v1.19.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-20 · v1.20.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-19 · v1.19.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-20 · v1.20.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1061,3 +1061,17 @@ HTML dosyasını yerel açıp yatay PDF olarak yazdırın. Excel için XlsxWrite
 Apply choices.md across this package. Skip resolved questions. For unresolved choices use single or multiple selection as appropriate, Other / Your note and a text fallback (A Excel, B PDF, X note, e.g. A+B). Never change records from a selection alone.
 
 Paket boyunca choices.md kurallarını uygula. Açık yanıtı tekrar sorma. Eksik kararlarda tekli veya çoklu seçim, Diğer / Notunuz ve metin alternatifi sun (A Excel, B PDF, X not, örneğin A+B). Seçim tek başına kayıt değiştirmez.
+
+<a id="rules"></a>
+
+## Class and flag applicability / Klas ve bayrak uygulanabilirliği
+
+`mb rules` — “Review flag requirements for the keel date.” Use register 03. Show one row per authority and clause with source edition, section, entry into force, event, threshold, evidence, written scope, owner, due date and next action. Verify vessel type, tonnage, service, flag, class notation, amendments and exceptions against current primary sources. Separate flag and class decisions. Never infer compliance, exemption or closure. Keep ordinary TQs without rule fields separate from the regulatory matrix.
+
+`mb rules` — “Omurga tarihine göre bayrak gereklerini tara.” 03 kaydında her makam ve madde için kaynak baskısı, madde, yürürlük, olay, eşik, kanıt, yazılı kapsam kararı, sorumlu, termin ve sonraki işi göster. Gemi tipi, tonaj, sefer, bayrak, klas notasyonu, değişiklikler ve istisnaları güncel birincil kaynaklarla doğrula. Klas ve bayrak kararlarını ayrı tut. Uygunluk, muafiyet veya kapanış varsayma. Mevzuat alanı olmayan sıradan teknik soruları ayrı göster.
+
+`python3 tools/review.py rules path/to/nb-tracker "NB-DEMO" 2027-01-08`
+
+Use the exact charter hull and yard value. The helper reads one local tracker and skips cancelled rows. It only compares a single inclusive lower bound for contract, keel or delivery. Other triggers, multiple conditions and uncertain dates need manual review. No live regulatory feed. For older tables, map optional fields by name, keep unknowns as TBD. Use shared choices for missing decisions.
+
+00 dosyasındaki tekne ve tersane değerini aynen kullanın. Araç tek proje klasörünü okur, iptal edilen kayıtları atlar. Yalnız contract, keel veya delivery için dahil alt sınırı karşılaştırır. Diğer koşullar, birleşik hükümler ve belirsiz tarihler elle incelenir. Canlı mevzuat bağlantısı yoktur. Eski tablolarda isteğe bağlı alanları adlarıyla eşleyin, bilinmeyenleri TBD bırakın. Eksik kararlarda ortak seçim kurallarını kullanın.

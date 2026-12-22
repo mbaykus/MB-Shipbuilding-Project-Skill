@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-19
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-20
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -569,3 +569,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 **Is 54% the whole vessel?** In the example it covers B12 assembly and piping only. The Gantt covers remaining work through delivery.
 
 **%54 geminin tamamı mı?** Örnekte yalnız B12 montaj ve boru işlerini kapsar. Gantt teslimata kadar kalan işleri gösterir.
+
+<a id="rules"></a>
+
+## Class and flag applicability / Klas ve bayrak uygulanabilirliği
+
+**Does an effective rule apply automatically?** No. A fictional keel threshold of 1 May 2026 is met by a keel laid that day, but vessel scope and written authority decisions still matter.
+
+**Yürürlükteki kural otomatik uygulanır mı?** Hayır. Kurgusal örnekte 1 Mayıs 2026 dahil omurga eşiğini aynı gün karşılayan teknede bile kapsam ve makamın yazılı kararı incelenir.

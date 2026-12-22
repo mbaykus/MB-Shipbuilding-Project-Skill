@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.19.0
+MB Shipbuilding Project Skill · Universal · v1.20.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -35,6 +35,8 @@ Use [Risk register / Risk kaydı](references/risks.md) for `mb risks weekly`, `m
 Use [progress](references/progress.md) for `mb progress` and `mb evm` before generic reporting. / Fiziksel ilerleme ve kazanılmış değer için önce ilgili ölçüm kurallarını uygula.
 
 Use [`mb dashboard`](references/package-one.md) — Management dashboard / Yönetim raporu.
+
+Use [`mb rules`](references/package-one.md) — Class and flag applicability / Klas ve bayrak uygulanabilirliği.
 
 Use [critical path](references/schedule.md) for `mb cpm` and `mb cpm delay`. / Kritik yol ve gecikme senaryolarında çalışma takvimini doğrula.
 
@@ -86,7 +88,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.19.0 · REV-19 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.20.0 · REV-20 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -871,6 +873,18 @@ HTML dosyasını yerel açıp yatay PDF olarak yazdırın. Excel için XlsxWrite
 Apply choices.md across this package. Skip resolved questions. For unresolved choices use single or multiple selection as appropriate, Other / Your note and a text fallback (A Excel, B PDF, X note, e.g. A+B). Never change records from a selection alone.
 
 Paket boyunca choices.md kurallarını uygula. Açık yanıtı tekrar sorma. Eksik kararlarda tekli veya çoklu seçim, Diğer / Notunuz ve metin alternatifi sun (A Excel, B PDF, X not, örneğin A+B). Seçim tek başına kayıt değiştirmez.
+
+## Class and flag applicability / Klas ve bayrak uygulanabilirliği
+
+`mb rules` — “Review flag requirements for the keel date.” Use register 03. Show one row per authority and clause with source edition, section, entry into force, event, threshold, evidence, written scope, owner, due date and next action. Verify vessel type, tonnage, service, flag, class notation, amendments and exceptions against current primary sources. Separate flag and class decisions. Never infer compliance, exemption or closure. Keep ordinary TQs without rule fields separate from the regulatory matrix.
+
+`mb rules` — “Omurga tarihine göre bayrak gereklerini tara.” 03 kaydında her makam ve madde için kaynak baskısı, madde, yürürlük, olay, eşik, kanıt, yazılı kapsam kararı, sorumlu, termin ve sonraki işi göster. Gemi tipi, tonaj, sefer, bayrak, klas notasyonu, değişiklikler ve istisnaları güncel birincil kaynaklarla doğrula. Klas ve bayrak kararlarını ayrı tut. Uygunluk, muafiyet veya kapanış varsayma. Mevzuat alanı olmayan sıradan teknik soruları ayrı göster.
+
+`python3 tools/review.py rules path/to/nb-tracker "NB-DEMO" 2027-01-08`
+
+Use the exact charter hull and yard value. The helper reads one local tracker and skips cancelled rows. It only compares a single inclusive lower bound for contract, keel or delivery. Other triggers, multiple conditions and uncertain dates need manual review. No live regulatory feed. For older tables, map optional fields by name, keep unknowns as TBD. Use shared choices for missing decisions.
+
+00 dosyasındaki tekne ve tersane değerini aynen kullanın. Araç tek proje klasörünü okur, iptal edilen kayıtları atlar. Yalnız contract, keel veya delivery için dahil alt sınırı karşılaştırır. Diğer koşullar, birleşik hükümler ve belirsiz tarihler elle incelenir. Canlı mevzuat bağlantısı yoktur. Eski tablolarda isteğe bağlı alanları adlarıyla eşleyin, bilinmeyenleri TBD bırakın. Eksik kararlarda ortak seçim kurallarını kullanın.
 
 === references/pre-delivery.md ===
 # Pre-delivery review / Teslim öncesi inceleme
@@ -1998,9 +2012,11 @@ Use one row per record. Start with `TQ-0001`. Replace the blank row. Use ISO dat
 
 Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numarayla doldurun. Tarihleri ISO biçiminde yazın. Evidence alanında belgeyi, revizyonu ve sayfa veya madde numarasını belirtin.
 
-| ID | Authority | Comment ref | Rule or spec and edition | Drawing rev | Question | Reply | Disposition | Owner | Due | Status | Next action | Related IDs | Evidence | Updated |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+Optional rule review / İsteğe bağlı mevzuat incelemesi · `mb rules` · Effective = entry into force / yürürlük. Trigger = contract, keel or delivery / sözleşme, omurga veya teslim. Threshold = inclusive event threshold / olay için dahil alt sınır. Applicability = Applies, Excluded, TBD / uygulanır, kapsam dışı, belirsiz. Written ref = authority decision / makam kararı.
+
+| ID | Authority | Comment ref | Rule or spec and edition | Drawing rev | Question | Reply | Disposition | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Effective | Trigger | Threshold | Event date | Applicability | Written ref |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 
@@ -2500,13 +2516,13 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-19 · v1.19.0
+**Current release** — REV-20 · v1.20.0
 
-**Güncel sürüm** — REV-19 · v1.19.0
+**Güncel sürüm** — REV-20 · v1.20.0
 
-**Next proposal** — Class and flag applicability
+**Next proposal** — Maker and logistics tracking
 
-**Sıradaki öneri** — Klas ve bayrak uygulanabilirliği
+**Sıradaki öneri** — Üretici ve sevkiyat takibi
 
 **Decision** — Approved within Package 1.
 
@@ -2532,7 +2548,6 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 
 | Topic / Konu | Current basis / Mevcut dayanak | Potential extension / Açık geliştirme |
 |---|---|---|
-| Class and flag / Klas ve bayrak | 03 and profiles / 03 ve gemi profilleri | Regulatory applicability and effective dates / Mevzuatın uygulanabilirlik ve yürürlük matrisi |
 | Makers and procurement / Üretici ve satın alma | 04 | Long-lead equipment, manufacturing and shipping / Uzun terminli ekipman, imalat ve sevkiyat takibi |
 | Contracts and claims / Sözleşme ve talepler | 12–13 | Notice periods, extensions, guarantees and claims / İhbar süreleri, süre uzatımı, teminat ve talep kayıtları |
 | Weight and stability / Ağırlık ve stabilite | 02 and 10 / 02 ve 10 | Weight changes, center of gravity and approved calculations / Ağırlık değişimi, ağırlık merkezi ve onaylı hesap referansları |
@@ -2605,6 +2620,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-17 | v1.17.0 | [Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer](docs/USER-GUIDE.md#progress) |
 | REV-18 | v1.18.0 | [Critical path and schedule / Kritik yol ve iş programı](docs/USER-GUIDE.md#schedule) |
 | REV-19 | v1.19.0 | [Management dashboard / Yönetim raporu](docs/USER-GUIDE.md#dashboard) |
+| REV-20 | v1.20.0 | [Class and flag applicability / Klas ve bayrak uygulanabilirliği](docs/USER-GUIDE.md#rules) |
 
 ## Release checklist / Her revizyonda
 
