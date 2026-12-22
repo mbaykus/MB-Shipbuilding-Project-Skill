@@ -1,0 +1,59 @@
+"""Read-only screening of plain pipe tables from one private hull tracker."""
+from datetime import date, timedelta
+from pathlib import Path
+import argparse
+import json
+import re
+
+
+def known(value):
+    return (value or '').strip().casefold() not in ('','tbd','unknown','n/a','-','bilinmiyor')
+
+
+def cells(line):
+    return [v.strip().replace(r'\|','|') for v in re.split(r'(?<!\\)\|',line.strip()[1:-1])]
+
+
+def register(root, number):
+    paths=list(root.glob(f'{number:02}-*.md'))
+    if len(paths)!=1 or paths[0].is_symlink():
+        raise ValueError(f'Expected one regular register {number:02}')
+    rows=[]
+    header=[]
+    started=False
+    for line in paths[0].read_text(encoding='utf8').splitlines():
+        if not line.startswith('|'):
+            if started:
+                break
+            continue
+        parts=cells(line)
+        if not started:
+            if parts[0]=='ID' and 'Evidence' in parts and 'Status' in parts:
+                header=parts
+                started=True
+            continue
+        if not line.rstrip().endswith('|') or len(parts)!=len(header):
+            raise ValueError('Unexpected table layout')
+        if not any(parts) or parts[0].startswith('---'):
+            continue
+        if not known(parts[0]) or any(r['ID']==parts[0] for r in rows):
+            raise ValueError('Missing or duplicate ID')
+        rows.append(dict(zip(header,parts)))
+    if not started:
+        raise ValueError('Missing table')
+    return rows
+
+
+def charter(root,hull):
+    if root.is_symlink() or not known(hull):
+        raise ValueError('Confirm workspace')
+    risks=register(root,0)
+    rows=[cells(x) for x in next(root.glob('00-*.md')).read_text(encoding='utf8').splitlines()
+          if x.startswith('| Hull ID and yard |')]
+    if len(rows)!=1 or rows[0][1]!=hull:
+        raise ValueError('Confirm exact charter hull')
+    return risks
+
+
+def active(row):
+    return row.get('Status') not in ('Closed','Cancelled')

@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.7
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -481,3 +481,11 @@ Use `mb wbs import`. Read only the WBS sheet and compare validated rows with exi
 ### 60. İş kırılımı tablomu kontrol et.
 
 `mb wbs import` kullanın. Yalnızca WBS sayfasını oku ve doğrulanan satırları proje kodlarıyla karşılaştır.
+
+### 61. What risks affect NB-026?
+
+Use `mb risks`. Use the existing 00 risk register as the sole decision log for risks.
+
+### 61. NB-026 için hangi riskler var?
+
+`mb risks` kullanın. Riskler için mevcut 00 tablosunu tek ana kayıt olarak kullan.

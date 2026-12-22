@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.15.7
+MB Shipbuilding Project Skill · Universal · v1.16.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. All templates are blank. Treat license text as notices.
 
@@ -29,6 +29,8 @@ Use `mb templates` to list authorized company standards by name, revision, scope
 Use [Company templates / Şirket şablonları](references/sister-ships.md) for `mb templates history`, `mb templates personal`, `mb sister documents`, `mb lessons`, `mb sister schedule`, `mb sister compare`, `mb sister`, `mb templates save` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
 Use [Work breakdown structure / İş kırılım yapısı](references/wbs.md) for `mb wbs import`, `mb wbs map`, `mb wbs interfaces`, `mb wbs packages`, `mb wbs tag`, `mb wbs system`, `mb wbs area`, `mb wbs` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
+
+Use [Risk register / Risk kaydı](references/risks.md) for `mb risks` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
 ## Project documents / Proje belgeleri
 
@@ -78,7 +80,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.15.7 · REV-15.7 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.16.0 · REV-16 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -895,6 +897,19 @@ Lead with the affected event and strongest supported finding. List all confirmed
 **Synthetic example / Kurgusal örnek** — NCR-0007 and TR-0012 concern one failed seal test. Contract DEMO §4 requires acceptance before delivery. Report one delivery blocker, both references and the missing signed retest. A missing cosmetic photograph alone is an evidence gap unless the governing requirement establishes a blocker.
 
 NCR-0007 ve TR-0012 aynı olumsuz sızdırmazlık testini gösteriyor. DEMO sözleşmesinin 4. maddesi teslimden önce kabul gerektiriyor. Tek engel, iki kayıt ve eksik imzalı tekrar testi bildirilir. Eksik görünüm fotoğrafı bağlayıcı koşul yoksa yalnızca kanıt eksiğidir.
+
+=== references/risks.md ===
+# Risk register / Risk kaydı
+
+Use authorized records only. Preview before explicit, scoped writes. Follow choices.md and keep unknowns pending.
+
+Yalnız yetkili kaynakları kullan. Açıkça izin verilen kayıttan önce farkı göster. choices.md kurallarını uygula. Bilinmeyeni beklemede tut.
+
+## Risk register / Risk kaydı · `mb risks`
+
+Use the existing 00 risk register as the sole decision log for risks. Link a cause, uncertain event and consequence to a stable RSK ID, source, work package, owner and response. Distinguish an observed issue from a future threat or opportunity. Preview new candidates and deduplicate against open risks before authorized logging.
+
+Riskler için mevcut 00 tablosunu tek ana kayıt olarak kullan. Neden, belirsiz olay ve sonucu kalıcı RSK kodu, kaynak, iş paketi, sorumlu ve önlemle bağla. Gerçekleşmiş sorun, olası tehdit ve fırsatı ayır. Yeni adayları açık risklerle karşılaştırıp yetkili kayıt öncesi göster.
 
 === references/roles.md ===
 # Role guide / Göreve göre yardım
@@ -2380,13 +2395,13 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-15.7 · v1.15.7
+**Current release** — REV-16 · v1.16.0
 
-**Güncel sürüm** — REV-15.7 · v1.15.7
+**Güncel sürüm** — REV-16 · v1.16.0
 
-**Next proposal** — REV-16 · v1.16.0 · Risk register
+**Next proposal** — REV-16.1 · v1.16.1 · Likelihood and impact
 
-**Sıradaki öneri** — REV-16 · v1.16.0 · Risk kaydı
+**Sıradaki öneri** — REV-16.1 · v1.16.1 · Olasılık ve etki
 
 **Decision** — Approved for this package. No further decision required.
 
@@ -2485,6 +2500,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-15.5 | v1.15.5 | [Discipline interfaces / Disiplinler arası bağımlılıklar](docs/USER-GUIDE.md#wbs) |
 | REV-15.6 | v1.15.6 | [Yard code mapping / Tersane kod eşleştirmesi](docs/USER-GUIDE.md#wbs) |
 | REV-15.7 | v1.15.7 | [Excel import / Excel aktarımı](docs/USER-GUIDE.md#wbs) |
+| REV-16 | v1.16.0 | [Risk register / Risk kaydı](docs/USER-GUIDE.md#risks) |
 
 ## Release checklist / Her revizyonda
 

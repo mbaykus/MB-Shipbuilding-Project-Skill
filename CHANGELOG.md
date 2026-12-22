@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.16.0 · REV-16
+
+- Risk register. Use the existing 00 risk register as the sole decision log for risks.
+- Risk kaydı. Riskler için mevcut 00 tablosunu tek ana kayıt olarak kullan.
+
 ## v1.15.7 · REV-15.7
 
 - Excel import. Read only the WBS sheet and compare validated rows with existing project codes.

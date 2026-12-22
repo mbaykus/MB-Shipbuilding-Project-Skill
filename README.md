@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.15.7](https://img.shields.io/badge/v1.15.7-REV--15.7-blue)](CHANGELOG.md)
+[![v1.16.0](https://img.shields.io/badge/v1.16.0-REV--16-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -8,6 +8,8 @@
 [Company templates / Şirket şablonları](docs/USER-GUIDE.md#sister-ships) · `mb templates save`
 
 [Work breakdown structure / İş kırılım yapısı](docs/USER-GUIDE.md#wbs) · `mb wbs`
+
+[Risk register / Risk kaydı](docs/USER-GUIDE.md#risks) · `mb risks`
 
 `mb help` · [Command guide / Komut kılavuzu](docs/USER-GUIDE.md#commands)
 

@@ -30,6 +30,8 @@ Use [Company templates / Şirket şablonları](references/sister-ships.md) for `
 
 Use [Work breakdown structure / İş kırılım yapısı](references/wbs.md) for `mb wbs import`, `mb wbs map`, `mb wbs interfaces`, `mb wbs packages`, `mb wbs tag`, `mb wbs system`, `mb wbs area`, `mb wbs` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
+Use [Risk register / Risk kaydı](references/risks.md) for `mb risks` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
+
 ## Project documents / Proje belgeleri
 
 Follow [document management](references/document-management.md) for `mb docs folders`, `mb docs organize`, `mb docs find`, `mb docs check` and selected filing actions via `mb docs apply`. Use the most specific route.
@@ -78,7 +80,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.15.7 · REV-15.7 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.16.0 · REV-16 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
