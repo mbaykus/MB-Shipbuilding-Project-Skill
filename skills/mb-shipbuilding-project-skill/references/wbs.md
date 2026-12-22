@@ -45,3 +45,9 @@ Disiplinler arası doğrudan ve dolaylı öncülleri izle. Açık iş, eksik kan
 Keep the original local code and its revision in private mapping records. Resolve collisions before adopting a canonical code. Only use licensed SFI mappings provided by the authorized user. Do not publish or reconstruct those lists.
 
 Özgün tersane kodunu ve sürümünü özel eşleştirmede koru. Ortak koddan önce çakışmaları çöz. Sadece kullanıcının yetkili olduğu SFI eşleştirmesini yerelde kullan. Listeyi yayımlama veya yeniden üretme.
+
+## Excel import / Excel aktarımı · `mb wbs import`
+
+Read only the WBS sheet and compare validated rows with existing project codes. Show added, changed, conflicting and unchanged items. Never overwrite a baseline. Require scoped approval before saving. The local helper exports a new full JSON snapshot only.
+
+Yalnızca WBS sayfasını oku ve doğrulanan satırları proje kodlarıyla karşılaştır. Yeni, değişen, çelişkili ve aynı kayıtları göster. Onaylı planı ezme. Yazma için kapsamlı izin ara. Yerel araç yeni tam JSON kopyası çıkarır.

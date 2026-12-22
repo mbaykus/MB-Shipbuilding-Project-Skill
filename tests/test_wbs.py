@@ -51,3 +51,20 @@ class Work(unittest.TestCase):
         self.part.update(YardCode='y1')
         with self.assertRaises(ValueError):
             wbs.validate(self.rows,'NB-026')
+
+    def test_workbook(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from tools.document_control import read_rows
+        path=Path(wbs.__file__).resolve().parents[1]/'templates/wbs/MB-WBS.xlsx'
+        with self.assertRaises(ValueError):
+            wbs.from_excel(path,'NB-026')
+        rows=read_rows(path,'Example',first=5)
+        self.assertEqual(list(rows[0].values()),wbs.FIELDS)
+        self.assertEqual(rows[2]['B'],'W01.10')
+        with TemporaryDirectory() as tmp:
+            dest=Path(tmp)/'wbs.json'
+            self.assertEqual(wbs.publish(dest,self.rows),'created')
+            self.assertEqual(wbs.publish(dest,self.rows),'unchanged')
+            with self.assertRaises(FileExistsError):
+                wbs.publish(dest,[self.root])

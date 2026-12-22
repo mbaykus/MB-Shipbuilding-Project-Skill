@@ -44,7 +44,7 @@ def duplicates(files):
                 skipped_links_or_special=[x for x in files if not files[x]])
 
 
-def read_rows(book, sheet):
+def read_rows(book, sheet, first=6, text_columns=()):
     """Read literal MDR table values, keeping dates as Excel serials. Never run formulas."""
     with zipfile.ZipFile(book) as z:
         if sum(i.file_size for i in z.infolist()) > 128 * 1024 * 1024:
@@ -64,7 +64,7 @@ def read_rows(book, sheet):
             strings = list(map(string, ET.fromstring(z.read('xl/sharedStrings.xml'))))
         rows = []
         for row in ET.fromstring(z.read(path)).findall('.//{*}row'):
-            if int(row.get('r')) < 6:
+            if int(row.get('r')) < first:
                 continue
             values = {}
             for cell in row.findall('{*}c'):
@@ -76,6 +76,8 @@ def read_rows(book, sheet):
                     val = strings[int(val)]
                 elif cell.get('t') == 'inlineStr':
                     val = string(cell)
+                if val and key in text_columns and cell.get("t") not in ("s","inlineStr","str"):
+                    raise ValueError("Use text for code at "+cell.get("r"))
                 if val:
                     values[key] = val
             if values:

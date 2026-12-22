@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.15.7 · REV-15.7
+
+- Excel import. Read only the WBS sheet and compare validated rows with existing project codes.
+- Excel aktarımı. Yalnızca WBS sayfasını oku ve doğrulanan satırları proje kodlarıyla karşılaştır.
+
 ## v1.15.6 · REV-15.6
 
 - Yard code mapping. Keep the original local code and its revision in private mapping records.

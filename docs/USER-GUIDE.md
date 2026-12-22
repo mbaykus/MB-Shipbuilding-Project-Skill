@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-15.6
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-15.7
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-15.6 · v1.15.6 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-15.7 · v1.15.7 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-15.6 · v1.15.6** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-15.7 · v1.15.7** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -886,3 +886,20 @@ python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 
 “Keep yard code 001-A.” — Keep the original local code and its revision in private mapping records. Resolve collisions before adopting a canonical code. Only use licensed SFI mappings provided by the authorized user. Do not publish or reconstruct those lists.
 
 “Tersane kodu 001-A olarak kalsın.” — Özgün tersane kodunu ve sürümünü özel eşleştirmede koru. Ortak koddan önce çakışmaları çöz. Sadece kullanıcının yetkili olduğu SFI eşleştirmesini yerelde kullan. Listeyi yayımlama veya yeniden üretme.
+
+[Excel WBS / Excel iş kırılımı](../templates/wbs/MB-WBS.xlsx) · [Markdown](../templates/wbs/WBS.md)
+
+Use Python 3.9+ from the repository root. Fill only WBS, starting on row 6. Use text codes, ISO dates and comma-separated package predecessors. Fill at least Hull, Code and Title. Use Open or Closed with evidence. Preview first. Save a new full snapshot with `--save-new /private/NB-026/nb-tracker/WBS.json` on the unfiltered command. Existing files are protected. Keep a single working source.
+
+Depo kökünden Python 3.9+ kullanın. Yalnız WBS sayfasını 6. satırdan itibaren doldurun. Kodları metin, tarihleri ISO, öncül paketleri virgülle girin. Tekne, kod ve iş tanımı gereklidir. Kapanışa kanıt ekleyin. Önce önizleyin. Filtresiz komuta `--save-new /private/NB-026/nb-tracker/WBS.json` ekleyerek yeni tam kopya kaydedin. Mevcut dosyalar korunur. Tek çalışma kaynağı seçin.
+
+```sh
+python3 tools/wbs.py /private/MB-WBS.xlsx NB-026
+python3 tools/wbs.py /private/MB-WBS.xlsx NB-026 --block B12 --discipline Piping --blocked-by WP-30
+```
+
+### `mb wbs import` · Excel import / Excel aktarımı
+
+“Check my WBS spreadsheet.” — Read only the WBS sheet and compare validated rows with existing project codes. Show added, changed, conflicting and unchanged items. Never overwrite a baseline. Require scoped approval before saving. The local helper exports a new full JSON snapshot only.
+
+“İş kırılımı tablomu kontrol et.” — Yalnızca WBS sayfasını oku ve doğrulanan satırları proje kodlarıyla karşılaştır. Yeni, değişen, çelişkili ve aynı kayıtları göster. Onaylı planı ezme. Yazma için kapsamlı izin ara. Yerel araç yeni tam JSON kopyası çıkarır.

@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.6
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.7
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -473,3 +473,11 @@ Use `mb wbs map`. Keep the original local code and its revision in private mappi
 ### 59. Tersane kodu 001-A olarak kalsın.
 
 `mb wbs map` kullanın. Özgün tersane kodunu ve sürümünü özel eşleştirmede koru.
+
+### 60. Check my WBS spreadsheet.
+
+Use `mb wbs import`. Read only the WBS sheet and compare validated rows with existing project codes.
+
+### 60. İş kırılımı tablomu kontrol et.
+
+`mb wbs import` kullanın. Yalnızca WBS sayfasını oku ve doğrulanan satırları proje kodlarıyla karşılaştır.
