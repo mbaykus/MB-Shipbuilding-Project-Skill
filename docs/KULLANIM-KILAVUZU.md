@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-14.2
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-14.3
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-14.2 · v1.14.2 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-14.3 · v1.14.3 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-14.2 · v1.14.2** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-14.3 · v1.14.3** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -810,3 +810,9 @@ python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 
 “Only the main engine and BWTS change.” — Accept both changes without reopening the form. Compare sourced revision pairs and mark missing evidence unknown. Trace the engine through foundation, alignment, utilities, exhaust and load balance. Check BWTS capacity, connections, approvals and tests. Return target, discipline, impact, evidence and follow-up.
 
 “Yalnızca ana makine ve BWTS değişiyor.” — İki değişikliği form açmadan al. Kaynaklı revizyonları karşılaştır. Ana makinede foundation, alignment, yardımcı devre, egzoz ve yük dengesini, BWTS için kapasite, bağlantı, onay ve testleri kontrol et. Hedef, disiplin, etki, kanıt ve aksiyonu göster.
+
+### `mb sister schedule` · Historical durations / Geçmiş süreler
+
+“Estimate block assembly from the previous hull.” — Show planned versus actual working days for comparable work. State calendar, shifts and stoppages. Estimate hours divided by verified daily crew capacity, rounding up, or use an explicit range when uncertain. Keep predecessor links and target dates provisional. Never import actual dates as new progress.
+
+“Önceki tekneye göre blok montaj süresini tahmin et.” — Eşdeğer işlerin planlanan ve gerçekleşen iş günlerini göster. Takvim, vardiya ve duruşları açıkla. Adam-saati günlük doğrulanmış kapasiteye bölüp yukarı yuvarla. Belirsizlikte aralık ver. Öncül ve terminleri taslak tut. Eski tarihleri ilerleme sayma.

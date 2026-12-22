@@ -38,3 +38,7 @@ class Reuse(unittest.TestCase):
     def test_compare(self):
         from tools.reuse import compare
         self.assertEqual(compare({'ME':'A','flag':'TR'}, {'ME':'B'}),{'ME':'changed','flag':'verify'})
+
+    def test_days(self):
+        from tools.reuse import durations
+        self.assertEqual(durations([('2027-01-01','2027-01-04')],holidays=['2027-01-01']),[1])

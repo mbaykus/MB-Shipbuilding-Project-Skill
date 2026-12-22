@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.14.3 · REV-14.3
+
+- Historical durations. Show planned versus actual working days for comparable work.
+- Geçmiş süreler. Eşdeğer işlerin planlanan ve gerçekleşen iş günlerini göster.
+
 ## v1.14.2 · REV-14.2
 
 - Design differences. Accept both changes without reopening the form.

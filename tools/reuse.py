@@ -10,3 +10,16 @@ def compare(reference, candidate):
         elif old != new:
             result[key] = 'changed'
     return result
+
+
+def durations(days, weekdays=(0,1,2,3,4), holidays=()):
+    """Inclusive calendar windows to working days. No inferred productivity."""
+    from datetime import date, timedelta
+    result=[]
+    for start,end in days:
+        a,b = map(date.fromisoformat,(start,end))
+        if a>b:
+            raise ValueError('Reversed period')
+        result.append(sum(x.weekday() in weekdays and x.isoformat() not in holidays
+                          for x in (a+timedelta(days=i) for i in range((b-a).days+1))))
+    return result

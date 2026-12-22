@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.2
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.3
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -377,3 +377,11 @@ Use `mb sister compare`. Accept both changes without reopening the form.
 ### 47. Yalnızca ana makine ve BWTS değişiyor.
 
 `mb sister compare` kullanın. İki değişikliği form açmadan al.
+
+### 48. Estimate block assembly from the previous hull.
+
+Use `mb sister schedule`. Show planned versus actual working days for comparable work.
+
+### 48. Önceki tekneye göre blok montaj süresini tahmin et.
+
+`mb sister schedule` kullanın. Eşdeğer işlerin planlanan ve gerçekleşen iş günlerini göster.

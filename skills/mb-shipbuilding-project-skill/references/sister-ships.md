@@ -21,3 +21,9 @@ Verify both hulls independently and keep the source read-only. Use blank 00–13
 Accept both changes without reopening the form. Compare sourced revision pairs and mark missing evidence unknown. Trace the engine through foundation, alignment, utilities, exhaust and load balance. Check BWTS capacity, connections, approvals and tests. Return target, discipline, impact, evidence and follow-up.
 
 İki değişikliği form açmadan al. Kaynaklı revizyonları karşılaştır. Ana makinede foundation, alignment, yardımcı devre, egzoz ve yük dengesini, BWTS için kapasite, bağlantı, onay ve testleri kontrol et. Hedef, disiplin, etki, kanıt ve aksiyonu göster.
+
+## Historical durations / Geçmiş süreler · `mb sister schedule`
+
+Show planned versus actual working days for comparable work. State calendar, shifts and stoppages. Estimate hours divided by verified daily crew capacity, rounding up, or use an explicit range when uncertain. Keep predecessor links and target dates provisional. Never import actual dates as new progress.
+
+Eşdeğer işlerin planlanan ve gerçekleşen iş günlerini göster. Takvim, vardiya ve duruşları açıkla. Adam-saati günlük doğrulanmış kapasiteye bölüp yukarı yuvarla. Belirsizlikte aralık ver. Öncül ve terminleri taslak tut. Eski tarihleri ilerleme sayma.
