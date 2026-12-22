@@ -11,6 +11,7 @@ FIELDS += ['System', 'Subsystem']
 FIELDS += ['Tag']
 FIELDS += ['Package', 'Discipline', 'Owner', 'Due', 'Status', 'Evidence', 'CostCode']
 FIELDS += ['Predecessors']
+FIELDS += ['YardCode']
 
 def canonical(text):
     return text.strip().casefold()
@@ -20,6 +21,7 @@ def validate(rows, hull):
     nodes = {}
     equipment = {}
     packages = set()
+    yard = {}
     if not hull or not rows:
         raise ValueError('Missing hull or rows')
     for row in rows:
@@ -49,6 +51,10 @@ def validate(rows, hull):
         key = canonical(row['Code'])
         if key in nodes:
             raise ValueError('Repeated code '+key)
+        if row.get("YardCode"):
+            alias=canonical(row["YardCode"])
+            if yard.setdefault(alias,key)!=key:
+                raise ValueError("Conflicting local code")
         nodes[key]=row
     verify_graph({key:[canonical(row['Parent'])] if row.get('Parent') else [] for key,row in nodes.items()})
     dependencies(list(nodes.values()))

@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.15.6 · REV-15.6
+
+- Yard code mapping. Keep the original local code and its revision in private mapping records.
+- Tersane kod eşleştirmesi. Özgün tersane kodunu ve sürümünü özel eşleştirmede koru.
+
 ## v1.15.5 · REV-15.5
 
 - Discipline interfaces. Trace direct and upstream predecessor packages across disciplines.

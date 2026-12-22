@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.5
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.6
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -465,3 +465,11 @@ Use `mb wbs interfaces`. Trace direct and upstream predecessor packages across d
 ### 58. İlk çalıştırmayı ne engelliyor?
 
 `mb wbs interfaces` kullanın. Disiplinler arası doğrudan ve dolaylı öncülleri izle.
+
+### 59. Keep yard code 001-A.
+
+Use `mb wbs map`. Keep the original local code and its revision in private mapping records.
+
+### 59. Tersane kodu 001-A olarak kalsın.
+
+`mb wbs map` kullanın. Özgün tersane kodunu ve sürümünü özel eşleştirmede koru.

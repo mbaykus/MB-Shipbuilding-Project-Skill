@@ -45,3 +45,9 @@ class Work(unittest.TestCase):
         self.root.update(Predecessors='W2')
         with self.assertRaises(ValueError):
             wbs.validate(self.rows,'NB-026')
+
+    def test_yard(self):
+        self.root.update(YardCode='Y1')
+        self.part.update(YardCode='y1')
+        with self.assertRaises(ValueError):
+            wbs.validate(self.rows,'NB-026')

@@ -39,3 +39,9 @@ Her uygulanabilir iş için benzersiz paket kodu kullan. Disiplin, sorumlu, term
 Trace direct and upstream predecessor packages across disciplines. Show open tasks, missing evidence, inspections and holds separately. Check utilities and maker attendance even if the dependency list is empty. Never authorize start-up.
 
 Disiplinler arası doğrudan ve dolaylı öncülleri izle. Açık iş, eksik kanıt, muayene ve bekleme noktalarını ayrı göster. Liste boşken de yardımcı sistemleri ve maker katılımını kontrol et. Çalıştırma izni verme.
+
+## Yard code mapping / Tersane kod eşleştirmesi · `mb wbs map`
+
+Keep the original local code and its revision in private mapping records. Resolve collisions before adopting a canonical code. Only use licensed SFI mappings provided by the authorized user. Do not publish or reconstruct those lists.
+
+Özgün tersane kodunu ve sürümünü özel eşleştirmede koru. Ortak koddan önce çakışmaları çöz. Sadece kullanıcının yetkili olduğu SFI eşleştirmesini yerelde kullan. Listeyi yayımlama veya yeniden üretme.

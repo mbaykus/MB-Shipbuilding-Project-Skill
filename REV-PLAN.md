@@ -1,12 +1,12 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-15.5 · v1.15.5
+**Current release** — REV-15.6 · v1.15.6
 
-**Güncel sürüm** — REV-15.5 · v1.15.5
+**Güncel sürüm** — REV-15.6 · v1.15.6
 
-**Next proposal** — REV-15.6 · v1.15.6 · Yard code mapping
+**Next proposal** — REV-15.7 · v1.15.7 · Excel import
 
-**Sıradaki öneri** — REV-15.6 · v1.15.6 · Tersane kod eşleştirmesi
+**Sıradaki öneri** — REV-15.7 · v1.15.7 · Excel aktarımı
 
 **Decision** — Approved for this package. No further decision required.
 
@@ -103,6 +103,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-15.3 | v1.15.3 | [Equipment tags / Ekipman kodları](docs/USER-GUIDE.md#wbs) |
 | REV-15.4 | v1.15.4 | [Work packages / İş paketleri](docs/USER-GUIDE.md#wbs) |
 | REV-15.5 | v1.15.5 | [Discipline interfaces / Disiplinler arası bağımlılıklar](docs/USER-GUIDE.md#wbs) |
+| REV-15.6 | v1.15.6 | [Yard code mapping / Tersane kod eşleştirmesi](docs/USER-GUIDE.md#wbs) |
 
 ## Release checklist / Her revizyonda
 
