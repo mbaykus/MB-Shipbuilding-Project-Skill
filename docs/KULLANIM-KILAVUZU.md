@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-31
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-32
 
 [Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-31 · v1.31.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-32 · v1.32.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-31 · v1.31.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-32 · v1.32.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1235,3 +1235,11 @@ Select “Decide later” to pause a group, then “Resume” to restore picks a
 Use [MB-Quick.txt](../MB-Quick.txt) for a short, read-only session. Ask “Draft a handover without saving”. In a new session supply that snapshot and the relevant current rows, then use `mb resume`. For changes use the full guide and verify the hull and permissions again.
 
 Kısa ve salt okunur oturumda [MB-Quick.txt](../MB-Quick.txt) kullanın. “Kaydetmeden devir özeti hazırla” deyin. Yeni oturumda özeti ve ilgili güncel kayıtları verip `mb resume` yazın. Değişiklikler için tam rehberle tekneyi ve yetkiyi tekrar doğrulayın.
+
+<a id="qa32"></a>
+
+## Regression and portability / Regresyon ve taşınabilirlik
+
+[Run the validation cases](VALIDATION.md) before relying on a new host. Compare expected IDs with actual results. File checks cannot guarantee a model’s answers.
+
+Yeni ortamı kullanmadan önce [doğrulama senaryolarını](VALIDATION.md) çalıştırın. Beklenen ve gerçek kimlikleri karşılaştırın. Dosya kontrolleri model yanıtlarını garanti etmez.

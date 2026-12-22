@@ -1,9 +1,9 @@
 # Optional browser smoke test. Run from repository root with Playwright and Chromium.
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import json
+import json, os
 with sync_playwright() as pw:
- browser=pw.chromium.launch(executable_path='/usr/bin/chromium')
+ browser=pw.chromium.launch(executable_path=os.environ.get("MB_CHROMIUM") or (None if os.environ.get("CI") else "/usr/bin/chromium"))
  for w in (375,1280):
   p=browser.new_page(viewport={'width':w,'height':800})
   p.on("pageerror",lambda e:print(e))

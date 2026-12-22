@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-31
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-32
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -665,3 +665,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 **Which attachment?** Quick covers today, weekly review and resuming. Use Universal for other workflows. Keep live records outside the public repository.
 
 **Hangi dosya?** Bugün, haftalık inceleme ve kaldığınız yerden devam için Quick yeterlidir. Diğer işlerde Universal kullanın. Canlı kayıtları açık depo dışında tutun.
+
+<a id="qa32"></a>
+
+## Regression and portability / Regresyon ve taşınabilirlik
+
+**Does CI test live AI answers?** It checks files, tools and browser behavior. Use the separate pilot for hosted responses.
+
+**Otomatik testler canlı model yanıtlarını ölçüyor mu?** Dosyalar, araçlar ve tarayıcı sınanır. Canlı yanıtlar için ayrı pilot kullanılır.

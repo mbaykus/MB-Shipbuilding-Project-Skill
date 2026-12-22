@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-31 · v1.31.0
+**Current release** — REV-32 · v1.32.0
 
-**Güncel sürüm** — REV-31 · v1.31.0
+**Güncel sürüm** — REV-32 · v1.32.0
 
-**Next proposal** — Regression and portability
+**Next proposal** — No pending proposal
 
-**Sıradaki öneri** — Regresyon ve taşınabilirlik
+**Sıradaki öneri** — Bekleyen öneri yok
 
-**Decision** — Approved
+**Decision** — Local checks complete. Field validation is separate.
 
-**Karar** — Onaylandı
+**Karar** — Yerel kontroller tamamlandı. Saha doğrulaması ayrıdır.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -26,7 +26,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 - REV-29 · Consistent reports / Tutarlı raporlar · Delivered / Tamamlandı
 - REV-30 · Choices and navigation / Seçimler ve gezinme · Delivered / Tamamlandı
 - REV-31 · Context and session continuity / Bağlam ve oturum sürekliliği · Delivered / Tamamlandı
-- REV-32 · Regression and portability / Regresyon ve taşınabilirlik · Approved / Onaylandı
+- REV-32 · Regression and portability / Regresyon ve taşınabilirlik · Delivered / Tamamlandı
 
 ## Release history / Sürüm geçmişi
 
@@ -104,6 +104,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-29 | v1.29.0 | [Consistent reports / Tutarlı raporlar](docs/USER-GUIDE.md#qa29) |
 | REV-30 | v1.30.0 | [Choices and navigation / Seçimler ve gezinme](docs/USER-GUIDE.md#qa30) |
 | REV-31 | v1.31.0 | [Context and session continuity / Bağlam ve oturum sürekliliği](docs/USER-GUIDE.md#qa31) |
+| REV-32 | v1.32.0 | [Regression and portability / Regresyon ve taşınabilirlik](docs/USER-GUIDE.md#qa32) |
 
 ## Release checklist / Her revizyonda
 

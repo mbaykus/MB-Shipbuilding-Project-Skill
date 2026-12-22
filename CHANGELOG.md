@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.32.0 · REV-32
+
+- Check portable entry points, UTF-8 workspaces, the task index and browser workflows. Publish a separate host pilot.
+- Taşınabilir girişleri, Türkçe klasörleri, görev dizinini ve tarayıcıyı sına. Ayrı ortam pilotunu belgele.
+
 ## v1.31.0 · REV-31
 
 - Add a compact read-only guide and a portable handover format. Exclude private hull folders from Git by default.
