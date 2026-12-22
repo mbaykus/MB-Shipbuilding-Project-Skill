@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.1
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.2
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -497,3 +497,11 @@ Use `mb risks score`. Use the approved hull scale first.
 ### 62. Şaft teslim gecikmesinin önemi nedir?
 
 `mb risks score` kullanın. Önce teknenin onaylı ölçeğini kullan.
+
+### 63. Show open risk IDs by priority.
+
+Use `mb risks matrix`. Group open IDs by likelihood row and impact column.
+
+### 63. Açık riskleri önceliklerine göre göster.
+
+`mb risks matrix` kullanın. Açık kodları olasılık satırı ve etki sütununda grupla.

@@ -15,3 +15,9 @@ Riskler için mevcut 00 tablosunu tek ana kayıt olarak kullan. Neden, belirsiz 
 Use the approved hull scale first. Optional five levels run from rare to almost certain and negligible to severe. Confirm probability and worst credible impact across schedule, cost, quality and safety with evidence. Multiply P by I only on the agreed scale. Missing inputs stay unscored.
 
 Önce teknenin onaylı ölçeğini kullan. İsteğe bağlı beş düzey nadirden neredeyse kesine, ihmal edilebilir etkiden çok ağır etkiye gider. Olasılığı ve süre, maliyet, kalite, emniyet içindeki en ağır makul etkiyi kanıtla teyit et. Yalnız kararlaştırılmış ölçekte çarp. Eksik veriyi puanlama.
+
+## Risk matrix / Risk matrisi · `mb risks matrix`
+
+Group open IDs by likelihood row and impact column. Optional bands are 1–4 low, 5–9 moderate, 10–19 high, 20–25 critical. List unrated items separately. Escalate safety, class and release holds regardless of score.
+
+Açık kodları olasılık satırı ve etki sütununda grupla. Örnek aralıklar 1–4 düşük, 5–9 orta, 10–19 yüksek, 20–25 kritiktir. Puansızları ayrı göster. Emniyet, klas ve yayın engellerini puandan bağımsız ilet.

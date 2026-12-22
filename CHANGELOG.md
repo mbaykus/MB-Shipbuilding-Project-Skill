@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.16.2 · REV-16.2
+
+- Risk matrix. Group open IDs by likelihood row and impact column.
+- Risk matrisi. Açık kodları olasılık satırı ve etki sütununda grupla.
+
 ## v1.16.1 · REV-16.1
 
 - Likelihood and impact. Use the approved hull scale first.

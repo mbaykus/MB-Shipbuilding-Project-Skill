@@ -68,3 +68,23 @@ def score(probability,impact):
         return int(value)
     p,i=level(probability),level(impact)
     return p*i if p and i else None
+
+
+def band(value):
+    if value is None:
+        return 'Unrated'
+    return 'Critical' if value>=20 else 'High' if value>=10 else 'Moderate' if value>=5 else 'Low'
+
+
+def matrix(rows):
+    grid=[[[] for _ in range(5)] for _ in range(5)]
+    pending=[]
+    for row in rows:
+        if not active(row):
+            continue
+        p,i=row.get('Probability'),row.get('Impact')
+        if score(p,i) is None:
+            pending.append(row['ID'])
+        else:
+            grid[int(p)-1][int(i)-1].append(row['ID'])
+    return dict(grid=grid,unrated=pending)

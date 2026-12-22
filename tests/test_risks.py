@@ -16,3 +16,10 @@ class Risks(unittest.TestCase):
         for v in (0,6,1.5,True):
             with self.assertRaises(ValueError):
                 r.score(v,4)
+
+    def test_matrix(self):
+        self.assertEqual([r.band(i) for i in [4,5,10,20,None]],['Low','Moderate','High','Critical','Unrated'])
+        rows=[dict(ID='R1',Probability=4,Impact=5),dict(ID='R2'),dict(ID='R3',Status='Closed')]
+        result=r.matrix(rows)
+        self.assertEqual(result['grid'][3][4],['R1'])
+        self.assertEqual(result['unrated'],['R2'])
