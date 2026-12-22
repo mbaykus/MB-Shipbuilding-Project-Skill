@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-10
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-11
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-10 · v1.10.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-11 · v1.11.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. The examples work without a prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-10 · v1.10.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-11 · v1.11.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -551,3 +551,49 @@ Form doldurmadan başlayın. “Armatör adına boru işlerini izliyorum. Cumart
 Öncelik sırası genelden özele doğru genel ayarlar, gemi tipi, şirket, proje ve kişisel görünümdür. Tek seferlik talepler yalnızca ilgili çıktıya uygulanır. Kişisel görünüm ortak teslim şartlarını değiştirmez. Rol ve kapsam dışı konular sohbette kalır. Özel depolama yoksa kişisel tercihlerinizi kopyalanabilir özet olarak isteyin.
 
 Örnek proje kaydında `weekly_language` değeri `en` ve `lookahead_days` değeri `21` olabilir. 1 Haziran başlangıçlı görünüm 21 Haziran dahil sürer. `lookahead 14` yalnızca o sorguda 14 Haziran dahil gösterir. Rapor günü seçimi otomatik gönderim başlatmaz.
+
+## Workflows and approvals
+
+Ask “Can we start this job?” with an existing ID. The assistant compares the current evidence, missing records, affected work and next responsible party. Use the [20 examples](../skills/mb-shipbuilding-project-skill/references/approvals.md) as a starting point. No form is required. Only `workflow apply` can save a reviewed definition with permission. Other requests are read-only.
+
+| Request | Example | Output |
+|---|---|---|
+| `workflow` | What follows FAT for this generator? | Applicable steps and dependencies |
+| `workflow preview` | Add owner review alongside class for DWG-0003. Preview only. | Proposed changes and affected work |
+| `workflow apply` | Save the reviewed sequence for this hull. | Verified matrix entries or an unsaved draft |
+| `approval matrix` | Who can release ITP-0002? | Authority, source and gaps |
+| `approvals` | Who owes us a decision? | Open requests by party with elapsed days |
+| `approvals overdue` | Which class reviews are late? | Due dates and days late |
+| `approvals mine` | What is assigned to me? | Verified personal assignments |
+| `approval history` | Trace drawing Rev.03. | Submissions, decisions and revisions |
+| `hold points` | Which tank test holds remain? | Open holds and release evidence needed |
+| `inspection request` | Draft the forepeak coating invitation for tomorrow at 14:00. | Unsent invitation and notice check |
+| `release check` | Can we start work on Rev.03? | Evidence, missing prerequisites and affected work |
+| `closure check` | The weld repair is complete. Can we close NCR-0024? | Retest, verification and acceptance gaps |
+
+**Fictional example.** Class approved Rev.03, two owner comments remain and the shop has Rev.02. Compare revisions, identify affected fabrication and check the IFC transmittal. A class reply alone does not establish production release. A request submitted June 2 and due June 10 has waited 12 days and is 4 days late on June 14, assuming calendar days.
+
+To customize, copy the [optional matrix](../templates/approvals/APPROVAL-MATRIX.md) into your private tracker or ask the assistant to save a reviewed preview. Enter the hull and one row per step and party. For parallel reviews AP-0001 and AP-0002, list both as predecessors of AP-0003. Cite the approved document, revision and clause. Keep actual decisions in the linked registers. In read-only chat supply the current rows and retain the draft yourself.
+
+## İş akışları ve onaylar
+
+Mevcut kayıt numarasıyla “Bu işe başlayabilir miyiz?” diye sorun. Asistan mevcut kanıtı, eksikleri, etkilenen işi ve sıradaki sorumluyu karşılaştırır. [20 örnek akışı](../skills/mb-shipbuilding-project-skill/references/approvals.md) başlangıç için kullanın. Form zorunlu değildir. Yalnızca `workflow apply` yetkiyle incelenmiş tanımı kaydeder. Diğer istekler salt okunurdur.
+
+| Komut | Örnek | Çıktı |
+|---|---|---|
+| `workflow` | Bu jeneratörün FAT sürecinden sonra ne var? | İlgili adımlar ve bağımlılıklar |
+| `workflow preview` | DWG-0003 için klasla paralel armatör incelemesi ekle. Önce göster. | Önerilen değişiklik ve etkilenen işler |
+| `workflow apply` | İncelediğimiz sırayı bu tekneye kaydet. | Doğrulanmış matris satırları veya kaydedilmemiş taslak |
+| `approval matrix` | ITP-0002 için devam iznini kim verebilir? | Yetki, dayanak ve eksikler |
+| `approvals` | Kimden karar bekliyoruz? | Tarafa göre açık talepler ve bekleme süresi |
+| `approvals overdue` | Hangi klas incelemeleri gecikti? | Termin ve gecikme günleri |
+| `approvals mine` | Benden ne bekleniyor? | Doğrulanmış kişisel atamalar |
+| `approval history` | Rev.03 resminin geçmişini göster. | Sunumlar, kararlar ve revizyonlar |
+| `hold points` | Tank testinde hangi bekleme noktaları açık? | Açık noktalar ve gereken izin kanıtı |
+| `inspection request` | Yarın 14.00 için baş pik boya çağrısı hazırla. | Gönderilmemiş davet ve süre denetimi |
+| `release check` | Rev.03 ile imalata başlayabilir miyiz? | Kanıt, eksik ön koşullar ve etkilenen işler |
+| `closure check` | Kaynak tamiri bitti. NCR-0024 kapanabilir mi? | Tekrar test, doğrulama ve kabul eksikleri |
+
+**Kurgusal örnek.** Klas Rev.03’ü onayladı, iki armatör yorumu açık ve sahada Rev.02 var. Revizyon farklarını, etkilenen imalatı ve IFC dağıtım kaydını kontrol edin. Klas yanıtı tek başına imalat izni sağlamaz. Takvim günü hesabıyla 2 Haziran’da gönderilen ve termini 10 Haziran olan talep, 14 Haziran’da 12 gündür bekliyor ve 4 gün gecikmiş durumdadır.
+
+Özelleştirmek için [isteğe bağlı matrisi](../templates/approvals/APPROVAL-MATRIX.md) özel takip klasörünüze kopyalayın veya incelenen önizlemeyi asistana kaydettirin. Tekneyi ve her adım ile taraf için ayrı satır girin. AP-0001 ve AP-0002 paralel incelemelerse AP-0003 için ikisini de öncül gösterin. Onaylı belge, revizyon ve maddeyi belirtin. Gerçek kararları bağlı kayıtlarda tutun. Salt okunur sohbette güncel satırları paylaşın ve taslağı kendiniz saklayın.

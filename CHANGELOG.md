@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.11.0 · REV-11
+
+- Added 20 reference workflows, 12 requests and an optional approval matrix. Daily and weekly reports separate waiting time from overdue days and flag hold points. Evidence checks never grant operational authority.
+- 20 örnek iş akışı, 12 komut ve isteğe bağlı onay matrisi eklendi. Günlük ve haftalık raporlar bekleme ile gecikmeyi ayırır, açık bekleme noktalarını gösterir. Kanıt incelemesi operasyon yetkisi vermez.
+
 ## v1.10.0 · REV-10
 
 - Hide routine module details, group insulation work and preserve critical alerts. Reuse existing columns or define and check custom fields without replacing register tables.

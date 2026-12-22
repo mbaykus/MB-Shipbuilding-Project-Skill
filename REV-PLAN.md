@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-10 · v1.10.0
+**Current release** — REV-11 · v1.11.0
 
-**Güncel sürüm** — REV-10 · v1.10.0
+**Güncel sürüm** — REV-11 · v1.11.0
 
-**Next proposal** — REV-11 · v1.11.0 · Workflows and approval matrix
+**Next proposal** — REV-12 · v1.12.0 · Setup and Excel import
 
-**Sıradaki öneri** — REV-11 · v1.11.0 · İş akışları ve onay matrisi
+**Sıradaki öneri** — REV-12 · v1.12.0 · Kurulum ve Excel aktarımı
 
-**Decision** — REV-11 awaits scope approval.
+**Decision** — REV-12 awaits scope approval.
 
-**Karar** — REV-11 kapsamı önerildi. Geliştirme için kullanıcı onayı bekleniyor.
+**Karar** — REV-12 kapsamı önerildi. Geliştirme için kullanıcı onayı bekleniyor.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -18,21 +18,20 @@ This roadmap covers software development. For a vessel schedule, see the master 
 
 Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş programı için [ana faaliyet listesine](skills/mb-shipbuilding-project-skill/references/activities.md) bakın. “Revizyon planını göster” dendiğinde önce güncel sürümü, sıradaki işi ve bekleyen kararı özetleyin. Ayrıntıları istenirse açın.
 
-## REV-11 · Workflows and approval matrix / İş akışları ve onay matrisi önerisi
+## REV-12 · Setup and Excel import / Kurulum ve Excel aktarımı önerisi
 
-Define who reviews and approves drawings, makers, ITP steps and NCR dispositions. A response alone cannot release a hold point.
+Preview workbook differences, resume interrupted intake and apply only confirmed changes without duplicate records.
 
-Resimleri, üreticileri, ITP adımlarını ve NCR kararlarını kimin inceleyip onaylayacağını tanımlayın. Yanıt gelmesi tek başına bekleme noktasını kaldırmaz.
+Excel dosyasındaki farkları önizleyin, yarım kalan bilgi girişine devam edin ve yalnızca doğrulanmış değişiklikleri kayıtları çoğaltmadan uygulayın.
 
 ## Next steps / Sonraki işler
 
-The order from REV-12 onward is provisional. Approval fixes the scope and numbering. Listing work authorizes no development, budget or deadline.
+The order from REV-13 onward is provisional. Approval fixes the scope and numbering. Listing work authorizes no development, budget or deadline.
 
-REV-12 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
+REV-13 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
 
 | Candidate revision / Aday revizyon | Scope / Kapsam | Expected outcome / Tamamlandığında kullanıcı ne yapabilir? |
 |---|---|---|
-| REV-12 | Setup and Excel import / Kurulum ve Excel aktarımı | Review conflicts, resume intake and apply approved differences. / Mevcut formu okuyup çelişkileri görür, kaldığı yerden devam eder ve onaylı farkları uygular. |
 | REV-13 | Project document review / Proje belgelerinin incelenmesi | Compare contract, specification and schedule by clause and page. / Sözleşme, şartname ve iş programı farklarını madde ve sayfa referansıyla görür. |
 | REV-14 | Company templates and sister ships / Şirket şablonları ve kardeş gemiler | Reuse settings without transferring actuals or private records. / Yapılandırmayı aktarır. Önceki teknenin gerçekleşmeleri ve özel kayıtları taşınmaz. |
 | REV-15 | Work breakdown and coding / İş kırılım yapısı ve kodlama | Link work packages, systems, areas, equipment, costs and owners. Keep licensed SFI mappings local. / İş paketi, sistem, mahal, ekipman, maliyet ve sorumluyu ayrı kodlarla ilişkilendirir. Yetkili SFI eşleştirmesi yerelde kalır. |
@@ -80,6 +79,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-09 | v1.9.0 | Project-specific milestones / [Projeye özel kilometre taşları](templates/nb-tracker/01-milestones.md), etki kontrolü, faaliyet bağlantıları ve geçmiş |
 | REV-09A | v1.9.1 | English-first bilingual documentation / Önce İngilizce, ardından Türkçe belgeler |
 | REV-10 | v1.10.0 | [Modules and custom fields / Modüller ve özel alanlar](docs/USER-GUIDE.md#modules) |
+| REV-11 | v1.11.0 | [Workflows and approval matrix / İş akışları ve onay matrisi](docs/USER-GUIDE.md#workflows-and-approvals) |
 
 ## Release checklist / Her revizyonda
 

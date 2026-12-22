@@ -2,6 +2,10 @@
 
 Apply the core workspace, memory, P0-03, language and recording rules first. Use this workflow on demand only. Within an active project, “Günaydın”, “Bugün ne var?”, “Beni güncelle”, “Good morning” and “Catch me up” request a daily brief. Outside a project, a greeting alone is just a greeting. “Nerede kalmıştık?” or “Where did we leave off?” starts with resume, adding today's first action if supported. Honor more specific requests first.
 
+For daily, waiting, weekly and handover views, use references/approvals.md to merge duplicate approval references, flag upcoming inspection deadlines and group pending decisions by party. Keep elapsed and overdue days separate. Show linked critical holds before personal filters and identify missing proof separately. Do not run in the background.
+
+Günlük, bekleyen işler, haftalık rapor ve devir için references/approvals.md kurallarıyla aynı onay kayıtlarını birleştirin, yaklaşan çağrı sürelerini belirtin ve beklenen kararları tarafa göre gruplayın. Bekleme ve gecikme günlerini ayırın. Kritik bekleme noktalarını kişisel filtrelerden önce, eksik kanıtları ayrı gösterin. Arka planda çalışmayın.
+
 ## One weekly plan, no daily files / Tek haftalık plan, dosyasız günlük takip
 
 `weekly-plan` (“Haftalık planı aç”, “Plan this week”) shows the requested week with plan, actual, gap, delays and carryovers. Keep `weekly` as the read-only period report. The daily views read the same weekly rows and linked registers. Never create daily files, daily logs or separate weekly copies. If the plan is absent, derive a provisional view from records. Do not require a plan to answer a question.

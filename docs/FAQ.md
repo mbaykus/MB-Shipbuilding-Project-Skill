@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-10
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-11
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -209,3 +209,19 @@ No. Existing IDs and dates remain traceable and the activity stays tracked. Repe
 ### 26. Seçimi kaldırırsam eski tarihler silinir mi?
 
 Hayır. Mevcut numara ve tarihler korunur. Faaliyetin takibi sürer. Aynı seçimi tekrar kaydetmek ikinci bir kayıt oluşturmaz.
+
+### 27. Do I need to complete an approval matrix?
+
+No. Ask [who owes a decision](USER-GUIDE.md#workflows-and-approvals) with the available records. Save an optional matrix only for reusable rules.
+
+### 27. Onay matrisi doldurmak zorunda mıyım?
+
+Hayır. Mevcut kayıtlarla [kimden karar beklendiğini](KULLANIM-KILAVUZU.md#iş-akışları-ve-onaylar) sorun. Tekrar kullanacağınız kurallar için isteğe bağlı matris kaydedin.
+
+### 28. Does a reply clear a hold point?
+
+No. Check the applicable ITP step and documented release by the authorized party. An inspection request produces an unsent draft.
+
+### 28. Gelen yanıt bekleme noktasını kaldırır mı?
+
+Hayır. İlgili ITP adımını ve yetkili tarafın belgeli devam iznini kontrol edin. Muayene çağrısı isteği yalnızca gönderilmemiş taslak oluşturur.

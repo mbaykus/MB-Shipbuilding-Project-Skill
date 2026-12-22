@@ -21,9 +21,10 @@ def build():
         core.strip(),
     ]
     for directory, count in [
-        (SKILL / "references", 8), (SKILL / "vessel-profiles", 19),
+        (SKILL / "references", 9), (SKILL / "vessel-profiles", 19),
         (SKILL / "templates/memory", 5), (ROOT / "templates/nb-tracker", 14),
-        (ROOT / "templates/weekly", 1), (ROOT / "templates/settings", 1)
+        (ROOT / "templates/weekly", 1), (ROOT / "templates/settings", 1),
+        (ROOT / "templates/approvals", 1)
     ]:
         files = sorted(directory.glob("*.md"))
         if len(files) != count:

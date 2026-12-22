@@ -1,0 +1,80 @@
+"""Read-only evidence checks / Salt okunur kanıt kontrolleri.
+
+Inputs are pre-verified, same-hull facts for one subject and revision.
+Girdiler aynı tekne, konu ve revizyon için önceden doğrulanmış bilgilerdir.
+"""
+from datetime import date
+from graphlib import TopologicalSorter
+
+
+def known(value):
+    return isinstance(value, str) and value.strip().upper() not in {"", "TBD", "N/A", "UNKNOWN"}
+
+
+def age(cutoff, started=None, due=None):
+    """Elapsed and late calendar days for one open attempt / Bekleme ve gecikme."""
+    if started and started > cutoff:
+        raise ValueError("future start")
+    return ((cutoff - started).days if started else None,
+            max(0, (cutoff - due).days) if due else None)
+
+
+def valid_delegate(step, decision):
+    grant = step.get("delegation") or {}
+    when = decision.get("date")
+    return bool(known(grant.get("reference")) and grant.get("revoked") is False
+                and grant.get("principal") == step["party"]
+                and grant.get("step") == step["id"]
+                and grant.get("delegate") == decision.get("signer")
+                and isinstance(when, date)
+                and grant.get("start") and grant.get("end")
+                and grant["start"] <= when <= grant["end"])
+
+
+def assess(steps):
+    """Summarize evidence only. No operational release or write capability."""
+    index = {}
+    for step in steps:
+        key = step["id"]
+        if not known(key) or key in index:
+            raise ValueError("missing or duplicate step")
+        index[key] = step
+    graph = {key: tuple(step.get("after", ())) for key, step in index.items()}
+    if any(parent not in index for parents in graph.values() for parent in parents):
+        raise ValueError("unknown predecessor")
+    result = {}
+    latest = {}
+    for key in TopologicalSorter(graph).static_order():
+        step = index[key]
+        decision = step.get("decision") or {}
+        parents = graph[key]
+        prior = max((latest[p] for p in parents), default=date.min)
+        latest[key] = prior
+        if step.get("applies") is False and known(step.get("exclusion_ref")):
+            status = "excluded"
+        elif step.get("applies") is not True or not known(step.get("authority_ref")):
+            status = "unverified"
+        elif any(result[p] not in ("documented", "excluded") for p in parents):
+            status = "predecessor pending"
+        elif not all(known(step.get(k)) for k in ("party", "revision", "action")):
+            status = "unverified"
+        elif not decision:
+            status = "awaiting release" if step.get("point") == "H" else "pending"
+        elif (not known(decision.get("reference")) or not known(decision.get("signer"))
+              or not isinstance(decision.get("date"), date)
+              or decision["date"] < prior
+              or decision.get("revision") != step["revision"]
+              or decision.get("step") != key
+              or (decision["signer"] != step["party"] and not valid_delegate(step, decision))):
+            status = "unverified"
+        elif decision.get("outcome") in ("rejected", "failed"):
+            status = "blocked"
+        elif (decision.get("outcome") != "accepted" or decision.get("conditions_open") is not False
+              or decision.get("action") != step["action"]
+              or (step.get("point") == "H" and step["action"] != "release")):
+            status = "pending"
+        else:
+            latest[key] = decision["date"]
+            status = "documented"
+        result[key] = status
+    return result
