@@ -1,0 +1,18 @@
+{
+  "hull":"NB-DEMO",
+  "scope":"Remaining work to delivery",
+  "baseline":"DEMO BL-1",
+  "logic_basis":"DEMO engineering sequence and yard calendar",
+  "cutoff":"2027-01-08",
+  "start":"2027-01-11",
+  "weekdays":[1,2,3,4,5],
+  "holidays":["2027-01-13"],
+  "deadline":"2027-01-21",
+  "items":[
+    {"id":"WP-10","title":"Engine seating","duration":5,"predecessors":[]},
+    {"id":"WP-20","title":"Cooling pipework","duration":3,"predecessors":[]},
+    {"id":"WP-30","title":"Commissioning","duration":2,"predecessors":[{"id":"WP-10"},{"id":"WP-20"}]},
+    {"id":"WP-40","title":"Trials","duration":1,"predecessors":[{"id":"WP-30"}]},
+    {"id":"MS-01","title":"Delivery","duration":0,"predecessors":[{"id":"WP-40"}]}
+  ]
+}

@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-17
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-18
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-17 · v1.17.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-18 · v1.18.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-17 · v1.17.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-18 · v1.18.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1011,3 +1011,32 @@ python3 tools/progress.py templates/planning/Progress-Example.json --costs
 Use a private copy with a single cutoff, baseline and weight basis. Each row has a unique leaf ID, unit, scope quantity, cumulative plan, cumulative accepted quantity and evidence. Optional `--wbs PATH` verifies the complete leaf set against the JSON export. The assistant can prepare this input from existing records. No new weekly form is required.
 
 Özel kopyada tek kesim tarihi, baz plan ve ağırlık dayanağı kullanın. Her satırda tekil alt iş kodu, birim, kapsam miktarı, birikimli plan, kabul ve kanıt bulunur. İsteğe bağlı `--wbs DOSYA` ile tüm alt işler JSON aktarımıyla karşılaştırılır. Asistan bu girdiyi mevcut kayıtlardan hazırlayabilir. Yeni haftalık form gerekmez.
+
+<a id="schedule"></a>
+
+## Critical path and schedule / Kritik yol ve iş programı
+
+`mb cpm` — “Which activities drive delivery?” Check zero-float branches against the remaining network. `mb cpm delay` — “Extend WP-20 by four working days.” Compare both results without saving changes.
+
+`mb cpm` — “Teslimi hangi işler belirliyor?” Kalan ağın sıfır bolluklu kollarını inceleyin. `mb cpm delay` — “WP-20 süresini dört iş günü uzatırsak ne olur?” İki senaryoyu kaydetmeden karşılaştırın.
+
+[Network example / Ağ örneği](../templates/planning/Schedule-Example.json) · [Scheduling rules / Hesap kuralları](../skills/mb-shipbuilding-project-skill/references/schedule.md)
+
+```sh
+python3 tools/cpm.py templates/planning/Schedule-Example.json
+python3 tools/cpm.py templates/planning/Schedule-Example.json --extend WP-20=4
+```
+
+The fictional plan starts Monday 11 January 2027. Wednesday 13 January is closed. Engine seating takes five working days, cooling piping three. Both precede two days of commissioning and one day of trials. Durations are remaining full working days. Use explicit ISO weekdays (Monday 1 to Sunday 7), holiday dates, and predecessor arrays. An empty array means no predecessor. The default link is FS with no lag. Example SS link with two working days of lag: `{"id":"WP-10","type":"SS","lag":2}`. Optional `--wbs PATH` checks all leaf IDs and predecessors against a matching WBS export. Use the complete endpoint scope. Multiple calendars, fractional shifts and resource levelling are outside this helper.
+
+Kurgusal plan 11 Ocak 2027 Pazartesi başlar. 13 Ocak çalışılmaz. Ana makine yerleşimi beş, soğutma borusu üç iş günü sürer. İki kol da tamamlandıktan sonra iki gün devreye alma ve bir gün tecrübe yapılır. Süreleri kalan tam iş günü olarak girin. Çalışma günlerini pazartesi 1, pazar 7 olacak şekilde seçin. Tatilleri ve öncülleri yazın. Boş liste öncül olmadığını gösterir. Varsayılan bağ beklemesiz FS’dir. İsteğe bağlı `--wbs DOSYA` aynı kapsamın alt iş ve öncüllerini doğrular. Araç çoklu takvim, kesirli vardiya ve kaynak dengelemesi yapmaz.
+
+| WP-20 extra workdays / Ek iş günü | Finish / Bitiş | Effect in workdays / Etki (iş günü) | Driving branch / Kritik kol |
+|---|---|---|---|
+| 0 | 2027-01-21 | 0 | WP-10 |
+| 2 | 2027-01-21 | 0 | WP-10 + WP-20 |
+| 4 | 2027-01-25 | 2 | WP-20 |
+
+ES, EF, LS and LF are workday boundaries from zero. Calendar dates show inclusive occupied days. Deadline variance is positive when late. No forecast is a release or a contractual determination.
+
+ES, EF, LS ve LF sıfırdan başlayan iş günü sınırlarıdır. Tarihler çalışılan ilk ve son günü gösterir. Pozitif termin farkı gecikme anlamına gelir. Tahminler iş izni veya sözleşmesel karar oluşturmaz.

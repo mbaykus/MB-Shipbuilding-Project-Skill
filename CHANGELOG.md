@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.18.0 · REV-18
+
+- Critical path and schedule. Compare delivery scenarios against a working calendar.
+- Kritik yol ve iş programı. Teslim senaryolarını çalışma takvimine göre karşılaştırın.
+
 ## v1.17.0 · REV-17
 
 - Physical progress and earned value. Measure approved quantities separately from cost performance.

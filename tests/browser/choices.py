@@ -27,7 +27,7 @@ with sync_playwright() as pw:
   assert p.locator('#group-equipment input:checked').count()==3
   p.click('#lang')
   assert 'Main engine' in p.locator('#result').input_value()
-  for topic in ['templates','wbs','progress','risks','weekly','milestones','settings','setup','docs','delivery','sister']:
+  for topic in ['templates','wbs','schedule','progress','risks','weekly','milestones','settings','setup','docs','delivery','sister']:
    p.select_option('#topic',topic)
    assert p.locator('fieldset').count()==p.locator('fieldset textarea').count()>0
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),topic
@@ -46,6 +46,17 @@ with sync_playwright() as pw:
   p.check('#teams-0')
   p.check('#teams-1')
   assert p.locator('#group-teams input:checked').count()==2
+  p.select_option("#topic","schedule")
+  p.check("#scenario-0")
+  p.fill("#note-extend","WP-20")
+  p.fill("#group-extend input","4")
+  assert "WP-20" in p.locator("#result").input_value()
+  p.check("#scenario-1")
+  assert "WP-20" not in p.locator("#result").input_value()
+  p.select_option("#topic","progress")
+  p.check("#metrics-0")
+  p.check("#metrics-2")
+  assert p.locator("#group-metrics input:checked").count()==2
   print(w,'preset checks passed')
   p.set_input_files('#file','templates/selection/Example-Questions.json')
   p.check('#q1-1')

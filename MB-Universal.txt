@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.17.0
+MB Shipbuilding Project Skill · Universal · v1.18.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -33,6 +33,8 @@ Use [Work breakdown structure / İş kırılım yapısı](references/wbs.md) for
 Use [Risk register / Risk kaydı](references/risks.md) for `mb risks weekly`, `mb risks actions`, `mb risks technical`, `mb risks supply`, `mb risks schedule`, `mb risks matrix`, `mb risks score`, `mb risks` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
 Use [progress](references/progress.md) for `mb progress` and `mb evm` before generic reporting. / Fiziksel ilerleme ve kazanılmış değer için önce ilgili ölçüm kurallarını uygula.
+
+Use [critical path](references/schedule.md) for `mb cpm` and `mb cpm delay`. / Kritik yol ve gecikme senaryolarında çalışma takvimini doğrula.
 
 ## Project documents / Proje belgeleri
 
@@ -82,7 +84,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.17.0 · REV-17 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.18.0 · REV-18 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -155,7 +157,7 @@ For weekly planning, daily project greetings, personal priorities, field notes o
 - **mb log** — Apply explicitly requested entries or changes. For a proposal, show a draft only. Use the register map below. Read connected rows before updating. If a source conflicts with a record, show both references and ask for resolution. Preserve unaffected work.
 - **mb review activities** — Read only. For “What comes next?” or a named phase, use [the master list](references/activities.md). Match current progress, approved sequence and vessel scope to the relevant sections and ongoing controls. Cite existing IDs and evidence, group duplicate findings and suggest only relevant next work. With no records, provide a clearly provisional outline. Never convert the catalog into tasks, required questions, milestones or completion percentages. A-codes are reference keys only.
 - **mb review** — For an upcoming docking or delivery use the relevant pre-delivery checks without duplicating the report. Scan all registers for duplicate IDs, missing owners, missing evidence, stale revisions, broken links, overdue actions, late equipment and unresolved dependencies. Report inaccessible or missing files. Do not change data.
-- **mb weekly** — Read only. Include relevant early warnings from references/risks.md and package links from references/wbs.md. Keep a single entry per linked action. Include the plan versus actual comparison from references/weekly-planning.md when available. Run review for the requested cutoff. Report hull, period, sources, accomplishments, delayed milestones, configured lookahead (default 14 days), procurement constraints, quality holds, cost exposure and decisions needed. Give owner, due date and ID for each action. Use history to reconstruct prior periods only where sufficient. Do not claim period changes from a snapshot alone.
+- **mb weekly** — Read only. Include verified progress and schedule exceptions when supported, using references/progress.md and references/schedule.md. Keep cost data restricted. Include relevant early warnings from references/risks.md and package links from references/wbs.md. Keep a single entry per linked action. Include the plan versus actual comparison from references/weekly-planning.md when available. Run review for the requested cutoff. Report hull, period, sources, accomplishments, delayed milestones, configured lookahead (default 14 days), procurement constraints, quality holds, cost exposure and decisions needed. Give owner, due date and ID for each action. Use history to reconstruct prior periods only where sufficient. Do not claim period changes from a snapshot alone.
 - **mb delivery** — For delivery or pre-delivery readiness, including natural-language requests, follow [pre-delivery review](references/pre-delivery.md). Accept `mb pre-delivery` as an alias. Route `mb final-docking` and `mb docking-checklist` to planning and open dock items, `mb underwater-inspection` to hull and running gear, `mb final-painting` to coating records, `mb undocking-review` to releases and afloat checks, `mb cosmetic-review` to finish and housekeeping. These are optional read-only topic shortcuts under this skill. Answer focused queries without expanding unrelated topics. If an MDR is available include the document readiness check in references/document-management.md. For a full review reconcile 01, 03, 04 and 09–13 against the charter, approved test plan and contract. Trace open dependencies back to production registers. Separate confirmed blockers, documented carryovers with owners and dates, and missing evidence. List warranty triggers and notice dates. Return a readiness review only.
 
 ## Vessel profiles / Gemi profilleri
@@ -1078,6 +1080,23 @@ Synthetic SYS-0004 links to missing ITP-0011 release evidence for a ballast line
 - Borucu / Pipe fitter — SYS-0004 için ITP-0011 kabul kaydını kalite ekibinden iste. / Request the inspection release record from QA.
 - Planlamacı / Planner — Teste bağlı sonraki işi ve tarihini kontrol et. / Check the successor and its date before reporting any slip.
 - Proje yöneticisi / PM — Muayene kanıtının sorumlusunu ve çözüm tarihini netleştir. Teslim etkisi henüz bilinmiyor. / Identify the evidence owner and resolution date. Delivery impact remains unknown.
+
+=== references/schedule.md ===
+# Critical path and delay analysis / Kritik yol ve gecikme analizi
+
+`mb cpm` — Use one verified hull, cutoff, approved network revision, work calendar and explicit finish scope. Reuse WBS IDs, register 01, weekly reports, holds and outstanding work. No durations from physical percentages alone. For a remaining-work forecast remove completed scope only with evidence, preserve any remaining lag or external constraint and use the first permitted workday after cutoff. Verify that all included activities are required for the selected endpoint. Isolate unrelated work and unresolved external gates. Never declare delivery readiness from a schedule.
+
+Validate predecessors, calendar exceptions, zero-duration milestones, missing links, duplicate IDs and loops. If material logic, partial shifts, resources or multiple calendars cannot be represented, disclose the gap and withhold an authoritative date. Offer one grouped choice for necessary decisions. Never silently invent a five-day week or assume an early finish releases a hold.
+
+For one full-day calendar, use workday boundaries with start at zero. Each edge imposes successor start ≥ predecessor start + offset. For durations A and B and nonnegative lag L, FS = A + L, SS = L, FF = A − B + L, SF = L − B. Take the maximum forward, minimum backward against the latest required finish. Total float = LS − ES. Free float = minimum successor constraint slack including the scope finish. Show all driving zero-float edges, not a single chain through parallel branches. Report terminal dates at the end of the last workday. A milestone at boundary zero occurs at the initial start. Keep contract variance separate from float.
+
+`mb cpm delay` — Extend only named remaining durations, rerun the whole network, compare finish dates, calendar and workday impact, and changed critical branches. Do not sum parallel delays. This is a scenario, never a baseline edit, legal assessment or resource-levelled commitment.
+
+`mb cpm` — Tekne, rapor tarihi, baz plan, çalışma takvimi ve hedef kapsamını doğrula. WBS, 01, haftalık plan ve bekleme noktalarını kullan. Kalan süreyi yalnız ilerleme yüzdesinden türetme. Tamamlanan işi kanıtla çıkar. Kalan bekleme süresi ve dış kısıtları koru. Rapor tarihinden sonraki ilk uygun iş gününü kullan. Hedefe bağlı olmayan işleri ayır. Eksik bağımlılık, vardiya, kaynak kısıtı veya farklı takvimler sonucu etkiliyorsa kesin tarih verme.
+
+Öncül kodlarını, takvim istisnalarını, döngüleri ve sıfır süreli olayları kontrol et. FS bitişten başlangıca, SS başlangıçtan başlangıca, FF bitişten bitişe, SF başlangıçtan bitişe bağlar. İleri geçişte en erken, geri geçişte en geç tarihleri hesapla. Toplam bolluk LS − ES, serbest bolluk ardıl kısıtlarının ve kapsam bitişinin izin verdiği en küçük paydır. Sıfır bolluklu paralel kolları ayrı göster. Sözleşme farkını ayrıca ver.
+
+`mb cpm delay` — Yalnız seçilen kalan süreleri uzatıp tüm ağı yeniden hesapla. Takvim günü ve iş günü farkını, kritik kol değişimini ve hedef tarihi göster. Paralel gecikmeleri toplama. Onaylı programı değiştirme veya teslim izni verme.
 
 === references/settings.md ===
 # Settings / Proje yapılandırması ve tercihler
@@ -2459,17 +2478,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-17 · v1.17.0
+**Current release** — REV-18 · v1.18.0
 
-**Güncel sürüm** — REV-17 · v1.17.0
+**Güncel sürüm** — REV-18 · v1.18.0
 
-**Next proposal** — REV-18 · v1.18.0 · Critical path and schedule
+**Next proposal** — Project reporting views (proposed)
 
-**Sıradaki öneri** — REV-18 · v1.18.0 · Kritik yol ve iş programı
+**Sıradaki öneri** — Proje rapor görünümleri (öneri)
 
-**Decision** — Included in this package.
+**Decision** — Scope and numbering await approval.
 
-**Karar** — Bu pakete dahil.
+**Karar** — Kapsam ve numara için onay bekleniyor.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2563,6 +2582,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-16.6 | v1.16.6 | [Mitigation actions / Önleyici aksiyonlar](docs/USER-GUIDE.md#risks) |
 | REV-16.7 | v1.16.7 | [Weekly early warning / Haftalık erken uyarı](docs/USER-GUIDE.md#risks) |
 | REV-17 | v1.17.0 | [Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer](docs/USER-GUIDE.md#progress) |
+| REV-18 | v1.18.0 | [Critical path and schedule / Kritik yol ve iş programı](docs/USER-GUIDE.md#schedule) |
 
 ## Release checklist / Her revizyonda
 

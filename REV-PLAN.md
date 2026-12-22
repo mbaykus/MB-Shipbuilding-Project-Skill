@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-17 · v1.17.0
+**Current release** — REV-18 · v1.18.0
 
-**Güncel sürüm** — REV-17 · v1.17.0
+**Güncel sürüm** — REV-18 · v1.18.0
 
-**Next proposal** — REV-18 · v1.18.0 · Critical path and schedule
+**Next proposal** — Project reporting views (proposed)
 
-**Sıradaki öneri** — REV-18 · v1.18.0 · Kritik yol ve iş programı
+**Sıradaki öneri** — Proje rapor görünümleri (öneri)
 
-**Decision** — Included in this package.
+**Decision** — Scope and numbering await approval.
 
-**Karar** — Bu pakete dahil.
+**Karar** — Kapsam ve numara için onay bekleniyor.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -104,6 +104,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-16.6 | v1.16.6 | [Mitigation actions / Önleyici aksiyonlar](docs/USER-GUIDE.md#risks) |
 | REV-16.7 | v1.16.7 | [Weekly early warning / Haftalık erken uyarı](docs/USER-GUIDE.md#risks) |
 | REV-17 | v1.17.0 | [Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer](docs/USER-GUIDE.md#progress) |
+| REV-18 | v1.18.0 | [Critical path and schedule / Kritik yol ve iş programı](docs/USER-GUIDE.md#schedule) |
 
 ## Release checklist / Her revizyonda
 

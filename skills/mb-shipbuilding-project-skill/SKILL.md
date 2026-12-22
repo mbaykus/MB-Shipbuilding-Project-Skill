@@ -34,6 +34,8 @@ Use [Risk register / Risk kaydı](references/risks.md) for `mb risks weekly`, `m
 
 Use [progress](references/progress.md) for `mb progress` and `mb evm` before generic reporting. / Fiziksel ilerleme ve kazanılmış değer için önce ilgili ölçüm kurallarını uygula.
 
+Use [critical path](references/schedule.md) for `mb cpm` and `mb cpm delay`. / Kritik yol ve gecikme senaryolarında çalışma takvimini doğrula.
+
 ## Project documents / Proje belgeleri
 
 Follow [document management](references/document-management.md) for `mb docs folders`, `mb docs organize`, `mb docs find`, `mb docs check` and selected filing actions via `mb docs apply`. Use the most specific route.
@@ -82,7 +84,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.17.0 · REV-17 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.18.0 · REV-18 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -155,7 +157,7 @@ For weekly planning, daily project greetings, personal priorities, field notes o
 - **mb log** — Apply explicitly requested entries or changes. For a proposal, show a draft only. Use the register map below. Read connected rows before updating. If a source conflicts with a record, show both references and ask for resolution. Preserve unaffected work.
 - **mb review activities** — Read only. For “What comes next?” or a named phase, use [the master list](references/activities.md). Match current progress, approved sequence and vessel scope to the relevant sections and ongoing controls. Cite existing IDs and evidence, group duplicate findings and suggest only relevant next work. With no records, provide a clearly provisional outline. Never convert the catalog into tasks, required questions, milestones or completion percentages. A-codes are reference keys only.
 - **mb review** — For an upcoming docking or delivery use the relevant pre-delivery checks without duplicating the report. Scan all registers for duplicate IDs, missing owners, missing evidence, stale revisions, broken links, overdue actions, late equipment and unresolved dependencies. Report inaccessible or missing files. Do not change data.
-- **mb weekly** — Read only. Include relevant early warnings from references/risks.md and package links from references/wbs.md. Keep a single entry per linked action. Include the plan versus actual comparison from references/weekly-planning.md when available. Run review for the requested cutoff. Report hull, period, sources, accomplishments, delayed milestones, configured lookahead (default 14 days), procurement constraints, quality holds, cost exposure and decisions needed. Give owner, due date and ID for each action. Use history to reconstruct prior periods only where sufficient. Do not claim period changes from a snapshot alone.
+- **mb weekly** — Read only. Include verified progress and schedule exceptions when supported, using references/progress.md and references/schedule.md. Keep cost data restricted. Include relevant early warnings from references/risks.md and package links from references/wbs.md. Keep a single entry per linked action. Include the plan versus actual comparison from references/weekly-planning.md when available. Run review for the requested cutoff. Report hull, period, sources, accomplishments, delayed milestones, configured lookahead (default 14 days), procurement constraints, quality holds, cost exposure and decisions needed. Give owner, due date and ID for each action. Use history to reconstruct prior periods only where sufficient. Do not claim period changes from a snapshot alone.
 - **mb delivery** — For delivery or pre-delivery readiness, including natural-language requests, follow [pre-delivery review](references/pre-delivery.md). Accept `mb pre-delivery` as an alias. Route `mb final-docking` and `mb docking-checklist` to planning and open dock items, `mb underwater-inspection` to hull and running gear, `mb final-painting` to coating records, `mb undocking-review` to releases and afloat checks, `mb cosmetic-review` to finish and housekeeping. These are optional read-only topic shortcuts under this skill. Answer focused queries without expanding unrelated topics. If an MDR is available include the document readiness check in references/document-management.md. For a full review reconcile 01, 03, 04 and 09–13 against the charter, approved test plan and contract. Trace open dependencies back to production registers. Separate confirmed blockers, documented carryovers with owners and dates, and missing evidence. List warranty triggers and notice dates. Return a readiness review only.
 
 ## Vessel profiles / Gemi profilleri

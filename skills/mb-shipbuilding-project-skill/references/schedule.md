@@ -1,0 +1,15 @@
+# Critical path and delay analysis / Kritik yol ve gecikme analizi
+
+`mb cpm` — Use one verified hull, cutoff, approved network revision, work calendar and explicit finish scope. Reuse WBS IDs, register 01, weekly reports, holds and outstanding work. No durations from physical percentages alone. For a remaining-work forecast remove completed scope only with evidence, preserve any remaining lag or external constraint and use the first permitted workday after cutoff. Verify that all included activities are required for the selected endpoint. Isolate unrelated work and unresolved external gates. Never declare delivery readiness from a schedule.
+
+Validate predecessors, calendar exceptions, zero-duration milestones, missing links, duplicate IDs and loops. If material logic, partial shifts, resources or multiple calendars cannot be represented, disclose the gap and withhold an authoritative date. Offer one grouped choice for necessary decisions. Never silently invent a five-day week or assume an early finish releases a hold.
+
+For one full-day calendar, use workday boundaries with start at zero. Each edge imposes successor start ≥ predecessor start + offset. For durations A and B and nonnegative lag L, FS = A + L, SS = L, FF = A − B + L, SF = L − B. Take the maximum forward, minimum backward against the latest required finish. Total float = LS − ES. Free float = minimum successor constraint slack including the scope finish. Show all driving zero-float edges, not a single chain through parallel branches. Report terminal dates at the end of the last workday. A milestone at boundary zero occurs at the initial start. Keep contract variance separate from float.
+
+`mb cpm delay` — Extend only named remaining durations, rerun the whole network, compare finish dates, calendar and workday impact, and changed critical branches. Do not sum parallel delays. This is a scenario, never a baseline edit, legal assessment or resource-levelled commitment.
+
+`mb cpm` — Tekne, rapor tarihi, baz plan, çalışma takvimi ve hedef kapsamını doğrula. WBS, 01, haftalık plan ve bekleme noktalarını kullan. Kalan süreyi yalnız ilerleme yüzdesinden türetme. Tamamlanan işi kanıtla çıkar. Kalan bekleme süresi ve dış kısıtları koru. Rapor tarihinden sonraki ilk uygun iş gününü kullan. Hedefe bağlı olmayan işleri ayır. Eksik bağımlılık, vardiya, kaynak kısıtı veya farklı takvimler sonucu etkiliyorsa kesin tarih verme.
+
+Öncül kodlarını, takvim istisnalarını, döngüleri ve sıfır süreli olayları kontrol et. FS bitişten başlangıca, SS başlangıçtan başlangıca, FF bitişten bitişe, SF başlangıçtan bitişe bağlar. İleri geçişte en erken, geri geçişte en geç tarihleri hesapla. Toplam bolluk LS − ES, serbest bolluk ardıl kısıtlarının ve kapsam bitişinin izin verdiği en küçük paydır. Sıfır bolluklu paralel kolları ayrı göster. Sözleşme farkını ayrıca ver.
+
+`mb cpm delay` — Yalnız seçilen kalan süreleri uzatıp tüm ağı yeniden hesapla. Takvim günü ve iş günü farkını, kritik kol değişimini ve hedef tarihi göster. Paralel gecikmeleri toplama. Onaylı programı değiştirme veya teslim izni verme.

@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-17
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-18
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -553,3 +553,11 @@ The first uses approved physical weights. The second uses budgets. Keep both bas
 ### 69. Fiziksel ilerleme ile EV / BAC neden farklı?
 
 İlki onaylı fiziksel ağırlıkları, ikincisi bütçe paylarını kullanır. Yetkili okuyucuya iki dayanağı da gösterin.
+
+### 70. Do four extra workdays always delay delivery by four days?
+
+No. Recalculate the network. Available float, competing branches and nonworking dates affect the result.
+
+### 70. Dört iş günü uzayan iş teslimi dört gün geciktirir mi?
+
+Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan günler sonucu etkiler.
