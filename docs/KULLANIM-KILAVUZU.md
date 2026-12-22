@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13.11
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-14
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-13.11 · v1.13.11 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-14 · v1.14.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-13.11 · v1.13.11** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-14 · v1.14.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -774,3 +774,15 @@ Download the [offline form](../templates/selection/MB-Choices.html) and open it 
 Use native multiple choice where supported. Keep existing choices when adding an item.
 
 Desteklenen ortamlarda gerçek çoklu seçim kullanın. Yeni bir seçenek eklerken önceki seçimleri koruyun.
+
+`mb templates` — “Which company standards are available?” List accessible revisions and scope. / “Hangi şirket standartları var?” Erişilebilir sürümleri ve kapsamı listeler.
+
+<a id="sister-ships"></a>
+
+## Company templates / Şirket şablonları
+
+### `mb templates save` · Company templates / Şirket şablonları
+
+“Keep our yard layout and reporting format.” — Extract only selected definitions into a private COMPANY-TEMPLATE draft. Include folder rules, codes, activities, fields, roles, workflow steps, formats and calendar rules as applicable. Preview exclusions. Save only after review, never carrying live records, access or commercial terms.
+
+“Tersane klasörlerini ve rapor biçimini sakla.” — Yalnızca seçilen tanımları özel COMPANY-TEMPLATE taslağına çıkar. Klasör, kod, faaliyet, alan, görev, iş akışı, biçim ve takvim kurallarını kapsama göre seç. Hariç tutulanları göster. İnceleme sonrası izinle kaydet. Gerçekleşme, erişim ve ticari koşulları taşıma.

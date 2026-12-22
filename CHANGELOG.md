@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.14.0 · REV-14
+
+- Company templates. Extract only selected definitions into a private COMPANY-TEMPLATE draft.
+- Şirket şablonları. Yalnızca seçilen tanımları özel COMPANY-TEMPLATE taslağına çıkar.
+
 ## v1.13.11 · REV-13.11
 
 - Universal interactive selections. Use the offline form or send all selections in one message. Clear requests skip the form.

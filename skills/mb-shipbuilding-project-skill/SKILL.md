@@ -24,6 +24,10 @@ Apply this rule before any project lookup, greeting, intake or workflow. Match a
 
 Önce komut seçimini yap. Kısa komutlar yalnızca `mb` ile başlar. Ön eksiz kısaltmaları, başka skill komutlarını ve alıntıları çalıştırma. Açık gemi inşa taleplerini doğal dilde kabul et. Belirsizlik varsa işlemden önce tek soru sor. `mb help` için proje bilgisi istemeden komutları amaç ve örnekleriyle grupla. Konu verilirse yalnızca ilgili komutları, sonuçlarını ve kayıt etkisini göster. Yardım sırasında proje dosyalarını okuma veya değiştirme.
 
+Use `mb templates` to list authorized company standards by name, revision, scope and status. / Yetkili şirket standartlarını ad, revizyon, kapsam ve duruma göre listele.
+
+Use [Company templates / Şirket şablonları](references/sister-ships.md) for `mb templates save` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
+
 ## Project documents / Proje belgeleri
 
 Follow [document management](references/document-management.md) for `mb docs folders`, `mb docs organize`, `mb docs find`, `mb docs check` and selected filing actions via `mb docs apply`. Use the most specific route.
@@ -72,7 +76,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.13.11 · REV-13.11 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.14.0 · REV-14 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 

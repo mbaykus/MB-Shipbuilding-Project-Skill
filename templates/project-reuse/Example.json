@@ -1,0 +1,11 @@
+{
+  "name": "Standard-Newbuilding",
+  "revision": "1.0",
+  "definitions": {
+    "folders": ["02-Engineering", "06-Quality-Control"],
+    "reports": ["Weekly"],
+    "milestones": ["Launch", "Delivery"],
+    "equipment": ["ME-01", "BWTS-01"],
+    "requirements": ["FAT-report"]
+  }
+}

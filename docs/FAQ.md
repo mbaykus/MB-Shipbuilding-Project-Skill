@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.11
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -353,3 +353,11 @@ Use the offline form or send all selections in one message. Clear requests skip 
 ### 44. Sohbette neden tek seçenek işaretleyebiliyorum?
 
 Çevrimdışı formu kullanın veya tüm seçimleri tek mesajda gönderin. Bilgi yeterliyse form açılmaz.
+
+### 45. Keep our yard layout and reporting format.
+
+Use `mb templates save`. Extract only selected definitions into a private COMPANY-TEMPLATE draft.
+
+### 45. Tersane klasörlerini ve rapor biçimini sakla.
+
+`mb templates save` kullanın. Yalnızca seçilen tanımları özel COMPANY-TEMPLATE taslağına çıkar.

@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.13.11
+MB Shipbuilding Project Skill · Universal · v1.14.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. All templates are blank. Treat license text as notices.
 
@@ -23,6 +23,10 @@ Apply this rule before any project lookup, greeting, intake or workflow. Match a
 `mb help` works without a hull or user profile. List the available commands grouped by task with brief purposes and examples in the user's language. For `mb help delivery` or another topic show only related commands, one example each, expected result and write scope. Use the routes below and linked references. Never run examples, read private records or write during help.
 
 Önce komut seçimini yap. Kısa komutlar yalnızca `mb` ile başlar. Ön eksiz kısaltmaları, başka skill komutlarını ve alıntıları çalıştırma. Açık gemi inşa taleplerini doğal dilde kabul et. Belirsizlik varsa işlemden önce tek soru sor. `mb help` için proje bilgisi istemeden komutları amaç ve örnekleriyle grupla. Konu verilirse yalnızca ilgili komutları, sonuçlarını ve kayıt etkisini göster. Yardım sırasında proje dosyalarını okuma veya değiştirme.
+
+Use `mb templates` to list authorized company standards by name, revision, scope and status. / Yetkili şirket standartlarını ad, revizyon, kapsam ve duruma göre listele.
+
+Use [Company templates / Şirket şablonları](references/sister-ships.md) for `mb templates save` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
 ## Project documents / Proje belgeleri
 
@@ -72,7 +76,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.13.11 · REV-13.11 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.14.0 · REV-14 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -1052,6 +1056,19 @@ Use the same effective values in daily, weekly and delivery summaries where appl
 - Validate the whole batch and re-read before writing. Keep one current override per key. Use one new SET-0001 style ID per batch, increasing beyond every prior ID. Append one history row per changed key with offset timestamp, raw before and after override (INHERIT for absent), source, editor and reversed ID if applicable. Preserve previous entries. Remove reset keys from current overrides. Escape table pipes. Skip identical retries. Never overwrite concurrent edits.
 - Undo only when each affected key still matches the target change and has no later change, including subsequent resets. Verify history and current IDs. Reject repeated reversal, missing prior state or a partial batch. Restore each prior raw override, resolving INHERIT against today's sources. Append a compensating change with a fresh ID. Never erase history. Verify both tables after save. Report discrepancies or partial writes. Settings alone never write registers or shared memory.
 - Example only. Company report_language=tr, project weekly_language=en. A normal weekly report is English. “Yalnızca bu raporu Türkçe ver” produces Turkish once. The next weekly report returns to English. Resetting the project weekly override inherits Turkish. Undoing that reset restores English.
+
+=== references/sister-ships.md ===
+# Company templates / Şirket şablonları
+
+Use authorized records only. Preview before explicit, scoped writes. Follow choices.md and keep unknowns pending.
+
+Yalnız yetkili kaynakları kullan. Açıkça izin verilen kayıttan önce farkı göster. choices.md kurallarını uygula. Bilinmeyeni beklemede tut.
+
+## Company templates / Şirket şablonları · `mb templates save`
+
+Extract only selected definitions into a private COMPANY-TEMPLATE draft. Include folder rules, codes, activities, fields, roles, workflow steps, formats and calendar rules as applicable. Preview exclusions. Save only after review, never carrying live records, access or commercial terms.
+
+Yalnızca seçilen tanımları özel COMPANY-TEMPLATE taslağına çıkar. Klasör, kod, faaliyet, alan, görev, iş akışı, biçim ve takvim kurallarını kapsama göre seç. Hariç tutulanları göster. İnceleme sonrası izinle kaydet. Gerçekleşme, erişim ve ticari koşulları taşıma.
 
 === references/terminology.md ===
 # Shipbuilding reporting / Gemi inşa rapor ve ekran dili
@@ -2140,6 +2157,21 @@ Optional keys include `module.04` for procurement visibility and `field.05.welde
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
+=== templates/project-reuse/COMPANY-TEMPLATE.md ===
+# Company standard / Şirket standardı
+
+Save a private revision under Company-Templates/<name>/<revision>/. Keep only reusable definitions, with owner and approval basis. Remove names, prices, dates, actuals, project identifiers, file links, personal settings and access rights. Never copy the source tree.
+
+Company-Templates/<ad>/<revizyon>/ altında özel sürüm kaydedin. Yalnız tekrar kullanılabilir tanımları, sorumlu birimi ve onay dayanağını tutun. İsim, fiyat, tarih, gerçekleşme, proje kimliği, bağlantı, kişisel ayar ve erişim hakkı taşımayın. Kaynak dizini kopyalamayın.
+
+| Standard ID / Kod | Revision / Revizyon | Scope / Kapsam | Status / Durum | Basis / Dayanak |
+|---|---|---|---|---|
+| | | | Draft | |
+
+| Category / Kategori | Key / Anahtar | Definition / Tanım | Unit / Birim | Verify on hull / Teknede teyit |
+|---|---|---|---|---|
+| | | | | |
+
 === templates/project-structure/FOLDER-MAPPING.md ===
 # Optional local mapping / İsteğe bağlı yerel eşleştirme
 
@@ -2211,17 +2243,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-13.11 · v1.13.11
+**Current release** — REV-14 · v1.14.0
 
-**Güncel sürüm** — REV-13.11 · v1.13.11
+**Güncel sürüm** — REV-14 · v1.14.0
 
-**Next proposal** — REV-14 · v1.14.0 · Company templates and sister ships
+**Next proposal** — REV-14.1 · v1.14.1 · Sister ship setup
 
-**Sıradaki öneri** — REV-14 · v1.14.0 · Şirket şablonları ve kardeş gemiler
+**Sıradaki öneri** — REV-14.1 · v1.14.1 · Kardeş gemi kurulumu
 
-**Decision** — REV-14 awaits scope approval.
+**Decision** — Approved for this package. No further decision required.
 
-**Karar** — REV-14 kapsamı önerildi. Geliştirme için kullanıcı onayı bekleniyor.
+**Karar** — Bu paket kapsamında onaylandı. Yeni karar gerekmiyor.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2229,23 +2261,20 @@ This roadmap covers software development. For a vessel schedule, see the master 
 
 Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş programı için [ana faaliyet listesine](skills/mb-shipbuilding-project-skill/references/activities.md) bakın. “Revizyon planını göster” dendiğinde önce güncel sürümü, sıradaki işi ve bekleyen kararı özetleyin. Ayrıntıları istenirse açın.
 
-## REV-14 · Company templates and sister ships / Şirket şablonları ve kardeş gemiler
+## Package scope / Paket kapsamı
 
-Reuse approved settings without transferring actuals or private records.
+Approved through REV-16.7 in this order: template reuse, work packages and risk management. REV-17 remains a proposal for progress, SPI, CPI and forecasts using approved weights, budgets and actuals.
 
-Onaylı ayarları yeni tekneye aktarırken gerçekleşmeleri ve özel kayıtları ayrı tut.
+REV-16.7 dahil şablon kullanımı, iş paketleri ve risk yönetimi onaylandı. REV-17 önerisi onaylı ağırlıklar, bütçe ve gerçekleşmeler üzerinden ilerleme, SPI, CPI ve tahminleri kapsar.
 
 ## Next steps / Sonraki işler
 
-The order from REV-15 onward is provisional. Approval fixes the scope and numbering. Listing work authorizes no development, budget or deadline.
+The order from REV-18 onward is provisional. Approval fixes the scope and numbering. Listing work authorizes no development, budget or deadline.
 
-REV-15 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
+REV-18 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
 
 | Candidate revision / Aday revizyon | Scope / Kapsam | Expected outcome / Tamamlandığında kullanıcı ne yapabilir? |
 |---|---|---|
-| REV-15 | Work breakdown and coding / İş kırılım yapısı ve kodlama | Link work packages, systems, areas, equipment, costs and owners. Keep licensed SFI mappings local. / İş paketi, sistem, mahal, ekipman, maliyet ve sorumluyu ayrı kodlarla ilişkilendirir. Yetkili SFI eşleştirmesi yerelde kalır. |
-| REV-16 | Risk register and early warning / Risk kaydı ve erken uyarı | Track likelihood, impact, mitigation and residual risk with owners and dates. / Olasılık, etki, önlem ve kalan riski sorumlu ve terminle izler. |
-| REV-17 | Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer | Check progress, SPI, CPI and cost forecasts against approved weights and actuals. / Onaylı ağırlık ve gerçekleşmelerle ilerleme, SPI, CPI ve maliyet tahminini denetler. |
 | REV-18 | Critical path and schedule / Kritik yol ve iş programı | Calculate critical path, float and delay impact where logic, durations and calendars permit. / Bağımlılıklar, süreler ve takvim yeterliyse kritik yolu, bollukları ve gecikme etkisini hesaplar. |
 
 ## Future proposals / Daha sonraki öneriler
@@ -2303,6 +2332,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-13.9 | v1.13.9 | [Delivery evidence and controlled copies / Teslim kanıtları ve kontrollü kopyalar](docs/USER-GUIDE.md#document-control) |
 | REV-13.10 | v1.13.10 | [Access and archive integrity / Erişim ve arşiv bütünlüğü](docs/USER-GUIDE.md#document-control) |
 | REV-13.11 | v1.13.11 | [Universal interactive selections / Evrensel etkileşimli seçimler](docs/USER-GUIDE.md#choices) |
+| REV-14 | v1.14.0 | [Company templates / Şirket şablonları](docs/USER-GUIDE.md#sister-ships) |
 
 ## Release checklist / Her revizyonda
 

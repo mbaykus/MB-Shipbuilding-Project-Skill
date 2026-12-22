@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-13.11 · v1.13.11
+**Current release** — REV-14 · v1.14.0
 
-**Güncel sürüm** — REV-13.11 · v1.13.11
+**Güncel sürüm** — REV-14 · v1.14.0
 
-**Next proposal** — REV-14 · v1.14.0 · Company templates and sister ships
+**Next proposal** — REV-14.1 · v1.14.1 · Sister ship setup
 
-**Sıradaki öneri** — REV-14 · v1.14.0 · Şirket şablonları ve kardeş gemiler
+**Sıradaki öneri** — REV-14.1 · v1.14.1 · Kardeş gemi kurulumu
 
-**Decision** — REV-14 awaits scope approval.
+**Decision** — Approved for this package. No further decision required.
 
-**Karar** — REV-14 kapsamı önerildi. Geliştirme için kullanıcı onayı bekleniyor.
+**Karar** — Bu paket kapsamında onaylandı. Yeni karar gerekmiyor.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -18,23 +18,20 @@ This roadmap covers software development. For a vessel schedule, see the master 
 
 Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş programı için [ana faaliyet listesine](skills/mb-shipbuilding-project-skill/references/activities.md) bakın. “Revizyon planını göster” dendiğinde önce güncel sürümü, sıradaki işi ve bekleyen kararı özetleyin. Ayrıntıları istenirse açın.
 
-## REV-14 · Company templates and sister ships / Şirket şablonları ve kardeş gemiler
+## Package scope / Paket kapsamı
 
-Reuse approved settings without transferring actuals or private records.
+Approved through REV-16.7 in this order: template reuse, work packages and risk management. REV-17 remains a proposal for progress, SPI, CPI and forecasts using approved weights, budgets and actuals.
 
-Onaylı ayarları yeni tekneye aktarırken gerçekleşmeleri ve özel kayıtları ayrı tut.
+REV-16.7 dahil şablon kullanımı, iş paketleri ve risk yönetimi onaylandı. REV-17 önerisi onaylı ağırlıklar, bütçe ve gerçekleşmeler üzerinden ilerleme, SPI, CPI ve tahminleri kapsar.
 
 ## Next steps / Sonraki işler
 
-The order from REV-15 onward is provisional. Approval fixes the scope and numbering. Listing work authorizes no development, budget or deadline.
+The order from REV-18 onward is provisional. Approval fixes the scope and numbering. Listing work authorizes no development, budget or deadline.
 
-REV-15 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
+REV-18 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
 
 | Candidate revision / Aday revizyon | Scope / Kapsam | Expected outcome / Tamamlandığında kullanıcı ne yapabilir? |
 |---|---|---|
-| REV-15 | Work breakdown and coding / İş kırılım yapısı ve kodlama | Link work packages, systems, areas, equipment, costs and owners. Keep licensed SFI mappings local. / İş paketi, sistem, mahal, ekipman, maliyet ve sorumluyu ayrı kodlarla ilişkilendirir. Yetkili SFI eşleştirmesi yerelde kalır. |
-| REV-16 | Risk register and early warning / Risk kaydı ve erken uyarı | Track likelihood, impact, mitigation and residual risk with owners and dates. / Olasılık, etki, önlem ve kalan riski sorumlu ve terminle izler. |
-| REV-17 | Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer | Check progress, SPI, CPI and cost forecasts against approved weights and actuals. / Onaylı ağırlık ve gerçekleşmelerle ilerleme, SPI, CPI ve maliyet tahminini denetler. |
 | REV-18 | Critical path and schedule / Kritik yol ve iş programı | Calculate critical path, float and delay impact where logic, durations and calendars permit. / Bağımlılıklar, süreler ve takvim yeterliyse kritik yolu, bollukları ve gecikme etkisini hesaplar. |
 
 ## Future proposals / Daha sonraki öneriler
@@ -92,6 +89,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-13.9 | v1.13.9 | [Delivery evidence and controlled copies / Teslim kanıtları ve kontrollü kopyalar](docs/USER-GUIDE.md#document-control) |
 | REV-13.10 | v1.13.10 | [Access and archive integrity / Erişim ve arşiv bütünlüğü](docs/USER-GUIDE.md#document-control) |
 | REV-13.11 | v1.13.11 | [Universal interactive selections / Evrensel etkileşimli seçimler](docs/USER-GUIDE.md#choices) |
+| REV-14 | v1.14.0 | [Company templates / Şirket şablonları](docs/USER-GUIDE.md#sister-ships) |
 
 ## Release checklist / Her revizyonda
 
