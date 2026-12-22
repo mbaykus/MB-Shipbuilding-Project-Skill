@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.16.4 · REV-16.4
+
+- Supply exposure. Compare promised arrival with required-on-site date and actual receipt.
+- Tedarik riski. Vaat edilen tarihi sahada ihtiyaç tarihi ve gerçek teslimle karşılaştır.
+
 ## v1.16.3 · REV-16.3
 
 - Schedule exposure. Compare baseline, forecast and actual separately against the cutoff.

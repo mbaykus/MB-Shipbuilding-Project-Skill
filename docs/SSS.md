@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.3
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.4
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -513,3 +513,11 @@ Use `mb risks schedule`. Compare baseline, forecast and actual separately agains
 ### 64. Tahmin ne kadar gecikiyor?
 
 `mb risks schedule` kullanın. Onaylı plan, tahmin ve gerçekleşmeyi rapor tarihiyle ayrı karşılaştır.
+
+### 65. Will the generator arrive on time?
+
+Use `mb risks supply`. Compare promised arrival with required-on-site date and actual receipt.
+
+### 65. Jeneratör zamanında gelecek mi?
+
+`mb risks supply` kullanın. Vaat edilen tarihi sahada ihtiyaç tarihi ve gerçek teslimle karşılaştır.

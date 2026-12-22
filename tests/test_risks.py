@@ -29,3 +29,9 @@ class Risks(unittest.TestCase):
         self.assertEqual(r.schedule(row),'Forecast +2 calendar days')
         self.assertIsNone(r.schedule(dict(row,Actual='2028-03-01')))
         self.assertEqual(r.schedule({}),'Verify dates')
+
+    def test_supply(self):
+        row={'Promised arrival':'2027-03-02','Required on site':'2027-03-01'}
+        self.assertIn('1 day',r.supply(row))
+        row['Required on site']='2027-03-02'
+        self.assertEqual(r.supply(row),'No arrival buffer')

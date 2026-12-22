@@ -104,3 +104,15 @@ def schedule(row):
         return 'Verify dates'
     if days>0:
         return f'Forecast +{days} calendar days'
+
+
+def supply(row):
+    if not active(row):
+        return None
+    days=gap(row.get('Promised arrival'),row.get('Required on site'))
+    if days is None:
+        return 'Verify supply dates'
+    if days>0:
+        return f'Promised {"1 day" if days==1 else str(days)+" days"} after need. Verify receipt'
+    if days==0:
+        return 'No arrival buffer'

@@ -1,12 +1,12 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-16.3 · v1.16.3
+**Current release** — REV-16.4 · v1.16.4
 
-**Güncel sürüm** — REV-16.3 · v1.16.3
+**Güncel sürüm** — REV-16.4 · v1.16.4
 
-**Next proposal** — REV-16.4 · v1.16.4 · Supply exposure
+**Next proposal** — REV-16.5 · v1.16.5 · Technical and class risks
 
-**Sıradaki öneri** — REV-16.4 · v1.16.4 · Tedarik riski
+**Sıradaki öneri** — REV-16.5 · v1.16.5 · Teknik riskler ve klas
 
 **Decision** — Approved for this package. No further decision required.
 
@@ -109,6 +109,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-16.1 | v1.16.1 | [Likelihood and impact / Olasılık ve etki](docs/USER-GUIDE.md#risks) |
 | REV-16.2 | v1.16.2 | [Risk matrix / Risk matrisi](docs/USER-GUIDE.md#risks) |
 | REV-16.3 | v1.16.3 | [Schedule exposure / Termin riski](docs/USER-GUIDE.md#risks) |
+| REV-16.4 | v1.16.4 | [Supply exposure / Tedarik riski](docs/USER-GUIDE.md#risks) |
 
 ## Release checklist / Her revizyonda
 

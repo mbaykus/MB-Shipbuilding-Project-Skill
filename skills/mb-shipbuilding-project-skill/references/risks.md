@@ -27,3 +27,9 @@ Açık kodları olasılık satırı ve etki sütununda grupla. Örnek aralıklar
 Compare baseline, forecast and actual separately against the cutoff. State calendar and dependencies. Show delay exposure in calendar days per item without adding overlapping delays or claiming critical path, damages or contractual entitlement.
 
 Onaylı plan, tahmin ve gerçekleşmeyi rapor tarihiyle ayrı karşılaştır. Takvim ve bağımlılıkları belirt. Kalem bazında takvim günü farkı ver. Çakışan gecikmeleri toplama, kritik yol veya ceza sonucu çıkarma.
+
+## Supply exposure / Tedarik riski · `mb risks supply`
+
+Compare promised arrival with required-on-site date and actual receipt. Check vendor drawings, maker approval, FAT notice, transport, certificates, spares and service slot. Flag zero buffer and link the affected package. An order alone cannot prove readiness.
+
+Vaat edilen tarihi sahada ihtiyaç tarihi ve gerçek teslimle karşılaştır. Maker resmi, onay, FAT bildirimi, lojistik, sertifika, yedek ve servis tarihini kontrol et. Sıfır tamponu işaretle ve pakete bağla. Sipariş tek başına hazır olunduğunu göstermez.
