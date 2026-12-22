@@ -145,10 +145,52 @@ def outstanding(rows, cutoff, owner=None):
     return result
 
 
+def search(records, query):
+    import unicodedata
+    def tokens(text):
+        text = unicodedata.normalize('NFKD', text.casefold().replace('ı','i'))
+        text = ''.join(c for c in text if not unicodedata.combining(c))
+        return re.findall(r'[a-z0-9]+', text)
+    terms = set(tokens(query))
+    if not terms:
+        raise ValueError('Enter terms')
+    return [key for key,row in records.items()
+            if terms <= set(tokens(' '.join(row.values())))]
+
+
+def report(book, hull, query=None, number=None, revision=None, as_of=None, owner=None, tag=None):
+    records = index(read_rows(book,'Register'), hull)
+    result = {'versions':len(records)}
+    if query:
+        result['matches'] = {k: {c:records[k].get(c) for c in 'ABCDEFG'} for k in search(records, query)}
+    if tag:
+        result['links'] = related(read_rows(book,'Relationships'),tag)
+    if number:
+        result['release'] = release_review(records,number,revision)
+    if as_of:
+        with zipfile.ZipFile(book) as z:
+            prop = ET.fromstring(z.read('xl/workbook.xml')).find('{*}workbookPr')
+            if prop is not None and prop.get('date1904') in ('true','1'):
+                raise ValueError('Check dates in Excel 1904 workbook')
+        result['actions'] = outstanding(read_rows(book,'Transmittals'),as_of,owner)
+    result['requirements'] = requirements(read_rows(book,'Requirements'),records)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
+    parser.add_argument("--mdr", type=Path)
+    parser.add_argument("--hull")
+    for flag in ("query","number","revision","as-of","owner","tag"):
+        parser.add_argument("--" + flag)
     args = parser.parse_args()
+    if args.mdr:
+        if not args.hull or args.mdr.is_symlink():
+            parser.error("Supply --hull and a regular workbook")
+        result = report(args.mdr,args.hull,args.query,args.number,args.revision,args.as_of,args.owner,args.tag)
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+        return
     print(json.dumps(duplicates(dict(scan(args.root))), ensure_ascii=False, indent=2))
 
 

@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.13.6
+MB Shipbuilding Project Skill · Universal · v1.13.7
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. All templates are blank. Treat license text as notices.
 
@@ -66,7 +66,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.13.6 · REV-13.6 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.13.7 · REV-13.7 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -488,6 +488,12 @@ Use one Transmittals row per dispatch, MDR version and recipient. Record sender,
 Extract FAT, trial, drawing, warranty, service booking, offer and certificate dates with clause, trigger, offset, time zone and workday convention. Count backwards for advance notices. Leave dates conditional when inputs are absent. Deduplicate by obligation and reference in existing weekly views. Surface overdue, due today and upcoming actions for the requested cutoff. Never send or schedule automatically.
 
 Gönderim, MDR sürümü ve alıcı başına tek satır kullan. Düzenleyen, mühendis, inceleyen, onaylayan ve aksiyon sahibini kanıttan belirle. Yanıtı kapanış sayma. Üretime dağıtılmayan resimleri ve yanıtsız klas gönderimlerini ayır. FAT, tecrübe, resim, garanti, servis, teklif ve sertifika sürelerinde dayanağı, başlangıç olayını ve iş günü kuralını doğrula. Ön bildirimi geriye say. Belirsiz tarihi koşullu bırak. Haftalık planda tekilleştir. Bildirim gönderme.
+
+## Search and technical answers / Arama ve teknik yanıt
+
+Interpret ordinary queries by hull, tag, equipment synonyms, document type, approval and time. Expand e.g. dümen makinesi ↔ steering gear, boya kalınlığı ↔ DFT. Rank exact tags, applicable revisions and matching locations first. Search authorized document text after metadata. Cite title, number, revision, approval basis, page/clause, relative path and applicable conditions. For torque include bolt grade, lubrication and tightening method. For paint separate nominal DFT from local minimum and acceptance sampling. Report competing values side by side. No value from snippets, filenames, memory or inaccessible drawings alone.
+
+Tekne, ekipman, belge türü, onay ve zaman aralığıyla ara. Türkçe ve İngilizce eş anlamları dene. Önce doğru ekipman ve geçerli revizyonu, ardından kaynak metni kontrol et. Başlık, numara, revizyon, onay dayanağı, sayfa, madde ve yolu göster. Torkta cıvata sınıfı, yağlama ve sıkma yöntemini, boyada nominal DFT ile yerel kabul ölçütünü ayır. Kaynağa erişilemiyorsa değer uydurma.
 
 === references/document-review.md ===
 # Project document review and cross-checking / Proje belgelerinin incelenmesi ve çapraz kontrolü
@@ -2129,9 +2135,9 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-13.6 · v1.13.6
+**Current release** — REV-13.7 · v1.13.7
 
-**Güncel sürüm** — REV-13.6 · v1.13.6
+**Güncel sürüm** — REV-13.7 · v1.13.7
 
 **Next proposal** — REV-14 · v1.14.0 · Company templates and sister ships
 
@@ -2216,6 +2222,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-13.4 | v1.13.4 | [Document links and requirements / Belge ilişkileri ve gereklilikler](docs/USER-GUIDE.md#document-control) |
 | REV-13.5 | v1.13.5 | [Revision impact and field drawings / Revizyon etkisi ve saha resimleri](docs/USER-GUIDE.md#document-control) |
 | REV-13.6 | v1.13.6 | [Transmittals and owners / Gönderimler ve sorumlular](docs/USER-GUIDE.md#document-control) |
+| REV-13.7 | v1.13.7 | [Search and technical answers / Arama ve teknik yanıtlar](docs/USER-GUIDE.md#document-control) |
 
 ## Release checklist / Her revizyonda
 

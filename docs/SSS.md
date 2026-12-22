@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.6
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.7
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -313,3 +313,11 @@ Keep it open until disposition is evidenced.
 ### 39. Yanıt geldiğinde iş kapanır mı?
 
 Sonuç kanıtlanana kadar açık tutun.
+
+### 40. Can the register confirm a torque value?
+
+Check the applicable maker procedure and cite the exact conditions.
+
+### 40. Tablo sıkma torkunu doğrular mı?
+
+Geçerli maker prosedürünü ve uygulama koşullarını kontrol edin.

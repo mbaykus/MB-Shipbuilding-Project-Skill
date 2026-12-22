@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.13.7 · REV-13.7
+
+- Search and technical answers. Check the applicable maker procedure and cite the exact conditions.
+- Arama ve teknik yanıtlar. Geçerli maker prosedürünü ve uygulama koşullarını kontrol edin.
+
 ## v1.13.6 · REV-13.6
 
 - Transmittals and owners. Keep it open until disposition is evidenced.

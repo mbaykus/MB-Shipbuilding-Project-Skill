@@ -81,3 +81,10 @@ class Filing(unittest.TestCase):
         result=outstanding(rows,'2024-01-02','QA')
         self.assertEqual([r['timing'] for r in result],['Overdue','Verify due date'])
         self.assertTrue(result[0]['replied'])
+
+    def test_search(self):
+        from tools.document_control import search
+        rows={'r1':dict(B='Dümen makinesi',C='R04'), 'r2':dict(B='Dümen',C='R040')}
+        self.assertEqual(search(rows,'dumen R04'), ['r1'])
+        with self.assertRaises(ValueError):
+            search(rows,' ')
