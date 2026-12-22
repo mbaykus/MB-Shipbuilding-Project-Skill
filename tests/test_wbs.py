@@ -13,3 +13,7 @@ class Work(unittest.TestCase):
         for change in (dict(Code='01'),dict(Parent='X'),dict(Parent='01.01'),dict(Hull='OLD')):
             with self.assertRaises(ValueError):
                 wbs.validate([self.root,dict(self.part,**change)],'NB-026')
+
+    def test_areas(self):
+        self.part.update(Block='B12',Zone='Z1',Space='ER')
+        self.assertEqual(wbs.select(self.rows,Block=['B11','b12'],Space=['ER']),[self.part])

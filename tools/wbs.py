@@ -6,6 +6,7 @@ import re
 
 FIELDS = ['Hull','Code','Parent','Title']
 
+FIELDS += ['Block', 'Zone', 'Space']
 
 def canonical(text):
     return text.strip().casefold()
@@ -36,3 +37,11 @@ def verify_graph(edges):
     if unknown:
         raise ValueError('Unresolved links '+str(sorted(unknown)))
     return list(TopologicalSorter(edges).static_order())
+
+
+def select(rows, **filters):
+    for field in filters:
+        if field not in FIELDS:
+            raise ValueError(field)
+    return [r for r in rows if all(canonical(r.get(k,'')) in {canonical(v) for v in values}
+                                   for k,values in filters.items())]

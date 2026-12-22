@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.15.0
+MB Shipbuilding Project Skill · Universal · v1.15.1
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. All templates are blank. Treat license text as notices.
 
@@ -28,7 +28,7 @@ Use `mb templates` to list authorized company standards by name, revision, scope
 
 Use [Company templates / Şirket şablonları](references/sister-ships.md) for `mb templates history`, `mb templates personal`, `mb sister documents`, `mb lessons`, `mb sister schedule`, `mb sister compare`, `mb sister`, `mb templates save` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
-Use [Work breakdown structure / İş kırılım yapısı](references/wbs.md) for `mb wbs` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
+Use [Work breakdown structure / İş kırılım yapısı](references/wbs.md) for `mb wbs area`, `mb wbs` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
 ## Project documents / Proje belgeleri
 
@@ -78,7 +78,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.15.0 · REV-15 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.15.1 · REV-15.1 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -1190,6 +1190,12 @@ Build a hull-specific tree using stable text codes and explicit parents. Start w
 
 Sabit metin kodları ve açık üst kodlarla tekneye özgü ağaç kur. Tersane verilerini kullan. Mükerrer kod, döngü, eksik üst kod ve farklı tekneye ait satırları reddet. Alt işi bir kez say ve sözleşme kilometre taşlarını ayrı tut.
 
+## Blocks, zones and spaces / Blok, bölge ve mahal · `mb wbs area`
+
+Filter block, zone and space independently. Combine multiple choices within a field by union, then intersect fields. Cross-reference production records and show unlocated work separately. Do not guess a space from a block code.
+
+Blok, bölge ve mahali ayrı süz. Aynı alanda seçilenleri birleştir, alanların kesişimini al. Üretim kayıtlarına bağla ve konumu eksik işleri ayır. Bloktan mahal çıkarma.
+
 === references/weekly-planning.md ===
 # Weekly plan and daily view / Haftalık plan ve günlük görünüm
 
@@ -2219,9 +2225,9 @@ Optional keys include `module.04` for procurement visibility and `field.05.welde
 
 Use one code per scope node and a blank parent for roots. Keep IDs as text. / Her düğüm için tek kod kullanın. Köklerin üst kodunu boş bırakın. Kodları metin olarak koruyun.
 
-| Hull | Code | Parent | Title |
-|---|---|---|---|
-| | | | |
+| Hull | Code | Parent | Title | Block | Zone | Space |
+|---|---|---|---| --- | --- | --- |
+| | | | |  |  |  |
 
 === templates/project-reuse/COMPANY-TEMPLATE.md ===
 # Company standard / Şirket standardı
@@ -2338,13 +2344,13 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-15 · v1.15.0
+**Current release** — REV-15.1 · v1.15.1
 
-**Güncel sürüm** — REV-15 · v1.15.0
+**Güncel sürüm** — REV-15.1 · v1.15.1
 
-**Next proposal** — REV-15.1 · v1.15.1 · Blocks, zones and spaces
+**Next proposal** — REV-15.2 · v1.15.2 · Systems and subsystems
 
-**Sıradaki öneri** — REV-15.1 · v1.15.1 · Blok, bölge ve mahal
+**Sıradaki öneri** — REV-15.2 · v1.15.2 · Sistem ve alt sistem
 
 **Decision** — Approved for this package. No further decision required.
 
@@ -2436,6 +2442,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-14.6 | v1.14.6 | [Personal preferences / Kişisel tercihler](docs/USER-GUIDE.md#sister-ships) |
 | REV-14.7 | v1.14.7 | [Template history / Şablon geçmişi](docs/USER-GUIDE.md#sister-ships) |
 | REV-15 | v1.15.0 | [Work breakdown structure / İş kırılım yapısı](docs/USER-GUIDE.md#wbs) |
+| REV-15.1 | v1.15.1 | [Blocks, zones and spaces / Blok, bölge ve mahal](docs/USER-GUIDE.md#wbs) |
 
 ## Release checklist / Her revizyonda
 

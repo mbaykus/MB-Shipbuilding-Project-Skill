@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.15.1 · REV-15.1
+
+- Blocks, zones and spaces. Filter block, zone and space independently.
+- Blok, bölge ve mahal. Blok, bölge ve mahali ayrı süz.
+
 ## v1.15.0 · REV-15
 
 - Work breakdown structure. Build a hull-specific tree using stable text codes and explicit parents.

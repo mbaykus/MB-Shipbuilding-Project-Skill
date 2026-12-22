@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.1
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -425,3 +425,11 @@ Use `mb wbs`. Build a hull-specific tree using stable text codes and explicit pa
 ### 53. NB-026 iş kırılımını göster.
 
 `mb wbs` kullanın. Sabit metin kodları ve açık üst kodlarla tekneye özgü ağaç kur.
+
+### 54. Show open B12 engine room work.
+
+Use `mb wbs area`. Filter block, zone and space independently.
+
+### 54. B12 makine dairesindeki açık işleri göster.
+
+`mb wbs area` kullanın. Blok, bölge ve mahali ayrı süz.
