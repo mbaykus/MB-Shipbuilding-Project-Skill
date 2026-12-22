@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.3
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.4
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -289,3 +289,11 @@ Compare names and SHA-256 locally. Keep both originals.
 ### 36. Mükerrer dosya silinir mi?
 
 Ad ve SHA-256 değerlerini yerelde karşılaştırın. İki asıl dosyayı da koruyun.
+
+### 37. Is every missing manual overdue?
+
+Check the PO and due trigger before marking it missing.
+
+### 37. Her bulunamayan el kitabı gecikmiş midir?
+
+Eksik saymadan önce sipariş ve termin koşulunu kontrol edin.

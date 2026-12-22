@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.13.3
+MB Shipbuilding Project Skill · Universal · v1.13.4
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. All templates are blank. Treat license text as notices.
 
@@ -66,7 +66,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.13.3 · REV-13.3 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.13.4 · REV-13.4 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -466,6 +466,12 @@ Apply document-review.md for hull, source, MDR and approval rules. Treat paths a
 Read the 29 Register columns unchanged. Overview counts entered records in rows 6–10005 only. Exclude Example. Expand tables and adjust totals beyond this limit. Never replace a populated workbook. For a legacy copy, propose adding only missing sheets after backup. On selected writes append File History events with persistent MDR ID, time, actor, digest, paths and outcome. Record exceptions in Checks. Compare raw SHA-256 when available. Equal bytes can have different distribution histories. Distinguish different content with equal names, same document/revision/format with different bytes (urgent), alternative formats and actual new issues. Do not merge on title alone. Preserve both originals.
 
 Register’daki 29 alanı koru. Overview yalnızca 6–10005 satırlarını sayar. Örneği dışla. Eski tabloda yedek sonrası yalnız eksik sayfaları öner. Yetkili kayıtta hareketleri File History, istisnaları Checks sayfasına işle. Aynı içerikte farklı dağıtımlar olabilir. Aynı belge, revizyon ve formatta farklı içerikleri öncelikle incele. İsim benzerliğine göre birleştirme veya silme.
+
+## Relationships and completeness / İlişkiler ve belge kapsamı
+
+Join Relationships by persistent MDR ID and target ID. Use one link per dependency, e.g. ME-01 drawing → installation procedure → test report → certificate. Verify tag, hull, system and applicable revisions. Do not infer ownership from the folder. Derive a single Requirements row per obligation and scope from signed contract, specification, PO, approved maker list and ITP. Cite clause, due trigger, responsible party, required status and acceptance evidence. Templates only suggest candidates. Classify Complete only for a verified applicable file with acceptance evidence. Separate Pending, Missing, Not due, Not applicable (cite basis) and Unknown. Distinguish not located from confirmed absent. Count obligations once even with several file formats.
+
+Relationships üzerinde kalıcı MDR kimliği ile hedef kaydı bağla. Tekne, ekipman ve revizyonu doğrula. Requirements sayfasında sözleşme, şartname, sipariş ve onaylı listelerden her gerekliliği bir kez kaydet. Dayanak, sorumlu, termin koşulu ve kabul kanıtını göster. Yalnız doğrulanan uygun belgeyi tamamlandı say. Bekleyen, eksik, zamanı gelmemiş, kapsam dışı ve bilinmeyenleri ayır. Erişilemeyen belgeyi eksik ilan etme.
 
 === references/document-review.md ===
 # Project document review and cross-checking / Proje belgelerinin incelenmesi ve çapraz kontrolü
@@ -2107,9 +2113,9 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-13.3 · v1.13.3
+**Current release** — REV-13.4 · v1.13.4
 
-**Güncel sürüm** — REV-13.3 · v1.13.3
+**Güncel sürüm** — REV-13.4 · v1.13.4
 
 **Next proposal** — REV-14 · v1.14.0 · Company templates and sister ships
 
@@ -2191,6 +2197,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-13.1 | v1.13.1 | [Master Document Register / Ana belge takip tablosu](docs/USER-GUIDE.md#mdr) |
 | REV-13.2 | v1.13.2 | [Project folders and classification / Proje klasörleri ve sınıflandırma](docs/USER-GUIDE.md#document-control) |
 | REV-13.3 | v1.13.3 | [Register and duplicates / Belge takibi ve mükerrer dosyalar](docs/USER-GUIDE.md#document-control) |
+| REV-13.4 | v1.13.4 | [Document links and requirements / Belge ilişkileri ve gereklilikler](docs/USER-GUIDE.md#document-control) |
 
 ## Release checklist / Her revizyonda
 

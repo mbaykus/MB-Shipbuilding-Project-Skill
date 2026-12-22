@@ -44,6 +44,74 @@ def duplicates(files):
                 skipped_links_or_special=[x for x in files if not files[x]])
 
 
+def read_rows(book, sheet):
+    """Read literal MDR table values, keeping dates as Excel serials. Never run formulas."""
+    with zipfile.ZipFile(book) as z:
+        if sum(i.file_size for i in z.infolist()) > 128 * 1024 * 1024:
+            raise ValueError('Workbook too large for local reader')
+        meta = ET.fromstring(z.read('xl/workbook.xml'))
+        entry = next((e for e in meta.findall('.//{*}sheet') if e.get('name') == sheet), None)
+        if entry is None:
+            raise ValueError('Missing sheet: ' + sheet)
+        rel = next(v for k, v in entry.attrib.items() if k.endswith('}id'))
+        refs = ET.fromstring(z.read('xl/_rels/workbook.xml.rels'))
+        path = next(e.get('Target') for e in refs if e.get('Id') == rel)
+        path = path.lstrip('/') if path.startswith('/') else 'xl/' + path
+        def string(node):
+            return ''.join(t.text or '' for t in node.findall('.//{*}t'))
+        strings = []
+        if 'xl/sharedStrings.xml' in z.namelist():
+            strings = list(map(string, ET.fromstring(z.read('xl/sharedStrings.xml'))))
+        rows = []
+        for row in ET.fromstring(z.read(path)).findall('.//{*}row'):
+            if int(row.get('r')) < 6:
+                continue
+            values = {}
+            for cell in row.findall('{*}c'):
+                key = re.match('[A-Z]+', cell.get('r'))[0]
+                if cell.find('{*}f') is not None or cell.get('t') == 'e':
+                    raise ValueError('Review nonliteral cell ' + sheet + '!' + cell.get('r'))
+                val = cell.findtext('{*}v') or ''
+                if cell.get('t') == 's':
+                    val = strings[int(val)]
+                elif cell.get('t') == 'inlineStr':
+                    val = string(cell)
+                if val:
+                    values[key] = val
+            if values:
+                rows.append(values)
+        return rows
+
+
+def requirements(rows, registered):
+    result = defaultdict(list)
+    seen = set()
+    for row in rows:
+        key = row.get('A')
+        if not key or key in seen:
+            raise ValueError('Missing or duplicate requirement ID')
+        seen.add(key)
+        state = row.get('G', 'Unknown')
+        if state == 'Complete' and (row.get('F') not in registered or not row.get('I')):
+            state = 'Verify'
+        result[state].append(key)
+    return dict(result)
+
+
+def index(rows, hull):
+    records = {}
+    for row in rows:
+        key = row.get('L')
+        if not hull or hull != row.get('M') or not key or key in records:
+            raise ValueError('Check hull and unique MDR IDs')
+        records[key] = row
+    return records
+
+
+def related(links, key):
+    return [r for r in links if key in (r.get('B'), r.get('D'), r.get('E'))]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)

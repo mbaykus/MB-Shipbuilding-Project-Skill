@@ -51,3 +51,18 @@ class Filing(unittest.TestCase):
                              ['Overview','Register','File History','Transmittals','Requirements','Relationships','Checks','Example'])
             self.assertEqual(len(ET.fromstring(z.read('xl/worksheets/sheet1.xml')).findall('.//{*}f')), 6)
             self.assertEqual(len(ET.fromstring(z.read('xl/tables/table1.xml')).findall('.//{*}tableColumn')), 29)
+
+    def test_mdr_links_and_required(self):
+        from tools.document_control import index, related, read_rows, requirements
+        from tools.build_universal import ROOT
+        book = ROOT/'templates/project-structure/Master-Document-Register.xlsx'
+        self.assertFalse(read_rows(book, 'Register'))
+        rows = read_rows(book, 'Example')
+        ids = index(rows, 'NB-DEMO')
+        self.assertEqual(ids['MDR-002']['C'],'R04')
+        with self.assertRaises(ValueError):
+            index(rows, 'NB-OTHER')
+        req = [{'A':'S1','F':'MDR-002','G':'Complete','I':'REL-04'},
+               {'A':'S2','G':'Not due'}, {'A':'S3','G':'Complete'}]
+        self.assertEqual(requirements(req,ids),{'Complete':['S1'],'Not due':['S2'],'Verify':['S3']})
+        self.assertEqual(len(related([{'B':'MDR-002','D':'S1'}],'S1')),1)

@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.13.4 · REV-13.4
+
+- Document links and requirements. Check the PO and due trigger before marking it missing.
+- Belge ilişkileri ve gereklilikler. Eksik saymadan önce sipariş ve termin koşulunu kontrol edin.
+
 ## v1.13.3 · REV-13.3
 
 - Register and duplicates. Compare names and SHA-256 locally. Keep both originals.

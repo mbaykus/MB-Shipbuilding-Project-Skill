@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13.3
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13.4
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-13.3 · v1.13.3 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-13.4 · v1.13.4 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-13.3 · v1.13.3** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-13.4 · v1.13.4** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -710,3 +710,9 @@ Mevcut tekne kökünde üstteki komutla yolları inceleyin. Sonuna `--apply` ekl
 Use Overview for totals and Register for records. File History tracks moves. Checks records exceptions. Run `python3 tools/document_control.py /private/NB-025/90-Inbox` for a read-only duplicate report. Keep results private.
 
 Overview özeti, Register kayıtları, File History hareketleri, Checks bulguları gösterir. Üstteki yerel komut dosyaları değiştirmeden mükerrerleri raporlar. Çıktıyı özel tutun.
+
+### Document links and requirements / Belge ilişkileri ve gereklilikler
+
+Ask “Which emergency generator documents are missing?” Follow the tag across folders and compare against Requirements. Record one relationship per row.
+
+“Acil durum jeneratörünün hangi belgeleri eksik?” diye sorun. Ekipman koduyla farklı klasörleri tarayın. Her bağı ayrı satırda izleyin.
