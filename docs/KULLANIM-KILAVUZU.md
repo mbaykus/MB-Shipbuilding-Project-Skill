@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-16
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-16.1
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-16 · v1.16.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-16.1 · v1.16.1 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-16 · v1.16.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-16.1 · v1.16.1** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -913,3 +913,9 @@ python3 tools/wbs.py /private/MB-WBS.xlsx NB-026 --block B12 --discipline Piping
 “What risks affect NB-026?” — Use the existing 00 risk register as the sole decision log for risks. Link a cause, uncertain event and consequence to a stable RSK ID, source, work package, owner and response. Distinguish an observed issue from a future threat or opportunity. Preview new candidates and deduplicate against open risks before authorized logging.
 
 “NB-026 için hangi riskler var?” — Riskler için mevcut 00 tablosunu tek ana kayıt olarak kullan. Neden, belirsiz olay ve sonucu kalıcı RSK kodu, kaynak, iş paketi, sorumlu ve önlemle bağla. Gerçekleşmiş sorun, olası tehdit ve fırsatı ayır. Yeni adayları açık risklerle karşılaştırıp yetkili kayıt öncesi göster.
+
+### `mb risks score` · Likelihood and impact / Olasılık ve etki
+
+“How significant is late shaft delivery?” — Use the approved hull scale first. Optional five levels run from rare to almost certain and negligible to severe. Confirm probability and worst credible impact across schedule, cost, quality and safety with evidence. Multiply P by I only on the agreed scale. Missing inputs stay unscored.
+
+“Şaft teslim gecikmesinin önemi nedir?” — Önce teknenin onaylı ölçeğini kullan. İsteğe bağlı beş düzey nadirden neredeyse kesine, ihmal edilebilir etkiden çok ağır etkiye gider. Olasılığı ve süre, maliyet, kalite, emniyet içindeki en ağır makul etkiyi kanıtla teyit et. Yalnız kararlaştırılmış ölçekte çarp. Eksik veriyi puanlama.

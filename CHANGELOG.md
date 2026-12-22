@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.16.1 · REV-16.1
+
+- Likelihood and impact. Use the approved hull scale first.
+- Olasılık ve etki. Önce teknenin onaylı ölçeğini kullan.
+
 ## v1.16.0 · REV-16
 
 - Risk register. Use the existing 00 risk register as the sole decision log for risks.

@@ -57,3 +57,14 @@ def charter(root,hull):
 
 def active(row):
     return row.get('Status') not in ('Closed','Cancelled')
+
+
+def score(probability,impact):
+    def level(value):
+        if not known(str(value)) or value is None:
+            return None
+        if str(value) not in ('1','2','3','4','5'):
+            raise ValueError('Use approved levels 1–5')
+        return int(value)
+    p,i=level(probability),level(impact)
+    return p*i if p and i else None

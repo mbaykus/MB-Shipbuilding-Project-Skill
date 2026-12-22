@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.16.0
+MB Shipbuilding Project Skill · Universal · v1.16.1
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. All templates are blank. Treat license text as notices.
 
@@ -30,7 +30,7 @@ Use [Company templates / Şirket şablonları](references/sister-ships.md) for `
 
 Use [Work breakdown structure / İş kırılım yapısı](references/wbs.md) for `mb wbs import`, `mb wbs map`, `mb wbs interfaces`, `mb wbs packages`, `mb wbs tag`, `mb wbs system`, `mb wbs area`, `mb wbs` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
-Use [Risk register / Risk kaydı](references/risks.md) for `mb risks` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
+Use [Risk register / Risk kaydı](references/risks.md) for `mb risks score`, `mb risks` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
 ## Project documents / Proje belgeleri
 
@@ -80,7 +80,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.16.0 · REV-16 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.16.1 · REV-16.1 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -910,6 +910,12 @@ Yalnız yetkili kaynakları kullan. Açıkça izin verilen kayıttan önce fark�
 Use the existing 00 risk register as the sole decision log for risks. Link a cause, uncertain event and consequence to a stable RSK ID, source, work package, owner and response. Distinguish an observed issue from a future threat or opportunity. Preview new candidates and deduplicate against open risks before authorized logging.
 
 Riskler için mevcut 00 tablosunu tek ana kayıt olarak kullan. Neden, belirsiz olay ve sonucu kalıcı RSK kodu, kaynak, iş paketi, sorumlu ve önlemle bağla. Gerçekleşmiş sorun, olası tehdit ve fırsatı ayır. Yeni adayları açık risklerle karşılaştırıp yetkili kayıt öncesi göster.
+
+## Likelihood and impact / Olasılık ve etki · `mb risks score`
+
+Use the approved hull scale first. Optional five levels run from rare to almost certain and negligible to severe. Confirm probability and worst credible impact across schedule, cost, quality and safety with evidence. Multiply P by I only on the agreed scale. Missing inputs stay unscored.
+
+Önce teknenin onaylı ölçeğini kullan. İsteğe bağlı beş düzey nadirden neredeyse kesine, ihmal edilebilir etkiden çok ağır etkiye gider. Olasılığı ve süre, maliyet, kalite, emniyet içindeki en ağır makul etkiyi kanıtla teyit et. Yalnız kararlaştırılmış ölçekte çarp. Eksik veriyi puanlama.
 
 === references/roles.md ===
 # Role guide / Göreve göre yardım
@@ -2395,13 +2401,13 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-16 · v1.16.0
+**Current release** — REV-16.1 · v1.16.1
 
-**Güncel sürüm** — REV-16 · v1.16.0
+**Güncel sürüm** — REV-16.1 · v1.16.1
 
-**Next proposal** — REV-16.1 · v1.16.1 · Likelihood and impact
+**Next proposal** — REV-16.2 · v1.16.2 · Risk matrix
 
-**Sıradaki öneri** — REV-16.1 · v1.16.1 · Olasılık ve etki
+**Sıradaki öneri** — REV-16.2 · v1.16.2 · Risk matrisi
 
 **Decision** — Approved for this package. No further decision required.
 
@@ -2501,6 +2507,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-15.6 | v1.15.6 | [Yard code mapping / Tersane kod eşleştirmesi](docs/USER-GUIDE.md#wbs) |
 | REV-15.7 | v1.15.7 | [Excel import / Excel aktarımı](docs/USER-GUIDE.md#wbs) |
 | REV-16 | v1.16.0 | [Risk register / Risk kaydı](docs/USER-GUIDE.md#risks) |
+| REV-16.1 | v1.16.1 | [Likelihood and impact / Olasılık ve etki](docs/USER-GUIDE.md#risks) |
 
 ## Release checklist / Her revizyonda
 

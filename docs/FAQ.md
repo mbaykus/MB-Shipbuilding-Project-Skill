@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.1
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -489,3 +489,11 @@ Use `mb risks`. Use the existing 00 risk register as the sole decision log for r
 ### 61. NB-026 için hangi riskler var?
 
 `mb risks` kullanın. Riskler için mevcut 00 tablosunu tek ana kayıt olarak kullan.
+
+### 62. How significant is late shaft delivery?
+
+Use `mb risks score`. Use the approved hull scale first.
+
+### 62. Şaft teslim gecikmesinin önemi nedir?
+
+`mb risks score` kullanın. Önce teknenin onaylı ölçeğini kullan.
