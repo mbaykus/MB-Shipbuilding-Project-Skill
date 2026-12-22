@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.13.11 · REV-13.11
+
+- Universal interactive selections. Use the offline form or send all selections in one message. Clear requests skip the form.
+- Evrensel etkileşimli seçimler. Çevrimdışı formu kullanın veya tüm seçimleri tek mesajda gönderin. Bilgi yeterliyse form açılmaz.
+
 ## v1.13.10 · REV-13.10
 
 - Access and archive integrity. Confirm actual rights and restrict the report to the intended audience.

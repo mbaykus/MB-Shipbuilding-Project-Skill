@@ -18,3 +18,7 @@ Yeni gemi inşa işleri için proje kökündeki `skills/mb-shipbuilding-project-
 Her yazılım revizyonunda önce REV-PLAN.md dosyasını okuyun. Geçmişi, sıradaki öneriyi ve bekleyen kararı VERSION ve CHANGELOG.md ile birlikte güncelleyin. Önerilerle tamamlanan işleri ayırın. Platforma özel kurulumları ortak talimatlardan ayrı tutun. Kaynaklar değişince `python3 tools/build_universal.py` ile evrensel dosyayı yeniden üretip testleri çalıştırın.
 
 Herkese açık açıklamaları, sürüm başlıklarını ve notlarını önce İngilizce, ardından Türkçe yazın. Kimlikleri ve kullanıcının proje raporu dili tercihini koruyun.
+
+Every future revision must apply references/choices.md to new decisions. Test the no-question path, multiple answers, custom notes and text fallback.
+
+Her yeni revizyonda kararları references/choices.md ile uyumlu tutun. Sorusuz ilerleme, çoklu yanıt, özel not ve metin alternatifini sınayın.

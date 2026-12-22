@@ -1,8 +1,8 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-13.10 · v1.13.10
+**Current release** — REV-13.11 · v1.13.11
 
-**Güncel sürüm** — REV-13.10 · v1.13.10
+**Güncel sürüm** — REV-13.11 · v1.13.11
 
 **Next proposal** — REV-14 · v1.14.0 · Company templates and sister ships
 
@@ -91,6 +91,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-13.8 | v1.13.8 | [Field photos and video / Saha fotoğraf ve videoları](docs/USER-GUIDE.md#document-control) |
 | REV-13.9 | v1.13.9 | [Delivery evidence and controlled copies / Teslim kanıtları ve kontrollü kopyalar](docs/USER-GUIDE.md#document-control) |
 | REV-13.10 | v1.13.10 | [Access and archive integrity / Erişim ve arşiv bütünlüğü](docs/USER-GUIDE.md#document-control) |
+| REV-13.11 | v1.13.11 | [Universal interactive selections / Evrensel etkileşimli seçimler](docs/USER-GUIDE.md#choices) |
 
 ## Release checklist / Her revizyonda
 
@@ -103,3 +104,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 Write GitHub descriptions and release notes in English first, then Turkish.
 
 GitHub açıklamalarını ve sürüm notlarını önce İngilizce, ardından Türkçe yazın.
+
+For every future revision apply [shared decision rules](skills/mb-shipbuilding-project-skill/references/choices.md) and verify both clear natural-language input and unresolved choices.
+
+Gelecek tüm revizyonlarda [ortak seçim kurallarını](skills/mb-shipbuilding-project-skill/references/choices.md) uygulayın. Açık doğal dil yanıtlarını ve eksik kararları ayrı sınayın.

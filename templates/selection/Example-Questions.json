@@ -1,0 +1,9 @@
+{
+  "schema": "mb.questions.v1",
+  "form": [
+    "Inspection planning|Muayene planlaması",
+    ["q1", "Which areas?|Hangi mahaller?", "many", "Engine room|Makine dairesi;Ballast tanks|Balast tankları;Deck|Güverte"],
+    ["q2", "Which tanks?|Hangi tanklar?", "many", "Port|İskele;Starboard|Sancak", [], ["q1", 1]],
+    ["q3", "Proposed inspection date|Önerilen muayene tarihi", "date", ""]
+  ]
+}

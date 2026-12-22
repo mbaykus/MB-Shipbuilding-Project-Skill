@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.10
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.11
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -12,11 +12,11 @@ Hayır. Kurulumdan sonra “Bu hafta geciken klas yorumlarını sorumlularıyla 
 
 ### 2. What do I enter first?
 
-Use the [guided intake](USER-GUIDE.md#guided-intake). P0 covers hull, folder and edit scope. Your role is optional. The prompt requests one answer per turn.
+Use the [guided intake](USER-GUIDE.md#guided-intake). P0 covers hull, folder and edit scope. Your role is optional. Related choices can be answered together.
 
 ### 2. İlk olarak hangi bilgileri vermeliyim?
 
-[Adım adım bilgi girişi](KULLANIM-KILAVUZU.md#adım-adım-bilgi-girişi) bölümündeki istemi kullanın. P0’da tekne, çalışma klasörü ve düzenleme kapsamı netleşir. Rol isteğe bağlıdır. Sonraki sorular tek tek gelir. Bu yöntem sohbet üzerinden uygulanır.
+[Adım adım bilgi girişi](KULLANIM-KILAVUZU.md#adım-adım-bilgi-girişi) bölümündeki istemi kullanın. P0’da tekne, çalışma klasörü ve düzenleme kapsamı netleşir. Rol isteğe bağlıdır. İlgili seçimleri birlikte yanıtlayabilirsiniz. Bu yöntem sohbet üzerinden uygulanır.
 
 ### 3. What if I do not know an answer?
 
@@ -345,3 +345,11 @@ Confirm actual rights and restrict the report to the intended audience.
 ### 43. Erişim etiketi yetki verir mi?
 
 Gerçek yetkiyi doğrulayın ve raporu izinli alıcılarla sınırlayın.
+
+### 44. Why can I only pick one answer in chat?
+
+Use the offline form or send all selections in one message. Clear requests skip the form.
+
+### 44. Sohbette neden tek seçenek işaretleyebiliyorum?
+
+Çevrimdışı formu kullanın veya tüm seçimleri tek mesajda gönderin. Bilgi yeterliyse form açılmaz.

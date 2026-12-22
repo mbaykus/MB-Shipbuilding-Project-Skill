@@ -1,11 +1,13 @@
 # MB Shipbuilding Project Skill
 
-[![v1.13.10](https://img.shields.io/badge/v1.13.10-REV--13.10-blue)](CHANGELOG.md)
+[![v1.13.11](https://img.shields.io/badge/v1.13.11-REV--13.11-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
 
 `mb help` · [Command guide / Komut kılavuzu](docs/USER-GUIDE.md#commands)
+
+[Offline selection form / Çevrimdışı seçim formu](templates/selection/MB-Choices.html) · Download and open in a browser. / İndirip tarayıcıda açın.
 
 [Document control / Doküman yönetimi](docs/USER-GUIDE.md#document-control) · `mb docs organize` · `mb docs check`
 

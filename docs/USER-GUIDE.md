@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13.10
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13.11
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-13.10 · v1.13.10 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-13.11 · v1.13.11 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-13.10 · v1.13.10** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-13.11 · v1.13.11** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -221,7 +221,7 @@ Sohbette MB-Universal.txt dosyasını ekleyip sorunuzu yazın. Proje dosyaların
 
 Use this prompt after installation. This is a conversation pattern. The software does not enforce these priorities. P0 covers safe identification before saving. P0-03 takes priority for personalization. A blank profile allows general help. P1 is required before relying on the relevant project decision. P2 is needed for the specific calculation or task. P3 is optional. These levels concern missing inputs, not defect severity.
 
-> Work in draft mode. Use the intake table below. Read only permitted sources. Show confirmed answers and their references once. Reuse my P0-03 answer. Ask it once only when needed. Skip unrelated topics and ask only one relevant question at a time. Give one example and explain what depends on it. Never copy example values. Accept “unknown” as TBD, “skip” as pending and N/A only with a reason. Verify hull, workspace and write scope before editing. Keep working on independent drafts. Ask about each milestone separately, including whether it affects payments. After each tier show answers, evidence and gaps. At the end show a proposed diff by file. Save only explicitly authorized changes after I say “save”. Respect draft-only scope until I change it.
+> Work in draft mode. Use the intake table below. Read only permitted sources. Show confirmed answers and their references once. Reuse my P0-03 answer. Ask it once only when needed. Skip unrelated topics and group related decisions in one selection list. Give one example and explain what depends on it. Never copy example values. Accept “unknown” as TBD, “skip” as pending and N/A only with a reason. Verify hull, workspace and write scope before editing. Keep working on independent drafts. Use a milestone matrix with separate payment effects. After each tier show answers, evidence and gaps. At the end show a proposed diff by file. Save only explicitly authorized changes after I say “save”. Respect draft-only scope until I change it.
 
 Copy the table with the prompt if your agent cannot read this guide. Replace 03 with the register for the current task.
 
@@ -261,11 +261,11 @@ Kurulumdan sonra aşağıdaki istemle başlayın. Öncelikler bu kılavuzun öne
 - **P2 · İşleme bağlı zorunlu.** Örneğin gecikme için termin, maliyet toplamı için para birimi gerekir.
 - **P3 · İsteğe bağlı.** Dil ve görünüm tercihlerini sonra değiştirebilirsiniz.
 
-> Taslak modunda başla. Aşağıdaki tabloyu kullan. Sadece izin verilen kaynakları oku. Doğrulanmış bilgileri kaynaklarıyla bir kez göster. Mevcut P0-03 yanıtımı kullan. Gerekirse bir kez sor. İlgisiz başlıkları atla ve her mesajda yalnızca ilgili bir eksik bilgiyi sor. Bir örnek ver ve bilgi eksik kalırsa neyin yapılamayacağını açıkla. Örnek değerleri kaydetme. “Bilmiyorum” için TBD yaz, “geç” dediğim soruyu beklemede tut, N/A için gerekçe al. Tekne, klasör veya yazma kapsamı eksikse dosyaya yazma. Bağımsız taslaklara devam et. Her kilometre taşını ve ödeme etkisini ayrı ayrı sor. Her seviye sonunda yanıtları, kanıtları ve eksikleri özetle. Sonunda dosya bazında değişiklik taslağını göster. Yalnızca “kaydet” dediğimde izin verdiğim değişiklikleri uygula. Sadece taslak izni verdiysem kapsamı değiştirene kadar yazma.
+> Taslak modunda başla. Aşağıdaki tabloyu kullan. Sadece izin verilen kaynakları oku. Doğrulanmış bilgileri kaynaklarıyla bir kez göster. Mevcut P0-03 yanıtımı kullan. Gerekirse bir kez sor. İlgisiz başlıkları atla ve eksik kararları tek listede sor. Bir örnek ver ve bilgi eksik kalırsa neyin yapılamayacağını açıkla. Örnek değerleri kaydetme. “Bilmiyorum” için TBD yaz, “geç” dediğim soruyu beklemede tut, N/A için gerekçe al. Tekne, klasör veya yazma kapsamı eksikse dosyaya yazma. Bağımsız taslaklara devam et. Kilometre taşlarını ve ödeme etkilerini bir matriste göster. Her seviye sonunda yanıtları, kanıtları ve eksikleri özetle. Sonunda dosya bazında değişiklik taslağını göster. Yalnızca “kaydet” dediğimde izin verdiğim değişiklikleri uygula. Sadece taslak izni verdiysem kapsamı değiştirene kadar yazma.
 
 Ajan kılavuzu okuyamıyorsa tabloyu da isteme ekleyin. 03 örneğini işin takip edildiği dosyayla değiştirin.
 
-| Seviye | Tek seferde bir soru | Örnek yanıt | Hedef | Eksik kalırsa |
+| Seviye | Karar satırı | Örnek yanıt | Hedef | Eksik kalırsa |
 |---|---|---|---|---|
 | P0 | Tekne numarası nedir? | NB-DEMO | 00 | Yanlış tekneye yazma |
 | P0 | Çalışma klasörü hangisi? | NB-DEMO/nb-tracker | Session / Oturum | Ana şablonun değişmesi |
@@ -756,3 +756,21 @@ Eksikleri `mb delivery` ile görün. Yukarıdaki çıktıyı yeni bir özel plan
 Run `python3 tools/document_control.py /private/NB-025 --mdr /private/NB-025/Master-Document-Register.xlsx --hull NB-025 --audit`. Compare private paths to Register. Record a verified digest in File History H with Verified in J. ZIP integrity checks cover ZIP and modern Office containers up to 128 MiB expanded. Other formats require separate reading. A checksum alone cannot establish approval.
 
 Üstteki komutla özel tekne klasörünü Register ile karşılaştırın. Doğrulanmış dosya özetini File History H sütununa, Verified değerini J sütununa yazın. ZIP ve modern Office kapsayıcıları açılmış boyut 128 MiB sınırına kadar denetlenir. Diğer biçimlerin okunabilirliğini ayrıca doğrulayın.
+
+<a id="choices"></a>
+
+## Interactive choices / Etkileşimli seçimler
+
+Download the [offline form](../templates/selection/MB-Choices.html) and open it in a browser with JavaScript. Select Partly, then tick Main engine and BWTS together. Add a note or skip any item. Copy the summary into chat or download JSON and attach it. Load the file at the bottom to resume. To try a custom inspection list, load [these example questions](../templates/selection/Example-Questions.json). The sister ship section collects choices only. No files are transferred and no projects are created.
+
+[Çevrimdışı formu](../templates/selection/MB-Choices.html) indirin. JavaScript açık bir tarayıcıda açın. Kısmen değişecek seçeneğinden sonra Ana makine ve BWTS kutularını birlikte işaretleyin. Not ekleyebilir veya kararları erteleyebilirsiniz. Özeti sohbete kopyalayın veya JSON indirip sohbete ekleyin. Devam etmek için alttaki dosya seçiciyi kullanın. [Örnek soruları](../templates/selection/Example-Questions.json) yükleyerek özel muayene listesini deneyin. Kardeş gemi bölümü yalnızca seçim toplar. Proje oluşturmaz ve dosya taşımaz.
+
+“Only the main engine and BWTS change” skips the form. For text-only chat, answer the displayed codes together, e.g. `1C, 2A+C`. Never assume text checkboxes are clickable.
+
+“Yalnızca ana makine ve BWTS değişiyor” yazarsanız form açılmaz. Metin tabanlı sohbette gösterilen kodları `1C, 2A+C` gibi tek mesajda yanıtlayın. Her grupta Diğer / Kullanıcı notu alanı vardır.
+
+### Universal interactive selections / Evrensel etkileşimli seçimler
+
+Use native multiple choice where supported. Keep existing choices when adding an item.
+
+Desteklenen ortamlarda gerçek çoklu seçim kullanın. Yeni bir seçenek eklerken önceki seçimleri koruyun.

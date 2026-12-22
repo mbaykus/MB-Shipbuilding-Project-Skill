@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>MB Shipbuilding · Choices / Seçimler</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4f6;color:#12314a;font:16px/1.45 system-ui,sans-serif}
+header{background:#0d2a42;color:white}header>div,main{width:min(800px,94%);margin:auto;padding:18px 0}
+header>div,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+strong{letter-spacing:.04em}button,select,input,textarea{font:inherit;color:inherit}
+button,select{border:1px solid #9bb5bf;border-radius:10px;background:white;padding:11px 15px;color:#12314a;cursor:pointer}
+#lang{color:white;background:transparent}h1{font-size:1.6rem;line-height:1.2;margin:10px 0}
+p{margin:.55rem 0;color:#405d6c}select,textarea,input[type=date],input[type=number]{width:100%;padding:12px;border-radius:9px;border:1px solid #a4bac4;background:white}
+fieldset,section{min-width:0;background:white;border:1px solid #d3e0e5;border-radius:16px;margin:17px 0;padding:17px}
+legend{float:left;width:100%;font-weight:700;font-size:1.09rem;margin-bottom:10px}legend+*{clear:both}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,192px),1fr));gap:8px}
+label.option{border:1px solid #cad9de;border-radius:10px;display:flex;align-items:center;gap:9px;cursor:pointer;padding:11px;min-height:49px}
+.option:has(:checked){background:#dcf5ed;border-color:#087763;color:#065e50;font-weight:650}
+input[type=checkbox],input[type=radio]{accent-color:#007866;width:21px;height:21px;flex:none;margin:0}
+small{display:block;color:#45616e;font-size:.9rem;margin:9px 0 5px}textarea{resize:vertical;display:block;min-height:48px}
+.primary{background:#006d61;color:white;border-color:#006d61;font-weight:650}button:hover{box-shadow:0 2px 6px #173c5133}
+:focus-visible{outline:3px solid #d68d15;outline-offset:2px}#result{min-height:130px;background:#f3f8fa}footer{margin:15px 0 35px}
+@media(max-width:510px){.grid{grid-template-columns:1fr 1fr}.option{font-size:.94rem;overflow-wrap:anywhere}fieldset,section{padding:12px}.actions button{flex:auto}}
+</style>
+<header><div><strong>MB &nbsp; / &nbsp; Shipbuilding</strong><button id="lang">English</button></div></header>
+<main><h1 id="title"></h1><p id="sub"></p>
+<select id="topic" aria-label="Workflow / İş akışı"></select>
+<div id="questions"></div>
+<div class="actions"><button id="quick"></button><button id="clear"></button></div>
+<section><strong id="summary"></strong><p id="hint"></p><textarea readonly id="result" aria-label="Summary / Özet"></textarea>
+<p id="status" aria-live="polite"></p><div class="actions"><button id="copy"></button><button class="primary" id="save"></button></div></section>
+<footer><label id="resume" for="file"></label><br><input type="file" accept=".json" id="file" style="max-width:100%"><p id="privacy"></p></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let tr=true, topic='sister', state={};
+const t=v=>v.split('|')[tr?1:0]||v.split('|')[0];
+const yn='Yes|Evet;No|Hayır;Unknown|Henüz belli değil';
+const gear='Main engine|Ana makine;Generators|Jeneratörler;Shaft line|Şaft hattı;Propeller|Pervane;Steering gear|Dümen makinesi;Pumps|Pompalar;BWTS;HVAC;Switchboards|Elektrik panoları;Navigation|Navigasyon;Automation|Otomasyon;Deck machinery|Güverte makineleri';
+const milestone='Milestone|Kilometre taşı;Activity|Faaliyet;Outside scope|Kapsam dışı';
+const reports='Summary|Özet;Standard|Standart;Technical detail|Teknik detay;Critical items|Kritik konular';
+const forms={
+sister:['Sister ship · planning example|Kardeş gemi · planlama örneği',
+ ['maker','Same maker list?|Maker listesi aynı mı?','one','Yes|Evet;No|Hayır;Partly|Kısmen değişecek;Unknown|Henüz belli değil'],
+ ['equipment','Which makers change?|Hangi ekipmanların maker’ı değişiyor?','many',gear,[],['maker',2]],
+ ['class','Same class society?|Klas kuruluşu aynı mı?','one',yn],['flag','Same flag?|Bayrak aynı mı?','one',yn],
+ ['reuse','What should be proposed for reuse?|Aktarım için neler önerilsin?','many','Folder structure|Klasör yapısı;Milestone definitions|Kilometre taşı tanımları;Activity list|Faaliyet listesi;Report formats|Rapor formatları;Document requirements|Belge gereklilikleri;Inspection templates|Muayene şablonları;Custom fields|Özel alanlar;Workflows|İş akışları;Equipment draft|Ekipman taslağı',[0,1,2,3]],
+ ['basis','Schedule basis|Planlama dayanağı','one','Past durations|Gerçekleşen süreler;Planned durations|Planlanan süreler;Delivery target|Teslim hedefi;Blank plan|Boş plan'],
+ ['date','Delivery target|Teslim hedefi','date','',[],['basis',2]]],
+setup:['Project setup and profile|Proje kurulumu ve profil',
+ ['party','Who do you represent?|Hangi tarafı temsil ediyorsunuz?','one','Yard|Tersane;Owner|Armatör;Class|Klas;Design office|Dizayn ofisi;Maker;Subcontractor|Alt yüklenici;Independent|Bağımsız'],
+ ['roles','Your responsibilities|Sorumluluklarınız','many','Management|Proje yönetimi;Coordination|Koordinasyon;Planning|Planlama;Design|Dizayn;Steel|Çelik;Prefabrication|Ön imalat;Piping|Boru;Machinery|Makine;Electrical|Elektrik;Painting|Boya;Outfitting|Teçhiz;Quality|Kalite;Survey|Sörvey;Commissioning;Start-up;Purchasing|Satın alma;Warranty|Garanti'],
+ ['phase','Active stages|Devam eden aşamalar','many','Contract|Sözleşme;Design|Dizayn;Procurement|Satın alma;Production|İmalat;Outfitting|Donatım;Trials|Tecrübeler;Delivery|Teslim;Warranty|Garanti'],
+ ['intake','Available sources|Mevcut kaynaklar','many','P0–P3 Excel;Documents|Belgeler;Project records|Proje kayıtları;Conversation|Sohbet']],
+docs:['Documents and MDR|Belgeler ve MDR',
+ ['action','Requested preview|İstenen önizleme','many','Classification|Sınıflandırma;MDR;Revision impact|Revizyon etkisi;Approval status|Onay durumu;Duplicate check|Mükerrer kontrolü;Transmittals|Gönderimler;Integrity|Bütünlük;Photos|Fotoğraflar',[0,1,2,3,4]],
+ ['duplicate','Duplicates|Mükerrerler','one','Keep and flag|Koru ve işaretle;Review later|Sonra incele;Propose separate folder|Ayrı klasör öner',[0]]],
+weekly:['Weekly plan and reports|Haftalık plan ve raporlar',
+ ['audience','Audience|Rapor kimin için?','one','Management|Yönetim;Project manager|Proje yöneticisi;Owner|Armatör;Yard|Tersane;Personal|Kişisel'],
+ ['detail','Detail|Ayrıntı','one',reports,[1]],['outputs','Preferred formats|Tercih edilen çıktılar','many','Screen|Ekran;Excel;PDF;Word;PowerPoint;Email draft|E-posta taslağı',[0]],
+ ['days','Lookahead in days|İleriye bakış süresi (gün)','number'],['period','Cutoff|Rapor tarihi','date'],
+ ['scope','Preference scope|Tercih kapsamı','one','This report|Bu rapor;This conversation|Bu sohbet;Personal draft|Kişisel taslak;Project draft|Proje taslağı',[0]]],
+milestones:['Milestone matrix|Kilometre taşı matrisi',...['Contract|Sözleşme','Steel cutting|Çelik kesim','Keel laying|Omurga koyma','Main engine FAT|Ana makine FAT','Engine delivery|Makine teslimi','Engine installation|Makine montajı','Launch|Denize indirme','First start|İlk çalıştırma','Harbour trials|Liman tecrübeleri','Sea trials|Seyir tecrübeleri','Final docking|Son havuz','Delivery|Teslim'].map((q,i)=>['m'+i,q,'one',milestone])],
+settings:['Settings and workflows|Ayarlar ve iş akışları',
+ ['language','Report language|Rapor dili','one','Turkish with marine terms|Denizcilik terimleriyle Türkçe;Turkish|Türkçe;English|İngilizce;Bilingual|İki dil'],
+ ['modules','Focus modules|Odak modülleri','many','Engineering|Mühendislik;Class|Klas;Procurement|Satın alma;Production|Üretim;Quality|Kalite;Trials|Tecrübeler;Budget|Bütçe;Warranty|Garanti'],
+ ['review','Review topics|İnceleme konuları','many','Custom fields|Özel alanlar;Vessel profiles|Gemi profilleri;Approval rules|Onay kuralları;Inspection calls|Muayene çağrıları;Project memory|Proje hafızası;Handover|Devir']],
+delivery:['Delivery readiness|Teslim hazırlığı',['checks','Review scope|İnceleme kapsamı','many','Final docking|Son havuz;Underwater hull|Su altı;Painting|Boya;Cosmetics|Kozmetik;Certificates|Sertifikalar;Manuals|Kılavuzlar;Spare parts|Yedekler;Training|Eğitim;Open items|Açık işler;Warranty|Garanti',[0,1,2,3,4,5,6,7,8,9]]]
+};
+const all=()=>forms[topic].slice(1);
+const visible=q=>!q[5]||state[q[5][0]]?.picks.includes(q[5][1]);
+const options=q=>q[3]?q[3].split(';'):[];
+const empty=()=>({picks:[],note:'',value:''});
+const answered=a=>a&&(a.picks.length||a.note.trim()||a.value);
+const make=(el,text='')=>{let x=document.createElement(el);x.textContent=text;return x};
+function update(){
+ let lines=[t(forms[topic][0])];
+ for(const q of all().filter(visible)){
+   const a=state[q[0]];if(!answered(a))continue;
+   const out=a.picks.map(i=>t(options(q)[i]));
+   if(a.value)out.push(a.value);
+   if(a.note.trim())out.push(t('Note|Not')+' — '+a.note.trim());
+   lines.push(t(q[1])+' — '+out.join(', '));
+ }
+ $('result').value=lines.join('\n');
+ $('status').textContent=t('Answered|Yanıtlanan')+' '+(lines.length-1)+' / '+all().filter(visible).length;
+ $('save').disabled=$('copy').disabled=lines.length===1;
+}
+function render(){
+ document.documentElement.lang=tr?'tr':'en';
+ const text={lang:'Türkçe|English',title:'Project choices|Proje seçimleri',sub:'Choose a task. Skip anything undecided. No project files will change.|Bir işlem seçin. Karar vermediğiniz alanları boş bırakın. Proje dosyaları değişmez.',quick:'Suggest for blanks|Boşlara öneri ekle',clear:'Clear choices|Seçimleri temizle',summary:'Review choices|Seçimleri gözden geçir',hint:'Copy into chat or download your answers. Files stay on this device.|Sohbete kopyalayın veya yanıtları indirin. Dosyalar cihazınızda kalır.',copy:'Copy answers|Yanıtları kopyala',save:'Download JSON|JSON indir',resume:'Load questions or saved answers (JSON)|Soruları veya kayıtlı yanıtları yükleyin (JSON)',privacy:'Download before switching tasks or closing. No automatic saving.|İşlem değiştirmeden veya kapatmadan önce indirin. Otomatik kayıt yoktur.'};
+ for(let [id,v] of Object.entries(text))$(id).textContent=t(v);
+ $('topic').replaceChildren(...Object.entries(forms).map(([key,group])=>new Option(t(group[0]),key,false,key===topic)));
+ $('questions').replaceChildren();
+ for(const q of all().filter(visible)){
+  const [id,title,type]=q,a=state[id]??=empty();
+  let f=make('fieldset');f.id='group-'+id;f.append(make('legend',t(title)));
+  if(type==='many'||type==='one'){
+   f.append(make('small',t(type==='many'?'Select all that apply|Birden fazla seçim yapabilirsiniz':'Select one|Tek seçim')));
+   let grid=make('div');grid.className='grid';
+   options(q).forEach((opt,i)=>{
+    let label=make('label'),button=make('input');
+    button.type=type==='many'?'checkbox':'radio';button.name=id;button.id=id+'-'+i;button.checked=a.picks.includes(i);
+    button.onchange=()=>{
+     a.picks=type==='one'?[i]:button.checked?[...a.picks,i]:a.picks.filter(j=>j!==i);
+     if(all().some(x=>x[5]?.[0]===id)){
+       for(let child of all())if(!visible(child))delete state[child[0]];
+       render();$(button.id).focus({preventScroll:true});
+     }else update();
+    };
+    label.className='option';label.append(button,document.createTextNode(t(opt)));grid.append(label);
+   }); f.append(grid);
+  }else{
+   const input=make('input');input.type=type;input.value=a.value;input.setAttribute('aria-label',t(title));
+   if(type==='number'){input.min=1;input.step=1}
+   input.oninput=()=>{a.value=input.validity.valid?input.value:'';update()};f.append(input);
+  }
+  const label=make('label'),note=make('textarea');note.id='note-'+id;note.rows=1;note.maxLength=1500;note.value=a.note;
+  note.oninput=()=>{a.note=note.value;update()};
+  label.append(make('small',t('Other / Your note|Diğer / Kullanıcı notu')),note);f.append(label);
+  const skip=make('button',t('Decide later|Daha sonra'));skip.style='margin-top:8px;font-size:.88rem';
+  skip.onclick=()=>{delete state[id];for(let child of all())if(!visible(child))delete state[child[0]];render();$('group-'+id).querySelector('input').focus({preventScroll:true})};f.append(skip);
+  $('questions').append(f);
+ }
+ $('quick').hidden=!all().some(q=>q[4]?.length);update();
+}
+function confirmReset(){return !Object.values(state).some(answered)||confirm(t('Discard current answers?|Mevcut seçimler silinsin mi?'))}
+$('topic').onchange=e=>{if(confirmReset()){topic=e.target.value;state={};render()}else e.target.value=topic};
+$('lang').onclick=()=>{tr=!tr;render()};
+$('clear').onclick=()=>{if(confirmReset()){state={};render()}};
+$('quick').onclick=()=>{for(const q of all().filter(visible))if(!answered(state[q[0]])&&q[4]?.length)state[q[0]]={...empty(),picks:q[4].slice()};render()};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('result').value);$('status').textContent=t('Copied|Kopyalandı')}
+ catch{$('result').focus();$('result').select();$('status').textContent=t('Copy the selected text.|Seçili metni kopyalayın.')}
+};
+const schema='mb.choices.v1';
+$('save').onclick=()=>{
+ const answers=all().filter(q=>visible(q)&&answered(state[q[0]])).map(q=>({id:q[0],...state[q[0]],choices:state[q[0]].picks.map(i=>options(q)[i])}));
+ const data={schema,topic,answers,form:topic==='custom'?forms.custom:undefined,summary:$('result').value};
+ const link=make('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));link.download='MB-'+topic+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+  if(file.size>250000)throw Error();
+  const data=JSON.parse(await file.text()),draft={};
+  const blank=data.schema==='mb.questions.v1';
+  if(blank){data.topic='custom';data.answers=[]}
+  let custom;
+  if(data.topic==='custom'){
+   custom=data.form;
+   const valid=v=>typeof v==='string'&&v.trim()&&v.length<=200&&v.split('|').every(z=>z.trim());
+   if(!Array.isArray(custom)||custom.length<2||custom.length>31||!valid(custom[0]))throw Error();
+   const seen=new Map();
+   for(const q of custom.slice(1)){
+    if(!Array.isArray(q)||q.length<4||q.length>6)throw Error();
+    const [id,title,type,items,rec=[],dep]=q;
+    if(typeof id!=='string'||!/^q[0-9]{1,3}$/.test(id)||seen.has(id)||!valid(title)||!['one','many','date','number'].includes(type)||typeof items!=='string')throw Error();
+    let opts=options(q);
+    if(['one','many'].includes(type)?(opts.length<2||opts.length>30||!opts.every(valid)):items!=='')throw Error();
+    if(!Array.isArray(rec)||new Set(rec).size!==rec.length||rec.some(i=>!Number.isInteger(i)||!opts[i])||(type!=='many'&&rec.length>1))throw Error();
+    if(dep!==undefined&&(!Array.isArray(dep)||dep.length!==2||!Number.isInteger(dep[1])||!seen.get(dep[0])?.[dep[1]]))throw Error();
+    seen.set(id,opts);
+   }
+  }
+  if(!blank&&data.schema!==schema||typeof data.topic!=='string'||(!custom&&!Object.hasOwn(forms,data.topic))||!Array.isArray(data.answers))throw Error();
+  const group=(custom||forms[data.topic]).slice(1);
+  for(const a of data.answers){
+   const q=group.find(item=>item[0]===a.id);
+   if(!q||draft[a.id]||!Array.isArray(a.picks)||typeof a.value!=='string'||typeof a.note!=='string'||a.note.length>1500||new Set(a.picks).size!==a.picks.length||a.picks.some(i=>!Number.isInteger(i)||!options(q)[i])||(q[2]!=='many'&&a.picks.length>1))throw Error();
+   if(a.value){
+    if(!['date','number'].includes(q[2]))throw Error();
+    const field=make('input');field.type=q[2];if(q[2]==='number')field.min=1;field.value=a.value;
+    if(!field.value||!field.validity.valid)throw Error();
+   }
+   draft[a.id]={note:a.note,value:a.value,picks:a.picks};
+  }
+  if(!confirmReset())return;
+  if(custom)forms.custom=custom;state=draft;topic=data.topic;for(const q of all())if(!visible(q))delete state[q[0]];render();
+ }catch{$('status').textContent=t('Invalid selection file|Geçersiz seçim dosyası');$('status').scrollIntoView()}
+};
+render();
+</script></html>
