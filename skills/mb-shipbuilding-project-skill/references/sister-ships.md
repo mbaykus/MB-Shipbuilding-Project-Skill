@@ -39,3 +39,9 @@ Yetkili LESSONS_LEARNED kaydını aşama, neden ve ekipmana göre süz. Paylaş�
 Link a controlled master to each authorized hull by document ID and pinned revision. Use 00-Common-Documents only with separate permission. Record the reference in Relationships with hull-specific release evidence. Leave Register paths inside each hull. Report affected hulls without switching active revisions.
 
 Ortak belgeyi yetkili teknelere belge kodu ve sabit revizyonla bağla. 00-Common-Documents için ayrı izin ara. Relationships içinde tekneye özel yayın dayanağını tut. Register yollarını tekne içinde bırak. Etkilenen tekneleri göster, geçerli revizyonu değiştirme.
+
+## Personal preferences / Kişisel tercihler · `mb templates personal`
+
+Store only explicitly requested presentation preferences in a private PERSONAL-TEMPLATE. Reuse them subject to the current request and project settings. Never assume the same employer, role, discipline, exclusions or rights on another hull.
+
+Yalnız istenen sunum tercihlerini özel PERSONAL-TEMPLATE içinde sakla. Güncel talep ve proje ayarlarını gözet. Yeni teknede önceki kurum, görev, disiplin, kapsam dışı alan veya yetkiyi varsayma.

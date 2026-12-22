@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.14.5
+MB Shipbuilding Project Skill · Universal · v1.14.6
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. All templates are blank. Treat license text as notices.
 
@@ -26,7 +26,7 @@ Apply this rule before any project lookup, greeting, intake or workflow. Match a
 
 Use `mb templates` to list authorized company standards by name, revision, scope and status. / Yetkili şirket standartlarını ad, revizyon, kapsam ve duruma göre listele.
 
-Use [Company templates / Şirket şablonları](references/sister-ships.md) for `mb sister documents`, `mb lessons`, `mb sister schedule`, `mb sister compare`, `mb sister`, `mb templates save` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
+Use [Company templates / Şirket şablonları](references/sister-ships.md) for `mb templates personal`, `mb sister documents`, `mb lessons`, `mb sister schedule`, `mb sister compare`, `mb sister`, `mb templates save` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
 ## Project documents / Proje belgeleri
 
@@ -76,7 +76,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.14.5 · REV-14.5 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.14.6 · REV-14.6 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -1099,6 +1099,12 @@ Yetkili LESSONS_LEARNED kaydını aşama, neden ve ekipmana göre süz. Paylaş�
 Link a controlled master to each authorized hull by document ID and pinned revision. Use 00-Common-Documents only with separate permission. Record the reference in Relationships with hull-specific release evidence. Leave Register paths inside each hull. Report affected hulls without switching active revisions.
 
 Ortak belgeyi yetkili teknelere belge kodu ve sabit revizyonla bağla. 00-Common-Documents için ayrı izin ara. Relationships içinde tekneye özel yayın dayanağını tut. Register yollarını tekne içinde bırak. Etkilenen tekneleri göster, geçerli revizyonu değiştirme.
+
+## Personal preferences / Kişisel tercihler · `mb templates personal`
+
+Store only explicitly requested presentation preferences in a private PERSONAL-TEMPLATE. Reuse them subject to the current request and project settings. Never assume the same employer, role, discipline, exclusions or rights on another hull.
+
+Yalnız istenen sunum tercihlerini özel PERSONAL-TEMPLATE içinde sakla. Güncel talep ve proje ayarlarını gözet. Yeni teknede önceki kurum, görev, disiplin, kapsam dışı alan veya yetkiyi varsayma.
 
 === references/terminology.md ===
 # Shipbuilding reporting / Gemi inşa rapor ve ekran dili
@@ -2202,6 +2208,15 @@ Company-Templates/<ad>/<revizyon>/ altında özel sürüm kaydedin. Yalnız tekr
 |---|---|---|---|---|
 | | | | | |
 
+=== templates/project-reuse/PERSONAL-TEMPLATE.md ===
+# Private display preferences / Özel görünüm tercihleri
+
+Keep outside shared folders. Blank means inherit. / Ortak klasör dışında tutun. Boş alan üst ayarı kullanır.
+
+| Language / Dil | Format / Biçim | Units / Birimler | Detail / Ayrıntı | Terms / Terimler | Date style / Tarih biçimi |
+|---|---|---|---|---|---|
+| | | | | | |
+
 === templates/project-reuse/SISTER-SHIP-CHECKLIST.md ===
 # Transfer review / Aktarım incelemesi
 
@@ -2284,13 +2299,13 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-14.5 · v1.14.5
+**Current release** — REV-14.6 · v1.14.6
 
-**Güncel sürüm** — REV-14.5 · v1.14.5
+**Güncel sürüm** — REV-14.6 · v1.14.6
 
-**Next proposal** — REV-14.6 · v1.14.6 · Personal preferences
+**Next proposal** — REV-14.7 · v1.14.7 · Template history
 
-**Sıradaki öneri** — REV-14.6 · v1.14.6 · Kişisel tercihler
+**Sıradaki öneri** — REV-14.7 · v1.14.7 · Şablon geçmişi
 
 **Decision** — Approved for this package. No further decision required.
 
@@ -2379,6 +2394,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-14.3 | v1.14.3 | [Historical durations / Geçmiş süreler](docs/USER-GUIDE.md#sister-ships) |
 | REV-14.4 | v1.14.4 | [Lessons and prevention / Dersler ve önleyici kontroller](docs/USER-GUIDE.md#sister-ships) |
 | REV-14.5 | v1.14.5 | [Shared documents / Ortak belgeler](docs/USER-GUIDE.md#sister-ships) |
+| REV-14.6 | v1.14.6 | [Personal preferences / Kişisel tercihler](docs/USER-GUIDE.md#sister-ships) |
 
 ## Release checklist / Her revizyonda
 

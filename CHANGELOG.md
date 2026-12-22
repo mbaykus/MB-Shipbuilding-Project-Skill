@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.14.6 · REV-14.6
+
+- Personal preferences. Store only explicitly requested presentation preferences in a private PERSONAL-TEMPLATE.
+- Kişisel tercihler. Yalnız istenen sunum tercihlerini özel PERSONAL-TEMPLATE içinde sakla.
+
 ## v1.14.5 · REV-14.5
 
 - Shared documents. Link a controlled master to each authorized hull by document ID and pinned revision.

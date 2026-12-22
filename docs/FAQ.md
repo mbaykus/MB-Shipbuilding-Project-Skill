@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.5
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.6
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -401,3 +401,11 @@ Use `mb sister documents`. Link a controlled master to each authorized hull by d
 ### 50. GA R05 sonrası hangi tekneler incelenmeli?
 
 `mb sister documents` kullanın. Ortak belgeyi yetkili teknelere belge kodu ve sabit revizyonla bağla.
+
+### 51. Keep my Turkish reporting style.
+
+Use `mb templates personal`. Store only explicitly requested presentation preferences in a private PERSONAL-TEMPLATE.
+
+### 51. Türkçe raporlama tercihimi koru.
+
+`mb templates personal` kullanın. Yalnız istenen sunum tercihlerini özel PERSONAL-TEMPLATE içinde sakla.
