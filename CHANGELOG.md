@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.13.10 · REV-13.10
+
+- Access and archive integrity. Confirm actual rights and restrict the report to the intended audience.
+- Erişim ve arşiv bütünlüğü. Gerçek yetkiyi doğrulayın ve raporu izinli alıcılarla sınırlayın.
+
 ## v1.13.9 · REV-13.9
 
 - Delivery evidence and controlled copies. Check omissions and obtain acceptance before distribution.

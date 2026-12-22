@@ -2,11 +2,11 @@
 import argparse
 import hashlib
 import json
-from collections import defaultdict
-from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 import zipfile
+from collections import defaultdict
+from pathlib import Path
 
 
 def digest(path):
@@ -186,17 +186,94 @@ def photo_pairs(links, target):
     return result
 
 
+def audit(root, book, hull):
+    """Compare a private single-hull folder and the MDR. Do not change either."""
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError('Check root')
+    root = root.resolve()
+    if __package__:
+        from .delivery_package import local
+    else:
+        from delivery_package import local
+    records = index(read_rows(book,'Register'),hull)
+    baseline = {}
+    for event in read_rows(book,'File History'):
+        if event.get('J') == 'Verified' and re.fullmatch('[0-9a-fA-F]{64}',event.get('H','')):
+            baseline[event.get('B')] = event['H'].lower()
+    files = {k:v for k,v in scan(root) if root/k != book.absolute()
+             and not k.startswith(('nb-tracker/', '.git/'))}
+    result = duplicates(files)
+    issues = defaultdict(list)
+    tracked = set()
+    versions = defaultdict(set)
+    for key, row in records.items():
+        try:
+            path = local(root,row)
+        except (ValueError,KeyError):
+            issues['invalid_path'].append(key)
+            continue
+        name = path.relative_to(root).as_posix()
+        if name in tracked:
+            issues['reused_path'].append(key)
+        tracked.add(name)
+        expected = baseline.get(key)
+        if not files.get(name):
+            issues['missing_or_unavailable'].append(key)
+            if expected:
+                for candidate, value in files.items():
+                    if value == expected:
+                        issues['possible_moves'].append([key,candidate])
+        else:
+            if not expected:
+                issues['no_verified_digest'].append(key)
+            elif expected != files[name]:
+                issues['changed'].append(key)
+            if row.get('A') and row.get('C'):
+                versions[(row['A'],row['C'],path.suffix.lower())].add(files[name])
+        if row.get('X') and row['X'] not in records:
+            issues['broken_previous_id'].append(key)
+    for (number, revision, ext), values in versions.items():
+        if len(values)>1:
+            issues['revision_conflicts'].append([number,revision,ext])
+    for name,value in files.items():
+        if not value:
+            continue
+        path=root/name
+        if not path.stat().st_size:
+            issues['empty'].append(name)
+        if path.suffix.lower() in ('.docx','.xlsx','.pptx','.zip'):
+            try:
+                with zipfile.ZipFile(path) as archive:
+                    if sum(f.file_size for f in archive.infolist()) > 128*1024*1024:
+                        issues['not_checked_large'].append(name)
+                    elif archive.testzip():
+                        issues['archive_error'].append(name)
+            except (OSError,RuntimeError,zipfile.BadZipFile):
+                issues['archive_error'].append(name)
+    result.update(issues)
+    result['unregistered']=sorted(set(files)-tracked)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
     parser.add_argument("--mdr", type=Path)
+    parser.add_argument("--audit", action="store_true")
     parser.add_argument("--hull")
     for flag in ("query","number","revision","as-of","owner","tag"):
         parser.add_argument("--" + flag)
     args = parser.parse_args()
+    if args.audit and not args.mdr:
+        parser.error("--audit requires --mdr")
+    if not args.mdr and any((args.query,args.tag,args.revision,args.number,args.owner,args.as_of,args.hull)):
+        parser.error("Register options require --mdr")
     if args.mdr:
         if not args.hull or args.mdr.is_symlink():
             parser.error("Supply --hull and a regular workbook")
+        if args.audit:
+            print(json.dumps(audit(args.root,args.mdr,args.hull),ensure_ascii=False,indent=2))
+            return
         result = report(args.mdr,args.hull,args.query,args.number,args.revision,args.as_of,args.owner,args.tag)
         print(json.dumps(result,ensure_ascii=False,indent=2))
         return

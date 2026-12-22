@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.9
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.10
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -337,3 +337,11 @@ Check omissions and obtain acceptance before distribution.
 ### 42. Hazırlık klasörü nihai teslim midir?
 
 Dağıtımdan önce eksikleri kontrol edip kabul alın.
+
+### 43. Does an access label grant permission?
+
+Confirm actual rights and restrict the report to the intended audience.
+
+### 43. Erişim etiketi yetki verir mi?
+
+Gerçek yetkiyi doğrulayın ve raporu izinli alıcılarla sınırlayın.

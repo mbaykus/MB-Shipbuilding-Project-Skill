@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13.9
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13.10
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-13.9 · v1.13.9 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-13.10 · v1.13.10 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-13.9 · v1.13.9** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-13.10 · v1.13.10** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -687,6 +687,10 @@ Copy the [workbook](../templates/project-structure/Master-Document-Register.xlsx
 
 ## Document control / Doküman yönetimi
 
+Use the assistant for classification and reviewed moves. The local Python helpers only create folders, read metadata, check files or stage copies. They do not move originals, modify Excel or enforce access rights. Work in a backed-up, private, single-user folder. Never upload the working archive to the public repository.
+
+Sınıflandırma ve seçilen taşımalar için yetkili asistanı kullanın. Yerel Python araçları klasör oluşturur, kayıtları okur, dosyaları denetler ve hazırlık kopyaları çıkarır. Asıl dosyaları taşımaz, Excel’e yazmaz ve erişim izni yönetmez. Yedekli ve özel tek kullanıcı klasöründe çalışın. Proje arşivini açık depoya yüklemeyin.
+
 See the [folder catalogue](../templates/project-structure/FOLDER-STRUCTURE.md) and [yard mapping](../templates/project-structure/FOLDER-MAPPING.md). Use a private project root. Chat without file access returns a plan.
 
 [Klasör kataloğunu](../templates/project-structure/FOLDER-STRUCTURE.md) ve [tersane eşleştirmesini](../templates/project-structure/FOLDER-MAPPING.md) özel proje klasörünüzde kullanın. Dosya erişimi yoksa sohbet plan sunar.
@@ -743,6 +747,12 @@ Ask “Pair before and after evidence for NCR-0045.” Use `--tag NCR-0045` on t
 
 ### Delivery evidence and controlled copies / Teslim kanıtları ve kontrollü kopyalar
 
-Use `mb delivery` for gaps. In a quiet private workspace preview `python3 tools/delivery_package.py /private/NB-025 NB-025 MDR-012=03-Equipment-Manuals`. Save stdout as a new private plan.json. Review its exclusions, recipients and release evidence. Repeat with `--reviewed plan.json --apply /private/Delivery-Package` for a new staging folder. Only literal, accepted, active rows with Complete requirements and approval evidence qualify. Review 00-Document-Index/Index.json before any distribution.
+Use `mb delivery` for gaps. In a quiet private workspace preview `python3 tools/delivery_package.py /private/NB-025 NB-025 MDR-012=03-Equipment-Manuals`. Save stdout as a new private plan.json. Review its exclusions, recipients and release evidence. Repeat with `--reviewed plan.json --apply /private/Delivery-Package` for a new staging folder. As-Built drawings require As-Built status. Only literal, accepted, active rows with Complete requirements and approval evidence qualify. Review 00-Document-Index/Index.json before any distribution.
 
-Eksikleri `mb delivery` ile görün. Yukarıdaki çıktıyı yeni bir özel plan.json dosyasına kaydedin. Kapsamı, alıcıyı ve onayları doğruladıktan sonra ek seçeneklerle yeni bir hazırlık klasörü oluşturun. Yalnızca geçerli, kabul kanıtlı ve Complete gerekliliğine bağlı kayıtlar alınır. Dağıtımdan önce dizini inceleyin.
+Eksikleri `mb delivery` ile görün. Yukarıdaki çıktıyı yeni bir özel plan.json dosyasına kaydedin. Kapsamı, alıcıyı ve onayları doğruladıktan sonra ek seçeneklerle yeni bir hazırlık klasörü oluşturun. As-Built resimler için As-Built durumu gerekir. Yalnızca geçerli, kabul kanıtlı ve Complete gerekliliğine bağlı kayıtlar alınır. Dağıtımdan önce dizini inceleyin.
+
+### Access and archive integrity / Erişim ve arşiv bütünlüğü
+
+Run `python3 tools/document_control.py /private/NB-025 --mdr /private/NB-025/Master-Document-Register.xlsx --hull NB-025 --audit`. Compare private paths to Register. Record a verified digest in File History H with Verified in J. ZIP integrity checks cover ZIP and modern Office containers up to 128 MiB expanded. Other formats require separate reading. A checksum alone cannot establish approval.
+
+Üstteki komutla özel tekne klasörünü Register ile karşılaştırın. Doğrulanmış dosya özetini File History H sütununa, Verified değerini J sütununa yazın. ZIP ve modern Office kapsayıcıları açılmış boyut 128 MiB sınırına kadar denetlenir. Diğer biçimlerin okunabilirliğini ayrıca doğrulayın.

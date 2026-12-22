@@ -116,8 +116,36 @@ class Filing(unittest.TestCase):
                 src.write_bytes(b'changed')
                 with self.assertRaises(ValueError):
                     stage(root,book,plan,root/'stale')
+                row['D']='AFC'
+                with self.assertRaises(ValueError):
+                    preview(root,book,'H',{'M1':'01-As-Built-Drawings'})
+                row['D']='As-Built'
                 req['G']='Pending'
                 with self.assertRaises(ValueError):
                     preview(root,book,'H',{'M1':'01-As-Built-Drawings'})
                 with self.assertRaises(ValueError):
                     local(root,dict(F='out',G='../'))
+
+    def test_integrity(self):
+        from tools.document_control import audit, digest
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve()
+            book=root/'mdr.xlsx'
+            book.touch()
+            (root/'GA').mkdir()
+            old=root/'GA/old.pdf'
+            old.write_bytes(b'original')
+            check=digest(old)
+            old.rename(root/'GA/new.pdf')
+            (root/'GA/changed.pdf').write_bytes(b'edited')
+            (root/'GA/z.docx').touch()
+            rows=[dict(M='H',G='GA',F=k+'.pdf',L=k,X='unknown') for k in ('old','changed')]
+            events=[dict(B=k,H=check,J='Verified') for k in ('old','changed')]
+            with patch('tools.document_control.read_rows',side_effect=[rows,events]):
+                report=audit(root,book,'H')
+            self.assertEqual(report['possible_moves'],[['old','GA/new.pdf']])
+            self.assertEqual(report['changed'],['changed'])
+            self.assertEqual(report['empty'],['GA/z.docx'])
+            self.assertIn('GA/z.docx',report['archive_error'])
+            self.assertEqual(len(report['broken_previous_id']),2)

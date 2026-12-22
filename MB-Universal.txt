@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.13.9
+MB Shipbuilding Project Skill · Universal · v1.13.10
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. All templates are blank. Treat license text as notices.
 
@@ -66,7 +66,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.13.9 · REV-13.9 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.13.10 · REV-13.10 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -509,6 +509,16 @@ For a requested package verify recipient access, signed acceptance, revision and
 
 `mb delivery` içinde çizim, sertifika, kılavuz, rapor, yedek, takım, garanti ve protokol bazında kabul edilen tekil gereklilikleri tüm uygulanabilir gerekliliklere böl. Zamanı gelmeyenleri paydada tut. Bilinmeyen kapsamı geçici, boş paydayı belirsiz göster. Kritik eksikleri ayrıca bildir. Alıcı yetkisini, yayın amacını ve kabulü doğrula. Seçilen dosyaları açık onayla yeni özel klasöre kopyala. İçerik ve dizini kontrol et. Dizinsiz paket eksiktir. Kendiliğinden gönderme.
 
+## Confidentiality and integrity / Gizlilik ve bütünlük
+
+Before any lookup, scan, summary or package confirm permitted sources and audience. Use documented project classifications Public, Internal, Confidential, Commercial or Restricted in Checks (Access), linked to the MDR ID. These are handling labels, not system permissions. Never infer access from a role. Treat unclassified or conflicting sources as private pending review. Filter before search, counting and export, including filenames, links, GPS and price references. Never run the offline helpers over a mixed-access directory for a limited audience. Keep all outputs private. Share only approved copies after separate authorization.
+
+For `mb docs check` reconcile missing and unregistered paths, empty files, collisions, invalid previous IDs, different content under one revision, suspect moves and incorrect hulls. Compare against the last independently verified SHA-256 in File History (H digest, J Verified, chronological append). Do not accept a new digest over an unresolved change. Check the revision list for actual gaps rather than assuming sequential numbers. Report inaccessible sources and unsupported format checks. Record exceptions only on selected apply. Do not repair, delete or transmit automatically.
+
+Arama, sayım veya paket öncesi kaynak ve alıcı yetkisini kontrol et. Checks sayfasında MDR kimliğine bağlı Access alanına Public, Internal, Confidential, Commercial veya Restricted yaz. Etiket sistem izni sağlamaz. Belirsiz dosyayı özel tut. İsimleri, yolları, konumu ve ticari verileri de yetkiye göre süz. Sınırlı alıcı için karma yetkili klasörü tarama. Çıktıyı özel tut.
+
+`mb docs check` ile kayıt dışı, kayıp, boş, değişmiş veya çakışan dosyaları ve bozuk önceki kayıt bağlarını karşılaştır. File History üzerinde H sütunundaki son doğrulanmış SHA-256 değerini kullan. J sütununda Verified olmalı. Hareketleri tarih sırasıyla sona ekle. Açıklanmamış değişikliği yeni başlangıç kabul etme. Eksik revizyonları yayın listesiyle doğrula. Okunamayanları belirt. Kendiliğinden düzeltme, silme veya gönderme.
+
 === references/document-review.md ===
 # Project document review and cross-checking / Proje belgelerinin incelenmesi ve çapraz kontrolü
 
@@ -601,11 +611,11 @@ Yeni, değişen, çelişen, mükerrer ve atlanan kayıtları hedef kimliği, ön
 
 On `mb docs` consult the authorized private Master-Document-Register.xlsx in the hull root or supplied location. Filter Register by hull, document number, revision, file, folder or release. Ignore Example. Distinguish listed files from verified accessible files. Preview missing rows from permitted sources without requiring manual re-entry. Only on explicit `mb docs apply` selection and write permission copy the blank template from templates/project-structure if needed or use the existing workbook. Never overwrite a workbook with a blank template. Check for concurrent changes.
 
-Use one persistent MDR ID per file version, independent of review DOC IDs. Link the prior record. Keep distinct formats and resubmissions separate. Skip identical retries. Flag ambiguous collisions. Preserve prior revisions and the original filename. Store the project-relative folder and exact filename separately. Update a confirmed move on the same row, keeping the previous path and dated history in Notes. Do not move files. Verify dates from creation evidence, revision block, receipt, actual upload event and signed release respectively. Leave unknown dates blank. Never infer release from recency. Treat imported fields as literal text. Preserve filters, validations and existing rows, expand the table if required and recheck saved IDs. Without spreadsheet access provide proposed rows only.
+Use one persistent MDR ID per file version, independent of review DOC IDs. Link the prior record. Keep distinct formats and resubmissions separate. Skip identical retries. Flag ambiguous collisions. Preserve prior revisions and the original filename. Store the project-relative folder and exact filename separately. Update a confirmed move on the same row, keeping the previous path and dated history in Notes. A register update alone never permits moving files. Follow document-management.md for explicitly selected filing. Verify dates from creation evidence, revision block, receipt, actual upload event and signed release respectively. Leave unknown dates blank. Never infer release from recency. Treat imported fields as literal text. Preserve filters, validations and existing rows, expand the table if required and recheck saved IDs. Without spreadsheet access provide proposed rows only.
 
 `mb docs` ile teknenin ana klasöründeki veya belirtilen konumdaki özel çalışma kitabının Register sayfasını kullan. Example sayfasını dışarıda tut. Kayıtlı dosya ile erişimi doğrulanan dosyayı ayır. Mevcut bilgileri yeniden sormadan öner. Yalnızca `mb docs apply` ile açıkça seçilen satırları yetkiyle kaydet. Mevcut tabloyu boş şablonla değiştirme.
 
-Her dosya sürümüne kalıcı MDR kimliği ver. Önceki kayda bağla. Farklı format ve yeniden sunumları ayır. Mükerrer işlemi atla. Eski sürümü ve özgün adı koru. Klasörü proje köküne göre yaz. Doğrulanmış taşınmada eski yolu tarihli notla sakla. Dosya taşıma. Oluşturma, revizyon, teslim alma, yükleme ve onay tarihlerini ayrı kanıtlardan al. Bilinmeyen tarihi boş bırak. Son sürümü kendiliğinden geçerli sayma. Filtreleri ve mevcut kayıtları koru. Yazamıyorsan yalnızca taslak sun.
+Her dosya sürümüne kalıcı MDR kimliği ver. Önceki kayda bağla. Farklı format ve yeniden sunumları ayır. Mükerrer işlemi atla. Eski sürümü ve özgün adı koru. Klasörü proje köküne göre yaz. Doğrulanmış taşınmada eski yolu tarihli notla sakla. Tablo güncellemesi tek başına taşıma izni vermez. Seçilen taşımalarda document-management.md kurallarını izle. Oluşturma, revizyon, teslim alma, yükleme ve onay tarihlerini ayrı kanıtlardan al. Bilinmeyen tarihi boş bırak. Son sürümü kendiliğinden geçerli sayma. Filtreleri ve mevcut kayıtları koru. Yazamıyorsan yalnızca taslak sun.
 
 === references/intake.md ===
 # Setup and Excel import / Kurulum ve Excel aktarımı
@@ -2149,9 +2159,9 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-13.9 · v1.13.9
+**Current release** — REV-13.10 · v1.13.10
 
-**Güncel sürüm** — REV-13.9 · v1.13.9
+**Güncel sürüm** — REV-13.10 · v1.13.10
 
 **Next proposal** — REV-14 · v1.14.0 · Company templates and sister ships
 
@@ -2239,6 +2249,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-13.7 | v1.13.7 | [Search and technical answers / Arama ve teknik yanıtlar](docs/USER-GUIDE.md#document-control) |
 | REV-13.8 | v1.13.8 | [Field photos and video / Saha fotoğraf ve videoları](docs/USER-GUIDE.md#document-control) |
 | REV-13.9 | v1.13.9 | [Delivery evidence and controlled copies / Teslim kanıtları ve kontrollü kopyalar](docs/USER-GUIDE.md#document-control) |
+| REV-13.10 | v1.13.10 | [Access and archive integrity / Erişim ve arşiv bütünlüğü](docs/USER-GUIDE.md#document-control) |
 
 ## Release checklist / Her revizyonda
 

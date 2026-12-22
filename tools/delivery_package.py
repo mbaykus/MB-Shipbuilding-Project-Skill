@@ -39,6 +39,7 @@ def preview(root, book, hull, selection):
         row = records[key]
         accepted = [x['A'] for x in obligations if x['A'] in complete and x.get('F') == key]
         if (not accepted or category not in GROUPS or row.get('E') != 'Yes'
+                or (category == '01-As-Built-Drawings' and row.get('D') != 'As-Built')
                 or row.get('D') not in ('Approved','As-Built','AFC','IFC')
                 or not all(row.get(c) for c in 'ACUVW')):
             raise ValueError('Verify acceptance and issue: '+key)
