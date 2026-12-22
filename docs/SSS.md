@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.2
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.3
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -505,3 +505,11 @@ Use `mb risks matrix`. Group open IDs by likelihood row and impact column.
 ### 63. Açık riskleri önceliklerine göre göster.
 
 `mb risks matrix` kullanın. Açık kodları olasılık satırı ve etki sütununda grupla.
+
+### 64. How late is the forecast?
+
+Use `mb risks schedule`. Compare baseline, forecast and actual separately against the cutoff.
+
+### 64. Tahmin ne kadar gecikiyor?
+
+`mb risks schedule` kullanın. Onaylı plan, tahmin ve gerçekleşmeyi rapor tarihiyle ayrı karşılaştır.

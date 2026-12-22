@@ -21,3 +21,9 @@ Use the approved hull scale first. Optional five levels run from rare to almost 
 Group open IDs by likelihood row and impact column. Optional bands are 1–4 low, 5–9 moderate, 10–19 high, 20–25 critical. List unrated items separately. Escalate safety, class and release holds regardless of score.
 
 Açık kodları olasılık satırı ve etki sütununda grupla. Örnek aralıklar 1–4 düşük, 5–9 orta, 10–19 yüksek, 20–25 kritiktir. Puansızları ayrı göster. Emniyet, klas ve yayın engellerini puandan bağımsız ilet.
+
+## Schedule exposure / Termin riski · `mb risks schedule`
+
+Compare baseline, forecast and actual separately against the cutoff. State calendar and dependencies. Show delay exposure in calendar days per item without adding overlapping delays or claiming critical path, damages or contractual entitlement.
+
+Onaylı plan, tahmin ve gerçekleşmeyi rapor tarihiyle ayrı karşılaştır. Takvim ve bağımlılıkları belirt. Kalem bazında takvim günü farkı ver. Çakışan gecikmeleri toplama, kritik yol veya ceza sonucu çıkarma.

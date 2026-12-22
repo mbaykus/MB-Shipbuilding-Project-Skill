@@ -88,3 +88,19 @@ def matrix(rows):
         else:
             grid[int(p)-1][int(i)-1].append(row['ID'])
     return dict(grid=grid,unrated=pending)
+
+
+def gap(later, earlier):
+    if not known(later) or not known(earlier):
+        return None
+    return (date.fromisoformat(later)-date.fromisoformat(earlier)).days
+
+
+def schedule(row):
+    if known(row.get('Actual')) or not active(row):
+        return None
+    days=gap(row.get('Forecast'),row.get('Baseline'))
+    if days is None:
+        return 'Verify dates'
+    if days>0:
+        return f'Forecast +{days} calendar days'

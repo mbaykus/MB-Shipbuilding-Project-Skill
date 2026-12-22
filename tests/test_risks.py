@@ -23,3 +23,9 @@ class Risks(unittest.TestCase):
         result=r.matrix(rows)
         self.assertEqual(result['grid'][3][4],['R1'])
         self.assertEqual(result['unrated'],['R2'])
+
+    def test_schedule(self):
+        row=dict(Baseline='2028-02-28',Forecast='2028-03-01')
+        self.assertEqual(r.schedule(row),'Forecast +2 calendar days')
+        self.assertIsNone(r.schedule(dict(row,Actual='2028-03-01')))
+        self.assertEqual(r.schedule({}),'Verify dates')

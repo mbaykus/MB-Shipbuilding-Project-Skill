@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.16.3 · REV-16.3
+
+- Schedule exposure. Compare baseline, forecast and actual separately against the cutoff.
+- Termin riski. Onaylı plan, tahmin ve gerçekleşmeyi rapor tarihiyle ayrı karşılaştır.
+
 ## v1.16.2 · REV-16.2
 
 - Risk matrix. Group open IDs by likelihood row and impact column.
