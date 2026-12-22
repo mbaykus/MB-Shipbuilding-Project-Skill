@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-26
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-27
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -625,3 +625,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 **Can I try this without project data?** Yes. The demo defaults to a temporary directory and refuses to reuse an existing destination.
 
 **Proje verisi olmadan deneyebilir miyim?** Evet. Demo varsayılan olarak geçici klasör kullanır. Mevcut klasörün üzerine yazmaz.
+
+<a id="commercial"></a>
+
+## Commercial scope / Ticari kapsam
+
+**Does paid support change the license?** No. Review delivered patches, modified network services and any separate licensing request individually. See [commercial review](../COMMERCIAL.md).
+
+**Ücretli destek lisansı değiştirir mi?** Hayır. Verilen yamaları, değiştirilmiş ağ hizmetlerini ve ayrı lisans taleplerini tek tek inceleyin. [Ticari değerlendirme](../COMMERCIAL.md) bölümüne bakın.

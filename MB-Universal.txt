@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.26.0
+MB Shipbuilding Project Skill · Universal · v1.27.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -50,6 +50,8 @@ Use [`mb handover`](references/package-three.md) — System handover / Sistem te
 
 Use [`mb demo`](references/package-four.md) — Open source quality / Açık kaynak kalitesi.
 
+Use [`mb commercial`](references/package-four.md) — Commercial scope / Ticari kapsam.
+
 Use [critical path](references/schedule.md) for `mb cpm` and `mb cpm delay`. / Kritik yol ve gecikme senaryolarında çalışma takvimini doğrula.
 
 ## Project documents / Proje belgeleri
@@ -100,7 +102,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.26.0 · REV-26 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.27.0 · REV-27 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -874,6 +876,12 @@ Optional Python integrations may call `module_checks.py` with pre-authorized dat
 `mb demo` — “Show me an example of a blocked tank and an incomplete handover.” Use fictional NB-DEMO only. Keep real project memory separate. Run `python3 tools/demo.py` locally for a temporary 14-register example. To retain it use `python3 tools/demo.py --save ../NB-DEMO` with a new directory. Review TK-01 for pending coating, inspection and NCR records. SW-01 lacks a handover signature. Without tools describe the example in chat. Never write it to a real tracker.
 
 `mb demo` — “Kapatılamayan bir tank ve eksik sistem devri örneği göster.” Yalnız kurgusal NB-DEMO kullan. Gerçek proje hafızasından ayrı tut. Geçici 14 kayıtlı örnek için `python3 tools/demo.py` çalıştır. Saklamak için yeni bir klasörde `python3 tools/demo.py --save ../NB-DEMO` kullan. TK-01’de boya, muayene ve NCR açıktır. SW-01’de devir imzası eksiktir. Araç yoksa sohbette anlat. Gerçek proje kayıtlarına yazma.
+
+## Commercial scope / Ticari kapsam
+
+`mb commercial` — “Can I sell training and a private ERP connector?” Read COMMERCIAL.md and LICENSING.md. Assess each deliverable separately. Reuse clear facts. For unresolved scope offer multiple choices for training, support, library and ERP, Other / Your note and text fallback under choices.md. Show deliverable, source rights, distribution, remote access, missing evidence and next action. Keep business details private. Never issue legal approval or grant rights.
+
+`mb commercial` — “Eğitim ve özel ERP bağlantısı satabilir miyim?” COMMERCIAL.md ve LICENSING.md üzerinden her kalemi ayrı incele. Açık bilgiyi tekrar sorma. Belirsiz kapsam için choices.md uyarınca eğitim, destek, kütüphane ve ERP çoklu seçimi, Diğer / Notunuz ve metin alternatifi sun. Teslim kalemini, kaynak haklarını, dağıtımı, ağ erişimini, eksik kanıtı ve sonraki işi göster. Ticari ayrıntıları gizli tut. Hukuki onay veya lisans verme.
 
 === references/package-one.md ===
 ## Management dashboard / Yönetim raporu
@@ -2629,17 +2637,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-26 · v1.26.0
+**Current release** — REV-27 · v1.27.0
 
-**Güncel sürüm** — REV-26 · v1.26.0
+**Güncel sürüm** — REV-27 · v1.27.0
 
-**Next proposal** — Commercial scope
+**Next proposal** — No pending proposal
 
-**Sıradaki öneri** — Ticari kapsam
+**Sıradaki öneri** — Bekleyen öneri yok
 
-**Decision** — Approved within Package 4.
+**Decision** — The approved roadmap is complete.
 
-**Karar** — Paket 4 kapsamında onaylandı.
+**Karar** — Onaylanan revizyon planı tamamlandı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2655,13 +2663,7 @@ Paket 4 · REV-26 açık kaynak kalitesi, REV-27 ticari kapsam.
 
 ## Future proposals / Daha sonraki öneriler
 
-Unnumbered proposals extend existing registers.
-
-Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
-
-| Topic / Konu | Current basis / Mevcut dayanak | Potential extension / Açık geliştirme |
-|---|---|---|
-| Commercial scope / Ticari kapsam | Licensing guide / Lisanslama rehberi | Separate rights and scope review for training, support, private libraries and ERP integrations / Eğitim, destek, özel kütüphaneler ve ERP bağlantıları için ayrı hak ve kapsam incelemesi |
+All four packages delivered. / Dört paket de tamamlandı.
 
 ## Release history / Sürüm geçmişi
 
@@ -2734,6 +2736,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-24 | v1.24.0 | [Tanks, blocks and spaces / Tank, blok ve mahal](docs/USER-GUIDE.md#spaces) |
 | REV-25 | v1.25.0 | [System handover / Sistem teslimi](docs/USER-GUIDE.md#handover) |
 | REV-26 | v1.26.0 | [Open source quality / Açık kaynak kalitesi](docs/USER-GUIDE.md#demo) |
+| REV-27 | v1.27.0 | [Commercial scope / Ticari kapsam](docs/USER-GUIDE.md#commercial) |
 
 ## Release checklist / Her revizyonda
 
@@ -2792,6 +2795,59 @@ Community Edition ajan talimatlarını, 14 takip şablonunu, beş hafıza şablo
 **Proje verileri.** Kullanıcının kendi kayıtları üzerindeki hakları saklıdır. 2. madde uyarınca çıktılar yalnızca içerikleri lisans kapsamındaki bir eser oluşturuyorsa kapsanır. Kopyalanan metinleri ayrıca değerlendirin. Gizli kayıtları kaynak koddan ayrı tutun.
 
 **Ticari seçenek.** AGPL dışında koşullar için yukarıdaki bağlantıdan “Commercial licensing” başlıklı genel bir talep açarak özel iletişim kanalı isteyin. Gizli bilgi paylaşmayın. Ayrı bir yazılı sözleşme öncesinde her bileşen için lisans verme yetkisi doğrulanmalıdır. Bu belge ek bir ticari lisans vermez. Eğitim, kurulum ve destek ayrıca ücretlendirilebilir. Gelecekteki kapalı modüller için kapsam ve uyumluluk incelemesi gerekir. Ayrı depo tek başına muafiyet sağlamaz.
+
+[Commercial review and private worksheet / Ticari değerlendirme ve özel çalışma tablosu](COMMERCIAL.md)
+
+=== COMMERCIAL.md ===
+# Commercial review / Ticari değerlendirme
+
+[Community terms / Topluluk koşulları](LICENSING.md) · [AGPL-3.0-only](LICENSE) · [MIT notice / MIT bildirimi](notices/MIT-v1.1.0.txt) · [Contributions / Katkılar](CONTRIBUTING.md)
+
+## English
+
+You may charge for training, deployment, support and copies under the applicable license. The Community Edition remains usable without payment. Recipients can exercise their license rights, including redistribution. Preserve them in proposals and contracts. This guide provides a scoping checklist. It grants no additional license, exclusivity, price, service commitment or legal clearance.
+
+| Offer | Define before quoting | Rights and delivery check |
+|---|---|---|
+| Training | Audience, class size, workshop hours, exercises and recordings | Use the fictional demo. Separate your slides from copied templates. Preserve notices on covered materials and obtain permission for recordings and third-party content. |
+| Support | Supported versions, response window, escalation owner, excluded approvals | Agree private access and deletion dates. Minimize logs. Assess patches delivered to the customer under the applicable source terms. |
+| Private library | Authors, employer rights, independent inputs, copied text, dependencies and distribution | Review each component and integration boundary. Never assume a separate folder or price makes a derivative private. Exclude unlicensed yard and class material. |
+| ERP integration | Data flow, adapters, modifications, hosting, remote users, exports and operators | Start with synthetic data and read-only access. Review combined-work boundaries, vendor terms and source delivery before deployment. Agree audit, retention and rollback privately. |
+
+### Decision record
+
+1. Identify exact versions and files. Earlier v1.0.0 and v1.1.0 material retains its MIT permissions. Preserve the applicable MIT notice. Review later changes separately.
+2. If conveying covered source, follow AGPL sections 4–5, including notices, modification dates and applicable licensing. For object code review section 6 and arrange Corresponding Source. If you modify the Program and your version supports remote network interaction, prominently offer every remote user free access to the Corresponding Source over a network under section 13. Test the link as an ordinary user.
+3. Keep customer data and credentials outside public source. Check whether outputs copy covered material under section 2. For separate terms verify contributor, employer and third-party permissions, including commercial sublicensing. A normal pull request alone is insufficient. If rights or boundaries remain uncertain, defer that offer pending qualified review or use a compliant Community delivery.
+4. Example — A yard buys a two-day workshop using NB-DEMO. Price the teaching separately and supply covered files with notices. If the yard later requests a modified hosted edition, reopen the network and source review before quoting it.
+
+## Türkçe
+
+Eğitim, kurulum, destek ve kopyalar için geçerli lisans koşullarında ücret alabilirsiniz. Community Edition ödeme gerektirmeden kullanılabilir. Alıcıların yeniden dağıtım dahil lisans haklarını teklif ve sözleşmelerde koruyun. Bu kılavuz kapsam incelemesi içindir. Ek lisans, münhasırlık, fiyat, hizmet taahhüdü veya hukuki uygunluk kararı vermez.
+
+| Teklif | Fiyat öncesi kapsam | Hak ve teslim kontrolü |
+|---|---|---|
+| Eğitim | Katılımcı profili ve sayısı, süre, uygulamalar, kayıtlar | Kurgusal demoyu kullanın. Özgün sunumları kopyalanan şablonlardan ayırın. Bildirimleri koruyun. Kayıt ve üçüncü taraf içeriği için izin alın. |
+| Destek | Sürümler, yanıt süresi, sorun iletim sorumlusu, kapsam dışı onaylar | Özel erişim ve silme tarihlerini kararlaştırın. Gereksiz günlükleri almayın. Müşteriye verilen yamaların kaynak yükümlülüklerini inceleyin. |
+| Özel kütüphane | Yazarlar, işveren hakları, bağımsız girdiler, alıntılar, bağımlılıklar ve dağıtım | Her bileşeni ve bağlantı biçimini inceleyin. Ayrı klasör veya ücret, türetilmiş içeriğin kapalı tutulmasını kendiliğinden sağlamaz. İzinsiz tersane ve klas içeriğini çıkarın. |
+| ERP entegrasyonu | Veri akışı, bağlayıcılar, değişiklikler, barındırma, uzak kullanıcılar, dışa aktarma ve işletim | Kurgusal veri ve salt okuma ile başlayın. Birleşik eser sınırlarını, üretici koşullarını ve kaynak teslimini kurulum öncesi inceleyin. Denetim, saklama ve geri dönüşü özel kanalda kararlaştırın. |
+
+### Karar kaydı
+
+1. Sürüm ve dosyaları belirleyin. v1.0.0 ve v1.1.0 kapsamındaki içerik MIT izinlerini korur. İlgili bildirimi saklayın. Sonraki değişiklikleri ayrıca inceleyin.
+2. Kapsamdaki kaynak dağıtımında AGPL 4 ve 5. maddelerdeki bildirim, değişiklik tarihi ve lisans koşullarını izleyin. Nesne kodunda 6. maddeye göre ilgili kaynak teslimini hazırlayın. Programı değiştirirseniz ve sürümünüz uzaktan ağ etkileşimini destekliyorsa 13. madde kapsamında uzaktan etkileşen her kullanıcıya ilgili kaynağa ağ üzerinden ücretsiz erişimi görünür biçimde sunun. Bağlantıyı sıradan kullanıcı hesabıyla sınayın.
+3. Müşteri verilerini ve erişim bilgilerini açık kaynaktan ayrı tutun. Çıktılardaki lisanslı içerikleri 2. maddeye göre inceleyin. Ayrı koşullar için katkı sahibi, işveren ve üçüncü taraf izinlerini, ticari alt lisans hakkı dahil doğrulayın. Tek başına PR yeterli değildir. Haklar veya sınırlar belirsizse uzman incelemesine kadar ilgili teklifi erteleyin veya uyumlu Community teslimini seçin.
+4. Örneğin tersane NB-DEMO ile iki günlük eğitim alırsa eğitim bedelini ayrı belirtin ve kapsamdaki dosyaları bildirimleriyle verin. Daha sonra değiştirilmiş ve sunucuda çalışan bir sürüm isterse tekliften önce ağ ve kaynak incelemesini yenileyin.
+
+## Private worksheet / Özel çalışma tablosu
+
+Copy these rows outside the public repository, one per deliverable. Keep signed evidence private.
+
+Her teslim kalemi için bir satırı açık depo dışında doldurun. İmzalı belgeleri özel ortamda saklayın.
+
+| Deliverable / Kalem | Version and source / Sürüm ve kaynak | Rights holder and proof / Hak sahibi ve kanıt | Delivery and remote users / Teslim ve uzak kullanıcılar | License and notices / Lisans ve bildirimler | Source offer / Kaynak erişimi | Open issue and owner / Açık konu ve sorumlu | Decision and date / Karar ve tarih |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
 
 === notices/MIT-v1.1.0.txt ===
 MIT License

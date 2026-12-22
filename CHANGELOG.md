@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.27.0 · REV-27
+
+- Add a commercial rights review and private worksheet for training, support, libraries and ERP.
+- Eğitim, destek, kütüphane ve ERP için ticari hak değerlendirmesi ve özel çalışma tablosu eklendi.
+
 ## v1.26.0 · REV-26
 
 - Add GitHub checks, a disposable example project, security reporting and contribution checks.

@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.26.0](https://img.shields.io/badge/v1.26.0-REV--26-blue)](CHANGELOG.md)
+[![v1.27.0](https://img.shields.io/badge/v1.27.0-REV--27-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -32,6 +32,10 @@
 [Open source quality / Açık kaynak kalitesi](docs/USER-GUIDE.md#demo) · `mb demo`
 
 [Security / Güvenlik](SECURITY.md) · [Contributing / Katkı](CONTRIBUTING.md)
+
+[Commercial scope / Ticari kapsam](docs/USER-GUIDE.md#commercial) · `mb commercial`
+
+[Commercial review and worksheet / Ticari değerlendirme ve çalışma tablosu](COMMERCIAL.md)
 
 `mb help` · [Command guide / Komut kılavuzu](docs/USER-GUIDE.md#commands)
 

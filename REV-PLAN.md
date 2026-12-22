@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-26 · v1.26.0
+**Current release** — REV-27 · v1.27.0
 
-**Güncel sürüm** — REV-26 · v1.26.0
+**Güncel sürüm** — REV-27 · v1.27.0
 
-**Next proposal** — Commercial scope
+**Next proposal** — No pending proposal
 
-**Sıradaki öneri** — Ticari kapsam
+**Sıradaki öneri** — Bekleyen öneri yok
 
-**Decision** — Approved within Package 4.
+**Decision** — The approved roadmap is complete.
 
-**Karar** — Paket 4 kapsamında onaylandı.
+**Karar** — Onaylanan revizyon planı tamamlandı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -26,13 +26,7 @@ Paket 4 · REV-26 açık kaynak kalitesi, REV-27 ticari kapsam.
 
 ## Future proposals / Daha sonraki öneriler
 
-Unnumbered proposals extend existing registers.
-
-Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
-
-| Topic / Konu | Current basis / Mevcut dayanak | Potential extension / Açık geliştirme |
-|---|---|---|
-| Commercial scope / Ticari kapsam | Licensing guide / Lisanslama rehberi | Separate rights and scope review for training, support, private libraries and ERP integrations / Eğitim, destek, özel kütüphaneler ve ERP bağlantıları için ayrı hak ve kapsam incelemesi |
+All four packages delivered. / Dört paket de tamamlandı.
 
 ## Release history / Sürüm geçmişi
 
@@ -105,6 +99,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-24 | v1.24.0 | [Tanks, blocks and spaces / Tank, blok ve mahal](docs/USER-GUIDE.md#spaces) |
 | REV-25 | v1.25.0 | [System handover / Sistem teslimi](docs/USER-GUIDE.md#handover) |
 | REV-26 | v1.26.0 | [Open source quality / Açık kaynak kalitesi](docs/USER-GUIDE.md#demo) |
+| REV-27 | v1.27.0 | [Commercial scope / Ticari kapsam](docs/USER-GUIDE.md#commercial) |
 
 ## Release checklist / Her revizyonda
 

@@ -27,3 +27,5 @@ Community Edition ajan talimatlarını, 14 takip şablonunu, beş hafıza şablo
 **Proje verileri.** Kullanıcının kendi kayıtları üzerindeki hakları saklıdır. 2. madde uyarınca çıktılar yalnızca içerikleri lisans kapsamındaki bir eser oluşturuyorsa kapsanır. Kopyalanan metinleri ayrıca değerlendirin. Gizli kayıtları kaynak koddan ayrı tutun.
 
 **Ticari seçenek.** AGPL dışında koşullar için yukarıdaki bağlantıdan “Commercial licensing” başlıklı genel bir talep açarak özel iletişim kanalı isteyin. Gizli bilgi paylaşmayın. Ayrı bir yazılı sözleşme öncesinde her bileşen için lisans verme yetkisi doğrulanmalıdır. Bu belge ek bir ticari lisans vermez. Eğitim, kurulum ve destek ayrıca ücretlendirilebilir. Gelecekteki kapalı modüller için kapsam ve uyumluluk incelemesi gerekir. Ayrı depo tek başına muafiyet sağlamaz.
+
+[Commercial review and private worksheet / Ticari değerlendirme ve özel çalışma tablosu](COMMERCIAL.md)
