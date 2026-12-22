@@ -1,11 +1,13 @@
 # MB Shipbuilding Project Skill
 
-[![v1.12.1](https://img.shields.io/badge/v1.12.1-REV--12.1-blue)](CHANGELOG.md)
+[![v1.13.0](https://img.shields.io/badge/v1.13.0-REV--13-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
 
 `mb help` · [Command guide / Komut kılavuzu](docs/USER-GUIDE.md#commands)
+
+[Document review / Belge inceleme](docs/USER-GUIDE.md#document-review) · `mb docs compare` · “What changed in the specification?” / “Şartnamede ne değişti?”
 
 <a id="english"></a>
 

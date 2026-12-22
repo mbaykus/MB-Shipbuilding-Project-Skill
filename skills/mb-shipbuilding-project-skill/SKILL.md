@@ -1,6 +1,6 @@
 ---
 name: mb-shipbuilding-project-skill
-description: Use for explicit mb shipbuilding commands or clear newbuilding requests. Preview, resume and apply Excel intake. Review workflows and approval matrices. Manage module visibility and validate custom fields. Resolve project settings and personal reporting preferences. Select vessel profiles and manage newbuilding ship projects using Markdown registers. Use for project-specific shipyard milestones, class comments, drawing revisions, procurement, inspections, NCRs, trials, delivery, warranty and variation orders. Resume project handovers and maintain hull-specific memory. Yeni gemi inşa takibi ve günlük saha özeti, vardiya devri, haftalık raporlama.
+description: Use for explicit mb shipbuilding commands or clear newbuilding requests. Review and compare project documents, revisions and scope gaps. Preview, resume and apply Excel intake. Review workflows and approval matrices. Manage module visibility and validate custom fields. Resolve project settings and personal reporting preferences. Select vessel profiles and manage newbuilding ship projects using Markdown registers. Use for project-specific shipyard milestones, class comments, drawing revisions, procurement, inspections, NCRs, trials, delivery, warranty and variation orders. Resume project handovers and maintain hull-specific memory. Yeni gemi inşa takibi ve günlük saha özeti, vardiya devri, haftalık raporlama.
 argument-hint: "mb help | mb <command> [details]"
 ---
 
@@ -17,6 +17,12 @@ Apply this rule before any project lookup, greeting, intake or workflow. Match a
 `mb help` works without a hull or user profile. List the available commands grouped by task with brief purposes and examples in the user's language. For `mb help delivery` or another topic show only related commands, one example each, expected result and write scope. Use the routes below and linked references. Never run examples, read private records or write during help.
 
 Önce komut seçimini yap. Kısa komutlar yalnızca `mb` ile başlar. Ön eksiz kısaltmaları, başka skill komutlarını ve alıntıları çalıştırma. Açık gemi inşa taleplerini doğal dilde kabul et. Belirsizlik varsa işlemden önce tek soru sor. `mb help` için proje bilgisi istemeden komutları amaç ve örnekleriyle grupla. Konu verilirse yalnızca ilgili komutları, sonuçlarını ve kayıt etkisini göster. Yardım sırasında proje dosyalarını okuma veya değiştirme.
+
+## Project documents / Proje belgeleri
+
+Route `mb docs`, `mb docs review`, `mb docs compare`, `mb docs apply` and natural requests for source extraction, revision comparison, contractual obligations or scope gaps through [document review](references/document-review.md) before generic review, intake or log. Only explicit selection of reviewed changes can proceed to authorized log and handover. Standalone source review needs no project setup.
+
+Belge listesi, yükümlülük, kapsam ve revizyon karşılaştırmalarında önce [belge inceleme kurallarını](references/document-review.md) uygula. Bağımsız inceleme için proje kurma. Yalnızca incelenip açıkça seçilen değişiklikleri yetkiyle kaydet.
 
 ## Workflows and approvals / İş akışları ve onaylar
 
@@ -56,7 +62,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.12.1 · REV-12.1 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.13.0 · REV-13 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 

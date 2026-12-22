@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-12.1 · v1.12.1
+**Current release** — REV-13 · v1.13.0
 
-**Güncel sürüm** — REV-12.1 · v1.12.1
+**Güncel sürüm** — REV-13 · v1.13.0
 
-**Next proposal** — REV-13 · v1.13.0 · Project document review
+**Next proposal** — REV-14 · v1.14.0 · Company templates and sister ships
 
-**Sıradaki öneri** — REV-13 · v1.13.0 · Proje belgelerinin incelenmesi
+**Sıradaki öneri** — REV-14 · v1.14.0 · Şirket şablonları ve kardeş gemiler
 
-**Decision** — REV-13 awaits scope approval.
+**Decision** — REV-14 awaits scope approval.
 
-**Karar** — REV-13 kapsamı önerildi. Geliştirme için kullanıcı onayı bekleniyor.
+**Karar** — REV-14 kapsamı önerildi. Geliştirme için kullanıcı onayı bekleniyor.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -18,21 +18,20 @@ This roadmap covers software development. For a vessel schedule, see the master 
 
 Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş programı için [ana faaliyet listesine](skills/mb-shipbuilding-project-skill/references/activities.md) bakın. “Revizyon planını göster” dendiğinde önce güncel sürümü, sıradaki işi ve bekleyen kararı özetleyin. Ayrıntıları istenirse açın.
 
-## REV-13 · Project document review / Proje belgelerinin incelenmesi önerisi
+## REV-14 · Company templates and sister ships / Şirket şablonları ve kardeş gemiler
 
-Compare the contract, specification and approved schedule. Trace discrepancies to document revisions, clauses and pages.
+Reuse approved settings without transferring actuals or private records.
 
-Sözleşmeyi, şartnameyi ve onaylı iş programını karşılaştırın. Farkları belge revizyonu, madde ve sayfa numarasıyla gösterin.
+Onaylı ayarları yeni tekneye aktarırken gerçekleşmeleri ve özel kayıtları ayrı tut.
 
 ## Next steps / Sonraki işler
 
-The order from REV-14 onward is provisional. Approval fixes the scope and numbering. Listing work authorizes no development, budget or deadline.
+The order from REV-15 onward is provisional. Approval fixes the scope and numbering. Listing work authorizes no development, budget or deadline.
 
-REV-14 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
+REV-15 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
 
 | Candidate revision / Aday revizyon | Scope / Kapsam | Expected outcome / Tamamlandığında kullanıcı ne yapabilir? |
 |---|---|---|
-| REV-14 | Company templates and sister ships / Şirket şablonları ve kardeş gemiler | Reuse settings without transferring actuals or private records. / Yapılandırmayı aktarır. Önceki teknenin gerçekleşmeleri ve özel kayıtları taşınmaz. |
 | REV-15 | Work breakdown and coding / İş kırılım yapısı ve kodlama | Link work packages, systems, areas, equipment, costs and owners. Keep licensed SFI mappings local. / İş paketi, sistem, mahal, ekipman, maliyet ve sorumluyu ayrı kodlarla ilişkilendirir. Yetkili SFI eşleştirmesi yerelde kalır. |
 | REV-16 | Risk register and early warning / Risk kaydı ve erken uyarı | Track likelihood, impact, mitigation and residual risk with owners and dates. / Olasılık, etki, önlem ve kalan riski sorumlu ve terminle izler. |
 | REV-17 | Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer | Check progress, SPI, CPI and cost forecasts against approved weights and actuals. / Onaylı ağırlık ve gerçekleşmelerle ilerleme, SPI, CPI ve maliyet tahminini denetler. |
@@ -81,6 +80,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-11 | v1.11.0 | [Workflows and approval matrix / İş akışları ve onay matrisi](docs/USER-GUIDE.md#workflows-and-approvals) |
 | REV-12 | v1.12.0 | [Setup and Excel import / Kurulum ve Excel aktarımı](docs/USER-GUIDE.md#import-and-resume) |
 | REV-12.1 | v1.12.1 | [Chat command prefix and help / Sohbet komutlarında ön ek ve yardım](docs/USER-GUIDE.md#commands) |
+| REV-13 | v1.13.0 | [Project document review and cross-checking / Proje belgelerinin incelenmesi ve çapraz kontrolü](docs/USER-GUIDE.md#document-review) |
 
 ## Release checklist / Her revizyonda
 

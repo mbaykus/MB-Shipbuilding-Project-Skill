@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-12.1
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -249,3 +249,19 @@ Start short commands with `mb`. Use `mb help` for examples. If another assistant
 ### 31. Diğer skill’lerle komut karışıklığını nasıl önlerim?
 
 Kısa komutlara `mb` ile başlayın. Örnekler için `mb help` yazın. Başka bir araç da bu ön eki kullanıyorsa MB Shipbuilding Project Skill adını açıkça belirtin. “Açık tekne yapı muayenelerini listele” gibi doğal dil taleplerini de kullanabilirsiniz.
+
+### 32. Can I review a scan or part of a contract?
+
+Yes, within the assistant’s reading capabilities. Check the coverage summary. Supply only missing relevant pages as readable text if needed. An unread annex can change a finding.
+
+### 32. Taranmış belge veya sözleşmenin bir bölümünü inceleyebilir miyim?
+
+Evet, asistanın okuyabildiği ölçüde. Kapsam özetini kontrol edin. Gerekirse yalnızca ilgili eksik sayfaları okunabilir biçimde verin. Okunamayan bir ek sonucu değiştirebilir.
+
+### 33. Does a discrepancy automatically change the schedule or create an NCR?
+
+No. [Review the evidence](USER-GUIDE.md#document-review) and select the proposed entries. Approval and notice requirements remain in force. A draft in chat does not update files.
+
+### 33. Her fark iş programını değiştirir veya NCR açar mı?
+
+Hayır. [Dayanakları inceleyip](USER-GUIDE.md#document-review) kaydedilecek önerileri seçin. Onay ve bildirim kuralları geçerliliğini korur. Sohbetteki taslak dosyaları değiştirmez.

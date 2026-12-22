@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.13.0 · REV-13
+
+- Review available sources, compare revisions and scope, cite discrepancies and transfer selected findings to existing registers. File reading depends on the host assistant.
+- Mevcut belgeleri inceleyin, revizyon ve kapsam farklarını dayanaklarıyla karşılaştırın ve seçtiğiniz bulguları mevcut kayıtlara aktarın. Dosya okuma imkânı kullanılan asistana bağlıdır.
+
 ## v1.12.1 · REV-12.1
 
 - Breaking change. Prefix all chat shortcuts with `mb`. Use `mb help` for examples. Plain language, project records and Python commands remain unchanged.

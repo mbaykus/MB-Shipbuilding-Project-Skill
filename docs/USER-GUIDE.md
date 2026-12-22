@@ -1,16 +1,16 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-12.1
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-12.1 · v1.12.1 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-13 · v1.13.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
-Use ordinary text in ChatGPT, Gemini, Claude or another assistant. The examples work without a prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
+Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-12.1 · v1.12.1** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-13 · v1.13.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
-[Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
+[Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
 [Herhangi bir yapay zekâda başlayın](UNIVERSAL.md#türkçe) · [Tek dosya](../MB-Universal.txt)
 
@@ -634,3 +634,39 @@ Mevcut kayıt numarasıyla “Bu işe başlayabilir miyiz?” diye sorun. Asista
 **Kurgusal örnek.** Klas Rev.03’ü onayladı, iki armatör yorumu açık ve sahada Rev.02 var. Revizyon farklarını, etkilenen imalatı ve IFC dağıtım kaydını kontrol edin. Klas yanıtı tek başına imalat izni sağlamaz. Takvim günü hesabıyla 2 Haziran’da gönderilen ve termini 10 Haziran olan talep, 14 Haziran’da 12 gündür bekliyor ve 4 gün gecikmiş durumdadır.
 
 Özelleştirmek için [isteğe bağlı matrisi](../templates/approvals/APPROVAL-MATRIX.md) özel takip klasörünüze kopyalayın veya incelenen önizlemeyi asistana kaydettirin. Tekneyi ve her adım ile taraf için ayrı satır girin. AP-0001 ve AP-0002 paralel incelemelerse AP-0003 için ikisini de öncül gösterin. Onaylı belge, revizyon ve maddeyi belirtin. Gerçek kararları bağlı kayıtlarda tutun. Salt okunur sohbette güncel satırları paylaşın ve taslağı kendiniz saklayın.
+
+<a id="document-review"></a>
+
+## Project document review
+
+Attach authorized excerpts or files. Ask “I handle piping. Compare the pump order with the specification.” No form is required. The [review rules](../skills/mb-shipbuilding-project-skill/references/document-review.md) cover source quality, responsibilities and all 14 registers.
+
+| Command | Example | Result |
+|---|---|---|
+| `mb docs` | Which revisions have approval evidence? | Inventory, coverage and gaps |
+| `mb docs review` | Extract FAT notices and owners from the contract. | Trigger, calendar, deadline and clause |
+| `mb docs compare` | Compare Spec R3 and R4 for piping changes. | Cited changes and possible impacts |
+| `mb docs apply` | Save only DOC-007 as a draft TQ in 03. | Selected row and ID if authorized, otherwise a draft |
+
+**Fictional example, NB-DEMO** — Two excerpts reviewed. Spec R3 `7.4.2 p.148 requires P-01 at 250 m³/h at 25 m head. PO-024 R1 item 3 p.5 specifies 200 m³/h at the same head. DOC-007 · Major · Needs verification. The ordered flow is 50 m³/h lower, a 20% shortfall against the requirement. Check the pump curve and approved deviations. Preview one new TQ in 03. No writes. If the PO instead gives 30 m head, request a common duty point before reporting any shortfall.
+
+For a scope review ask “Who supplies chocking and first oil?” If the maker excludes them and the yard scope is silent, seek clarification. For a revision check, ask “Show only changes affecting my tests.” To save a finding, review the cited preview first. If sources changed, review the updated difference. Repeating the same selection skips unchanged records.
+
+**Delivery example, NB-DEMO** — Contract C1 Art. 7 p.18 specifies 2028-09-15. Approved schedule R2 MS-09 shows 2028-09-30. Forecast R5 MS-09 shows 2028-10-12. The forecast is 27 calendar days after contract and 12 after baseline. Check signed extensions before assessing exposure. Keep the three dates separate in the preview.
+
+## Proje belgelerinin incelenmesi
+
+Paylaşmaya yetkili olduğunuz dosyaları veya ilgili bölümleri ekleyin. “Boru işlerine bakıyorum. Pompa siparişini şartnameyle karşılaştır” yazmanız yeterli. Ek form gerekmez.
+
+| Komut | Örnek | Sonuç |
+|---|---|---|
+| `mb docs` | Hangi revizyonların onay kanıtı var? | Belge listesi, incelenen kapsam ve eksikler |
+| `mb docs review` | Sözleşmedeki FAT bildirimlerini ve sorumluları çıkar. | Başlangıç olayı, takvim, termin ve madde |
+| `mb docs compare` | Şartnamenin R3 ve R4 sürümlerinde boru işlerini etkileyen farkları göster. | Dayanaklı farklar ve olası etkiler |
+| `mb docs apply` | Yalnızca DOC-007 için 03’e taslak TQ kaydet. | Yetki varsa seçilen satır ve kimliği, yoksa taslak |
+
+**Kurgusal örnek, NB-DEMO** — İki bölüm incelendi. Şartname R3 `7.4.2 s.148, P-01 için 25 mSS’de 250 m³/h istiyor. PO-024 R1 kalem 3 s.5 aynı basma yüksekliğinde 200 m³/h gösteriyor. DOC-007 · Önemli · Teyit gerekli. Sipariş değeri 50 m³/h düşük. Şartnameye göre fark %20. Pompa eğrisini ve onaylı sapmaları kontrol edin. 03 için bir yeni TQ önerildi. Kayıt yapılmadı. Siparişte 30 mSS yazsaydı fark hesaplanmadan önce aynı çalışma noktasındaki debi istenirdi.
+
+Kapsam incelemesi için “Chocking ve ilk yağ dolumu kimin kapsamında?” diye sorun. Maker hariç tutmuş, tersane kapsamı belirtilmemişse konu teyit bekler. Revizyon incelemesi için “Yalnızca testlerimi etkileyen farkları göster” yazın. Kayıttan önce dayanaklı önizlemeyi inceleyin. Kaynak değişirse fark tekrar gösterilir. Aynı seçim tekrarlandığında değişmeyen kayıtlar atlanır.
+
+**Teslim örneği, NB-DEMO** — Sözleşme C1 madde 7 s.18 teslimi 2028-09-15 olarak belirliyor. Onaylı program R2 MS-09 tarihi 2028-09-30. Güncel tahmin R5 MS-09 tarihi 2028-10-12. Tahmin sözleşmeden 27 takvim günü, onaylı programdan 12 takvim günü sonra. Gecikme riskini değerlendirirken imzalı süre uzatımlarını kontrol edin. Önizlemede üç tarihi ayrı tutun.
