@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-16.5
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-16.6
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-16.5 · v1.16.5 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-16.6 · v1.16.6 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-16.5 · v1.16.5** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-16.6 · v1.16.6** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -955,3 +955,9 @@ L Low / Düşük · M Moderate / Orta · H High / Yüksek · C Critical / Kritik
 “Which holds may prevent testing?” — Cross-check drawing release, open class comments, hold points, inspection results and NCR verification by linked ID. Escalate missing releases even when marked closed. Distinguish routine review from a confirmed blocker. Never release work.
 
 “Hangi bekleme noktaları testi engelleyebilir?” — İlgili kimliklerle resim yayını, açık klas yorumları, bekleme noktası, muayene ve NCR doğrulamasını kontrol et. Kapalı görünse de eksik izni sorumluya ilet. Rutin inceleme ile doğrulanmış engeli ayır. İş izni verme.
+
+### `mb risks actions` · Mitigation actions / Önleyici aksiyonlar
+
+“Which mitigations are overdue?” — Link each intervention to an owner, due date, trigger, fallback and evidence in 00. Record the residual assessment separately after verifying the control. Preserve the initial rating and change history. Use existing weekly action IDs and require authorized disposition for closure.
+
+“Hangi risk azaltma işleri gecikti?” — Her önlemi sorumlu, termin, tetikleyici, yedek plan ve dayanakla 00 kaydına bağla. Önlemi doğruladıktan sonra kalan riski ayrı değerlendir. İlk puanı ve geçmişi koru. Haftalık aksiyon kodlarını kullan. Kapanış için yetkili karar ara.

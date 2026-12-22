@@ -39,3 +39,9 @@ Vaat edilen tarihi sahada ihtiyaç tarihi ve gerçek teslimle karşılaştır. M
 Cross-check drawing release, open class comments, hold points, inspection results and NCR verification by linked ID. Escalate missing releases even when marked closed. Distinguish routine review from a confirmed blocker. Never release work.
 
 İlgili kimliklerle resim yayını, açık klas yorumları, bekleme noktası, muayene ve NCR doğrulamasını kontrol et. Kapalı görünse de eksik izni sorumluya ilet. Rutin inceleme ile doğrulanmış engeli ayır. İş izni verme.
+
+## Mitigation actions / Önleyici aksiyonlar · `mb risks actions`
+
+Link each intervention to an owner, due date, trigger, fallback and evidence in 00. Record the residual assessment separately after verifying the control. Preserve the initial rating and change history. Use existing weekly action IDs and require authorized disposition for closure.
+
+Her önlemi sorumlu, termin, tetikleyici, yedek plan ve dayanakla 00 kaydına bağla. Önlemi doğruladıktan sonra kalan riski ayrı değerlendir. İlk puanı ve geçmişi koru. Haftalık aksiyon kodlarını kullan. Kapanış için yetkili karar ara.

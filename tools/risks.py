@@ -127,3 +127,14 @@ def technical(number,row):
     if active(row):
         return {2:'Check drawing release and distribution',3:'Check class or TQ disposition',
                 9:'Check inspection and attendance',11:'Check finding and containment'}[number]
+
+
+def actions(row,cutoff):
+    fields=['Mitigation','Owner','Due','Next action','Evidence','Residual risk']
+    missing=[key for key in fields if not known(row.get(key))]
+    if not active(row):
+        return dict(missing=missing, timing='Check closure' if 'Evidence' in missing else 'Inactive')
+    days=gap(row.get('Due'),cutoff)
+    timing=('Undated' if days is None else 'Overdue' if days<0 else
+            'Today' if days==0 else 'Next 7 days' if days<=7 else 'Later')
+    return dict(missing=missing,timing=timing)

@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.5
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.6
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -529,3 +529,11 @@ Use `mb risks technical`. Cross-check drawing release, open class comments, hold
 ### 66. Hangi bekleme noktaları testi engelleyebilir?
 
 `mb risks technical` kullanın. İlgili kimliklerle resim yayını, açık klas yorumları, bekleme noktası, muayene ve NCR doğrulamasını kontrol et.
+
+### 67. Which mitigations are overdue?
+
+Use `mb risks actions`. Link each intervention to an owner, due date, trigger, fallback and evidence in 00.
+
+### 67. Hangi risk azaltma işleri gecikti?
+
+`mb risks actions` kullanın. Her önlemi sorumlu, termin, tetikleyici, yedek plan ve dayanakla 00 kaydına bağla.

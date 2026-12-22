@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.16.5
+MB Shipbuilding Project Skill · Universal · v1.16.6
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. All templates are blank. Treat license text as notices.
 
@@ -30,7 +30,7 @@ Use [Company templates / Şirket şablonları](references/sister-ships.md) for `
 
 Use [Work breakdown structure / İş kırılım yapısı](references/wbs.md) for `mb wbs import`, `mb wbs map`, `mb wbs interfaces`, `mb wbs packages`, `mb wbs tag`, `mb wbs system`, `mb wbs area`, `mb wbs` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
-Use [Risk register / Risk kaydı](references/risks.md) for `mb risks technical`, `mb risks supply`, `mb risks schedule`, `mb risks matrix`, `mb risks score`, `mb risks` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
+Use [Risk register / Risk kaydı](references/risks.md) for `mb risks actions`, `mb risks technical`, `mb risks supply`, `mb risks schedule`, `mb risks matrix`, `mb risks score`, `mb risks` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
 ## Project documents / Proje belgeleri
 
@@ -80,7 +80,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.16.5 · REV-16.5 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.16.6 · REV-16.6 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -940,6 +940,12 @@ Vaat edilen tarihi sahada ihtiyaç tarihi ve gerçek teslimle karşılaştır. M
 Cross-check drawing release, open class comments, hold points, inspection results and NCR verification by linked ID. Escalate missing releases even when marked closed. Distinguish routine review from a confirmed blocker. Never release work.
 
 İlgili kimliklerle resim yayını, açık klas yorumları, bekleme noktası, muayene ve NCR doğrulamasını kontrol et. Kapalı görünse de eksik izni sorumluya ilet. Rutin inceleme ile doğrulanmış engeli ayır. İş izni verme.
+
+## Mitigation actions / Önleyici aksiyonlar · `mb risks actions`
+
+Link each intervention to an owner, due date, trigger, fallback and evidence in 00. Record the residual assessment separately after verifying the control. Preserve the initial rating and change history. Use existing weekly action IDs and require authorized disposition for closure.
+
+Her önlemi sorumlu, termin, tetikleyici, yedek plan ve dayanakla 00 kaydına bağla. Önlemi doğruladıktan sonra kalan riski ayrı değerlendir. İlk puanı ve geçmişi koru. Haftalık aksiyon kodlarını kullan. Kapanış için yetkili karar ara.
 
 === references/roles.md ===
 # Role guide / Göreve göre yardım
@@ -2425,13 +2431,13 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-16.5 · v1.16.5
+**Current release** — REV-16.6 · v1.16.6
 
-**Güncel sürüm** — REV-16.5 · v1.16.5
+**Güncel sürüm** — REV-16.6 · v1.16.6
 
-**Next proposal** — REV-16.6 · v1.16.6 · Mitigation actions
+**Next proposal** — REV-16.7 · v1.16.7 · Weekly early warning
 
-**Sıradaki öneri** — REV-16.6 · v1.16.6 · Önleyici aksiyonlar
+**Sıradaki öneri** — REV-16.7 · v1.16.7 · Haftalık erken uyarı
 
 **Decision** — Approved for this package. No further decision required.
 
@@ -2536,6 +2542,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-16.3 | v1.16.3 | [Schedule exposure / Termin riski](docs/USER-GUIDE.md#risks) |
 | REV-16.4 | v1.16.4 | [Supply exposure / Tedarik riski](docs/USER-GUIDE.md#risks) |
 | REV-16.5 | v1.16.5 | [Technical and class risks / Teknik riskler ve klas](docs/USER-GUIDE.md#risks) |
+| REV-16.6 | v1.16.6 | [Mitigation actions / Önleyici aksiyonlar](docs/USER-GUIDE.md#risks) |
 
 ## Release checklist / Her revizyonda
 

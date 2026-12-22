@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.16.6 · REV-16.6
+
+- Mitigation actions. Link each intervention to an owner, due date, trigger, fallback and evidence in 00.
+- Önleyici aksiyonlar. Her önlemi sorumlu, termin, tetikleyici, yedek plan ve dayanakla 00 kaydına bağla.
+
 ## v1.16.5 · REV-16.5
 
 - Technical and class risks. Cross-check drawing release, open class comments, hold points, inspection results and NCR verification by linked ID.

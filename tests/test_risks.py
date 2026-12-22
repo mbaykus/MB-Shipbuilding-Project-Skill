@@ -42,3 +42,9 @@ class Risks(unittest.TestCase):
         row['Release ref']='REL-123'
         self.assertIsNone(r.technical(9,row))
         self.assertTrue(r.technical(11,row))
+
+    def test_actions(self):
+        for due,expected in [('01','Today'),('08','Next 7 days'),('09','Later')]:
+            result=r.actions(dict(Due='2027-05-'+due),'2027-05-01')
+            self.assertEqual(result['timing'],expected)
+            self.assertIn('Residual risk',result['missing'])
