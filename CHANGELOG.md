@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.14.7 · REV-14.7
+
+- Template history. Pin the adopted template revision for each hull.
+- Şablon geçmişi. Teknenin kullandığı şablon sürümünü sabitle.
+
 ## v1.14.6 · REV-14.6
 
 - Personal preferences. Store only explicitly requested presentation preferences in a private PERSONAL-TEMPLATE.

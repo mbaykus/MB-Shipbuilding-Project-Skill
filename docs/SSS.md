@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.6
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.7
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -409,3 +409,11 @@ Use `mb templates personal`. Store only explicitly requested presentation prefer
 ### 51. Türkçe raporlama tercihimi koru.
 
 `mb templates personal` kullanın. Yalnız istenen sunum tercihlerini özel PERSONAL-TEMPLATE içinde sakla.
+
+### 52. Show changes from 1.1 to 1.2.
+
+Use `mb templates history`. Pin the adopted template revision for each hull.
+
+### 52. 1.1 ile 1.2 arasındaki farkları göster.
+
+`mb templates history` kullanın. Teknenin kullandığı şablon sürümünü sabitle.

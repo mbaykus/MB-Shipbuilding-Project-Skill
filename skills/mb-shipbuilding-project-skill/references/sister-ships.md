@@ -45,3 +45,9 @@ Ortak belgeyi yetkili teknelere belge kodu ve sabit revizyonla bağla. 00-Common
 Store only explicitly requested presentation preferences in a private PERSONAL-TEMPLATE. Reuse them subject to the current request and project settings. Never assume the same employer, role, discipline, exclusions or rights on another hull.
 
 Yalnız istenen sunum tercihlerini özel PERSONAL-TEMPLATE içinde sakla. Güncel talep ve proje ayarlarını gözet. Yeni teknede önceki kurum, görev, disiplin, kapsam dışı alan veya yetkiyi varsayma.
+
+## Template history / Şablon geçmişi · `mb templates history`
+
+Pin the adopted template revision for each hull. Record a new immutable revision with predecessor, authorizing evidence and definition diff. Compare old, proposed and local overrides. Keep conflicts pending. Never update active projects automatically.
+
+Teknenin kullandığı şablon sürümünü sabitle. Yeni sürümü öncül, yetki dayanağı ve tanım farkıyla geçmişe ekle. Eski, önerilen ve yerel değişiklikleri karşılaştır. Çakışmaları beklet. Etkin projeyi otomatik değiştirme.
