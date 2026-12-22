@@ -165,6 +165,7 @@ def report(book, hull, query=None, number=None, revision=None, as_of=None, owner
         result['matches'] = {k: {c:records[k].get(c) for c in 'ABCDEFG'} for k in search(records, query)}
     if tag:
         result['links'] = related(read_rows(book,'Relationships'),tag)
+        result['photo_pairs'] = photo_pairs(read_rows(book,'Relationships'),tag)
     if number:
         result['release'] = release_review(records,number,revision)
     if as_of:
@@ -174,6 +175,14 @@ def report(book, hull, query=None, number=None, revision=None, as_of=None, owner
                 raise ValueError('Check dates in Excel 1904 workbook')
         result['actions'] = outstanding(read_rows(book,'Transmittals'),as_of,owner)
     result['requirements'] = requirements(read_rows(book,'Requirements'),records)
+    return result
+
+
+def photo_pairs(links, target):
+    result = {'Before':[], 'After':[]}
+    for row in links:
+        if row.get('D') == target and row.get('C') in result and row.get('B'):
+            result[row['C']].append(row['B'])
     return result
 
 

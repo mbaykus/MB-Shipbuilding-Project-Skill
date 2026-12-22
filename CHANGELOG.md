@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.13.8 · REV-13.8
+
+- Field photos and video. Pair the images and check the signed disposition.
+- Saha fotoğraf ve videoları. Görüntüleri eşleştirin ve imzalı kararı kontrol edin.
+
 ## v1.13.7 · REV-13.7
 
 - Search and technical answers. Check the applicable maker procedure and cite the exact conditions.

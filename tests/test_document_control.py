@@ -88,3 +88,8 @@ class Filing(unittest.TestCase):
         self.assertEqual(search(rows,'dumen R04'), ['r1'])
         with self.assertRaises(ValueError):
             search(rows,' ')
+
+    def test_photos(self):
+        from tools.document_control import photo_pairs
+        rows=[dict(B='M1',C='Before',D='NCR-1'),dict(B='M2',C='After',D='NCR-2')]
+        self.assertEqual(photo_pairs(rows,'NCR-1'),{'Before':['M1'],'After':[]})

@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.7
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.8
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -321,3 +321,11 @@ Check the applicable maker procedure and cite the exact conditions.
 ### 40. Tablo sıkma torkunu doğrular mı?
 
 Geçerli maker prosedürünü ve uygulama koşullarını kontrol edin.
+
+### 41. Does a photo close an NCR?
+
+Pair the images and check the signed disposition.
+
+### 41. Fotoğraf NCR kapatır mı?
+
+Görüntüleri eşleştirin ve imzalı kararı kontrol edin.

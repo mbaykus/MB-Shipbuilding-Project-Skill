@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13.7
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-13.8
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-13.7 · v1.13.7 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-13.8 · v1.13.8 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-13.7 · v1.13.7** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-13.8 · v1.13.8** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -734,3 +734,9 @@ Ask “Show unanswered class submissions and my next two weeks of notices.” Re
 `mb docs find` — Find the steering gear hydraulic diagram. For offline metadata use `python3 tools/document_control.py /private/NB-025 --mdr /private/NB-025/Master-Document-Register.xlsx --hull NB-025 --query "steering gear"`. Options include `--tag ME-01`, `--number GA-001 --revision R03` and `--as-of 2027-04-02 --owner QA`. Use only your private single-hull template with unchanged columns. Dates use Excel 1900. Technical answers need a readable source.
 
 `mb docs find` — Dümen makinesi hidrolik şemasını bul. Üstteki yerel araç tek tekneye ait özgün sütun düzeninde kayıt alanlarını arar. Teknik yanıtlar için asistanın kaynak metni okuyabilmesi gerekir.
+
+### Field photos and video / Saha fotoğraf ve videoları
+
+Ask “Pair before and after evidence for NCR-0045.” Use `--tag NCR-0045` on the local register to list linked MDR IDs.
+
+“NCR-0045 için tamirat öncesi ve sonrası fotoğrafları eşleştir.” Yerel tabloda `--tag NCR-0045` ile bağlı MDR numaralarını listeleyin.
