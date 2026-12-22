@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.5
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-13.6
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -305,3 +305,11 @@ Verify the release scope, hold points and distribution first.
 ### 38. Son gelen resim imalat izni verir mi?
 
 Önce yayın kapsamını, bekleme noktalarını ve dağıtımı doğrulayın.
+
+### 39. Does a reply close an action?
+
+Keep it open until disposition is evidenced.
+
+### 39. Yanıt geldiğinde iş kapanır mı?
+
+Sonuç kanıtlanana kadar açık tutun.

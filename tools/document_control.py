@@ -125,6 +125,26 @@ def release_review(records, number, field_revision=None):
     return result
 
 
+def outstanding(rows, cutoff, owner=None):
+    """One result per open dispatch line. Dates use the Excel 1900 system."""
+    from datetime import date
+    limit = (date.fromisoformat(cutoff) - date(1899, 12, 30)).days
+    result = []
+    for r in rows:
+        if owner and r.get('I') != owner:
+            continue
+        if r.get('J') in ('Closed', 'No reply required'):
+            continue
+        try:
+            due = int(float(r['G']))
+            state = 'Overdue' if due < limit else 'Due today' if due == limit else 'Upcoming'
+        except (KeyError, ValueError, OverflowError):
+            state = 'Verify due date'
+        result.append(dict(ref=r.get('A'), record=r.get('B'), owner=r.get('I'),
+                           replied=bool(r.get('H')), action=r.get('L'), timing=state))
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)

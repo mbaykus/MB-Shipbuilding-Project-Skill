@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.13.6 · REV-13.6
+
+- Transmittals and owners. Keep it open until disposition is evidenced.
+- Gönderimler ve sorumlular. Sonuç kanıtlanana kadar açık tutun.
+
 ## v1.13.5 · REV-13.5
 
 - Revision impact and field drawings. Verify the release scope, hold points and distribution first.

@@ -74,3 +74,10 @@ class Filing(unittest.TestCase):
         self.assertEqual(release_review(records,'GA','03')['review'],'Revision mismatch')
         records['B']['E']='Yes'
         self.assertEqual(release_review(records,'GA')['review'],'Verify release')
+
+    def test_open_actions(self):
+        from tools.document_control import outstanding
+        rows=[dict(A='TR1',G='45292',H='45292',I='QA',J='Open'),dict(J='Closed'),dict(I='QA')]
+        result=outstanding(rows,'2024-01-02','QA')
+        self.assertEqual([r['timing'] for r in result],['Overdue','Verify due date'])
+        self.assertTrue(result[0]['replied'])

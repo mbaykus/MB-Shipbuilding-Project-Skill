@@ -39,3 +39,11 @@ For a field drawing compare its number, revision, sheet, affected zones and hull
 Trace each revision delta through Relationships to 02–12. For DN150 → DN200 check spool fabrication, material orders, valves, supports, clearances, welds, coating and test packs. Report changed requirement, linked evidence of actual work, probable rework, schedule and cost exposure, responsible discipline and next check. Separate verified quantities from estimates. Do not automatically revise orders, NCRs or VO.
 
 Saha resminin numarasını, paftasını, bölgesini ve teknesini son yayın, onay ve geçerli AFC/IFC ile ayrı karşılaştır. Üretime dağıtım, klas yorumu, TQ, bekleme noktası ve değişiklik emirlerini kontrol et. Çakışmayı doküman kontrolüne ilet. İş izni verme. DN150 → DN200 için spool imalatı, sipariş, vana, destek, açıklık, kaynak, boya ve test paketini tara. Gerçekleşme kanıtını, olası tekrar işçiliği, termin ve maliyet etkisini ve sorumluyu ayır.
+
+## Transmittals and deadlines / Gönderimler ve terminler
+
+Use one Transmittals row per dispatch, MDR version and recipient. Record sender, recipient, purpose, evidenced sent date, due date, reply reference, disposition and open action. Match originator, engineer, reviewer, approver and action owner to documented assignments. A reply need not close the action. Compare current released issues with actual recipients. Flag missing shop distribution separately from unanswered class submissions. Draft notices only.
+
+Extract FAT, trial, drawing, warranty, service booking, offer and certificate dates with clause, trigger, offset, time zone and workday convention. Count backwards for advance notices. Leave dates conditional when inputs are absent. Deduplicate by obligation and reference in existing weekly views. Surface overdue, due today and upcoming actions for the requested cutoff. Never send or schedule automatically.
+
+Gönderim, MDR sürümü ve alıcı başına tek satır kullan. Düzenleyen, mühendis, inceleyen, onaylayan ve aksiyon sahibini kanıttan belirle. Yanıtı kapanış sayma. Üretime dağıtılmayan resimleri ve yanıtsız klas gönderimlerini ayır. FAT, tecrübe, resim, garanti, servis, teklif ve sertifika sürelerinde dayanağı, başlangıç olayını ve iş günü kuralını doğrula. Ön bildirimi geriye say. Belirsiz tarihi koşullu bırak. Haftalık planda tekilleştir. Bildirim gönderme.
