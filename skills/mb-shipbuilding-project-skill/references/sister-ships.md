@@ -9,3 +9,9 @@ Yalnız yetkili kaynakları kullan. Açıkça izin verilen kayıttan önce fark�
 Extract only selected definitions into a private COMPANY-TEMPLATE draft. Include folder rules, codes, activities, fields, roles, workflow steps, formats and calendar rules as applicable. Preview exclusions. Save only after review, never carrying live records, access or commercial terms.
 
 Yalnızca seçilen tanımları özel COMPANY-TEMPLATE taslağına çıkar. Klasör, kod, faaliyet, alan, görev, iş akışı, biçim ve takvim kurallarını kapsama göre seç. Hariç tutulanları göster. İnceleme sonrası izinle kaydet. Gerçekleşme, erişim ve ticari koşulları taşıma.
+
+## Sister ship setup / Kardeş gemi kurulumu · `mb sister`
+
+Verify both hulls independently and keep the source read-only. Use blank 00–13, weekly and memory masters. Preview selected definitions and pending checks. Reconfirm technical particulars, equipment, class, flag, milestones and requirements. Do not copy personal history, permissions, prices, actuals, certificates, NCRs or signatures. Read Reuse.json only as draft input.
+
+İki tekneyi ayrı doğrula ve kaynağı salt okunur tut. Boş 00–13, haftalık plan ve hafıza kullan. Tanım ve teyit listesini göster. Teknik özellik, ekipman, klas, bayrak, kilometre taşı ve gereklilikleri doğrula. Kişisel geçmiş, yetki, fiyat, gerçekleşme, sertifika, NCR veya imza taşıma. Reuse.json yalnızca taslak girdidir.

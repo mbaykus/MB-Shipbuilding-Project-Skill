@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.1
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -361,3 +361,11 @@ Use `mb templates save`. Extract only selected definitions into a private COMPAN
 ### 45. Tersane klasörlerini ve rapor biçimini sakla.
 
 `mb templates save` kullanın. Yalnızca seçilen tanımları özel COMPANY-TEMPLATE taslağına çıkar.
+
+### 46. Prepare NB-026 from NB-025 without maker data.
+
+Use `mb sister`. Verify both hulls independently and keep the source read-only.
+
+### 46. NB-025 üzerinden NB-026 için maker verisi olmadan taslak hazırla.
+
+`mb sister` kullanın. İki tekneyi ayrı doğrula ve kaynağı salt okunur tut.

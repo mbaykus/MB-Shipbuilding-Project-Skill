@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.14.1 · REV-14.1
+
+- Sister ship setup. Verify both hulls independently and keep the source read-only.
+- Kardeş gemi kurulumu. İki tekneyi ayrı doğrula ve kaynağı salt okunur tut.
+
 ## v1.14.0 · REV-14
 
 - Company templates. Extract only selected definitions into a private COMPANY-TEMPLATE draft.

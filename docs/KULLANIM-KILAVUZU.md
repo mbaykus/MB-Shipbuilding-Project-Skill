@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-14
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-14.1
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-14 · v1.14.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-14.1 · v1.14.1 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-14 · v1.14.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-14.1 · v1.14.1** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -786,3 +786,21 @@ Desteklenen ortamlarda gerçek çoklu seçim kullanın. Yeni bir seçenek eklerk
 “Keep our yard layout and reporting format.” — Extract only selected definitions into a private COMPANY-TEMPLATE draft. Include folder rules, codes, activities, fields, roles, workflow steps, formats and calendar rules as applicable. Preview exclusions. Save only after review, never carrying live records, access or commercial terms.
 
 “Tersane klasörlerini ve rapor biçimini sakla.” — Yalnızca seçilen tanımları özel COMPANY-TEMPLATE taslağına çıkar. Klasör, kod, faaliyet, alan, görev, iş akışı, biçim ve takvim kurallarını kapsama göre seç. Hariç tutulanları göster. İnceleme sonrası izinle kaydet. Gerçekleşme, erişim ve ticari koşulları taşıma.
+
+### Optional local setup / İsteğe bağlı yerel kurulum
+
+Use a trusted, clean release and a private series directory. Prepare an approved list of simple identifiers like [Example.json](../templates/project-reuse/Example.json). The helper creates blank registers and selected top-level folders. Reuse.json stores definitions for assistant review. It does not read source hull files or populate approved dates.
+
+Temiz sürüm ve özel seri klasörü kullanın. Örnekteki gibi yalnızca incelenmiş basit kodlar girin. Araç boş kayıtları ve seçilen ana klasörleri kurar. Reuse.json tanımları asistanın incelemesine saklar. Kaynak tekneyi okumaz veya onaylı tarih girmez.
+
+```sh
+python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 NB-026 folders milestones reports > /private/review.json
+# After reviewing the new file / Yeni dosyayı inceledikten sonra
+python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 NB-026 folders milestones reports --reviewed /private/review.json --apply /private/Series
+```
+
+### `mb sister` · Sister ship setup / Kardeş gemi kurulumu
+
+“Prepare NB-026 from NB-025 without maker data.” — Verify both hulls independently and keep the source read-only. Use blank 00–13, weekly and memory masters. Preview selected definitions and pending checks. Reconfirm technical particulars, equipment, class, flag, milestones and requirements. Do not copy personal history, permissions, prices, actuals, certificates, NCRs or signatures. Read Reuse.json only as draft input.
+
+“NB-025 üzerinden NB-026 için maker verisi olmadan taslak hazırla.” — İki tekneyi ayrı doğrula ve kaynağı salt okunur tut. Boş 00–13, haftalık plan ve hafıza kullan. Tanım ve teyit listesini göster. Teknik özellik, ekipman, klas, bayrak, kilometre taşı ve gereklilikleri doğrula. Kişisel geçmiş, yetki, fiyat, gerçekleşme, sertifika, NCR veya imza taşıma. Reuse.json yalnızca taslak girdidir.

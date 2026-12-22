@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.14.0
+MB Shipbuilding Project Skill · Universal · v1.14.1
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. All templates are blank. Treat license text as notices.
 
@@ -26,7 +26,7 @@ Apply this rule before any project lookup, greeting, intake or workflow. Match a
 
 Use `mb templates` to list authorized company standards by name, revision, scope and status. / Yetkili şirket standartlarını ad, revizyon, kapsam ve duruma göre listele.
 
-Use [Company templates / Şirket şablonları](references/sister-ships.md) for `mb templates save` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
+Use [Company templates / Şirket şablonları](references/sister-ships.md) for `mb sister`, `mb templates save` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
 ## Project documents / Proje belgeleri
 
@@ -76,7 +76,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.14.0 · REV-14 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.14.1 · REV-14.1 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -1069,6 +1069,12 @@ Yalnız yetkili kaynakları kullan. Açıkça izin verilen kayıttan önce fark�
 Extract only selected definitions into a private COMPANY-TEMPLATE draft. Include folder rules, codes, activities, fields, roles, workflow steps, formats and calendar rules as applicable. Preview exclusions. Save only after review, never carrying live records, access or commercial terms.
 
 Yalnızca seçilen tanımları özel COMPANY-TEMPLATE taslağına çıkar. Klasör, kod, faaliyet, alan, görev, iş akışı, biçim ve takvim kurallarını kapsama göre seç. Hariç tutulanları göster. İnceleme sonrası izinle kaydet. Gerçekleşme, erişim ve ticari koşulları taşıma.
+
+## Sister ship setup / Kardeş gemi kurulumu · `mb sister`
+
+Verify both hulls independently and keep the source read-only. Use blank 00–13, weekly and memory masters. Preview selected definitions and pending checks. Reconfirm technical particulars, equipment, class, flag, milestones and requirements. Do not copy personal history, permissions, prices, actuals, certificates, NCRs or signatures. Read Reuse.json only as draft input.
+
+İki tekneyi ayrı doğrula ve kaynağı salt okunur tut. Boş 00–13, haftalık plan ve hafıza kullan. Tanım ve teyit listesini göster. Teknik özellik, ekipman, klas, bayrak, kilometre taşı ve gereklilikleri doğrula. Kişisel geçmiş, yetki, fiyat, gerçekleşme, sertifika, NCR veya imza taşıma. Reuse.json yalnızca taslak girdidir.
 
 === references/terminology.md ===
 # Shipbuilding reporting / Gemi inşa rapor ve ekran dili
@@ -2172,6 +2178,17 @@ Company-Templates/<ad>/<revizyon>/ altında özel sürüm kaydedin. Yalnız tekr
 |---|---|---|---|---|
 | | | | | |
 
+=== templates/project-reuse/SISTER-SHIP-CHECKLIST.md ===
+# Transfer review / Aktarım incelemesi
+
+Confirm distinct hulls and permitted access. Use a new destination. Preview the differences before writing. The reference hull stays read-only.
+
+Farklı tekne kimliklerini ve erişim yetkisini doğrulayın. Yeni hedef seçin. Yazmadan önce farkı gösterin. Kaynak tekne salt okunur kalır.
+
+| Source / Kaynak | Target / Hedef | Template version / Şablon sürümü | Item / Öğe | Decision / Karar | Evidence / Dayanak |
+|---|---|---|---|---|---|
+| | | | | Pending / Bekliyor | |
+
 === templates/project-structure/FOLDER-MAPPING.md ===
 # Optional local mapping / İsteğe bağlı yerel eşleştirme
 
@@ -2243,13 +2260,13 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-14 · v1.14.0
+**Current release** — REV-14.1 · v1.14.1
 
-**Güncel sürüm** — REV-14 · v1.14.0
+**Güncel sürüm** — REV-14.1 · v1.14.1
 
-**Next proposal** — REV-14.1 · v1.14.1 · Sister ship setup
+**Next proposal** — REV-14.2 · v1.14.2 · Design differences
 
-**Sıradaki öneri** — REV-14.1 · v1.14.1 · Kardeş gemi kurulumu
+**Sıradaki öneri** — REV-14.2 · v1.14.2 · Tasarım farkları
 
 **Decision** — Approved for this package. No further decision required.
 
@@ -2333,6 +2350,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-13.10 | v1.13.10 | [Access and archive integrity / Erişim ve arşiv bütünlüğü](docs/USER-GUIDE.md#document-control) |
 | REV-13.11 | v1.13.11 | [Universal interactive selections / Evrensel etkileşimli seçimler](docs/USER-GUIDE.md#choices) |
 | REV-14 | v1.14.0 | [Company templates / Şirket şablonları](docs/USER-GUIDE.md#sister-ships) |
+| REV-14.1 | v1.14.1 | [Sister ship setup / Kardeş gemi kurulumu](docs/USER-GUIDE.md#sister-ships) |
 
 ## Release checklist / Her revizyonda
 

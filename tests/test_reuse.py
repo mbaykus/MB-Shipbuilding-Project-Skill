@@ -14,3 +14,23 @@ class Reuse(unittest.TestCase):
         for key in ['prices','actuals','permissions','personal']:
             with self.assertRaises(ValueError):
                 ship.standard({**self.data,'definitions':{key:['A']}})
+
+    def test_separation(self):
+        with TemporaryDirectory() as d:
+            root=Path(d).resolve()
+            (root/'NB-025').mkdir()
+            (root/'NB-025/private').write_text('SECRET')
+            args=(self.data,'NB-025','NB-026',['folders','milestones'])
+            plan=ship.plan(*args)
+            self.assertNotIn('equipment',plan['pending'])
+            with self.assertRaises(ValueError):
+                ship.create(root,*args,{})
+            dest=ship.create(root,*args,plan)
+            self.assertTrue((dest/'02-Engineering').is_dir())
+            for f in dest.rglob('*'):
+                if f.is_file():
+                    self.assertNotIn('SECRET',f.read_text())
+            with self.assertRaises(FileExistsError):
+                ship.create(root,*args,plan)
+            with self.assertRaises(ValueError):
+                ship.plan(self.data,'A','a',['folders'])
