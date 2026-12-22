@@ -1,0 +1,38 @@
+"""Validate literal WBS records for one hull. Keep local codes unchanged."""
+from pathlib import Path
+import argparse
+import json
+import re
+
+FIELDS = ['Hull','Code','Parent','Title']
+
+
+def canonical(text):
+    return text.strip().casefold()
+
+
+def validate(rows, hull):
+    nodes = {}
+    if not hull or not rows:
+        raise ValueError('Missing hull or rows')
+    for row in rows:
+        if set(row)-set(FIELDS):
+            raise ValueError('Unexpected columns')
+        if any(not isinstance(v,str) or v!=v.strip() or any(c in v for c in '|\n\r') for v in row.values()):
+            raise ValueError('Use trimmed single-line text')
+        if row.get('Hull')!=hull or not row.get('Title') or not row.get('Code'):
+            raise ValueError('Check hull, code and title')
+        key = canonical(row['Code'])
+        if key in nodes:
+            raise ValueError('Repeated code '+key)
+        nodes[key]=row
+    verify_graph({key:[canonical(row['Parent'])] if row.get('Parent') else [] for key,row in nodes.items()})
+    return nodes
+
+
+def verify_graph(edges):
+    from graphlib import TopologicalSorter
+    unknown={item for values in edges.values() for item in values if item not in edges}
+    if unknown:
+        raise ValueError('Unresolved links '+str(sorted(unknown)))
+    return list(TopologicalSorter(edges).static_order())

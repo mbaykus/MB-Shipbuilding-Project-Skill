@@ -1,0 +1,15 @@
+import unittest
+from tools import wbs
+
+
+class Work(unittest.TestCase):
+    def setUp(self):
+        self.root = dict(Hull='NB-026',Code='01',Title='Engine room')
+        self.part = dict(self.root,Code='01.01',Parent='01',Title='Cooling')
+        self.rows = [self.root,self.part]
+
+    def test_tree(self):
+        self.assertEqual(len(wbs.validate(self.rows,'NB-026')),2)
+        for change in (dict(Code='01'),dict(Parent='X'),dict(Parent='01.01'),dict(Hull='OLD')):
+            with self.assertRaises(ValueError):
+                wbs.validate([self.root,dict(self.part,**change)],'NB-026')

@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.7
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -417,3 +417,11 @@ Use `mb templates history`. Pin the adopted template revision for each hull.
 ### 52. 1.1 ile 1.2 arasındaki farkları göster.
 
 `mb templates history` kullanın. Teknenin kullandığı şablon sürümünü sabitle.
+
+### 53. Show the work breakdown for NB-026.
+
+Use `mb wbs`. Build a hull-specific tree using stable text codes and explicit parents.
+
+### 53. NB-026 iş kırılımını göster.
+
+`mb wbs` kullanın. Sabit metin kodları ve açık üst kodlarla tekneye özgü ağaç kur.

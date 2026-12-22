@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-14.7
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-15
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-14.7 · v1.14.7 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-15 · v1.15.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-14.7 · v1.14.7** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-15 · v1.15.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -840,3 +840,13 @@ python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 
 “Show changes from 1.1 to 1.2.” — Pin the adopted template revision for each hull. Record a new immutable revision with predecessor, authorizing evidence and definition diff. Compare old, proposed and local overrides. Keep conflicts pending. Never update active projects automatically.
 
 “1.1 ile 1.2 arasındaki farkları göster.” — Teknenin kullandığı şablon sürümünü sabitle. Yeni sürümü öncül, yetki dayanağı ve tanım farkıyla geçmişe ekle. Eski, önerilen ve yerel değişiklikleri karşılaştır. Çakışmaları beklet. Etkin projeyi otomatik değiştirme.
+
+<a id="wbs"></a>
+
+## Work breakdown structure / İş kırılım yapısı
+
+### `mb wbs` · Work breakdown structure / İş kırılım yapısı
+
+“Show the work breakdown for NB-026.” — Build a hull-specific tree using stable text codes and explicit parents. Start with available yard records. Reject duplicate codes, cycles, missing parents and mixed hulls. Count leaf work once and keep contractual milestones separate.
+
+“NB-026 iş kırılımını göster.” — Sabit metin kodları ve açık üst kodlarla tekneye özgü ağaç kur. Tersane verilerini kullan. Mükerrer kod, döngü, eksik üst kod ve farklı tekneye ait satırları reddet. Alt işi bir kez say ve sözleşme kilometre taşlarını ayrı tut.

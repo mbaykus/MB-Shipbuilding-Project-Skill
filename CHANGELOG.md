@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.15.0 · REV-15
+
+- Work breakdown structure. Build a hull-specific tree using stable text codes and explicit parents.
+- İş kırılım yapısı. Sabit metin kodları ve açık üst kodlarla tekneye özgü ağaç kur.
+
 ## v1.14.7 · REV-14.7
 
 - Template history. Pin the adopted template revision for each hull.
