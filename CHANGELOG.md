@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.12.0 · REV-12
+
+- Compare intake data, resume from verified records and apply selected changes. The optional Python helper fills five supported blank charter fields. Existing workbooks remain compatible.
+- Form verilerini karşılaştırın, doğrulanmış kayıtlardan devam edin ve seçilen değişiklikleri uygulayın. İsteğe bağlı Python aracı proje tanımında desteklenen beş boş alanı doldurur. Mevcut formlar korunur.
+
 ## v1.11.0 · REV-11
 
 - Added 20 reference workflows, 12 requests and an optional approval matrix. Daily and weekly reports separate waiting time from overdue days and flag hold points. Evidence checks never grant operational authority.

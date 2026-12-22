@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-11
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-12
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -225,3 +225,19 @@ No. Check the applicable ITP step and documented release by the authorized party
 ### 28. Gelen yanıt bekleme noktasını kaldırır mı?
 
 Hayır. İlgili ITP adımını ve yetkili tarafın belgeli devam iznini kontrol edin. Muayene çağrısı isteği yalnızca gönderilmemiş taslak oluşturur.
+
+### 29. Can I resume after a partial import?
+
+Yes. Supply the latest workbook, tracker and any saved handover. Use `intake resume`. Recheck changed rows before approving them again. A blank value never erases an existing entry.
+
+### 29. Yarım kalan aktarıma devam edebilir miyim?
+
+Evet. Güncel formu, takip dosyalarını ve varsa devir özetini verip `intake resume` isteyin. Değişen satırları tekrar onaylamadan önce inceleyin. Boş değer mevcut kaydı silmez.
+
+### 30. Can I use my yard’s spreadsheet?
+
+Ask for a proposed column mapping in chat. The optional local tool reads only the standard MB workbook. The fictional example is always read-only. See [import and resume](USER-GUIDE.md#import-and-resume).
+
+### 30. Tersanemin Excel tablosunu kullanabilir miyim?
+
+Sohbette sütun eşleştirme taslağı isteyin. İsteğe bağlı yerel araç yalnız standart MB formunu okur. Kurgusal örnek her zaman salt okunurdur. [Aktarım ve devam](KULLANIM-KILAVUZU.md#aktarım-ve-devam)

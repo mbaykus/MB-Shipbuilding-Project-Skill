@@ -28,7 +28,7 @@ File discovery, context limits, Excel support, persistent storage and editing de
 
 ## Türkçe
 
-**En kısa yol** — [Tek dosyayı indir](https://raw.githubusercontent.com/mbaykus/mb-shipbuilding-project-skill/v1.11.0/MB-Universal.txt). Yetkili bir sohbete yükleyip aşağıdaki kurgusal denemeyi gönder.
+**En kısa yol** — [Tek dosyayı indir](https://raw.githubusercontent.com/mbaykus/mb-shipbuilding-project-skill/v1.12.0/MB-Universal.txt). Yetkili bir sohbete yükleyip aşağıdaki kurgusal denemeyi gönder.
 
 > Ekli MB rehberini kullan. NB-DEMO için TQ-0001 açık. Termin 2027-06-10, sorumlu Tasarım. 2027-06-11 itibarıyla gecikmeyi ve sıradaki işi göster. Kaydetme.
 

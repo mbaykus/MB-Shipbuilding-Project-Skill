@@ -7,7 +7,7 @@ class Universal(unittest.TestCase):
         text = build()
         self.assertEqual(OUTPUT.read_text(encoding="utf-8"), text)
         for name, count in [('templates/nb-tracker', 14), ('templates/memory', 5),
-                            ('templates/weekly', 1), ('templates/settings', 1), ('templates/approvals', 1), ('references', 9), ('vessel-profiles', 19)]:
+                            ('templates/weekly', 1), ('templates/settings', 1), ('templates/approvals', 1), ('references', 10), ('vessel-profiles', 19)]:
             self.assertEqual(text.count('=== ' + name + '/'), count)
         self.assertIn('v' + (ROOT / 'VERSION').read_text().strip(), text)
         self.assertNotIn('/mb-shipbuilding-project-skill ', text)

@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-11
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-12
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-11 · v1.11.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-12 · v1.12.0 includes Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. The examples work without a prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-11 · v1.11.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-12 · v1.12.0** — Excel ile toplu girişi de kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -171,6 +171,39 @@ Upload the saved copy to an authorized private session with spreadsheet support.
 Her tekneye ayrı bir [boş form](../templates/intake/MB-Form.xlsx) indirin. [Kurgusal örneği](../templates/intake/MB-Ornek.xlsx) rehber olarak kullanın. Form sayfasında C’ye yanıt, D’ye durum, E’ye dayanak veya gerekçe girin. Yanıt verdiğinizde Bildirildi seçin. Olaylar sayfasında faaliyet, kilometre taşı ve ödeme bağını ayrı belirtin. Başlangıç özeti yalnızca 20 soruyu sayar.
 
 Dosyayı tekne numarasıyla kaydedin ve Excel okuyabilen yetkili özel oturuma yükleyin. “Formu incele, çelişkileri göster, P0’dan başlayarak sadece eksik bilgileri tek tek sor. Kaydetmeden önce taslağı göster.” Excel desteği yoksa Form ve Olaylar tablolarını metin olarak yapıştırın. Dolu formu açık GitHub deposuna yüklemeyin.
+
+## Import and resume
+
+| Request | Example | Result |
+|---|---|---|
+| `intake preview` | Compare this workbook with NB-105. Show conflicts first. | Read-only differences and source cells |
+| `intake apply` | Save only the reviewed P1-04 and P1-05 changes. | Rechecks the hull and saves authorized changes or returns drafts |
+| `intake resume` | Continue with the latest form and show only unresolved items. | Rechecks saved rows, skips unchanged values and flags new conflicts |
+
+**Fictional example.** The form reports Türkiye as flag and Türk Loydu as class. The flag already matches. The charter lists another class society. Keep the existing society and check the approved document before changing it. If you pause, retain the handover and provide it with the current form and tracker when you return. For another yard format, ask for a mapping preview first.
+
+## Aktarım ve devam
+
+| Komut | Örnek | Sonuç |
+|---|---|---|
+| `intake preview` | Bu formu NB-105 ile karşılaştır. Önce çelişkileri göster. | Kayıt yapmadan farkları ve kaynak hücreleri gösterir |
+| `intake apply` | Yalnız incelediğim P1-04 ve P1-05 değişikliklerini kaydet. | Tekneyi yeniden doğrular, izinli değişiklikleri kaydeder veya taslak verir |
+| `intake resume` | Son formla devam et, yalnız çözülemeyenleri göster. | Kayıtları doğrular, aynı değerleri atlar ve yeni çelişkileri bildirir |
+
+**Kurgusal örnek.** Formda bayrak Türkiye, klas Türk Loydu. Bayrak zaten aynı. Proje tanımında farklı klas kuruluşu var. Mevcut klası koruyun ve değiştirmeden önce onaylı belgeyi kontrol edin. Ara verirseniz devir özetini saklayın, döndüğünüzde güncel form ve takip kayıtlarıyla paylaşın. Farklı tersane tablosu için önce eşleştirme önizlemesi isteyin.
+
+### Optional local tool / İsteğe bağlı yerel araç
+
+Python 3.9+ reads the standard MB workbook locally. No packages are required. The helper writes only sourced blank components of a private 00 charter for vessel type, flag, class, time zone and currency (P1-01, P1-04, P1-05, P2-04, P2-05). Other fields and events remain for review. Use the exact hull value in 00 and a workbook marked “Onayla düzenleme”. Run in a private terminal. Review the JSON, replace SNAPSHOT with its full token and EDITOR with your identifier. Run the apply line only for IDs you approve. Resume refreshes the token. After manual or local changes use checkpoint for shared memory.
+
+Python 3.9+ standart MB dosyasını yerelde ek paket olmadan okur. Araç özel 00 dosyasında yalnızca kaynaklı ve boş gemi tipi, bayrak, klas, saat dilimi ve para birimi bileşenlerini yazar (P1-01, P1-04, P1-05, P2-04, P2-05). Diğer alanlar ve olaylar incelemeye kalır. 00’daki tekne değerini aynen kullanın ve formda “Onayla düzenleme” seçin. Özel terminalde JSON çıktısını inceleyin. SNAPSHOT yerine tam önizleme kodunu, EDITOR yerine düzenleyen kimliğini yazın. Yalnız onayladığınız kimlikler için apply satırını çalıştırın. Resume kodu yeniler. Elle veya yerel araçla yapılan değişiklikten sonra ortak hafıza için checkpoint kullanın.
+
+```bash
+tool=skills/mb-shipbuilding-project-skill/intake.py
+python3 "$tool" preview NB-105.xlsx --tracker nb-tracker --hull NB-105
+python3 "$tool" apply NB-105.xlsx --tracker nb-tracker --hull NB-105 --snapshot SNAPSHOT --approve P1-04 P1-05 --editor EDITOR
+python3 "$tool" resume NB-105.xlsx --tracker nb-tracker --hull NB-105
+```
 
 ## Installation
 

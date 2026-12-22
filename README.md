@@ -1,6 +1,6 @@
 # MB Shipbuilding Project Skill
 
-[![v1.11.0](https://img.shields.io/badge/v1.11.0-REV--11-blue)](CHANGELOG.md)
+[![v1.12.0](https://img.shields.io/badge/v1.12.0-REV--12-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
@@ -13,7 +13,7 @@ Track a shipbuilding project from contract to warranty in ChatGPT, Gemini, Claud
 
 Gemi inşa projenizi sözleşmeden garanti sonuna kadar ChatGPT, Gemini, Claude veya başka bir yapay zekâ asistanıyla takip edin.
 
-**[Download the skill / Skill dosyasını indir](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases/download/v1.11.0/MB-Universal.txt)**
+**[Download the skill / Skill dosyasını indir](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases/download/v1.12.0/MB-Universal.txt)**
 
 Attach the file in chat with the records you can share. Try this request.
 
@@ -38,6 +38,8 @@ Dosyayı ve paylaşma yetkiniz olan kayıtları sohbete ekleyin. Şu isteği den
 **“What blocks delivery?” / “Teslimi ne engelliyor?”** — `delivery` · [Pre-delivery review / Teslim öncesi inceleme](skills/mb-shipbuilding-project-skill/references/pre-delivery.md)
 
 [Shipyard terminology / Tersane terminolojisi](skills/mb-shipbuilding-project-skill/references/terminology.md)
+
+[Import and resume / Aktarım ve devam](docs/USER-GUIDE.md#import-and-resume) — “Compare my workbook and show only changes.” / “Excel dosyamı karşılaştır, yalnızca değişiklikleri göster.”
 
 ## Examples / Örnekler
 
