@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-29
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-30
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -649,3 +649,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 **Does Pending count as evidence?** No. Check references before crediting work, service or extensions.
 
 **Bekleniyor kanıt sayılır mı?** Hayır. İlerleme, tebliğ ve süre uzatımı için dayanağı kontrol edin.
+
+<a id="qa30"></a>
+
+## Choices and navigation / Seçimler ve gezinme
+
+**Does deferring clear selections?** No. Download JSON to keep drafts across sessions. Clear explicitly to discard.
+
+**Erteleme seçimleri siler mi?** Hayır. Oturumlar arasında taslakları korumak için JSON indirin. Silmek için temizleyin.

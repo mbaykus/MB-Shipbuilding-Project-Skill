@@ -85,13 +85,21 @@ delivery:['Delivery readiness|Teslim hazırlığı',['checks','Review scope|İnc
 const all=()=>forms[topic].slice(1);
 const visible=q=>!q[5]||state[q[5][0]]?.picks.includes(q[5][1]);
 const options=q=>q[3]?q[3].split(';'):[];
-const empty=()=>({picks:[],note:'',value:''});
-const answered=a=>a&&(a.picks.length||a.note.trim()||a.value);
+const empty=()=>({deferred:false,picks:[],note:'',value:''});
+const answered=a=>a&&(a.deferred||a.picks.length||a.note.trim()||a.value);
 const make=(el,text='')=>{let x=document.createElement(el);x.textContent=text;return x};
+function onHold(q){
+ const parent=q[5] && all().find(x=>x[0]===q[5][0]);
+ return !!state[q[0]]?.deferred || !!(parent && onHold(parent));
+}
 function update(){
  let lines=[t(forms[topic][0])];
  for(const q of all().filter(visible)){
    const a=state[q[0]];if(!answered(a))continue;
+   if(onHold(q)){
+     lines.push(t(q[1])+' — '+t('Deferred (draft only)|Ertelendi (yalnız taslak)'));
+     continue;
+   }
    const out=a.picks.map(i=>t(options(q)[i]));
    if(a.value)out.push(a.value);
    if(a.note.trim())out.push(t('Note|Not')+' — '+a.note.trim());
@@ -133,8 +141,18 @@ function render(){
   const label=make('label'),note=make('textarea');note.id='note-'+id;note.rows=1;note.maxLength=1500;note.value=a.note;
   note.oninput=()=>{a.note=note.value;update()};
   label.append(make('small',t('Other / Your note|Diğer / Kullanıcı notu')),note);f.append(label);
-  const skip=make('button',t('Decide later|Daha sonra'));skip.style='margin-top:8px;font-size:.88rem';
-  skip.onclick=()=>{delete state[id];for(let child of all())if(!visible(child))delete state[child[0]];render();$('group-'+id).querySelector('input').focus({preventScroll:true})};f.append(skip);
+  const paused=onHold(q);
+  const inherited=q[5] && onHold(all().find(x=>x[0]===q[5][0]));
+  if(paused){
+    f.querySelectorAll('textarea,input').forEach(x=>x.disabled=true);
+    f.append(make('small',t('Deferred · draft saved in JSON only|Ertelendi · taslak yalnız JSON ile saklanır')));
+  }
+  if(!inherited){
+    const skip=make('button',t(a.deferred?'Resume|Devam et':'Decide later|Daha sonra'));
+    skip.id='defer-'+id;skip.style='margin-top:8px;font-size:.88rem';
+    skip.onclick=()=>{a.deferred=!a.deferred;render();$('defer-'+id).focus({preventScroll:true})};
+    f.append(skip);
+  }
   $('questions').append(f);
  }
  $('quick').hidden=!all().some(q=>q[4]?.length);update();
@@ -143,15 +161,17 @@ function confirmReset(){return !Object.values(state).some(answered)||confirm(t('
 $('topic').onchange=e=>{if(confirmReset()){topic=e.target.value;state={};render()}else e.target.value=topic};
 $('lang').onclick=()=>{tr=!tr;render()};
 $('clear').onclick=()=>{if(confirmReset()){state={};render()}};
-$('quick').onclick=()=>{for(const q of all().filter(visible))if(!answered(state[q[0]])&&q[4]?.length)state[q[0]]={...empty(),picks:q[4].slice()};render()};
+$('quick').onclick=()=>{for(const q of all().filter(visible))if(!onHold(q)&&!answered(state[q[0]])&&q[4]?.length)state[q[0]]={...empty(),picks:q[4].slice()};render()};
 $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('result').value);$('status').textContent=t('Copied|Kopyalandı')}
  catch{$('result').focus();$('result').select();$('status').textContent=t('Copy the selected text.|Seçili metni kopyalayın.')}
 };
 const schema='mb.choices.v1';
 $('save').onclick=()=>{
- const answers=all().filter(q=>visible(q)&&answered(state[q[0]])).map(q=>({id:q[0],...state[q[0]],choices:state[q[0]].picks.map(i=>options(q)[i])}));
- const data={schema,topic,answers,form:topic==='custom'?forms.custom:undefined,summary:$('result').value};
+ const saved=all().filter(q=>visible(q)&&answered(state[q[0]]));
+ const answers=saved.filter(q=>!onHold(q)).map(q=>({id:q[0],...state[q[0]],choices:state[q[0]].picks.map(i=>options(q)[i])}));
+ const drafts=saved.filter(onHold).map(q=>({id:q[0],...state[q[0]]}));
+ const data={schema,topic,answers,drafts,form:topic==='custom'?forms.custom:undefined,summary:$('result').value};
  const link=make('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));link.download='MB-'+topic+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
 };
 $('file').onchange=async e=>{
@@ -180,7 +200,10 @@ $('file').onchange=async e=>{
   }
   if(!blank&&data.schema!==schema||typeof data.topic!=='string'||(!custom&&!Object.hasOwn(forms,data.topic))||!Array.isArray(data.answers))throw Error();
   const group=(custom||forms[data.topic]).slice(1);
-  for(const a of data.answers){
+  const drafts=data.drafts??[];
+  if(!Array.isArray(drafts))throw Error();
+  for(const a of [...data.answers,...drafts]){
+   if(a.deferred!==undefined&&typeof a.deferred!=='boolean')throw Error();
    const q=group.find(item=>item[0]===a.id);
    if(!q||draft[a.id]||!Array.isArray(a.picks)||typeof a.value!=='string'||typeof a.note!=='string'||a.note.length>1500||new Set(a.picks).size!==a.picks.length||a.picks.some(i=>!Number.isInteger(i)||!options(q)[i])||(q[2]!=='many'&&a.picks.length>1))throw Error();
    if(a.value){
@@ -188,8 +211,10 @@ $('file').onchange=async e=>{
     const field=make('input');field.type=q[2];if(q[2]==='number')field.min=1;field.value=a.value;
     if(!field.value||!field.validity.valid)throw Error();
    }
-   draft[a.id]={note:a.note,value:a.value,picks:a.picks};
+   draft[a.id]={deferred:!!a.deferred,note:a.note,value:a.value,picks:a.picks};
   }
+  const held=q=>!!draft[q[0]]?.deferred||!!(q[5]&&held(group.find(x=>x[0]===q[5][0])));
+  for(const a of drafts)if(!held(group.find(q=>q[0]===a.id)))throw Error();
   if(!confirmReset())return;
   if(custom)forms.custom=custom;state=draft;topic=data.topic;for(const q of all())if(!visible(q))delete state[q[0]];render();
  }catch{$('status').textContent=t('Invalid selection file|Geçersiz seçim dosyası');$('status').scrollIntoView()}

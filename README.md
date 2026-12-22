@@ -1,9 +1,36 @@
 # MB Shipbuilding Project Skill
 
-[![v1.29.0](https://img.shields.io/badge/v1.29.0-REV--29-blue)](CHANGELOG.md)
+[![v1.30.0](https://img.shields.io/badge/v1.30.0-REV--30-blue)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 ![Markdown](https://img.shields.io/badge/format-Markdown-164568)
 ![Registers](https://img.shields.io/badge/registers-14-126959)
+
+<a id="english"></a>
+
+Track a shipbuilding project from contract to warranty in ChatGPT, Gemini, Claude or another AI assistant.
+
+<a id="türkçe"></a>
+
+Gemi inşa projenizi sözleşmeden garanti sonuna kadar ChatGPT, Gemini, Claude veya başka bir yapay zekâ asistanıyla takip edin.
+
+**[Download the skill / Skill dosyasını indir](MB-Universal.txt?raw=true)**
+
+Attach the file in chat with the records you can share. Try this request.
+
+Dosyayı ve paylaşma yetkiniz olan kayıtları sohbete ekleyin. Şu isteği deneyin.
+
+> Use the attached guide. Which inspections are overdue, and who should follow up?
+>
+> Ekli rehberi kullan. Hangi muayeneler gecikti, kim takip etmeli?
+
+[User guide / Kullanım kılavuzu](docs/USER-GUIDE.md) · [FAQ / SSS](docs/FAQ.md) · [Templates / Şablonlar](templates/nb-tracker)
+
+[Platform setup and handover / Platformlar ve sohbetler arası devir](docs/UNIVERSAL.md) · [Shared core / Ortak talimatlar](skills/mb-shipbuilding-project-skill/SKILL.md)
+
+[Find a command / Komut bul](docs/USER-GUIDE.md#task-index) · `mb help` · `mb demo`
+
+<details>
+<summary>Workflows and tools / İş akışları ve araçlar</summary>
 
 [Company templates / Şirket şablonları](docs/USER-GUIDE.md#sister-ships) · `mb templates save`
 
@@ -47,27 +74,7 @@
 
 [Document review / Belge inceleme](docs/USER-GUIDE.md#document-review) · `mb docs compare` · “What changed in the specification?” / “Şartnamede ne değişti?”
 
-<a id="english"></a>
-
-Track a shipbuilding project from contract to warranty in ChatGPT, Gemini, Claude or another AI assistant.
-
-<a id="türkçe"></a>
-
-Gemi inşa projenizi sözleşmeden garanti sonuna kadar ChatGPT, Gemini, Claude veya başka bir yapay zekâ asistanıyla takip edin.
-
-**[Download the skill / Skill dosyasını indir](MB-Universal.txt?raw=true)**
-
-Attach the file in chat with the records you can share. Try this request.
-
-Dosyayı ve paylaşma yetkiniz olan kayıtları sohbete ekleyin. Şu isteği deneyin.
-
-> Use the attached guide. Which inspections are overdue, and who should follow up?
->
-> Ekli rehberi kullan. Hangi muayeneler gecikti, kim takip etmeli?
-
-[User guide / Kullanım kılavuzu](docs/USER-GUIDE.md) · [FAQ / SSS](docs/FAQ.md) · [Templates / Şablonlar](templates/nb-tracker)
-
-[Platform setup and handover / Platformlar ve sohbetler arası devir](docs/UNIVERSAL.md) · [Shared core / Ortak talimatlar](skills/mb-shipbuilding-project-skill/SKILL.md)
+</details>
 
 ## Project setup / Projeyi başlatma
 

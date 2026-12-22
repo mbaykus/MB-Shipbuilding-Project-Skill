@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.30.0 · REV-30
+
+- Preserve deferred selections privately and add a task index to the guide.
+- Ertelenen seçimleri özel taslakta tutun ve görev dizininden komut bulun.
+
 ## v1.29.0 · REV-29
 
 - Align supply margins and validate evidence, dependencies, baseline context and dates.

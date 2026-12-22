@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-29
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-30
 
-[Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
+[Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-29 · v1.29.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-30 · v1.30.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-29 · v1.29.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-30 · v1.30.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -81,6 +81,32 @@ Rol, dosya erişimi veya onay yetkisi vermez. Ortak proje kayıtlarına yazılma
 “Main engine first start öncesi açık işleri göster” dediğinizde başlık “Ana makinenin ilk çalıştırması öncesi açık işler” olur. “Bu raporu armatöre İngilizce hazırla” diyerek tek raporun dilini değiştirebilirsiniz. [Terimler ve örnek ekran](../skills/mb-shipbuilding-project-skill/references/terminology.md).
 
 `python3 skills/mb-shipbuilding-project-skill/preview.py 08` römorkör önizlemesini Türkçe gösterir. İngilizce için sonuna `--lang en` ekleyin. Özel profil metinleri girildiği biçimde kalır. “Revizyon planını göster” isteği [yazılım sürümlerini](../REV-PLAN.md) özetler.
+
+<a id="task-index"></a>
+
+## Find a command / Komut bul
+
+Use plain language or copy an example. “Review” reads records. “Edit” may write only after the applicable scope and authorization checks. Select a topic with `mb help` for details.
+
+Doğal dille yazın veya örneği kopyalayın. “İncele” kayıtları okur. “Düzenle” yalnız kapsam ve yetki kontrolünden sonra kayıt yapabilir. Konu ayrıntıları için `mb help` kullanın.
+
+| Example / Örnek | Related commands / İlgili komutlar | Result / Sonuç | Effect / Etki |
+|---|---|---|---|
+| `mb help delivery` | `mb demo` | Examples and fictional data / Örnekler ve kurgusal veri | Review / İncele |
+| `mb today` | `mb daily`, `mb tomorrow`, `mb my-tasks`, `mb overdue`, `mb waiting`, `mb follow-up` | Priorities and owners / Öncelikler ve sorumlular | Review / İncele |
+| `mb lookahead 14` | `mb weekly`, `mb weekly-plan`, `mb blockers`, `mb missing` | Weekly outlook and gaps / Haftalık görünüm ve eksikler | Review / İncele |
+| `mb daily-update` | `mb log`, `mb end-day`, `mb checkpoint` | Changes and handover / Değişiklik ve devir | Edit on request / İstekle düzenle |
+| `mb resume` | `mb role`, `mb profile`, `mb intake preview` | Context and setup / Bağlam ve kurulum | Review or session / İncele veya oturum |
+| `mb init` | `mb intake apply`, `mb profile apply` | Working tracker / Çalışma kayıtları | Edit / Düzenle |
+| `mb sister compare` | `mb templates`, `mb lessons` | Reuse options / Aktarım seçenekleri | Review / İncele |
+| `mb modules` | `mb fields`, `mb settings`, `mb milestones`, `mb workflow` | Project options / Proje seçenekleri | Review, edit on request / İncele, istekle düzenle |
+| `mb docs compare` | `mb docs check`, `mb rules`, `mb supply` | Revisions and procurement / Revizyonlar ve tedarik | Review / İncele |
+| **`mb approvals mine`** | `mb approval matrix`, `mb hold points`, `mb inspection request`, `mb release check`, `mb closure check` | Evidence and draft requests / Kanıt ve taslak talepler | Review / İncele |
+| `mb dashboard` | `mb wbs`, `mb progress`, `mb evm`, `mb cpm`, `mb risks` | Schedule and performance / Program ve performans | Review, optional export / İncele, isteğe bağlı dışa aktar |
+| `mb spaces TK-01` | `mb handover SW-01`, `mb weight`, `mb review activities` | Outstanding checks / Açık kontroller | Review / İncele |
+| `mb final-docking` | `mb docking-checklist`, `mb final-painting`, `mb underwater-inspection`, `mb undocking-review` | Docking evidence / Havuzlama kanıtları | Review / İncele |
+| `mb delivery` | `mb pre-delivery`, `mb cosmetic-review` | Delivery blockers / Teslim engelleri | Review / İncele |
+| `mb claims` | `mb commercial` | Contract dates or software rights / Sözleşme tarihleri veya yazılım hakları | Review / İncele |
 
 ## Commands
 
@@ -1193,3 +1219,11 @@ For `mb handover` and `mb spaces` check every flagged ID. H, HP, Hold and Hold P
 `mb risks weekly` and `mb supply` compare readiness with installation need. A 12 March need and 11 March ETA plus three inspection days gives −2 calendar days. Review arrivals before planned manufacture. `mb handover` flags circular prerequisites within the package. Reconcile baseline units before `mb weight`.
 
 `mb risks weekly` ve `mb supply` montaj ihtiyacıyla hazır olma tarihini karşılaştırır. 12 Mart ihtiyacı, 11 Mart ETA ve üç gün muayene için pay −2 takvim günüdür. İmalat hedefinden erken varışı teyit edin. `mb handover` paket içindeki ön koşul döngülerini gösterir. `mb weight` öncesi baz birimlerini uzlaştırın.
+
+<a id="qa30"></a>
+
+## Choices and navigation / Seçimler ve gezinme
+
+Select “Decide later” to pause a group, then “Resume” to restore picks and notes. Save JSON privately before closing. Only the copied summary omits draft details. [Find a command](#task-index).
+
+“Daha sonra” grubu erteler. “Devam et” seçim ve notları geri getirir. Kapatmadan önce JSON dosyasını özel ortamda saklayın. Kopyalanan özet taslak ayrıntılarını içermez. [Komut bul](#task-index).
