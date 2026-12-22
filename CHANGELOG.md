@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.15.2 · REV-15.2
+
+- Systems and subsystems. Link subsystem to its parent system across all locations.
+- Sistem ve alt sistem. Alt sistemi tüm mahallerde ana sisteme bağla.
+
 ## v1.15.1 · REV-15.1
 
 - Blocks, zones and spaces. Filter block, zone and space independently.

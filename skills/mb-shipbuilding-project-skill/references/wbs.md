@@ -15,3 +15,9 @@ Sabit metin kodları ve açık üst kodlarla tekneye özgü ağaç kur. Tersane 
 Filter block, zone and space independently. Combine multiple choices within a field by union, then intersect fields. Cross-reference production records and show unlocated work separately. Do not guess a space from a block code.
 
 Blok, bölge ve mahali ayrı süz. Aynı alanda seçilenleri birleştir, alanların kesişimini al. Üretim kayıtlarına bağla ve konumu eksik işleri ayır. Bloktan mahal çıkarma.
+
+## Systems and subsystems / Sistem ve alt sistem · `mb wbs system`
+
+Link subsystem to its parent system across all locations. Cross-check P&IDs and test boundaries. Group packages by system without duplicating shared activities.
+
+Alt sistemi tüm mahallerde ana sisteme bağla. P&ID ve test sınırlarını doğrula. Ortak işleri çoğaltmadan sistem bazında göster.

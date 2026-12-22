@@ -7,6 +7,7 @@ import re
 FIELDS = ['Hull','Code','Parent','Title']
 
 FIELDS += ['Block', 'Zone', 'Space']
+FIELDS += ['System', 'Subsystem']
 
 def canonical(text):
     return text.strip().casefold()
@@ -23,6 +24,8 @@ def validate(rows, hull):
             raise ValueError('Use trimmed single-line text')
         if row.get('Hull')!=hull or not row.get('Title') or not row.get('Code'):
             raise ValueError('Check hull, code and title')
+        if row.get('Subsystem') and not row.get('System'):
+            raise ValueError('Missing system')
         key = canonical(row['Code'])
         if key in nodes:
             raise ValueError('Repeated code '+key)

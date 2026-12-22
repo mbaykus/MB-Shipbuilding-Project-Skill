@@ -17,3 +17,10 @@ class Work(unittest.TestCase):
     def test_areas(self):
         self.part.update(Block='B12',Zone='Z1',Space='ER')
         self.assertEqual(wbs.select(self.rows,Block=['B11','b12'],Space=['ER']),[self.part])
+
+    def test_system(self):
+        self.part.update(Subsystem='LT')
+        with self.assertRaises(ValueError):
+            wbs.validate(self.rows,'NB-026')
+        self.part.update(System='SW')
+        wbs.validate(self.rows,'NB-026')

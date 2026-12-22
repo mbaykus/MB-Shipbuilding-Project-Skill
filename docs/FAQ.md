@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.1
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.2
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -433,3 +433,11 @@ Use `mb wbs area`. Filter block, zone and space independently.
 ### 54. B12 makine dairesindeki açık işleri göster.
 
 `mb wbs area` kullanın. Blok, bölge ve mahali ayrı süz.
+
+### 55. Which blocks carry cooling lines?
+
+Use `mb wbs system`. Link subsystem to its parent system across all locations.
+
+### 55. Soğutma hatları hangi bloklardan geçiyor?
+
+`mb wbs system` kullanın. Alt sistemi tüm mahallerde ana sisteme bağla.
