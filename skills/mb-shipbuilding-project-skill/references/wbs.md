@@ -27,3 +27,9 @@ Alt sistemi tüm mahallerde ana sisteme bağla. P&ID ve test sınırlarını do�
 Use hull and equipment tag together as the asset key. Permit several work steps for one tag. Flag conflicting primary systems, link MDR and PO references and preserve vendor aliases.
 
 Varlık anahtarı olarak tekne ile ekipman kodunu birlikte kullan. Tek ekipmana birden fazla adım bağla. Çakışan ana sistemleri işaretle. MDR ve sipariş bağlantılarını, üretici kodlarını koru.
+
+## Work packages / İş paketleri · `mb wbs packages`
+
+Use a unique package ID per executable work item. Keep discipline, owner, due date, status, evidence and cost code separate. Link to weekly, inspection and VO IDs. Require evidence for closure and never infer cost from a code.
+
+Her uygulanabilir iş için benzersiz paket kodu kullan. Disiplin, sorumlu, termin, durum, kanıt ve maliyet kodunu ayrı tut. Haftalık iş, muayene ve VO kayıtlarına bağla. Kanıtsız kapatma. Koddan maliyet çıkarma.

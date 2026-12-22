@@ -9,6 +9,7 @@ FIELDS = ['Hull','Code','Parent','Title']
 FIELDS += ['Block', 'Zone', 'Space']
 FIELDS += ['System', 'Subsystem']
 FIELDS += ['Tag']
+FIELDS += ['Package', 'Discipline', 'Owner', 'Due', 'Status', 'Evidence', 'CostCode']
 
 def canonical(text):
     return text.strip().casefold()
@@ -17,6 +18,7 @@ def canonical(text):
 def validate(rows, hull):
     nodes = {}
     equipment = {}
+    packages = set()
     if not hull or not rows:
         raise ValueError('Missing hull or rows')
     for row in rows:
@@ -33,6 +35,16 @@ def validate(rows, hull):
             system = canonical(row.get('System',''))
             if not system or equipment.setdefault(tag,system)!=system:
                 raise ValueError('Check tag and primary system')
+        if row.get("Package"):
+            from datetime import date
+            key = canonical(row["Package"])
+            if key in packages or not row.get("Discipline"):
+                raise ValueError("Check package ID and discipline")
+            packages.add(key)
+            if row.get("Due"):
+                date.fromisoformat(row["Due"])
+            if row.get("Status")=="Closed" and not row.get("Evidence"):
+                raise ValueError("Missing completion evidence")
         key = canonical(row['Code'])
         if key in nodes:
             raise ValueError('Repeated code '+key)

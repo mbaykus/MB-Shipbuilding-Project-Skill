@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.15.4 · REV-15.4
+
+- Work packages. Use a unique package ID per executable work item.
+- İş paketleri. Her uygulanabilir iş için benzersiz paket kodu kullan.
+
 ## v1.15.3 · REV-15.3
 
 - Equipment tags. Use hull and equipment tag together as the asset key.

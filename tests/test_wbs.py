@@ -30,3 +30,10 @@ class Work(unittest.TestCase):
         self.root.update(Tag='p-001',System='FW')
         with self.assertRaises(ValueError):
             wbs.validate(self.rows,'NB-026')
+
+    def test_package(self):
+        self.part.update(Package='WP1',Discipline='Pipe',Status='Closed')
+        with self.assertRaises(ValueError):
+            wbs.validate(self.rows,'NB-026')
+        self.part.update(Evidence='QC-01')
+        wbs.validate(self.rows,'NB-026')

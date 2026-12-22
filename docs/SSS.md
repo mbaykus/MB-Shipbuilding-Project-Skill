@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.3
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.4
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -449,3 +449,11 @@ Use `mb wbs tag`. Use hull and equipment tag together as the asset key.
 ### 56. P-001 hangi işlerde kullanılıyor?
 
 `mb wbs tag` kullanın. Varlık anahtarı olarak tekne ile ekipman kodunu birlikte kullan.
+
+### 57. Show B12 piping packages by owner.
+
+Use `mb wbs packages`. Use a unique package ID per executable work item.
+
+### 57. B12 boru iş paketlerini sorumluya göre göster.
+
+`mb wbs packages` kullanın. Her uygulanabilir iş için benzersiz paket kodu kullan.
