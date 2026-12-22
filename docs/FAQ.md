@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.4
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-15.5
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -457,3 +457,11 @@ Use `mb wbs packages`. Use a unique package ID per executable work item.
 ### 57. B12 boru iş paketlerini sorumluya göre göster.
 
 `mb wbs packages` kullanın. Her uygulanabilir iş için benzersiz paket kodu kullan.
+
+### 58. What blocks first start?
+
+Use `mb wbs interfaces`. Trace direct and upstream predecessor packages across disciplines.
+
+### 58. İlk çalıştırmayı ne engelliyor?
+
+`mb wbs interfaces` kullanın. Disiplinler arası doğrudan ve dolaylı öncülleri izle.

@@ -10,6 +10,7 @@ FIELDS += ['Block', 'Zone', 'Space']
 FIELDS += ['System', 'Subsystem']
 FIELDS += ['Tag']
 FIELDS += ['Package', 'Discipline', 'Owner', 'Due', 'Status', 'Evidence', 'CostCode']
+FIELDS += ['Predecessors']
 
 def canonical(text):
     return text.strip().casefold()
@@ -50,6 +51,7 @@ def validate(rows, hull):
             raise ValueError('Repeated code '+key)
         nodes[key]=row
     verify_graph({key:[canonical(row['Parent'])] if row.get('Parent') else [] for key,row in nodes.items()})
+    dependencies(list(nodes.values()))
     return nodes
 
 
@@ -67,3 +69,29 @@ def select(rows, **filters):
             raise ValueError(field)
     return [r for r in rows if all(canonical(r.get(k,'')) in {canonical(v) for v in values}
                                    for k,values in filters.items())]
+
+
+def dependencies(rows):
+    edges={}
+    for row in rows:
+        if row.get('Predecessors') and not row.get('Package'):
+            raise ValueError('Missing dependent package')
+        if row.get('Package'):
+            edges[canonical(row['Package'])]=[canonical(x) for x in row.get('Predecessors','').split(',') if x.strip()]
+    verify_graph(edges)
+    return edges
+
+
+def blockers(rows, package):
+    edges=dependencies(rows)
+    pending={canonical(r['Package']) for r in rows if r.get('Package') and
+             (r.get('Status')!='Closed' or not r.get('Evidence'))}
+    key=canonical(package)
+    seen=set()
+    stack=edges[key][:]
+    while stack:
+        dep=stack.pop()
+        if dep not in seen:
+            stack.extend(edges[dep])
+            seen.add(dep)
+    return sorted(seen & pending)

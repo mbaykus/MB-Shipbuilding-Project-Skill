@@ -33,3 +33,9 @@ Varlık anahtarı olarak tekne ile ekipman kodunu birlikte kullan. Tek ekipmana 
 Use a unique package ID per executable work item. Keep discipline, owner, due date, status, evidence and cost code separate. Link to weekly, inspection and VO IDs. Require evidence for closure and never infer cost from a code.
 
 Her uygulanabilir iş için benzersiz paket kodu kullan. Disiplin, sorumlu, termin, durum, kanıt ve maliyet kodunu ayrı tut. Haftalık iş, muayene ve VO kayıtlarına bağla. Kanıtsız kapatma. Koddan maliyet çıkarma.
+
+## Discipline interfaces / Disiplinler arası bağımlılıklar · `mb wbs interfaces`
+
+Trace direct and upstream predecessor packages across disciplines. Show open tasks, missing evidence, inspections and holds separately. Check utilities and maker attendance even if the dependency list is empty. Never authorize start-up.
+
+Disiplinler arası doğrudan ve dolaylı öncülleri izle. Açık iş, eksik kanıt, muayene ve bekleme noktalarını ayrı göster. Liste boşken de yardımcı sistemleri ve maker katılımını kontrol et. Çalıştırma izni verme.

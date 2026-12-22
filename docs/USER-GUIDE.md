@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-15.4
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-15.5
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-15.4 · v1.15.4 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-15.5 · v1.15.5 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-15.4 · v1.15.4** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-15.5 · v1.15.5** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -874,3 +874,9 @@ python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 
 “Show B12 piping packages by owner.” — Use a unique package ID per executable work item. Keep discipline, owner, due date, status, evidence and cost code separate. Link to weekly, inspection and VO IDs. Require evidence for closure and never infer cost from a code.
 
 “B12 boru iş paketlerini sorumluya göre göster.” — Her uygulanabilir iş için benzersiz paket kodu kullan. Disiplin, sorumlu, termin, durum, kanıt ve maliyet kodunu ayrı tut. Haftalık iş, muayene ve VO kayıtlarına bağla. Kanıtsız kapatma. Koddan maliyet çıkarma.
+
+### `mb wbs interfaces` · Discipline interfaces / Disiplinler arası bağımlılıklar
+
+“What blocks first start?” — Trace direct and upstream predecessor packages across disciplines. Show open tasks, missing evidence, inspections and holds separately. Check utilities and maker attendance even if the dependency list is empty. Never authorize start-up.
+
+“İlk çalıştırmayı ne engelliyor?” — Disiplinler arası doğrudan ve dolaylı öncülleri izle. Açık iş, eksik kanıt, muayene ve bekleme noktalarını ayrı göster. Liste boşken de yardımcı sistemleri ve maker katılımını kontrol et. Çalıştırma izni verme.

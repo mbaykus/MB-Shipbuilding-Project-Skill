@@ -37,3 +37,11 @@ class Work(unittest.TestCase):
             wbs.validate(self.rows,'NB-026')
         self.part.update(Evidence='QC-01')
         wbs.validate(self.rows,'NB-026')
+
+    def test_links(self):
+        self.root.update(Package='W1',Discipline='Steel')
+        self.part.update(Package='W2',Discipline='Pipe',Predecessors='W1')
+        self.assertEqual(wbs.blockers(self.rows,'W2'),['w1'])
+        self.root.update(Predecessors='W2')
+        with self.assertRaises(ValueError):
+            wbs.validate(self.rows,'NB-026')

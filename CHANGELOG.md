@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.15.5 · REV-15.5
+
+- Discipline interfaces. Trace direct and upstream predecessor packages across disciplines.
+- Disiplinler arası bağımlılıklar. Disiplinler arası doğrudan ve dolaylı öncülleri izle.
+
 ## v1.15.4 · REV-15.4
 
 - Work packages. Use a unique package ID per executable work item.
