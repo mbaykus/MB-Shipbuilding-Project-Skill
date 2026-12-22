@@ -33,3 +33,9 @@ Eşdeğer işlerin planlanan ve gerçekleşen iş günlerini göster. Takvim, va
 Filter authorized LESSONS_LEARNED by phase, cause and relevant equipment. Convert approved anonymized lessons into preventive checks with stage, owner role and required evidence. For a late maker drawing check release before cutting. Never reopen or copy a previous NCR.
 
 Yetkili LESSONS_LEARNED kaydını aşama, neden ve ekipmana göre süz. Paylaşıma uygun anonim dersleri aşama, sorumlu görev ve kanıtla önleyici kontrole dönüştür. Geciken maker resminde kesim öncesi yayını doğrula. Eski NCR kaydını açma veya kopyalama.
+
+## Shared documents / Ortak belgeler · `mb sister documents`
+
+Link a controlled master to each authorized hull by document ID and pinned revision. Use 00-Common-Documents only with separate permission. Record the reference in Relationships with hull-specific release evidence. Leave Register paths inside each hull. Report affected hulls without switching active revisions.
+
+Ortak belgeyi yetkili teknelere belge kodu ve sabit revizyonla bağla. 00-Common-Documents için ayrı izin ara. Relationships içinde tekneye özel yayın dayanağını tut. Register yollarını tekne içinde bırak. Etkilenen tekneleri göster, geçerli revizyonu değiştirme.

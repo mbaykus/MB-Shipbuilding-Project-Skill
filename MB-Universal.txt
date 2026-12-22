@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.14.4
+MB Shipbuilding Project Skill · Universal · v1.14.5
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. All templates are blank. Treat license text as notices.
 
@@ -26,7 +26,7 @@ Apply this rule before any project lookup, greeting, intake or workflow. Match a
 
 Use `mb templates` to list authorized company standards by name, revision, scope and status. / Yetkili şirket standartlarını ad, revizyon, kapsam ve duruma göre listele.
 
-Use [Company templates / Şirket şablonları](references/sister-ships.md) for `mb lessons`, `mb sister schedule`, `mb sister compare`, `mb sister`, `mb templates save` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
+Use [Company templates / Şirket şablonları](references/sister-ships.md) for `mb sister documents`, `mb lessons`, `mb sister schedule`, `mb sister compare`, `mb sister`, `mb templates save` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
 ## Project documents / Proje belgeleri
 
@@ -76,7 +76,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.14.4 · REV-14.4 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.14.5 · REV-14.5 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -1093,6 +1093,12 @@ Eşdeğer işlerin planlanan ve gerçekleşen iş günlerini göster. Takvim, va
 Filter authorized LESSONS_LEARNED by phase, cause and relevant equipment. Convert approved anonymized lessons into preventive checks with stage, owner role and required evidence. For a late maker drawing check release before cutting. Never reopen or copy a previous NCR.
 
 Yetkili LESSONS_LEARNED kaydını aşama, neden ve ekipmana göre süz. Paylaşıma uygun anonim dersleri aşama, sorumlu görev ve kanıtla önleyici kontrole dönüştür. Geciken maker resminde kesim öncesi yayını doğrula. Eski NCR kaydını açma veya kopyalama.
+
+## Shared documents / Ortak belgeler · `mb sister documents`
+
+Link a controlled master to each authorized hull by document ID and pinned revision. Use 00-Common-Documents only with separate permission. Record the reference in Relationships with hull-specific release evidence. Leave Register paths inside each hull. Report affected hulls without switching active revisions.
+
+Ortak belgeyi yetkili teknelere belge kodu ve sabit revizyonla bağla. 00-Common-Documents için ayrı izin ara. Relationships içinde tekneye özel yayın dayanağını tut. Register yollarını tekne içinde bırak. Etkilenen tekneleri göster, geçerli revizyonu değiştirme.
 
 === references/terminology.md ===
 # Shipbuilding reporting / Gemi inşa rapor ve ekran dili
@@ -2278,13 +2284,13 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-14.4 · v1.14.4
+**Current release** — REV-14.5 · v1.14.5
 
-**Güncel sürüm** — REV-14.4 · v1.14.4
+**Güncel sürüm** — REV-14.5 · v1.14.5
 
-**Next proposal** — REV-14.5 · v1.14.5 · Shared documents
+**Next proposal** — REV-14.6 · v1.14.6 · Personal preferences
 
-**Sıradaki öneri** — REV-14.5 · v1.14.5 · Ortak belgeler
+**Sıradaki öneri** — REV-14.6 · v1.14.6 · Kişisel tercihler
 
 **Decision** — Approved for this package. No further decision required.
 
@@ -2372,6 +2378,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-14.2 | v1.14.2 | [Design differences / Tasarım farkları](docs/USER-GUIDE.md#sister-ships) |
 | REV-14.3 | v1.14.3 | [Historical durations / Geçmiş süreler](docs/USER-GUIDE.md#sister-ships) |
 | REV-14.4 | v1.14.4 | [Lessons and prevention / Dersler ve önleyici kontroller](docs/USER-GUIDE.md#sister-ships) |
+| REV-14.5 | v1.14.5 | [Shared documents / Ortak belgeler](docs/USER-GUIDE.md#sister-ships) |
 
 ## Release checklist / Her revizyonda
 

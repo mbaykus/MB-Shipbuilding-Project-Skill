@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.4
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-14.5
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -393,3 +393,11 @@ Use `mb lessons`. Filter authorized LESSONS_LEARNED by phase, cause and relevant
 ### 49. Ana makine oturtma öncesi nelere dikkat edelim?
 
 `mb lessons` kullanın. Yetkili LESSONS_LEARNED kaydını aşama, neden ve ekipmana göre süz.
+
+### 50. Which hulls need a review after GA R05?
+
+Use `mb sister documents`. Link a controlled master to each authorized hull by document ID and pinned revision.
+
+### 50. GA R05 sonrası hangi tekneler incelenmeli?
+
+`mb sister documents` kullanın. Ortak belgeyi yetkili teknelere belge kodu ve sabit revizyonla bağla.

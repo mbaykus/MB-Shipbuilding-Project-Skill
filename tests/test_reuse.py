@@ -47,3 +47,8 @@ class Reuse(unittest.TestCase):
         from tools.reuse import preventive_checks
         row=dict(tag='ME',check='alignment',basis='QA',approved_for_reuse=True)
         self.assertEqual(preventive_checks([row,row,dict(row,check='private',approved_for_reuse=False)],['ME']),[('ME','alignment')])
+
+    def test_common(self):
+        from tools.reuse import affected_hulls
+        link=dict(hull='B',document='GA',revision='4',accessible=True)
+        self.assertEqual(affected_hulls([link,dict(link,hull='C',accessible=False)],'GA','5'),['B'])

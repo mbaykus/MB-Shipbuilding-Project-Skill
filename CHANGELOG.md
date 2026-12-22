@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.14.5 · REV-14.5
+
+- Shared documents. Link a controlled master to each authorized hull by document ID and pinned revision.
+- Ortak belgeler. Ortak belgeyi yetkili teknelere belge kodu ve sabit revizyonla bağla.
+
 ## v1.14.4 · REV-14.4
 
 - Lessons and prevention. Filter authorized LESSONS_LEARNED by phase, cause and relevant equipment.

@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-14.4
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-14.5
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-14.4 · v1.14.4 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-14.5 · v1.14.5 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-14.4 · v1.14.4** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-14.5 · v1.14.5** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -822,3 +822,9 @@ python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 
 “What should we check before engine seating?” — Filter authorized LESSONS_LEARNED by phase, cause and relevant equipment. Convert approved anonymized lessons into preventive checks with stage, owner role and required evidence. For a late maker drawing check release before cutting. Never reopen or copy a previous NCR.
 
 “Ana makine oturtma öncesi nelere dikkat edelim?” — Yetkili LESSONS_LEARNED kaydını aşama, neden ve ekipmana göre süz. Paylaşıma uygun anonim dersleri aşama, sorumlu görev ve kanıtla önleyici kontrole dönüştür. Geciken maker resminde kesim öncesi yayını doğrula. Eski NCR kaydını açma veya kopyalama.
+
+### `mb sister documents` · Shared documents / Ortak belgeler
+
+“Which hulls need a review after GA R05?” — Link a controlled master to each authorized hull by document ID and pinned revision. Use 00-Common-Documents only with separate permission. Record the reference in Relationships with hull-specific release evidence. Leave Register paths inside each hull. Report affected hulls without switching active revisions.
+
+“GA R05 sonrası hangi tekneler incelenmeli?” — Ortak belgeyi yetkili teknelere belge kodu ve sabit revizyonla bağla. 00-Common-Documents için ayrı izin ara. Relationships içinde tekneye özel yayın dayanağını tut. Register yollarını tekne içinde bırak. Etkilenen tekneleri göster, geçerli revizyonu değiştirme.

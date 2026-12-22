@@ -29,3 +29,8 @@ def preventive_checks(lessons, tags):
     return sorted({(r['tag'],r['check']) for r in lessons
                    if r.get('approved_for_reuse') is True and r.get('tag') in tags
                    and r.get('check') and r.get('basis')})
+
+
+def affected_hulls(links, document, revision):
+    return sorted({r['hull'] for r in links if r['document']==document
+                   and r.get('revision')!=revision and r.get('accessible') is True})
