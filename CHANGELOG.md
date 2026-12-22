@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.23.0 · REV-23
+
+- Reconcile weight changes, three-axis moments and stability document references.
+- Ağırlık değişimlerini, üç eksendeki momentleri ve stabilite belge referanslarını karşılaştırın.
+
 ## v1.22.0 · REV-22
 
 - Review notices, claims, time extensions and guarantee deadlines using registers 12 and 13.

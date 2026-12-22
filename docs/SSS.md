@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-22
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-23
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -593,3 +593,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 **Is dispatch enough?** Check contractual service. Two calendar days after 28 February 2028 excluding the trigger ends on 1 March. Including it gives 29 February.
 
 **Gönderim yeterli mi?** Sözleşmedeki tebliğ koşulunu kontrol edin. 28 Şubat 2028’den itibaren iki takvim günü, ilk gün hariçse 1 Mart’ta, dahilse 29 Şubat’ta biter.
+
+<a id="weight"></a>
+
+## Weight and stability / Ağırlık ve stabilite
+
+**Can CG change with zero net weight change?** Yes. The 1,000 t example shifts 50 mm forward, 10 mm to starboard and 20 mm up. Verify the revised calculation independently.
+
+**Toplam ağırlık aynı kalınca ağırlık merkezi değişir mi?** Evet. 1.000 tonluk örnekte merkez 50 mm başa, 10 mm sancağa ve 20 mm yukarı kayar. Revize hesabı ayrıca doğrulayın.

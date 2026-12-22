@@ -1,0 +1,14 @@
+{
+  "hull": "NB-DEMO",
+  "cutoff": "2028-03-01",
+  "condition": "Lightship",
+  "datum": "AP forward +, CL starboard +, BL up +",
+  "units": "t,m",
+  "baseline": {"ref":"DEMO LS-1 Rev A", "date":"2028-01-01", "mass":1000, "cg":[40,0,5]},
+  "stability": {"ref":"DEMO STAB-01 Rev A","trial":"TR-0001","approval":"DEMO letter A"},
+  "changes": [
+    {"id":"W-01","drawing":"DWG-0001","rev":"B","date":"2028-02-05","operation":"move","mass":10,"from":[40,0,5],"to":[45,2,7],"evidence":"DEMO report 1"},
+    {"id":"W-02","drawing":"DWG-0002","rev":"A","date":"2028-02-12","operation":"add","mass":5,"to":[30,-1,4],"evidence":"DEMO report 2"},
+    {"id":"W-03","drawing":"DWG-0003","rev":"C","date":"2028-02-20","operation":"remove","mass":5,"from":[30,1,4],"evidence":"DEMO report 3"}
+  ]
+}

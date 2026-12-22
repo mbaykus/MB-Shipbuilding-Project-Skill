@@ -42,6 +42,8 @@ Use [`mb supply`](references/package-one.md) — Maker and logistics tracking / 
 
 Use [`mb claims`](references/package-two.md) — Contracts and claims / Sözleşme ve talepler.
 
+Use [`mb weight`](references/package-two.md) — Weight and stability / Ağırlık ve stabilite.
+
 Use [critical path](references/schedule.md) for `mb cpm` and `mb cpm delay`. / Kritik yol ve gecikme senaryolarında çalışma takvimini doğrula.
 
 ## Project documents / Proje belgeleri
@@ -92,7 +94,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.22.0 · REV-22 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.23.0 · REV-23 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
