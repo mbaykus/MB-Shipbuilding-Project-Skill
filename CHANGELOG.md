@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.28.0 · REV-28
+
+- Read past blank lines, unify hold checks and flag failed or unclear trial verdicts.
+- Boş satır sonrasını tara, bekleme noktalarını tutarlı denetle ve olumsuz veya belirsiz deneyleri işaretle.
+
 ## v1.27.0 · REV-27
 
 - Add a commercial rights review and private worksheet for training, support, libraries and ERP.

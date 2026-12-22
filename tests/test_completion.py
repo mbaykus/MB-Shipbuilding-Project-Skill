@@ -129,3 +129,27 @@ class Handover(Tracker):
         self.add(11,'P1',Status='Open',**{'Related IDs':'COM1','Severity':'A'})
         self.trial['Prerequisite IDs']='MC1, I2'
         self.assertEqual(self.run_check()[0]['attention_ids'],['I2','P1'])
+
+    def test_hold_aliases(self):
+        from tools.risks import technical
+        step=self.data[9][0]
+        for alias in ('H',' hp ','Hold','Hold Point','Bekleme noktası'):
+            step.update({'Point type':alias,'Release ref':''})
+            self.assertIn('I1',self.run_check()[0]['attention_ids'])
+            self.assertIn('Escalate',technical(9,step))
+
+    def test_verdict_language(self):
+        for value in ('Başarısız','BAŞARISIZ','QC failed','Kabul edilmedi','?','QC pending','Not passed'):
+            self.trial['Witness and verdict']=value
+            self.assertIn('COM1',self.run_check()[0]['attention_ids'],value)
+        for value in ('QC pass','QC • Başarılı','Kabul','Passed'):
+            self.trial['Witness and verdict']=value
+            self.assertNotIn('COM1',self.run_check()[0]['attention_ids'],value)
+
+    def test_blank_before_ncr(self):
+        self.add(11,'N1',Status='Open',**{'Related IDs':'S1'})
+        self.run_check()
+        path=next(self.root.glob('11-*.md'))
+        path.write_text(path.read_text().replace('|N1|','\n  \n|N1|'))
+        out=review(self.root,'DEMO',date(2028,3,2),self.mode,[self.key])
+        self.assertEqual(out['reviews'][0]['attention_ids'],['N1'])

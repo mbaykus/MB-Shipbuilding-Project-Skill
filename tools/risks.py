@@ -10,6 +10,11 @@ def known(value):
     return (value or '').strip().casefold() not in ('','tbd','unknown','n/a','-','bilinmiyor')
 
 
+def hold_point(row):
+    return ' '.join(row.get('Point type','').casefold().split()) in {
+        'h','hp','hold','hold point','bekleme noktası'}
+
+
 def cells(line):
     return [v.strip().replace(r'\|','|') for v in re.split(r'(?<!\\)\|',line.strip()[1:-1])]
 
@@ -21,7 +26,10 @@ def register(root, number):
     rows=[]
     header=[]
     started=False
-    for line in paths[0].read_text(encoding='utf8').splitlines():
+    for line_no, line in enumerate(paths[0].read_text(encoding='utf8').splitlines(),1):
+        line = line.strip()
+        if not line:
+            continue
         if not line.startswith('|'):
             if started:
                 break
@@ -33,7 +41,7 @@ def register(root, number):
                 started=True
             continue
         if not line.rstrip().endswith('|') or len(parts)!=len(header):
-            raise ValueError('Unexpected table layout')
+            raise ValueError(f'Unexpected table layout · {paths[0].name} L{line_no}')
         if not any(parts) or parts[0].startswith('---'):
             continue
         if not known(parts[0]) or any(r['ID']==parts[0] for r in rows):
@@ -119,7 +127,7 @@ def supply(row):
 
 
 def technical(number,row):
-    if number==9 and row.get('Point type','').casefold() in ('h','hp','hold','hold point'):
+    if number==9 and hold_point(row):
         if not known(row.get('Release ref')):
             return 'Escalate: hold without release evidence'
     if number==11 and row.get('Status')=='Closed' and not known(row.get('Verification and approver')):

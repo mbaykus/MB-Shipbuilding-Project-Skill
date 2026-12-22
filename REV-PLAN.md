@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-27 · v1.27.0
+**Current release** — REV-28 · v1.28.0
 
-**Güncel sürüm** — REV-27 · v1.27.0
+**Güncel sürüm** — REV-28 · v1.28.0
 
-**Next proposal** — No pending proposal
+**Next proposal** — Consistent reports
 
-**Sıradaki öneri** — Bekleyen öneri yok
+**Sıradaki öneri** — Tutarlı raporlar
 
-**Decision** — The approved roadmap is complete.
+**Decision** — Approved
 
-**Karar** — Onaylanan revizyon planı tamamlandı.
+**Karar** — Onaylandı
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -20,13 +20,13 @@ Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş program
 
 ## Package scope / Paket kapsamı
 
-Package 4 · REV-26 open source quality, REV-27 commercial scope.
+Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 
-Paket 4 · REV-26 açık kaynak kalitesi, REV-27 ticari kapsam.
-
-## Future proposals / Daha sonraki öneriler
-
-All four packages delivered. / Dört paket de tamamlandı.
+- REV-28 · Closure evidence / Kapatma kanıtları · Delivered / Tamamlandı
+- REV-29 · Consistent reports / Tutarlı raporlar · Approved / Onaylandı
+- REV-30 · Choices and navigation / Seçimler ve gezinme · Approved / Onaylandı
+- REV-31 · Context and session continuity / Bağlam ve oturum sürekliliği · Approved / Onaylandı
+- REV-32 · Regression and portability / Regresyon ve taşınabilirlik · Approved / Onaylandı
 
 ## Release history / Sürüm geçmişi
 
@@ -100,6 +100,7 @@ All four packages delivered. / Dört paket de tamamlandı.
 | REV-25 | v1.25.0 | [System handover / Sistem teslimi](docs/USER-GUIDE.md#handover) |
 | REV-26 | v1.26.0 | [Open source quality / Açık kaynak kalitesi](docs/USER-GUIDE.md#demo) |
 | REV-27 | v1.27.0 | [Commercial scope / Ticari kapsam](docs/USER-GUIDE.md#commercial) |
+| REV-28 | v1.28.0 | [Closure evidence / Kapatma kanıtları](docs/USER-GUIDE.md#qa28) |
 
 ## Release checklist / Her revizyonda
 

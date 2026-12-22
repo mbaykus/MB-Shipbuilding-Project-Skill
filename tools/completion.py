@@ -4,11 +4,12 @@ from datetime import date
 import json
 from pathlib import Path
 import re
+import unicodedata
 
 if __package__:
-    from .risks import charter, known, register
+    from .risks import charter, known, register, hold_point
 else:
-    from risks import charter, known, register
+    from risks import charter, known, register, hold_point
 
 
 def links(row, fields=('Related IDs',)):
@@ -27,10 +28,16 @@ def findings(number, row, cutoff):
         11: ['Verification and approver']
     }.get(number, [])
     if number == 9:
-        if row.get('Point type','').casefold() in ('h','hold','hold point') or known(row.get('Space ID')):
+        if hold_point(row) or known(row.get('Space ID')):
             required = required + ['Release ref']
         if row.get('Result','').casefold() not in ('pass','accepted','uygun','kabul'):
             issues.append('Check inspection result / Muayene sonucunu doğrula')
+    if number == 10:
+        # Accept only a clear final verdict. Unknown and mixed results need review.
+        verdict = unicodedata.normalize('NFC',row.get('Witness and verdict','')).casefold().replace('ı','i').replace('\u0307','').strip()
+        if (not re.search(r'\b(pass|passed|accepted|başarili|uygun|kabul)\b[.! ]*$', verdict)
+                or re.search(r'\b(not|failed|fail|rejected|başarisiz|değil|bekliyor|pending|şartli|ret)\b',verdict)):
+            issues.append('Verify verdict / Deney sonucunu doğrula')
     for key in ['Evidence','Updated',*required]:
         if not known(row.get(key)):
             issues.append('Missing / Eksik · '+key)

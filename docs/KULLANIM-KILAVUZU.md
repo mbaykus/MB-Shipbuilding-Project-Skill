@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-27
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-28
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-27 · v1.27.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-28 · v1.28.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-27 · v1.27.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-28 · v1.28.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1177,3 +1177,11 @@ Araç 06 ve 09–11 kayıtlarını, doğrudan bağlantıları ve ters NCR atıfl
 `mb commercial` — “Can I sell training and a private ERP connector?” Read COMMERCIAL.md and LICENSING.md. Assess each deliverable separately. Reuse clear facts. For unresolved scope offer multiple choices for training, support, library and ERP, Other / Your note and text fallback under choices.md. Show deliverable, source rights, distribution, remote access, missing evidence and next action. Keep business details private. Never issue legal approval or grant rights.
 
 `mb commercial` — “Eğitim ve özel ERP bağlantısı satabilir miyim?” COMMERCIAL.md ve LICENSING.md üzerinden her kalemi ayrı incele. Açık bilgiyi tekrar sorma. Belirsiz kapsam için choices.md uyarınca eğitim, destek, kütüphane ve ERP çoklu seçimi, Diğer / Notunuz ve metin alternatifi sun. Teslim kalemini, kaynak haklarını, dağıtımı, ağ erişimini, eksik kanıtı ve sonraki işi göster. Ticari ayrıntıları gizli tut. Hukuki onay veya lisans verme.
+
+<a id="qa28"></a>
+
+## Closure evidence / Kapatma kanıtları
+
+For `mb handover` and `mb spaces` check every flagged ID. H, HP, Hold and Hold Point all require release evidence. Record a clear final verdict such as “QC • Pass”. Inspect every attempt and reconcile record counts before any release.
+
+`mb handover` ve `mb spaces` için işaretlenen kimlikleri kontrol edin. H, HP, Hold ve Hold Point aynı izin kontrolünden geçer. “KK • Başarılı” gibi açık sonuç yazın. İzin öncesi her denemeyi ve kayıt sayısını doğrulayın.

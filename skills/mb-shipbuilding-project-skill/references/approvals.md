@@ -83,3 +83,7 @@ Tanımları yalnız `mb workflow apply` yazar. Açık yetkili kayıtta incelenen
 Python 3.9+ integrations can use `approval_checks.age` for open calendar-day clocks and `approval_checks.assess` for a verified set of steps grouped by hull, subject, revision and attempt. Supply dates as `datetime.date` and one unique ID per step and party. Model a hold release as its own action. The helper checks supplied references and ordering. It cannot authenticate documents, infer missing steps or decide compliance. Chat uses the rules above without Python.
 
 Python 3.9+ entegrasyonları açık işler için `approval_checks.age` ile takvim günü hesabı, `approval_checks.assess` ile tekne, konu, revizyon ve denemeye göre ayrılmış doğrulanmış adım kontrolü yapabilir. Tarihleri `datetime.date` olarak verin. Her adım ve taraf için benzersiz kimlik kullanın. Bekleme noktasının kaldırılmasını ayrı işlem olarak tanımlayın. Araç verilen referansları ve sırayı denetler. Belge gerçekliğini, eksik adımları veya uygunluğu belirleyemez. Sohbet ortamında Python gerekmez.
+
+Treat H, HP, Hold, Hold Point and Bekleme noktası alike. Reconcile rows across blank lines. A closed trial with a failed, mixed or unclear verdict still needs review. Preserve original wording and the full retest chain.
+
+H, HP, Hold, Hold Point ve Bekleme noktası aynı kontrolü gerektirir. Boş satırlardan sonraki kayıtları da sayın. Kapalı deneyde başarısız, çelişkili veya belirsiz sonucu inceleyin. İlk ifadeyi ve tekrar deney zincirini koruyun.

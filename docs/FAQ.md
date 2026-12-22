@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-27
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-28
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -633,3 +633,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 **Does paid support change the license?** No. Review delivered patches, modified network services and any separate licensing request individually. See [commercial review](../COMMERCIAL.md).
 
 **Ücretli destek lisansı değiştirir mi?** Hayır. Verilen yamaları, değiştirilmiş ağ hizmetlerini ve ayrı lisans taleplerini tek tek inceleyin. [Ticari değerlendirme](../COMMERCIAL.md) bölümüne bakın.
+
+<a id="qa28"></a>
+
+## Closure evidence / Kapatma kanıtları
+
+**Is Closed sufficient?** An unclear or failed trial still needs review. Blank lines within a table no longer hide later NCRs.
+
+**Closed yeterli mi?** Belirsiz veya başarısız deney yine incelenir. Tablo içindeki boş satırlar sonraki NCR’ları gizlemez.
