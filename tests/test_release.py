@@ -15,6 +15,9 @@ class Release(unittest.TestCase):
         history = re.findall(r"^\| (REV-\d+(?:[A-Z]|\.\d+)?) \| (v[\d.]+) \|", plan, re.M)
         self.assertEqual(len(history), len(set(k for k, v in history)))
         self.assertEqual(len(history), len(set(v for k, v in history)))
+        current = (ROOT / "CHANGELOG.md").read_text(encoding="utf8")
+        headings = re.findall(r"^## (v[0-9.]+) ", current, re.M)
+        self.assertEqual(len(headings), len(set(headings)))
         rev, tag = history[-1]
         self.assertEqual(tag, "v" + version)
         self.assertIn(f"**Güncel sürüm** — {rev} · {tag}", plan)

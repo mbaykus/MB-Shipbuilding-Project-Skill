@@ -27,7 +27,7 @@ with sync_playwright() as pw:
   assert p.locator('#group-equipment input:checked').count()==3
   p.click('#lang')
   assert 'Main engine' in p.locator('#result').input_value()
-  for topic in ['templates','wbs','risks','weekly','milestones','settings','setup','docs','delivery','sister']:
+  for topic in ['templates','wbs','progress','risks','weekly','milestones','settings','setup','docs','delivery','sister']:
    p.select_option('#topic',topic)
    assert p.locator('fieldset').count()==p.locator('fieldset textarea').count()>0
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),topic

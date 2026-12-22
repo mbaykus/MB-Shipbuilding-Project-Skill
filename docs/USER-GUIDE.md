@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-16.7
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-17
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-16.7 · v1.16.7 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-17 · v1.17.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-16.7 · v1.16.7** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-17 · v1.17.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -983,3 +983,31 @@ A pump due on 5 January is promised for 8 January. The three-day gap points to W
 “What needs attention this week?” — Show urgent holds before ranked risks and the next seven days of actions. Reuse existing IDs and flag unavailable sources. Do not add duplicate daily or weekly files.
 
 “Bu hafta hangi işlere öncelik vermeliyim?” — Önce acil engelleri, ardından öncelikli riskleri ve yedi günlük aksiyonları göster. Mevcut kodları kullan ve okunamayan kaynakları belirt. Yeni günlük veya haftalık dosya açma.
+
+<a id="progress"></a>
+
+## Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer
+
+`mb progress` — “Compare B12 with the approved plan at 8 January.” Use cumulative accepted quantities. `mb evm` — “Compare cost efficiency and plan performance.” Only for authorized cost data.
+
+`mb progress` — “8 Ocak itibarıyla B12’yi onaylı planla karşılaştır.” Birikimli kabul miktarlarını kullanın. `mb evm` — “Maliyet ve program performansını karşılaştır.” Maliyet verileri için yetki gerekir.
+
+| Fictional package / Kurgusal paket | Weight / Pay | Total / Toplam | Plan | Accepted / Kabul | Budget / Bütçe EUR |
+|---|---:|---:|---:|---:|---:|
+| WP-10 Steel / Çelik | 60% | 100 t | 80 t | 70 t | 50,000 |
+| WP-20 Piping / Boru | 40% | 50 spool | 25 | 15 | 50,000 |
+
+The approved physical mix gives 68% planned and 54% accepted, 14 percentage points behind. With EUR 62,500 incurred, PV is EUR 65,000 and EV is EUR 50,000. SPI is 0.7692 and CPI is 0.80. If cost efficiency persists, the conditional forecast is EUR 125,000.
+
+Fiziksel plan %68, kabul edilen ilerleme %54, fark −14 yüzde puan. Gerçekleşen maliyet 62.500 EUR. Bütçe bazında PV 65.000, EV 50.000 EUR. SPI 0,7692 ve CPI 0,80. Aynı maliyet verimi sürerse tahmini toplam maliyet 125.000 EUR olur.
+
+[Optional input example / İsteğe bağlı girdi örneği](../templates/planning/Progress-Example.json) · [Rules / Kurallar](../skills/mb-shipbuilding-project-skill/references/progress.md)
+
+```sh
+python3 tools/progress.py templates/planning/Progress-Example.json
+python3 tools/progress.py templates/planning/Progress-Example.json --costs
+```
+
+Use a private copy with a single cutoff, baseline and weight basis. Each row has a unique leaf ID, unit, scope quantity, cumulative plan, cumulative accepted quantity and evidence. Optional `--wbs PATH` verifies the complete leaf set against the JSON export. The assistant can prepare this input from existing records. No new weekly form is required.
+
+Özel kopyada tek kesim tarihi, baz plan ve ağırlık dayanağı kullanın. Her satırda tekil alt iş kodu, birim, kapsam miktarı, birikimli plan, kabul ve kanıt bulunur. İsteğe bağlı `--wbs DOSYA` ile tüm alt işler JSON aktarımıyla karşılaştırılır. Asistan bu girdiyi mevcut kayıtlardan hazırlayabilir. Yeni haftalık form gerekmez.

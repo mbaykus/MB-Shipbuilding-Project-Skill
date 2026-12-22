@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.17.0 · REV-17
+
+- Physical progress and earned value. Measure approved quantities separately from cost performance.
+- Fiziksel ilerleme ve kazanılmış değer. Onaylı miktarları maliyet performansından ayrı ölçün.
+
 ## v1.16.7 · REV-16.7
 
 - Weekly early warning. Show urgent holds before ranked risks and the next seven days of actions.

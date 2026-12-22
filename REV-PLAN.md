@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-16.7 · v1.16.7
+**Current release** — REV-17 · v1.17.0
 
-**Güncel sürüm** — REV-16.7 · v1.16.7
+**Güncel sürüm** — REV-17 · v1.17.0
 
-**Next proposal** — REV-17 · v1.17.0 · Progress and earned value
+**Next proposal** — REV-18 · v1.18.0 · Critical path and schedule
 
-**Sıradaki öneri** — REV-17 · v1.17.0 · İlerleme ve kazanılmış değer
+**Sıradaki öneri** — REV-18 · v1.18.0 · Kritik yol ve iş programı
 
-**Decision** — REV-17 awaits scope approval.
+**Decision** — Included in this package.
 
-**Karar** — REV-17 için kapsam onayı bekleniyor.
+**Karar** — Bu pakete dahil.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -20,19 +20,9 @@ Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş program
 
 ## Package scope / Paket kapsamı
 
-Approved through REV-16.7 in this order: template reuse, work packages and risk management. REV-17 remains a proposal for progress, SPI, CPI and forecasts using approved weights, budgets and actuals.
+Progress and earned value, followed by critical path and delay scenarios.
 
-REV-16.7 dahil şablon kullanımı, iş paketleri ve risk yönetimi onaylandı. REV-17 önerisi onaylı ağırlıklar, bütçe ve gerçekleşmeler üzerinden ilerleme, SPI, CPI ve tahminleri kapsar.
-
-## Next steps / Sonraki işler
-
-The order from REV-18 onward is provisional. Approval fixes the scope and numbering. Listing work authorizes no development, budget or deadline.
-
-REV-18 ve sonrası için sıra öneridir. Numaralar kapsam onaylanınca kesinleşir. Tarih ve bütçe taahhüdü yoktur. Bir işin buraya yazılması geliştirme izni vermez.
-
-| Candidate revision / Aday revizyon | Scope / Kapsam | Expected outcome / Tamamlandığında kullanıcı ne yapabilir? |
-|---|---|---|
-| REV-18 | Critical path and schedule / Kritik yol ve iş programı | Calculate critical path, float and delay impact where logic, durations and calendars permit. / Bağımlılıklar, süreler ve takvim yeterliyse kritik yolu, bollukları ve gecikme etkisini hesaplar. |
+Fiziksel ilerleme ve kazanılmış değerin ardından kritik yol ve gecikme senaryoları.
 
 ## Future proposals / Daha sonraki öneriler
 
@@ -113,6 +103,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-16.5 | v1.16.5 | [Technical and class risks / Teknik riskler ve klas](docs/USER-GUIDE.md#risks) |
 | REV-16.6 | v1.16.6 | [Mitigation actions / Önleyici aksiyonlar](docs/USER-GUIDE.md#risks) |
 | REV-16.7 | v1.16.7 | [Weekly early warning / Haftalık erken uyarı](docs/USER-GUIDE.md#risks) |
+| REV-17 | v1.17.0 | [Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer](docs/USER-GUIDE.md#progress) |
 
 ## Release checklist / Her revizyonda
 

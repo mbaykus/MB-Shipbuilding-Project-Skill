@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-16.7
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-17
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -545,3 +545,11 @@ Use `mb risks weekly`. Show urgent holds before ranked risks and the next seven 
 ### 68. Bu hafta hangi işlere öncelik vermeliyim?
 
 `mb risks weekly` kullanın. Önce acil engelleri, ardından öncelikli riskleri ve yedi günlük aksiyonları göster.
+
+### 69. Why do physical progress and EV divided by BAC differ?
+
+The first uses approved physical weights. The second uses budgets. Keep both bases visible to authorized readers.
+
+### 69. Fiziksel ilerleme ile EV / BAC neden farklı?
+
+İlki onaylı fiziksel ağırlıkları, ikincisi bütçe paylarını kullanır. Yetkili okuyucuya iki dayanağı da gösterin.
