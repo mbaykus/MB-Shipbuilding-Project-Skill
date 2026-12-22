@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.24.0 · REV-24
+
+- Review tank, block and space closure evidence, outstanding work and permit records.
+- Tank, blok ve mahal kapatma kanıtlarını, açık işleri ve izin kayıtlarını inceleyin.
+
 ## v1.23.0 · REV-23
 
 - Reconcile weight changes, three-axis moments and stability document references.

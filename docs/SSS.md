@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-23
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-24
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -601,3 +601,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 **Can CG change with zero net weight change?** Yes. The 1,000 t example shifts 50 mm forward, 10 mm to starboard and 20 mm up. Verify the revised calculation independently.
 
 **Toplam ağırlık aynı kalınca ağırlık merkezi değişir mi?** Evet. 1.000 tonluk örnekte merkez 50 mm başa, 10 mm sancağa ve 20 mm yukarı kayar. Revize hesabı ayrıca doğrulayın.
+
+<a id="spaces"></a>
+
+## Tanks, blocks and spaces / Tank, blok ve mahal
+
+**All welds are closed. Can we close the tank?** Check the complete scope. For example a reopened coating NCR or missing hold release still needs review, even with a recorded permit.
+
+**Kaynaklar kapandı. Tankı kapatabilir miyiz?** Kapsamın tamamını kontrol edin. Örneğin yeniden açılan boya NCR’ı veya eksik bekleme noktası izni, kayıtlı bir izin olsa bile inceleme gerektirir.

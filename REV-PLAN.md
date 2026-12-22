@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-23 · v1.23.0
+**Current release** — REV-24 · v1.24.0
 
-**Güncel sürüm** — REV-23 · v1.23.0
+**Güncel sürüm** — REV-24 · v1.24.0
 
-**Next proposal** — Tanks, blocks and spaces
+**Next proposal** — System handover
 
-**Sıradaki öneri** — Tank, blok ve mahal
+**Sıradaki öneri** — Sistem teslimi
 
-**Decision** — Scope and numbering await approval.
+**Decision** — Approved within Package 3.
 
-**Karar** — Kapsam ve numara için onay bekleniyor.
+**Karar** — Paket 3 kapsamında onaylandı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -20,9 +20,9 @@ Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş program
 
 ## Package scope / Paket kapsamı
 
-Package 2 · REV-22 contracts and claims, REV-23 weight and stability records.
+Package 3 · REV-24 location closure records, REV-25 system handover packages.
 
-Paket 2 · REV-22 sözleşme ve talepler, REV-23 ağırlık ve stabilite kayıtları.
+Paket 3 · REV-24 mahal kapatma kayıtları, REV-25 sistem devir paketleri.
 
 ## Future proposals / Daha sonraki öneriler
 
@@ -32,7 +32,6 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 
 | Topic / Konu | Current basis / Mevcut dayanak | Potential extension / Açık geliştirme |
 |---|---|---|
-| Tanks, blocks and spaces / Tank, blok ve mahal | 05–09 | Completion and closure permits by location / Mahal bazında tamamlanma ve kapatma izinleri |
 | System handover / Sistem teslimi | 06, 09–11 | Mechanical completion, commissioning and handover packages / Mekanik tamamlama, devreye alma ve sistem devir paketleri |
 | Open source quality / Açık kaynak kalitesi | Tests and contribution guide / Testler ve katkı rehberi | GitHub checks, sample project, security and contribution documents / Otomatik GitHub testleri, örnek proje, güvenlik ve katkı belgeleri |
 | Commercial scope / Ticari kapsam | Licensing guide / Lisanslama rehberi | Separate rights and scope review for training, support, private libraries and ERP integrations / Eğitim, destek, özel kütüphaneler ve ERP bağlantıları için ayrı hak ve kapsam incelemesi |
@@ -105,6 +104,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-21 | v1.21.0 | [Maker and logistics tracking / Üretici ve sevkiyat takibi](docs/USER-GUIDE.md#supply) |
 | REV-22 | v1.22.0 | [Contracts and claims / Sözleşme ve talepler](docs/USER-GUIDE.md#claims) |
 | REV-23 | v1.23.0 | [Weight and stability / Ağırlık ve stabilite](docs/USER-GUIDE.md#weight) |
+| REV-24 | v1.24.0 | [Tanks, blocks and spaces / Tank, blok ve mahal](docs/USER-GUIDE.md#spaces) |
 
 ## Release checklist / Her revizyonda
 

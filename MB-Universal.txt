@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.23.0
+MB Shipbuilding Project Skill · Universal · v1.24.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -43,6 +43,8 @@ Use [`mb supply`](references/package-one.md) — Maker and logistics tracking / 
 Use [`mb claims`](references/package-two.md) — Contracts and claims / Sözleşme ve talepler.
 
 Use [`mb weight`](references/package-two.md) — Weight and stability / Ağırlık ve stabilite.
+
+Use [`mb spaces`](references/package-three.md) — Tanks, blocks and spaces / Tank, blok ve mahal.
 
 Use [critical path](references/schedule.md) for `mb cpm` and `mb cpm delay`. / Kritik yol ve gecikme senaryolarında çalışma takvimini doğrula.
 
@@ -94,7 +96,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.23.0 · REV-23 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.24.0 · REV-24 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -903,6 +905,25 @@ Use the exact charter hull and yard value. The helper reads one local tracker an
 Use the exact charter hull and yard value. For this calculation Required on site means the installation need date. If your register uses a goods receipt deadline instead, reconcile it before calculating. Use actual release first. Otherwise estimate readiness from receipt, then ETA, then promised arrival in that order plus inspection calendar days. Unknown days stay unknown. Positive margin is spare time. Verify stale forecasts before relying on them. Mark nonrequired evidence N/A only with a documented basis. No automatic supplier updates.
 
 00 dosyasındaki tekne ve tersane değerini aynen kullanın. Bu hesapta Required on site montaj ihtiyaç tarihidir. Alan mal kabul terminini gösteriyorsa önce tarih anlamını netleştirin. Fiilî kullanım izni varsa onu esas alın. Yoksa sırasıyla fiilî varış, ETA veya taahhüt tarihinden ilk mevcut olana muayene süresini takvim günü olarak ekleyin. Bilinmeyen süreyi sıfır saymayın. Pozitif pay kalan süredir. Eski tahminleri teyit edin. Gerekmeyen belgeler için yalnız dayanak varsa N/A kullanın. Tedarikçiden otomatik veri çekilmez.
+
+=== references/package-three.md ===
+# Package 3 / Paket 3
+
+## Tanks, blocks and spaces / Tank, blok ve mahal
+
+`mb spaces` — “What prevents closing TK-01 and B12?” Reuse the authorized hull registers. Lead with open NCRs, holds, missing releases, unresolved IDs and owners. Compare the location with the applicable drawings, ITP, production scope and approval matrix. Check weld/NDT records, penetration and leak tests, coating repairs, outfitting, cleanliness and final inspection where required. Treat a reopened boundary as a fresh review. Keep former permits in history.
+
+`mb spaces` — “TK-01 ve B12’nin kapatılmasını ne engelliyor?” Teknenin izinli kayıtlarını kullan. Açık NCR, bekleme noktası, eksik izin, çözülemeyen bağlantı ve sorumluları öne al. Mahali geçerli resim, ITP, üretim kapsamı ve onay matrisiyle karşılaştır. Gerekli kaynak ve NDT kayıtlarını, geçişleri, sızdırmazlık deneylerini, boya tamirini, teçhizatı, temizliği ve son muayeneyi incele. Yeniden açılan mahali tekrar değerlendir. Önceki izinleri geçmişte koru.
+
+`python3 tools/completion.py spaces path/to/nb-tracker "NB-DEMO" 2028-03-02 TK-01 B12`
+
+Use the exact charter hull and yard. In 09 mark one final inspection per location with Space ID, Space type, Closure permit and Permit state. Example values are TK-01, Tank, CP-07 and Issued. Related IDs might contain `WLD-0001, COT-0001, ITP-0002`. Use exact IDs separated by commas or semicolons. The helper reads 05–09 and 11. It includes direct links and NCRs matching Location or referring back to selected IDs. A count of closed rows with populated fields measures record coverage only. Check free text, permits, dates, exclusions and unlinked work manually. The helper cannot issue permits or authorize entry or closure.
+
+00 kaydındaki tekne ve tersane değerini aynen kullanın. 09’da mahal başına bir son muayene satırına mahal kodu, türü, kapatma izin referansı ve durumunu girin. Örnek değerler TK-01, Tank, CP-07 ve Issued. Related IDs alanına `WLD-0001, COT-0001, ITP-0002` gibi tam kimlikleri virgülle veya noktalı virgülle ayırarak yazın. Araç 05–09 ve 11’i okur. Doğrudan bağlantıları, mahal koduyla eşleşen veya seçili kayıtlara atıf yapan NCR’ları gösterir. Alanları dolu kapalı satır sayısı yalnız kayıt kapsamını gösterir. Serbest metni, izinleri, tarihleri, istisnaları ve bağlantısız işleri ayrıca inceleyin. Araç izin vermez, giriş veya kapatma yetkisi oluşturmaz.
+
+Apply choices.md throughout Package 3. Skip questions for clear requests. Offer unresolved scopes together with multiple selection, Other / Your note and a text fallback like A+C. For older records, show an evidence draft with gaps. Never require a new form. A selection cannot grant approval.
+
+Paket 3 boyunca choices.md kurallarını uygula. Açık isteği tekrar sorma. Belirsiz kapsamları tek seferde çoklu seçim, Diğer / Notunuz ve A+C gibi metin seçeneğiyle sun. Eski kayıtlarda eksikleri gösteren kanıt taslağı hazırla. Yeni form zorunluluğu getirme. Seçim onay sağlamaz.
 
 === references/package-two.md ===
 # Package 2 / Paket 2
@@ -2243,9 +2264,11 @@ Use one row per record. Start with `ITP-0001`. Replace the blank row. Use ISO da
 
 Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numarayla doldurun. Tarihleri ISO biçiminde yazın. Evidence alanında belgeyi, revizyonu ve sayfa veya madde numarasını belirtin.
 
-| ID | Plan rev and step | Point type | Notice ref and date | Scheduled date | Required parties | Attendance | Criterion | Result | Release ref | Owner | Due | Status | Next action | Related IDs | Evidence | Updated |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+Optional closure review / İsteğe bağlı kapatma incelemesi · `mb spaces` · Tag the final ITP step with a unique Space ID and type (Tank, Block, Space). Link work and exceptions in Related IDs. Cite the signed permit and its recorded state (Issued, Pending, Revoked, Reopened). / Son ITP adımına benzersiz mahal kodu ve türünü (tank, blok, mahal) ekleyin. İş ve eksikleri Related IDs ile bağlayın. İmzalı izin referansını ve durumunu (verildi, bekliyor, iptal, yeniden açıldı) belirtin.
+
+| ID | Plan rev and step | Point type | Notice ref and date | Scheduled date | Required parties | Attendance | Criterion | Result | Release ref | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Space ID | Space type | Closure permit | Permit state |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 
@@ -2575,17 +2598,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-23 · v1.23.0
+**Current release** — REV-24 · v1.24.0
 
-**Güncel sürüm** — REV-23 · v1.23.0
+**Güncel sürüm** — REV-24 · v1.24.0
 
-**Next proposal** — Tanks, blocks and spaces
+**Next proposal** — System handover
 
-**Sıradaki öneri** — Tank, blok ve mahal
+**Sıradaki öneri** — Sistem teslimi
 
-**Decision** — Scope and numbering await approval.
+**Decision** — Approved within Package 3.
 
-**Karar** — Kapsam ve numara için onay bekleniyor.
+**Karar** — Paket 3 kapsamında onaylandı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2595,9 +2618,9 @@ Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş program
 
 ## Package scope / Paket kapsamı
 
-Package 2 · REV-22 contracts and claims, REV-23 weight and stability records.
+Package 3 · REV-24 location closure records, REV-25 system handover packages.
 
-Paket 2 · REV-22 sözleşme ve talepler, REV-23 ağırlık ve stabilite kayıtları.
+Paket 3 · REV-24 mahal kapatma kayıtları, REV-25 sistem devir paketleri.
 
 ## Future proposals / Daha sonraki öneriler
 
@@ -2607,7 +2630,6 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 
 | Topic / Konu | Current basis / Mevcut dayanak | Potential extension / Açık geliştirme |
 |---|---|---|
-| Tanks, blocks and spaces / Tank, blok ve mahal | 05–09 | Completion and closure permits by location / Mahal bazında tamamlanma ve kapatma izinleri |
 | System handover / Sistem teslimi | 06, 09–11 | Mechanical completion, commissioning and handover packages / Mekanik tamamlama, devreye alma ve sistem devir paketleri |
 | Open source quality / Açık kaynak kalitesi | Tests and contribution guide / Testler ve katkı rehberi | GitHub checks, sample project, security and contribution documents / Otomatik GitHub testleri, örnek proje, güvenlik ve katkı belgeleri |
 | Commercial scope / Ticari kapsam | Licensing guide / Lisanslama rehberi | Separate rights and scope review for training, support, private libraries and ERP integrations / Eğitim, destek, özel kütüphaneler ve ERP bağlantıları için ayrı hak ve kapsam incelemesi |
@@ -2680,6 +2702,7 @@ Numara verilmemiş işler, mevcut kayıtların olası genişletmeleridir.
 | REV-21 | v1.21.0 | [Maker and logistics tracking / Üretici ve sevkiyat takibi](docs/USER-GUIDE.md#supply) |
 | REV-22 | v1.22.0 | [Contracts and claims / Sözleşme ve talepler](docs/USER-GUIDE.md#claims) |
 | REV-23 | v1.23.0 | [Weight and stability / Ağırlık ve stabilite](docs/USER-GUIDE.md#weight) |
+| REV-24 | v1.24.0 | [Tanks, blocks and spaces / Tank, blok ve mahal](docs/USER-GUIDE.md#spaces) |
 
 ## Release checklist / Her revizyonda
 
