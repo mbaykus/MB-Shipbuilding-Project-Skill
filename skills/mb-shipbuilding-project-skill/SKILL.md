@@ -38,6 +38,10 @@ Use [Risk register / Risk kaydı](references/risks.md) for `mb risks weekly`, `m
 
 Use [progress](references/progress.md) for `mb progress` and `mb evm` before generic reporting. Route block, steel and hull production to BLOCK-PROGRESS.md. Keep WBS and earned value separate. / Blok, çelik ve tekne imalatında BLOCK-PROGRESS.md kullan. İş paketi ve kazanılmış değer hesaplarını ayrı tut.
 
+At block setup and when stages are missing, briefly explain “Not applicable” and the required reason. Never infer it from blanks, absent rows or N/A. Only the user can select it. If a decision is needed, group missing pairs by stage in one question. Accept multiple choices, custom notes and plain text. Skip questions when clear. Keep both notices in summaries when relevant. Give the entry hint once for missing reported pairs. Show the excluded count, weight share if known and the warning that percentages may change without new work.
+
+Blok takibini kurarken ve eksik kademe bulunduğunda “Uygulanmaz” seçeneğini ve gerekçe şartını kısaca açıklayın. Boş hücreden, eksik satırdan veya N/A ifadesinden bu sonucu çıkarmayın. Yalnız kullanıcı seçebilir. Karar gerekiyorsa eksik çiftleri kademeye göre gruplayıp tek soruda sorun. Çoklu seçim, özel not ve düz metin kabul edin. Yanıt açıksa tekrar sormayın. Özette ilgili iki bildirimi koruyun. Bildirilen ilerlemede eksik çiftler varsa giriş ipucunu bir kez verin. Kapsam dışı çift sayısını, biliniyorsa ağırlık payını ve iş yapılmadan yüzdenin değişebileceği uyarısını gösterin.
+
 Use [`mb dashboard`](references/package-one.md) — Management dashboard / Yönetim raporu.
 
 Use [`mb rules`](references/package-one.md) — Class and flag applicability / Klas ve bayrak uygulanabilirliği.
@@ -106,7 +110,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.43.2 · REV-43.2 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.43.3 · REV-43.3 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 

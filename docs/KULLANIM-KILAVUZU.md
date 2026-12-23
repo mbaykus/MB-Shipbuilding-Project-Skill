@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-43.2
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-43.3
 
 [Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-43.2 · v1.43.2 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-43.3 · v1.43.3 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-43.2 · v1.43.2** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-43.3 · v1.43.3** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1039,6 +1039,14 @@ Birden çok kademeyi tek mesajda isteyin. Örneğin “Kesim ve erection, B01 no
 **Tonaj.** Bin iki yüz ton için 1200 girin. 1.200 ve 1,200 yazımları 1,2 t okunur ve uyarı verir. Önce blok sayısını ve toplam tonajı kontrol edin. %50 için 50 girin.
 
 **Gecikmesi değerlendirilemeyen işler.** Revize tarih girilmişse revize planı, aksi halde baz planı kontrol edin. Tamamlandığı bildirilmemiş bir işte hatalı başlangıç, eksik veya geçersiz bitiş ya da ters tarihler gecikme kontrolünü engeller. Başlangıç boşsa geçerli bitiş tek başına yeterlidir. Tarihsiz çiftler listelenmez. Bitiş geçmiş ve bildirilen ilerleme boşsa gecikme kararı vermeden önce saha bildirimini doğrulayın. Geçmiş tarihli raporlarda daha yeni kayıtlar için üstteki uyarıya bakın.
+
+**NB-DEMO · B02/ST-01** — If this stage does not apply, enter `Not applicable` or `Uygulanmaz` in `Reported %` and “No panel, plan note P-01” in `Evidence`. Leave `Accepted %` blank or repeat the marker. Leave actual dates blank. A blank row or N/A means unknown. Record the change in History. Removing work from scope can change the hull percentage without new production.
+
+**NB-DEMO · B02/ST-01** — Bu kademe uygulanmıyorsa `Reported %` hücresine `Uygulanmaz` veya `Not applicable`, `Evidence` hücresine “Panel yok, plan notu P-01” yazın. `Accepted %` boş kalsın veya aynı ifadeyi tekrarlayın. Gerçek tarihleri boş bırakın. Boş satır veya N/A, bilinmeyen veridir. Değişikliği History / Geçmiş bölümüne kaydedin. Kapsamdan çıkarma, yeni iş yapılmadan tekne yüzdesini değiştirebilir.
+
+The excluded pair accounts for 7.50% of the original weight in the two-block example. Reported progress becomes 10.81% and accepted progress 9.19%.
+
+İki bloklu örnekte bu çift ilk iş ağırlığının %7,50’sidir. Bildirilen ilerleme %10,81, kabul edilen ilerleme %9,19 olur.
 
 ### Work packages / İş paketleri
 

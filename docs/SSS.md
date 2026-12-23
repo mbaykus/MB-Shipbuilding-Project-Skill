@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-43.2
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-43.3
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -569,6 +569,14 @@ Check the missing pairs and tonnes. Each series has its own coverage. A positive
 ### 71. Bir seride tekne yüzdesi neden boş?
 
 Eksik çiftleri ve tonajları kontrol edin. Her serinin kapsamı ayrıdır. Kanıtsız pozitif kabul hesaba girmez. Eksik veride yalnız hesaplanabilen kapsam gösterilir. Revize plan girilmemişse tanımsız kalır. Geciken işler listesinde revizyonu olmayan çiftin baz bitişi kullanılır. Kullanılan planda tarih girilmiş ancak geçerli bitiş yoksa %100 bildirilmeyen işler “Gecikmesi değerlendirilemeyen işler” bölümünde gösterilir.
+
+### 72. How do I exclude a stage for one block?
+
+**NB-DEMO · B02/ST-01** — If this stage does not apply, enter `Not applicable` or `Uygulanmaz` in `Reported %` and “No panel, plan note P-01” in `Evidence`. Leave `Accepted %` blank or repeat the marker. Leave actual dates blank. A blank row or N/A means unknown. Record the change in History. Removing work from scope can change the hull percentage without new production.
+
+### 72. Tek bir blokta uygulanmayan kademeyi nasıl belirtirim?
+
+**NB-DEMO · B02/ST-01** — Bu kademe uygulanmıyorsa `Reported %` hücresine `Uygulanmaz` veya `Not applicable`, `Evidence` hücresine “Panel yok, plan notu P-01” yazın. `Accepted %` boş kalsın veya aynı ifadeyi tekrarlayın. Gerçek tarihleri boş bırakın. Boş satır veya N/A, bilinmeyen veridir. Değişikliği History / Geçmiş bölümüne kaydedin. Kapsamdan çıkarma, yeni iş yapılmadan tekne yüzdesini değiştirebilir.
 
 <a id="dashboard"></a>
 

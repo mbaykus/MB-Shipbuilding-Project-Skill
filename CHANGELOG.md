@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.43.3 · REV-43.3
+
+- Exclude explicitly marked block stages with a reason from progress, coverage, variance and delay checks. Show their weight share and explain how a scope change affects the hull percentage. Missing or conflicting entries stay in scope as unknown.
+- Açıkça işaretlenmiş ve gerekçesi yazılmış uygulanmayan kademeleri ilerleme, kapsam, sapma ve gecikme hesaplarından çıkarır. Ağırlık payını ve kapsam değişikliğinin tekne yüzdesine etkisini gösterir. Eksik veya çelişkili kayıtlar kapsamda bilinmeyen olarak kalır.
+
 ## v1.43.2 · REV-43.2
 
 - Flag unknown delay status when the selected plan has dates but no usable finish and reported progress is below 100% or missing. A valid finish alone still supports the delay check. Undated pairs stay out of both lists.

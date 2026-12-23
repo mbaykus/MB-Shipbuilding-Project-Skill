@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-43.2 · v1.43.2
+**Current release** — REV-43.3 · v1.43.3
 
-**Güncel sürüm** — REV-43.2 · v1.43.2
+**Güncel sürüm** — REV-43.3 · v1.43.3
 
 **Next proposal** — REV-44 · Order dates and risk thresholds
 
 **Sıradaki öneri** — REV-44 · Sipariş tarihleri ve risk eşikleri
 
-**Decision** — REV-43.2 complete. REV-44 requires design approval before implementation. Hosted model responses and field acceptance remain unverified.
+**Decision** — REV-43.3 complete. REV-44 requires design approval before implementation. Hosted model responses and field acceptance remain unverified.
 
-**Karar** — REV-43.2 tamamlandı. REV-44 için uygulamadan önce tasarım onayı gerekiyor. Canlı model yanıtları ve saha kabulü henüz doğrulanmadı.
+**Karar** — REV-43.3 tamamlandı. REV-44 için uygulamadan önce tasarım onayı gerekiyor. Canlı model yanıtları ve saha kabulü henüz doğrulanmadı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -133,6 +133,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-43 | v1.43.0 | Hull block production progress / Tekne blok imalat ilerlemesi |
 | REV-43.1 | v1.43.1 | Block report validation and delay checks / Blok raporunda veri ve gecikme kontrolleri |
 | REV-43.2 | v1.43.2 | Flag unusable baseline dates / Geçersiz baz plan tarihlerini işaretleme |
+| REV-43.3 | v1.43.3 | Non-applicable block stages / Bloklarda uygulanmayan kademeler |
 
 ## Release checklist / Her revizyonda
 

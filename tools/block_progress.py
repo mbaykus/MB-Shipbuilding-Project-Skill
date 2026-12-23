@@ -115,6 +115,10 @@ def unique(rows, label):
         raise ValueError('Missing / Eksik · ' + label)
 
 
+def not_applicable(value):
+    return value.strip().casefold() in ('uygulanmaz', 'not applicable')
+
+
 def read_pair(row, cutoff, warnings, late, late_unknown, future):
     key = '/'.join(row[:2])
 
@@ -134,6 +138,32 @@ def read_pair(row, cutoff, warnings, late, late_unknown, future):
                 column = HEADERS['Progress'].split('|')[index]
                 flag(f'{column}: enter YYYY-MM-DD / {field} için YYYY-MM-DD girin')
         return None
+
+    updated = day(11, 'Güncelleme')
+    if updated and updated > cutoff:
+        future.add(key)
+        flag('Güncelleme rapor tarihinden sonra')
+
+    if not_applicable(row[2]):
+        # Unresolved exclusions remain in the denominator with no series values.
+        conflict = []
+        if row[3] and not not_applicable(row[3]):
+            conflict.append('Kabul edilen %')
+        if known(row[8]):
+            conflict.append('Gerçek başlangıç')
+        if known(row[9]):
+            conflict.append('Gerçek bitiş')
+        if conflict:
+            flag('Uygulanmaz ile çelişki · ' + ', '.join(conflict)
+                 + ' alanlarını doğrulayın. İş uygulanıyorsa Bildirilen % girin, '
+                   'uygulanmıyorsa çelişen alanları boş bırakın.')
+        if not known(row[10]):
+            flag('Uygulanmaz için neden yazılmamış · Kanıt hücresine neden veya kaynak yazın.')
+        if conflict or not known(row[10]):
+            return {}
+        if any(map(known, row[4:8])):
+            flag('Uygulanmaz işte plan tarihi var')
+        return {'reason': row[10]}
 
     reported = percent(row[2], 'Reported')
     accepted = percent(row[3], 'Accepted')
@@ -182,17 +212,13 @@ def read_pair(row, cutoff, warnings, late, late_unknown, future):
                                      source=source, finish=finish.isoformat(), baseline_info=None))
         elif reported < 100:
             late.append((key, source, finish.isoformat(), rounded(reported)))
-    updated = day(11, 'Güncelleme')
-    if updated and updated > cutoff:
-        future.add(key)
-        flag('Güncelleme rapor tarihinden sonra')
     return values
 
 
 def summarize(weights, tonnes, records, defined):
     # Only known masses enter the denominator. Never infer whole-hull coverage.
     mass = {(b, s): t*w for b, t in tonnes.items() if t is not None
-            for s, w in weights.items()}
+            for s, w in weights.items() if (b, s) in records}
     total = sum(mass.values(), ZERO)
     complete_mass = None not in tonnes.values()
 
@@ -300,11 +326,20 @@ def snapshot(root):
                 records[b, s] = {}
     if absent:
         warnings.append(f'Eksik blok-kademe çifti · {len(absent)}')
-    series, comparisons = summarize(weights, tonnes, records, defined)
+    # Separate only validated exclusions after checking duplicates and absent rows.
+    omitted = {k: v['reason'] for k, v in records.items() if 'reason' in v}
+    applicable = {k: v for k, v in records.items() if k not in omitted}
+    omitted_share = None
+    if None not in tonnes.values():
+        skipped = sum((tonnes[b] * weights[s] for b, s in omitted), ZERO)
+        omitted_share = rounded(ratio(100 * skipped, total * sum(weights.values())))
+    series, comparisons = summarize(weights, tonnes, applicable, defined)
     return dict(title='Tekne blok imalat ilerlemesi', hull=hull, date=report,
                 assumption='Gün sonu, iki tarih dahil, takvim günlerine doğrusal dağılım varsayımı.',
                 baseline=baseline, revised=revised, basis=basis, names=names,
                 block_count=len(included), total_tonnes=float(total) if included else None,
+                not_applicable=[dict(pair='/'.join(k), reason=v) for k, v in omitted.items()],
+                not_applicable_share=omitted_share,
                 mass_notes=mass_notes, future_pairs=len(future), late_unknown=late_unknown,
                 excluded=[b for b, t in tonnes.items() if t is None],
                 series=series, comparisons=comparisons, warnings=warnings, late=late)
@@ -327,12 +362,43 @@ def render(result):
                      "İlerleme ve sapmalar bu tarihi yansıtmayabilir.")
     total = result['total_tonnes']
     mass = formatted(Decimal(str(total))) + ' t' if total is not None else '—'
-    lines.extend([f"Hesaba giren · {result['block_count']} blok · {mass}", result['assumption'],
+    mass_label = 'Tonajı bilinen' if result['not_applicable'] else 'Hesaba giren'
+    lines.extend([f"{mass_label} · {result['block_count']} blok · {mass}", result['assumption'],
                   'Bildirilen ilerleme kalite kabulü değildir.'])
     if result['excluded']:
         lines.append('Hesap yalnız tonajı bilinen bloklar için. Kapsam hesaplanamaz.')
         lines.extend(textwrap.wrap('Hariç tutulanlar · ' + ', '.join(result['excluded']), 110))
         lines.append('Tonnes: enter positive tonnes without grouping / Pozitif tonajı binlik ayırıcı olmadan girin')
+    def split_pair(pair):
+        # Stage codes may themselves contain a slash.
+        block, stage = pair.rsplit('/', 1)
+        if stage in result['names']:
+            return block, stage
+        for code in result['names']:
+            if pair.endswith('/' + code):
+                return pair[:-len(code)-1], code
+        raise ValueError('Unknown stage / Tanımsız kademe · ' + pair)
+
+    applicable_counts = dict.fromkeys(result['names'], result['block_count'] + len(result['excluded']))
+    omitted = {}
+    for entry in result['not_applicable']:
+        block, stage = split_pair(entry['pair'])
+        applicable_counts[stage] -= 1
+        omitted.setdefault(stage, []).append((block, entry['reason']))
+    if omitted:
+        summary = f"Uygulanmayan işler · {len(result['not_applicable'])} çift"
+        if result['not_applicable_share'] is not None:
+            summary += f" · toplam ağırlığın {pct(result['not_applicable_share'])}'si"
+        lines.extend([summary,
+                      'Uygulanmayan işler hesaptan çıkarıldı. Tekne yüzdesi yeni iş yapılmadan değişmiş olabilir.',
+                      'Tekne yüzdesi yalnız uygulanan çiftlerden hesaplandığı için kademe yüzdelerinin '
+                      'ağırlıklı toplamından farklı olabilir.'])
+        if not any(applicable_counts.values()):
+            lines.append('Tüm çiftler uygulanmaz olarak işaretlendi. Hesaplanacak ilerleme yok.')
+            for code, name in result['names'].items():
+                lines.append(f'{code} {name} · Uygulanmaz')
+            return finish_report(lines, result, omitted)
+    hint_pending = bool(result['series']['reported']['missing'])
     for key, item in result['series'].items():
         label = LABELS[key]
         if len(item['undefined']) == len(result['names']):
@@ -344,20 +410,27 @@ def render(result):
         else:
             lines.append('Hesaplanabilen kapsam · ' + pct(item['scope']))
         for code, value in item['stages'].items():
-            display = 'Plan tanımlı değil' if code in item['undefined'] else pct(value)
+            if not applicable_counts[code]:
+                display = 'Uygulanmaz'
+            else:
+                display = 'Plan tanımlı değil' if code in item['undefined'] else pct(value)
             lines.append(f"  {code} {result['names'][code]} · {display}")
         if item['missing']:
             lines.append('Eksik çiftler')
             groups = {}
             for pair in item['missing']:
-                block, stage = pair.rsplit('/', 1)
+                block, stage = split_pair(pair)
                 groups.setdefault(stage, []).append(block)
             for stage, blocks in groups.items():
                 label = f'{stage} · {len(blocks)} blok'
-                if len(blocks) == result['block_count'] + len(result['excluded']):
+                if len(blocks) == applicable_counts[stage]:
                     lines.append(label + ', tümü')
                 else:
                     lines.extend(textwrap.wrap(label + ' · ' + ', '.join(blocks), 110))
+            if hint_pending:
+                lines.append('Bu işlerden yapılmayacak olan varsa Bildirilen % hücresine Uygulanmaz, '
+                             'Kanıt hücresine nedenini yazın. Yapılacak işleri boş bırakmayın, güncel yüzdeyi girin.')
+                hint_pending = False
     lines.append('\nSapma · ortak kapsam')
     for key, item in result['comparisons'].items():
         actual, plan = key.split('-')
@@ -380,8 +453,18 @@ def render(result):
             if item['finish']:
                 detail += f" · {LABELS[item['source']]} {item['finish']}"
             lines.append(detail)
+    return finish_report(lines, result, omitted)
+
+
+def finish_report(lines, result, omitted):
     if result['warnings']:
         lines.extend(['\nKontrol gereken kayıtlar', *result['warnings']])
+    if omitted:
+        lines.append('\nUygulanmayan işler')
+        for stage, entries in omitted.items():
+            lines.extend(textwrap.wrap(f"{stage} · {result['names'][stage]}", 110))
+            for block, reason in entries:
+                lines.extend(textwrap.wrap(f'  {block} · {reason}', 110, subsequent_indent='    '))
     return '\n'.join(lines)
 
 

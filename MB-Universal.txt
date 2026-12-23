@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.43.2
+MB Shipbuilding Project Skill · Universal · v1.43.3
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -37,6 +37,10 @@ Use [Work breakdown structure / İş kırılım yapısı](references/wbs.md) for
 Use [Risk register / Risk kaydı](references/risks.md) for `mb risks weekly`, `mb risks actions`, `mb risks technical`, `mb risks supply`, `mb risks schedule`, `mb risks matrix`, `mb risks score`, `mb risks` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
 Use [progress](references/progress.md) for `mb progress` and `mb evm` before generic reporting. Route block, steel and hull production to BLOCK-PROGRESS.md. Keep WBS and earned value separate. / Blok, çelik ve tekne imalatında BLOCK-PROGRESS.md kullan. İş paketi ve kazanılmış değer hesaplarını ayrı tut.
+
+At block setup and when stages are missing, briefly explain “Not applicable” and the required reason. Never infer it from blanks, absent rows or N/A. Only the user can select it. If a decision is needed, group missing pairs by stage in one question. Accept multiple choices, custom notes and plain text. Skip questions when clear. Keep both notices in summaries when relevant. Give the entry hint once for missing reported pairs. Show the excluded count, weight share if known and the warning that percentages may change without new work.
+
+Blok takibini kurarken ve eksik kademe bulunduğunda “Uygulanmaz” seçeneğini ve gerekçe şartını kısaca açıklayın. Boş hücreden, eksik satırdan veya N/A ifadesinden bu sonucu çıkarmayın. Yalnız kullanıcı seçebilir. Karar gerekiyorsa eksik çiftleri kademeye göre gruplayıp tek soruda sorun. Çoklu seçim, özel not ve düz metin kabul edin. Yanıt açıksa tekrar sormayın. Özette ilgili iki bildirimi koruyun. Bildirilen ilerlemede eksik çiftler varsa giriş ipucunu bir kez verin. Kapsam dışı çift sayısını, biliniyorsa ağırlık payını ve iş yapılmadan yüzdenin değişebileceği uyarısını gösterin.
 
 Use [`mb dashboard`](references/package-one.md) — Management dashboard / Yönetim raporu.
 
@@ -106,7 +110,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.43.2 · REV-43.2 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.43.3 · REV-43.3 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -1192,6 +1196,24 @@ Review adverse, conditional, ambiguous or mixed results in registers 05–08 and
 - Blok ve kademe kodlarında dış boşlukları temizleyin ve büyük/küçük harf ayrımı yapmadan eşleştirin. Listedeki yazımı koruyun. Tekrarlanan tanım veya çiftte durun. Eksik çiftleri kademeye göre sayıp gruplayın. “Bekliyor”, “None”, “?” ve “yapılacak” tam eşleşmede kanıt sayılmaz.
 - Gecikmesi değerlendirilemeyen işleri ayrı gösterin. Revize tarih varsa revize planı, yoksa baz planı seçin. Tarihsiz çiftleri atlayın. Boş başlangıç geçerli bitişe engel olmaz. Hatalı başlangıç, ters tarihler veya eksik ya da geçersiz bitiş varsa ve %100 bildirilmemişse kullanılan planı ve nedeni yazın. Yalnız revize plan değerlendirilemediğinde geçerli baz bitişini bilgi olarak gösterin. Geçerli bitişi geçmiş, bildirimi boş işleri de listeleyin. Sıfır varsaymayın. Bu durumlarda gecikme yok demeyin.
 - Güncelleme, gerçek başlangıç veya gerçek bitişi rapor tarihinden sonra olan her çifti bir kez sayın. İlerleme ve sapmaların rapor tarihini yansıtmayabileceğini başta belirtin. Bu satırları hesapta tutun.
+
+## Non-applicable stages / Uygulanmayan kademeler
+
+**NB-DEMO · B02/ST-01** — If this stage does not apply, enter `Not applicable` or `Uygulanmaz` in `Reported %` and “No panel, plan note P-01” in `Evidence`. Leave `Accepted %` blank or repeat the marker. Leave actual dates blank. A blank row or N/A means unknown. Record the change in History. Removing work from scope can change the hull percentage without new production.
+
+**NB-DEMO · B02/ST-01** — Bu kademe uygulanmıyorsa `Reported %` hücresine `Uygulanmaz` veya `Not applicable`, `Evidence` hücresine “Panel yok, plan notu P-01” yazın. `Accepted %` boş kalsın veya aynı ifadeyi tekrarlayın. Gerçek tarihleri boş bırakın. Boş satır veya N/A, bilinmeyen veridir. Değişikliği History / Geçmiş bölümüne kaydedin. Kapsamdan çıkarma, yeni iş yapılmadan tekne yüzdesini değiştirebilir.
+
+Match the two full markers case-insensitively in Reported % only. A marker only in Accepted % is a percentage error. With missing or unknown evidence, numeric acceptance or actual dates, keep the pair in scope as missing in all four series. Flag the cells to correct. Plan dates alone trigger a warning but do not prevent exclusion.
+
+Remove valid exclusions from both numerator and denominator of all series, coverage and matched variances. Skip them in missing and delay lists. Use tonnes within each stage and tonnes × stage weight across applicable pairs for the hull. The weighted sum of stage means may differ. Show the excluded share of original work weight only if all tonnes are known. Group reasons by stage. Mark a wholly excluded stage “Not applicable”. If no work applies, explain why there is no progress percentage.
+
+İki ifadeyi yalnız Bildirilen % alanında, büyük/küçük harf ayrımı yapmadan tam eşleştirin. Yalnız Kabul edilen % alanındaki işaret yüzde hatasıdır. Gerekçe eksik veya bilinmiyorsa, sayısal kabul ya da gerçek tarih varsa çifti kapsamda tutun ve dört seride de eksik sayın. Düzeltilecek hücreleri belirtin. Plan tarihleri tek başına uyarı verir, kapsamdan çıkarmayı engellemez.
+
+Geçerli uygulanmayan çiftleri tüm serilerin, kapsamın ve ortak sapmaların pay ve paydasından çıkarın. Eksik ve gecikme listelerine almayın. Kademede tonajı, tekne hesabında uygulanan çiftlerin tonaj × kademe ağırlığını kullanın. Kademe ortalamalarının ağırlıklı toplamı farklı olabilir. Yalnız tüm tonajlar biliniyorsa çıkarılan payı ilk toplam iş ağırlığına göre gösterin. Gerekçeleri kademeye göre gruplayın. Tüm bloklarda kapsam dışı kalan kademeye “Uygulanmaz” yazın. Uygulanacak iş yoksa ilerleme yüzdesi vermeyin ve nedenini açıklayın.
+
+At block setup and when stages are missing, briefly explain “Not applicable” and the required reason. Never infer it from blanks, absent rows or N/A. Only the user can select it. If a decision is needed, group missing pairs by stage in one question. Accept multiple choices, custom notes and plain text. Skip questions when clear. Keep both notices in summaries when relevant. Give the entry hint once for missing reported pairs. Show the excluded count, weight share if known and the warning that percentages may change without new work.
+
+Blok takibini kurarken ve eksik kademe bulunduğunda “Uygulanmaz” seçeneğini ve gerekçe şartını kısaca açıklayın. Boş hücreden, eksik satırdan veya N/A ifadesinden bu sonucu çıkarmayın. Yalnız kullanıcı seçebilir. Karar gerekiyorsa eksik çiftleri kademeye göre gruplayıp tek soruda sorun. Çoklu seçim, özel not ve düz metin kabul edin. Yanıt açıksa tekrar sormayın. Özette ilgili iki bildirimi koruyun. Bildirilen ilerlemede eksik çiftler varsa giriş ipucunu bir kez verin. Kapsam dışı çift sayısını, biliniyorsa ağırlık payını ve iş yapılmadan yüzdenin değişebileceği uyarısını gösterin.
 
 === references/risks.md ===
 # Risk register / Risk kaydı
@@ -2624,6 +2646,10 @@ Enter tonnes without thousands separators (1200 or 1200.5). Enter percentages wi
 
 Tonajı binlik ayırıcı kullanmadan girin (1200 veya 1200,5). Yüzdeleri % işareti olmadan yazın.
 
+**NB-DEMO · B02/ST-01** — If this stage does not apply, enter `Not applicable` or `Uygulanmaz` in `Reported %` and “No panel, plan note P-01” in `Evidence`. Leave `Accepted %` blank or repeat the marker. Leave actual dates blank. A blank row or N/A means unknown. Record the change in History. Removing work from scope can change the hull percentage without new production.
+
+**NB-DEMO · B02/ST-01** — Bu kademe uygulanmıyorsa `Reported %` hücresine `Uygulanmaz` veya `Not applicable`, `Evidence` hücresine “Panel yok, plan notu P-01” yazın. `Accepted %` boş kalsın veya aynı ifadeyi tekrarlayın. Gerçek tarihleri boş bırakın. Boş satır veya N/A, bilinmeyen veridir. Değişikliği History / Geçmiş bölümüne kaydedin. Kapsamdan çıkarma, yeni iş yapılmadan tekne yüzdesini değiştirebilir.
+
 ## Project / Proje
 
 | Hull ID | Report date | Baseline revision | Revised schedule | Weight basis |
@@ -2824,17 +2850,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-43.2 · v1.43.2
+**Current release** — REV-43.3 · v1.43.3
 
-**Güncel sürüm** — REV-43.2 · v1.43.2
+**Güncel sürüm** — REV-43.3 · v1.43.3
 
 **Next proposal** — REV-44 · Order dates and risk thresholds
 
 **Sıradaki öneri** — REV-44 · Sipariş tarihleri ve risk eşikleri
 
-**Decision** — REV-43.2 complete. REV-44 requires design approval before implementation. Hosted model responses and field acceptance remain unverified.
+**Decision** — REV-43.3 complete. REV-44 requires design approval before implementation. Hosted model responses and field acceptance remain unverified.
 
-**Karar** — REV-43.2 tamamlandı. REV-44 için uygulamadan önce tasarım onayı gerekiyor. Canlı model yanıtları ve saha kabulü henüz doğrulanmadı.
+**Karar** — REV-43.3 tamamlandı. REV-44 için uygulamadan önce tasarım onayı gerekiyor. Canlı model yanıtları ve saha kabulü henüz doğrulanmadı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2957,6 +2983,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-43 | v1.43.0 | Hull block production progress / Tekne blok imalat ilerlemesi |
 | REV-43.1 | v1.43.1 | Block report validation and delay checks / Blok raporunda veri ve gecikme kontrolleri |
 | REV-43.2 | v1.43.2 | Flag unusable baseline dates / Geçersiz baz plan tarihlerini işaretleme |
+| REV-43.3 | v1.43.3 | Non-applicable block stages / Bloklarda uygulanmayan kademeler |
 
 ## Release checklist / Her revizyonda
 

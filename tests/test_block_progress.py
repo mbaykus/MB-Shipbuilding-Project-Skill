@@ -379,3 +379,154 @@ class BlockProgress(unittest.TestCase):
     def test_baseline_complete_invalid_start(self):
         out = self.baseline_only('01.01.2027', '2027-01-04', reported=100)
         self.assertEqual((out['late'], out['late_unknown']), ([], []))
+
+    reason = 'Panel yok, plan notu P-01'
+    hint = ('Bu işlerden yapılmayacak olan varsa Bildirilen % hücresine Uygulanmaz, '
+            'Kanıt hücresine nedenini yazın. Yapılacak işleri boş bırakmayın, güncel yüzdeyi girin.')
+    scope_note = ('Uygulanmayan işler hesaptan çıkarıldı. Tekne yüzdesi yeni iş yapılmadan '
+                  'değişmiş olabilir.')
+
+    def mark_na(self, index=3, marker='Uygulanmaz'):
+        self.rows[index][2:] = [marker, *([''] * 7), self.reason, '']
+
+    def test_na_weighted_results(self):
+        self.mark_na()
+        out = self.run_report()
+        self.assertEqual(out['not_applicable'], [dict(pair='B02/ST-01', reason=self.reason)])
+        self.assertEqual(out['not_applicable_share'], 7.5)
+        self.assertIn("Uygulanmayan işler · 1 çift · toplam ağırlığın %7,50'si", render(out))
+        self.assertIn(self.reason, render(out))
+        for key, numbers in [('base', [100,13.64,0,11.55]), ('revised', [100,11.36,0,10.07]),
+                             ('reported', [100,12.5,0,10.81]), ('accepted', [100,10,0,9.19])]:
+            series = out['series'][key]
+            self.assertEqual([*series['stages'].values(), series['hull']], numbers)
+            self.assertEqual(series['coverage'], 100)
+            self.assertEqual(series['missing'], [])
+        self.assertEqual(out['comparisons']['accepted-base']['pp'], -2.36)
+        self.assertEqual(out['comparisons']['accepted-revised']['pp'], -0.88)
+        self.assertEqual((out['late'], out['late_unknown']), ([], []))
+
+    def test_na_panel(self):
+        self.stages = [['ST-01','Panel',20], ['ST-02','Montaj',80]]
+        self.blocks[1][2] = 100
+        self.mark_na()
+        self.rows[1][2] = 100
+        self.rows[4][2] = 50
+        self.rows = [self.rows[i] for i in (0,1,3,4)]
+        self.assertEqual(self.run_report()['series']['reported']['hull'], 77.78)
+
+    def check_unresolved(self, out):
+        self.assertEqual(out['not_applicable'], [])
+        for series in out['series'].values():
+            self.assertEqual(series['missing'], ['B02/ST-01'])
+            self.assertIsNone(series['hull'])
+            self.assertEqual(series['coverage'], 92.5)
+
+    def test_na_no_reason(self):
+        for reason in ('', 'TBD', '?'):
+            self.mark_na()
+            self.rows[3][10] = reason
+            out = self.run_report()
+            self.check_unresolved(out)
+            self.assertIn('Uygulanmaz için neden yazılmamış', render(out))
+            self.assertIn('Kanıt', ' '.join(out['warnings']))
+
+    def test_na_conflicting_values(self):
+        for index, value in [(3,40), (3,0), (8,DAY), (9,DAY)]:
+            self.mark_na()
+            self.rows[3][index] = value
+            out = self.run_report()
+            self.check_unresolved(out)
+            self.assertIn('çelişki', ' '.join(out['warnings']).lower())
+
+    def test_na_past_plan(self):
+        self.mark_na()
+        self.rows[3][4:8] = ['2027-01-01', '2027-01-04'] * 2
+        out = self.run_report()
+        self.assertEqual(out['not_applicable_share'], 7.5)
+        self.assertIn('Uygulanmaz işte plan tarihi var', render(out))
+        self.assertEqual((out['late'],out['late_unknown']), ([], []))
+
+    def test_na_entire_stage(self):
+        for i in (0,3):
+            self.mark_na(i)
+        out = self.run_report()
+        self.assertIn('ST-01 Kesim · Uygulanmaz', render(out))
+        self.assertEqual(out['series']['reported']['hull'], 8.33)
+        self.assertEqual(out['series']['reported']['coverage'], 100)
+
+    def test_na_all_pairs(self):
+        for i in range(6):
+            self.mark_na(i)
+        out = self.run_report()
+        for item in out['series'].values():
+            self.assertIsNone(item['hull'])
+            self.assertIsNone(item['coverage'])
+            self.assertEqual(item['missing'], [])
+        self.assertTrue(all(c['pp'] is None for c in out['comparisons'].values()))
+        self.assertIn('Tüm çiftler uygulanmaz', render(out))
+        self.assertNotIn('Tekne %', render(out))
+
+    def test_na_exact_markers(self):
+        for value in ('uygulanmaz', 'NOT APPLICABLE'):
+            self.mark_na(marker=value)
+            self.rows[3][3] = value
+            self.assertEqual(self.run_report()['not_applicable_share'], 7.5)
+        for value in ('N/A', '', '-', 'TBD'):
+            self.mark_na(marker=value)
+            self.check_unresolved(self.run_report())
+        self.mark_na(marker='Uygulanmaz mı')
+        with self.assertRaisesRegex(ValueError, 'Reported'):
+            self.run_report()
+
+    def test_na_missing_tonnage(self):
+        self.mark_na()
+        self.blocks[1][2] = ''
+        out = self.run_report()
+        self.assertIsNone(out['not_applicable_share'])
+        self.assertNotIn('toplam ağırlığın', render(out))
+        self.assertIn('Uygulanmayan işler · 1 çift', render(out))
+
+    def test_na_unchanged_demo(self):
+        out = self.run_report()
+        self.assertEqual([s['hull'] for s in out['series'].values()], [14.77,12.73,13,10.75])
+        self.assertEqual([out['comparisons']['accepted-'+k]['pp'] for k in ('base','revised')],
+                         [-4.02,-1.98])
+        self.assertEqual(out['total_tonnes'], 400)
+        self.assertEqual(out['not_applicable'], [])
+
+    def test_na_hint(self):
+        self.assertNotIn(self.hint, render(self.run_report()))
+        self.rows.pop()
+        out = self.run_report()
+        self.assertEqual(render(out).count(self.hint), 1)
+        self.assertIn('B02/ST-03', out['series']['reported']['missing'])
+        self.assertEqual(out['not_applicable'], [])
+
+    def test_na_scope_warning(self):
+        self.assertNotIn(self.scope_note, render(self.run_report()))
+        self.mark_na()
+        text = render(self.run_report())
+        self.assertIn(self.scope_note, text.split('Baz plan')[0])
+        self.assertNotIn(self.hint, text)
+
+    def test_na_accepted_only(self):
+        self.rows[3][3] = 'Uygulanmaz'
+        with self.assertRaisesRegex(ValueError, 'B02/ST-01 Accepted'):
+            self.run_report()
+
+    def test_na_missing_applicable_pairs(self):
+        self.mark_na()
+        self.rows.pop(0)
+        out = self.run_report()
+        self.assertIn('ST-01 · 1 blok, tümü', render(out))
+        self.assertEqual(out['series']['reported']['missing'], ['B01/ST-01'])
+        self.assertEqual(out['comparisons']['accepted-base']['coverage'], 97.3)
+
+    def test_na_list_wrap(self):
+        for i in range(6):
+            self.mark_na(i)
+            self.rows[i][10] = self.reason * 12
+        section = render(self.run_report()).split('\nUygulanmayan işler\n')[1]
+        self.assertLessEqual(max(map(len,section.splitlines())),110)
+        self.assertEqual(section.count('ST-01'),1)
