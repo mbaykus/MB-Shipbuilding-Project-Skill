@@ -52,3 +52,23 @@ class Portability(unittest.TestCase):
             for phrase in ('HP','mb resume','mb weekly','mb today','Other / Your note'):
                 self.assertIn(phrase,text)
         self.assertNotIn('=== templates/',quick())
+
+    def test_private_files_at_any_hull_depth(self):
+        import shutil
+        if not shutil.which('git'):
+            self.skipTest('Git unavailable')
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            shutil.copyfile(ROOT/'.gitignore',root/'.gitignore')
+            subprocess.run(['git','init','-q'],cwd=root,check=True)
+            private=['private/a.pdf','evidence/b.pdf','Delivery-Package/GA.pdf',
+                     'Master-Document-Register.xlsx','plan.json','MB-setup.json',
+                     'MB-Form.xlsx','NB-105.xlsx','nb-tracker/00.md','MB-custom.json',
+                     '02-Engineering/GA.pdf','WBS.json','Reuse.json']
+            public=['templates/intake/MB-Form.xlsx','templates/nb-tracker/00-project-charter.md',
+                    'templates/project-structure/Master-Document-Register.xlsx',
+                    'templates/wbs/MB-WBS.xlsx','templates/selection/Example-Questions.json']
+            cases=[prefix+name for prefix in ('','yard/NB-105/') for name in private]
+            result=subprocess.run(['git','check-ignore','--no-index','--stdin'],cwd=root,
+                input='\n'.join(cases+public)+'\n',capture_output=True,text=True,check=True)
+            self.assertEqual(set(result.stdout.splitlines()),set(cases))

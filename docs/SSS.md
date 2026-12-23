@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-38
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-39
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -721,3 +721,11 @@ Keep the notice deadline visible. A recorded date and proof do not establish con
 ### Toplantı tutanağı tebliği kanıtlar mı?
 
 İhbar tarihini görünür tut. Tarih ve kanıt kaydı tek başına sözleşmeye uygun tebliği göstermez. Maddeyi, alıcıyı ve yöntemi doğrula. Bağlı aynı vade için iki kimliği tek satırda göster. Yanıt tarihinde Pending varsa yazıyı yanıtsız say.
+
+### Where do I save a filled form?
+
+Keep live files outside the public repository. Copy blank templates into a private hull folder. Git ignores common private paths even under NB-105, but renamed files and tracked files still need review. Check the staged list before publishing.
+
+### Doldurduğum formu nereye kaydetmeliyim?
+
+Gerçek verileri açık kaynak deposunun dışında tut. Boş şablonları özel tekne klasörüne kopyala. Git, NB-105 altındaki yaygın özel yolları da dışlar. Yeniden adlandırılmış veya önceden izlenen dosyaları ayrıca denetle. Yayımdan önce eklenen dosyaları kontrol et.

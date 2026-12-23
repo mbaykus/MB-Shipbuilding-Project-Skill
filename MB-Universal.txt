@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.38.0
+MB Shipbuilding Project Skill · Universal · v1.39.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.38.0 · REV-38 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.39.0 · REV-39 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -256,6 +256,9 @@ Group costs by currency and cost code. Revised budget equals base plus unique si
 
 - **Claims and notices** — Keep the notice deadline visible. A recorded date and proof do not establish contractual service. Verify the clause, recipient and delivery method. Show an identical linked deadline once and retain both IDs. Pending in the reply date field is unanswered.
 - **Sözleşme ve bildirimler** — İhbar tarihini görünür tut. Tarih ve kanıt kaydı tek başına sözleşmeye uygun tebliği göstermez. Maddeyi, alıcıyı ve yöntemi doğrula. Bağlı aynı vade için iki kimliği tek satırda göster. Yanıt tarihinde Pending varsa yazıyı yanıtsız say.
+
+- **Project privacy** — Keep live files outside the public repository. Copy blank templates into a private hull folder. Git ignores common private paths even under NB-105, but renamed files and tracked files still need review. Check the staged list before publishing.
+- **Proje gizliliği** — Gerçek verileri açık kaynak deposunun dışında tut. Boş şablonları özel tekne klasörüne kopyala. Git, NB-105 altındaki yaygın özel yolları da dışlar. Yeniden adlandırılmış veya önceden izlenen dosyaları ayrıca denetle. Yayımdan önce eklenen dosyaları kontrol et.
 
 === references/activities.md ===
 # Master Newbuilding Activity List / Ana faaliyet listesi
@@ -648,6 +651,12 @@ Arama, sayım veya paket öncesi kaynak ve alıcı yetkisini kontrol et. Checks 
 Require one active issue per document number, a completed requirement with a real acceptance reference, and a matching verified SHA-256 in File History for that MDR ID. Keep one ID per hull and revision. Check before preview and staging. If history is missing, conflicting or changed, stop and request independent verification. Never replace the baseline from the current file automatically.
 
 Her doküman numarası için tek aktif yayın, gerçek kabul referansıyla tamamlanmış gereklilik ve ilgili MDR kimliğinin File History kaydında eşleşen doğrulanmış SHA-256 değeri ara. Her tekne ve revizyon için ayrı kimlik kullan. Önizlemede ve paket hazırlığında denetle. Geçmiş eksik, çelişkili veya içerik değişmişse dur ve bağımsız doğrulama iste. Mevcut dosyadan doğrulama değerini otomatik yenileme.
+
+### Project privacy / Proje gizliliği
+
+Keep live files outside the public repository. Copy blank templates into a private hull folder. Git ignores common private paths even under NB-105, but renamed files and tracked files still need review. Check the staged list before publishing.
+
+Gerçek verileri açık kaynak deposunun dışında tut. Boş şablonları özel tekne klasörüne kopyala. Git, NB-105 altındaki yaygın özel yolları da dışlar. Yeniden adlandırılmış veya önceden izlenen dosyaları ayrıca denetle. Yayımdan önce eklenen dosyaları kontrol et.
 
 === references/document-review.md ===
 # Project document review and cross-checking / Proje belgelerinin incelenmesi ve çapraz kontrolü
@@ -2713,13 +2722,13 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-38 · v1.38.0
+**Current release** — REV-39 · v1.39.0
 
-**Güncel sürüm** — REV-38 · v1.38.0
+**Güncel sürüm** — REV-39 · v1.39.0
 
-**Next proposal** — REV-39 · Project privacy
+**Next proposal** — REV-40 · Usability and performance
 
-**Sıradaki öneri** — REV-39 · Proje gizliliği
+**Sıradaki öneri** — REV-40 · Kullanım ve performans
 
 **Decision** — Continue the approved package.
 
@@ -2741,7 +2750,7 @@ Audit follow-up / Denetim takibi
 - REV-36 · Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam · Delivered / Tamamlandı
 - REV-37 · Planning, WBS and supply / Planlama, WBS ve tedarik · Delivered / Tamamlandı
 - REV-38 · Claims and notices / Sözleşme ve bildirimler · Delivered / Tamamlandı
-- REV-39 · Project privacy / Proje gizliliği · Approved / Onaylandı
+- REV-39 · Project privacy / Proje gizliliği · Delivered / Tamamlandı
 - REV-40 · Usability and performance / Kullanım ve performans · Approved / Onaylandı
 - REV-41 · Cross-platform pilot / Ortamlar arası pilot · Proposed / Öneri
 - REV-42 · Release validation / Yayın doğrulaması · Proposed / Öneri
@@ -2838,6 +2847,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-36 | v1.36.0 | Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam |
 | REV-37 | v1.37.0 | Planning, WBS and supply / Planlama, WBS ve tedarik |
 | REV-38 | v1.38.0 | Claims and notices / Sözleşme ve bildirimler |
+| REV-39 | v1.39.0 | Project privacy / Proje gizliliği |
 
 ## Release checklist / Her revizyonda
 

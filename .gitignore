@@ -11,13 +11,18 @@ Desktop.ini
 .env.*
 !.env.example
 .claude/settings.local.json
-/nb-tracker/
-/evidence/
-/private/
-/Master-Document-Register.xlsx
-/90-Inbox/
-/Delivery-Package/
-/plan.json
+evidence/
+private/
+Delivery-Package/
+plan.json
+WBS.json
+Reuse.json
+MB-*.json
+*.xlsx
+!/templates/intake/MB-Form.xlsx
+!/templates/intake/MB-Ornek.xlsx
+!/templates/wbs/MB-WBS.xlsx
+!/templates/project-structure/Master-Document-Register.xlsx
 
 __pycache__/
 *.pyc
