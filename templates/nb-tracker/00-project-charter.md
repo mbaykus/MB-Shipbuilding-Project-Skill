@@ -28,9 +28,9 @@ Use one row per record. Start with `RSK-0001`. Replace the blank row. Use ISO da
 
 Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numarayla doldurun. Tarihleri ISO biçiminde yazın. Evidence alanında belgeyi, revizyonu ve sayfa veya madde numarasını belirtin.
 
-| ID | Threat or opportunity | Cause | Impact | Probability | Mitigation | Residual risk | Owner | Due | Status | Next action | Related IDs | Evidence | Updated |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| ID | Threat or opportunity | Cause | Impact | Probability | Mitigation | Residual risk | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Fallback plan | Trend |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 

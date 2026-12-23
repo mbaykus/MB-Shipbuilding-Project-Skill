@@ -1,5 +1,6 @@
 """Screen authorized tracker rows locally without changing the project."""
 import argparse
+import sys
 from datetime import date, timedelta
 import json
 from pathlib import Path
@@ -53,7 +54,105 @@ def rules(row, cutoff):
         'missing':missing, 'review':flags}
 
 
+def order_window(row, cutoff):
+    """Independent of delivery promises. Keep the recorded and derived dates."""
+    if row.get('Status') in ('Cancelled','Closed') or not any(
+            known(row.get(k)) for k in ('Lead days','Latest order','Order date')):
+        return None
+    notes = []
+    result = dict(state='unknown', deadline=None, calculated=None, recorded=None,
+                  days_late=None, notes=notes)
+
+    def fail(key, expected):
+        raise ValueError(f"{row.get('ID')} {key}: expected {expected} / Beklenen {expected}")
+
+    def when(key):
+        raw = row.get(key)
+        if known(raw):
+            try:
+                value = date.fromisoformat(raw)
+                if value.isoformat() == raw:
+                    return value
+            except ValueError:
+                pass
+            fail(key,'YYYY-MM-DD')
+
+    def days(key):
+        raw = row.get(key)
+        if known(raw):
+            if not raw.isascii() or not raw.isdigit() or len(raw)>8 or int(raw)>36500:
+                fail(key,'0–36500 calendar days / tam takvim günü')
+            return int(raw)
+
+    try:
+        manual = when('Latest order')
+        ordered = when('Order date')
+        lead = days('Lead days')
+        calculated = None
+        if lead is not None:
+            required = when('Required on site')
+            inspection = days('Inspection days')
+            if required:
+                calculated = required - timedelta(days=lead)
+                if inspection is None:
+                    notes.append('Inspection excluded / muayene payı hariç')
+                else:
+                    calculated -= timedelta(days=inspection)
+            else:
+                notes.append('Required on site missing / sahada gereken tarih eksik')
+        result.update(calculated=str(calculated) if calculated else None,
+                      recorded=str(manual) if manual else None)
+        if manual and calculated and manual != calculated:
+            notes.append(f'Conflicting deadlines / Farklı tarihler · Latest order {manual} · calculated / hesap {calculated}')
+        limit = min((d for d in (manual,calculated) if d),default=None)
+        if limit:
+            result['deadline'] = str(limit)
+            notes.append(f'Latest order / En geç sipariş {limit}')
+        if ordered and ordered > cutoff:
+            result['state']='future'
+            notes.append('Order after cutoff / sipariş tarihi rapor tarihinden sonra')
+        elif not ordered and any(known(row.get(k)) for k in ('PO and line','Shipped','Received')):
+            result['state']='missing'
+            notes.append('Order date missing / sipariş tarihi eksik')
+        elif not limit:
+            notes.append('Deadline unknown / en geç sipariş hesaplanamadı')
+        elif ordered:
+            if ordered > limit:
+                result.update(state='late',days_late=(ordered-limit).days)
+                notes.append('Late order / geç sipariş')
+            else:
+                result['state']='ordered'
+        elif limit < cutoff:
+            delay = (cutoff-limit).days
+            result.update(state='overdue',days_late=delay)
+            notes.append(f'Overdue by {delay} days / {delay} gün gecikmiş')
+        elif (limit-cutoff).days <= 14:
+            result['state']='soon'
+            notes.append('Order due soon / sipariş yaklaşıyor')
+        else:
+            result['state']='planned'
+    except ValueError as error:
+        notes.append(str(error))
+    except OverflowError:
+        notes.append(f"{row.get('ID')} Lead days: check date range / tarih aralığını kontrol edin")
+    return result
+
+
 def supply(row, cutoff):
+    order = order_window(row, cutoff)
+    try:
+        result = readiness(row,cutoff)
+    except (ValueError,OverflowError) as error:
+        if not order:
+            raise
+        result = {'ID':row['ID'],'review':[str(error)],'margin_days':None}
+    if order:
+        result['order'] = order
+        result['review'].extend(order['notes'])
+    return result
+
+
+def readiness(row, cutoff):
     actuals = ['Build complete','Shipped','Received','Released']
     dates = {k:day(row,k) for k in actuals + ['Build due','Promised arrival','ETA','Required on site']}
     flags = []
@@ -119,6 +218,8 @@ def screen(root, hull, cutoff, mode):
 
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('mode',choices=MODES)
     p.add_argument('tracker',type=Path)

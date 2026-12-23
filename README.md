@@ -1,6 +1,6 @@
 # ![MB Shipbuilding Project Skill](docs/assets/shipyard.svg)
 
-[![v1.43.4](https://img.shields.io/badge/v1.43.4-REV--43.4-0c435c)](CHANGELOG.md)
+[![v1.44.0](https://img.shields.io/badge/v1.44.0-REV--44-0c435c)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 [![Checks / Testler](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions/workflows/checks.yml/badge.svg)](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions)
 [![Registers / Kayıtlar](https://img.shields.io/badge/registers-14-187b87)](templates/nb-tracker)
@@ -546,3 +546,7 @@ Katkı talebinde kurgusal örnekler kullanın. 14 şablonu boş tutun ve kimlikl
 For `mb progress`, compare an earlier same-hull JSON report with `--previous old.json`. Show reported and accepted changes in percentage points only where both totals exist. Flag changes in tonnes, stages, weights or exclusions and unknown prior weights. Group missing inputs in one question.
 
 `mb progress` ile aynı teknenin eski JSON raporunu `--previous old.json` üzerinden karşılaştırın. İki toplam da biliniyorsa bildirilen ve kabul edilen farkları yüzde puanla verin. Tonaj, kademe, ağırlık veya kapsam değişimini ve eski ağırlık eksiklerini belirtin. Eksikleri tek soruda gruplayın.
+
+`mb supply` and `mb risks weekly` check register 04 even without a delivery promise. Subtract Lead days and known Inspection days from Required on site. Mark omitted inspection time. Show both dates if Latest order differs and use the earlier one. Flag overdue orders, deadlines within 14 days and late or future Order dates. A PO, shipment or receipt without an Order date needs verification. Skip closed and cancelled orders.
+
+`mb supply` ve `mb risks weekly` teslim sözü olmadan da 04 kaydını kontrol eder. Sahada gereken tarihten tedarik süresini ve bilinen muayene günlerini çıkarın. Muayene payı hariçse belirtin. Elle girilen son tarih farklıysa ikisini gösterip erken olanı kullanın. Geciken, 14 gün içinde yaklaşan, geç veya ileri tarihli siparişleri belirtin. Sipariş no, sevk veya teslim varsa eksik sipariş tarihini doğrulayın. Kapalı ve iptal edilmiş siparişleri atlayın.

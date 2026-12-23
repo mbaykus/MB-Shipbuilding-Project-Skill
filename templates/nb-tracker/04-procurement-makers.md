@@ -10,9 +10,9 @@ Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numaray
 
 Optional supply review / İsteğe bağlı tedarik incelemesi · `mb supply` · Long lead = Yes, No, TBD / uzun termin. Build due and complete = target and actual production finish / hedef ve fiilî imalat bitişi. Shipped, Received, Released = actual dispatch, receipt and release dates / fiilî sevk, varış ve kullanıma serbest bırakma tarihleri. Inspection days = calendar days / takvim günü.
 
-| ID | Package and tag | Maker approval | PO and line | Vendor data | FAT record | Promised arrival | Required on site | Receipt and certificates | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Maker | Long lead | Build due | Build complete | Shipment ref | Shipped | ETA | Received | Inspection days | Released |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| ID | Package and tag | Maker approval | PO and line | Vendor data | FAT record | Promised arrival | Required on site | Receipt and certificates | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Maker | Long lead | Build due | Build complete | Shipment ref | Shipped | ETA | Received | Inspection days | Released | Lead days | Latest order | Order date |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 

@@ -2,6 +2,7 @@
 from datetime import date, timedelta
 from pathlib import Path
 import argparse
+import sys
 import json
 import re
 import unicodedata
@@ -20,6 +21,14 @@ def _approval_rules():
 _rules = _approval_rules()
 known = _rules.known
 hold_point = _rules.hold_point
+
+
+def canonical(value):
+    if __package__:
+        from .wbs import canonical as normalize
+    else:
+        from wbs import canonical as normalize
+    return normalize(value)
 
 
 def cells(line):
@@ -60,9 +69,9 @@ def register(root, number):
             raise ValueError(f'Unexpected table layout · {paths[0].name} L{line_no}')
         if not any(parts) or parts[0].startswith('---'):
             continue
-        if not known(parts[0]) or parts[0] in seen:
+        if not known(parts[0]) or canonical(parts[0]) in seen:
             raise ValueError(f'Missing or duplicate ID · {paths[0].name} L{line_no}')
-        seen.add(parts[0])
+        seen.add(canonical(parts[0]))
         rows.append(dict(zip(header,parts)))
     if not started:
         raise ValueError('Missing table')
@@ -95,10 +104,53 @@ def score(probability,impact):
     return p*i if p and i else None
 
 
-def band(value):
+DEFAULT_BANDS = (20, 10, 5)
+
+
+def bands(root, hull):
+    path = root/'PROJECT-SETTINGS.md'
+    if path.is_symlink():
+        raise ValueError('PROJECT-SETTINGS: regular file required / normal dosya gerekli')
+    if not path.exists():
+        return DEFAULT_BANDS
+    text = path.read_text(encoding='utf-8-sig').split('## History')[0]
+    values = [cells(line) for line in text.splitlines() if line.startswith('|')
+              and cells(line) and canonical(cells(line)[0]) == 'risk.bands']
+    if not values:
+        return DEFAULT_BANDS
+    if [line.split('—',1)[-1].strip() for line in text.splitlines()
+            if line.startswith('**Hull / Tekne**')] != [hull]:
+        raise ValueError('risk.bands: verify settings hull / ayarların teknesini doğrulayın')
+    if len(values)==1 and len(values[0])==4:
+        raw = values[0][1]
+        if not raw:
+            return DEFAULT_BANDS
+        if re.fullmatch('[0-9]{1,2}/[0-9]{1,2}/[0-9]{1,2}',raw):
+            a,b,c = map(int,raw.split('/'))
+            if 25 >= a > b > c >= 1:
+                return a,b,c
+    raise ValueError('risk.bands: three descending integers 25–1 / azalan üç tam sayı 25–1 (20/10/5)')
+
+
+def band(value, thresholds=DEFAULT_BANDS):
     if value is None:
         return 'Unrated'
-    return 'Critical' if value>=20 else 'High' if value>=10 else 'Moderate' if value>=5 else 'Low'
+    for minimum,label in zip(thresholds,('Critical','High','Moderate')):
+        if value >= minimum:
+            return label
+    return 'Low'
+
+
+def risk_details(row, level):
+    if 'Fallback plan' not in row and 'Trend' not in row:
+        return {}
+    plan, trend = row.get('Fallback plan',''),row.get('Trend','')
+    messages = []
+    if level=='Critical' and not known(plan):
+        messages.append('Missing fallback / yedek plan eksik')
+    if known(trend) and canonical(trend) not in ('rising','stable','falling','artıyor','sabit','azalıyor'):
+        messages.append('Check trend / eğilimi doğrulayın')
+    return dict(fallback=plan,trend=trend,warnings=messages)
 
 
 def matrix(rows):
@@ -216,7 +268,9 @@ def weekly(root, hull, cutoff, scale=False):
     rows=charter(root,hull)
     result=dict(hull=hull,cutoff=cutoff,through=(day+timedelta(days=7)).isoformat(),
                 risks=[],candidates=[],coverage=['00'],unavailable=[],escalations=[])
+    thresholds = bands(root,hull) if scale else DEFAULT_BANDS
     if scale:
+        result['bands'] = '/'.join(map(str,thresholds))
         result['matrix']=matrix(rows)
     linked={}
     for row in rows:
@@ -228,7 +282,8 @@ def weekly(root, hull, cutoff, scale=False):
                   remaining=row['Residual risk'],**action)
         if scale and active(row):
             value=score(row['Probability'],row['Impact'])
-            item.update(score=value,level=band(value))
+            item.update(score=value,level=band(value,thresholds))
+        item.update(risk_details(row,item.get('level')))
         result['risks'].append(item)
         if active(row):
             for ref in re.findall(r'\b[A-Z]+-\d+\b',row['Related IDs']):
@@ -247,6 +302,8 @@ def weekly(root, hull, cutoff, scale=False):
                 due=gap(row.get('Due'),cutoff)
             except (ValueError,OverflowError):
                 signal='Verify date fields'
+                if number == 4 and any(known(row.get(k)) for k in ('Lead days','Latest order','Order date')):
+                    signal = (supply(row,day) or '') + ' · Verify Due / Termin tarihini doğrulayın'
                 due=None
             if not signal and active(row) and due is not None and due<0:
                 signal='Overdue item'
@@ -260,11 +317,16 @@ def weekly(root, hull, cutoff, scale=False):
 
 
 if __name__=='__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('tracker',type=Path)
     parser.add_argument('hull')
     parser.add_argument('cutoff')
     parser.add_argument('--five-level',action='store_true',help='Use the optional 5 x 5 scale')
     args=parser.parse_args()
-    print(json.dumps(weekly(args.tracker,args.hull,args.cutoff,args.five_level),
-                     indent=2,ensure_ascii=False))
+    try:
+        print(json.dumps(weekly(args.tracker,args.hull,args.cutoff,args.five_level),
+                         indent=2,ensure_ascii=False))
+    except (ValueError, KeyError, OSError, OverflowError) as error:
+        parser.error(f'Check tracker and cutoff YYYY-MM-DD / Kayıt ve rapor tarihini doğrulayın · {error}')

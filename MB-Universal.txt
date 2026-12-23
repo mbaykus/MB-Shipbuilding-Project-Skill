@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.43.4
+MB Shipbuilding Project Skill · Universal · v1.44.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -110,7 +110,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.43.4 · REV-43.4 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.44.0 · REV-44 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -282,6 +282,16 @@ For `mb progress`, compare an earlier same-hull JSON report with `--previous old
 **Can an unverified exclusion hide a delay?** Keep it missing in all series. If the selected finish is overdue or unusable, flag the delay as unknown. Unknown acceptance placeholders are blank. Check a valid actual finish below 100% reported.
 
 **Doğrulanmamış kapsam dışı iş gecikmeyi gizler mi?** Dört seride eksik tutun. Seçilen bitiş geçmiş veya geçersizse gecikmeyi belirsiz gösterin. Kabuldeki yer tutucular boştur. Geçerli gerçek bitişte %100 altı bildirimi kontrol edin.
+
+## Order deadlines and risk bands / Sipariş tarihleri ve risk eşikleri
+
+`mb supply` and `mb risks weekly` check register 04 even without a delivery promise. Subtract Lead days and known Inspection days from Required on site. Mark omitted inspection time. Show both dates if Latest order differs and use the earlier one. Flag overdue orders, deadlines within 14 days and late or future Order dates. A PO, shipment or receipt without an Order date needs verification. Skip closed and cancelled orders.
+
+`mb supply` ve `mb risks weekly` teslim sözü olmadan da 04 kaydını kontrol eder. Sahada gereken tarihten tedarik süresini ve bilinen muayene günlerini çıkarın. Muayene payı hariçse belirtin. Elle girilen son tarih farklıysa ikisini gösterip erken olanı kullanın. Geciken, 14 gün içinde yaklaşan, geç veya ileri tarihli siparişleri belirtin. Sipariş no, sevk veya teslim varsa eksik sipariş tarihini doğrulayın. Kapalı ve iptal edilmiş siparişleri atlayın.
+
+**Which risk bands apply?** For an approved five-level scale use `PROJECT-SETTINGS.md` key `risk.bands` (default 20/10/5, descending integers 25–1). Stop scoring if invalid. Show trend and fallback from 00. Flag unknown trends and missing critical fallbacks. Group missing inputs in one question. Run `python3 tools/risks.py NB-DEMO/nb-tracker NB-DEMO 2027-01-06 --five-level`.
+
+**Hangi risk eşikleri geçerli?** Onaylı beşli ölçekte `risk.bands` kullanın (varsayılan 20/10/5, 25–1 azalan tam sayılar). Geçersizse puanlamayı durdurun. 00 kaydından eğilim ve yedek planı gösterin. Bilinmeyen eğilimi ve kritik risklerde eksik planı işaretleyin. Eksikleri tek soruda gruplayın.
 
 === references/activities.md ===
 # Master Newbuilding Activity List / Ana faaliyet listesi
@@ -1306,6 +1316,16 @@ Flag duplicate headers and interrupted tables with file and line. Put shift note
 
 Yinelenen başlık veya bölünmüş tablo için dosya ve satırı göster. Vardiya notlarını son satırdan sonra tut. Kaynak okunamadığında haftalık incelemeyi eksik işaretle ve tekrar okuyana kadar sorun yok deme.
 
+## Order deadlines and risk bands / Sipariş tarihleri ve risk eşikleri
+
+`mb supply` and `mb risks weekly` check register 04 even without a delivery promise. Subtract Lead days and known Inspection days from Required on site. Mark omitted inspection time. Show both dates if Latest order differs and use the earlier one. Flag overdue orders, deadlines within 14 days and late or future Order dates. A PO, shipment or receipt without an Order date needs verification. Skip closed and cancelled orders.
+
+`mb supply` ve `mb risks weekly` teslim sözü olmadan da 04 kaydını kontrol eder. Sahada gereken tarihten tedarik süresini ve bilinen muayene günlerini çıkarın. Muayene payı hariçse belirtin. Elle girilen son tarih farklıysa ikisini gösterip erken olanı kullanın. Geciken, 14 gün içinde yaklaşan, geç veya ileri tarihli siparişleri belirtin. Sipariş no, sevk veya teslim varsa eksik sipariş tarihini doğrulayın. Kapalı ve iptal edilmiş siparişleri atlayın.
+
+**Which risk bands apply?** For an approved five-level scale use `PROJECT-SETTINGS.md` key `risk.bands` (default 20/10/5, descending integers 25–1). Stop scoring if invalid. Show trend and fallback from 00. Flag unknown trends and missing critical fallbacks. Group missing inputs in one question. Run `python3 tools/risks.py NB-DEMO/nb-tracker NB-DEMO 2027-01-06 --five-level`.
+
+**Hangi risk eşikleri geçerli?** Onaylı beşli ölçekte `risk.bands` kullanın (varsayılan 20/10/5, 25–1 azalan tam sayılar). Geçersizse puanlamayı durdurun. 00 kaydından eğilim ve yedek planı gösterin. Bilinmeyen eğilimi ve kritik risklerde eksik planı işaretleyin. Eksikleri tek soruda gruplayın.
+
 === references/roles.md ===
 # Role guide / Göreve göre yardım
 
@@ -2214,9 +2234,9 @@ Use one row per record. Start with `RSK-0001`. Replace the blank row. Use ISO da
 
 Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numarayla doldurun. Tarihleri ISO biçiminde yazın. Evidence alanında belgeyi, revizyonu ve sayfa veya madde numarasını belirtin.
 
-| ID | Threat or opportunity | Cause | Impact | Probability | Mitigation | Residual risk | Owner | Due | Status | Next action | Related IDs | Evidence | Updated |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| ID | Threat or opportunity | Cause | Impact | Probability | Mitigation | Residual risk | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Fallback plan | Trend |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 
@@ -2344,9 +2364,9 @@ Her kayıt için bir satır kullanın. İlk boş satırı verilen örnek numaray
 
 Optional supply review / İsteğe bağlı tedarik incelemesi · `mb supply` · Long lead = Yes, No, TBD / uzun termin. Build due and complete = target and actual production finish / hedef ve fiilî imalat bitişi. Shipped, Received, Released = actual dispatch, receipt and release dates / fiilî sevk, varış ve kullanıma serbest bırakma tarihleri. Inspection days = calendar days / takvim günü.
 
-| ID | Package and tag | Maker approval | PO and line | Vendor data | FAT record | Promised arrival | Required on site | Receipt and certificates | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Maker | Long lead | Build due | Build complete | Shipment ref | Shipped | ETA | Received | Inspection days | Released |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| ID | Package and tag | Maker approval | PO and line | Vendor data | FAT record | Promised arrival | Required on site | Receipt and certificates | Owner | Due | Status | Next action | Related IDs | Evidence | Updated | Maker | Long lead | Build due | Build complete | Shipment ref | Shipped | ETA | Received | Inspection days | Released | Lead days | Latest order | Order date |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 **Status / Durum** — Open · In progress · Blocked · Pending review · Closed · Cancelled
 
@@ -2746,6 +2766,10 @@ Optional keys include `module.04` for procurement visibility and `field.05.welde
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
+Optional `risk.bands` in Current overrides sets Critical/High/Moderate minimum scores, e.g. `20/10/5`. Use three descending integers from 25 to 1.
+
+Geçerli değerler tablosunda isteğe bağlı `risk.bands` Kritik/Yüksek/Orta alt sınırlarını belirler. Örnek `20/10/5`. 25 ile 1 arasında azalan üç tam sayı girin.
+
 === templates/wbs/WBS.md ===
 # Work breakdown / İş kırılımı
 
@@ -2870,17 +2894,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-43.4 · v1.43.4
+**Current release** — REV-44 · v1.44.0
 
-**Güncel sürüm** — REV-43.4 · v1.43.4
+**Güncel sürüm** — REV-44 · v1.44.0
 
-**Next proposal** — REV-44 · Order dates and risk thresholds
+**Next proposal** — REV-45 · Source mapping
 
-**Sıradaki öneri** — REV-44 · Sipariş tarihleri ve risk eşikleri
+**Sıradaki öneri** — REV-45 · Kaynak eşleme
 
-**Decision** — REV-43.4 complete. Live model and field validation have not been performed.
+**Decision** — REV-44 complete. Live model and field validation have not been performed.
 
-**Karar** — REV-43.4 tamamlandı. Canlı model ve saha doğrulaması yapılmadı.
+**Karar** — REV-44 tamamlandı. Canlı model ve saha doğrulaması yapılmadı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -3005,6 +3029,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-43.2 | v1.43.2 | Flag unusable baseline dates / Geçersiz baz plan tarihlerini işaretleme |
 | REV-43.3 | v1.43.3 | Non-applicable block stages / Bloklarda uygulanmayan kademeler |
 | REV-43.4 | v1.43.4 | Block report comparison / Blok raporu karşılaştırması |
+| REV-44 | v1.44.0 | Order deadlines and risk bands / Sipariş tarihleri ve risk eşikleri |
 
 ## Release checklist / Her revizyonda
 
