@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.42.0
+MB Shipbuilding Project Skill · Universal · v1.42.1
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.42.0 · REV-42 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.42.1 · REV-42.1 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -2749,17 +2749,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-42 · v1.42.0
+**Current release** — REV-42.1 · v1.42.1
 
-**Güncel sürüm** — REV-42 · v1.42.0
+**Güncel sürüm** — REV-42.1 · v1.42.1
 
 **Next proposal** — None scheduled
 
 **Sıradaki öneri** — Planlanmış revizyon yok
 
-**Decision** — Software plan complete. Hosted model responses and field acceptance remain unverified.
+**Decision** — CI maintenance complete. Hosted model responses and field acceptance remain unverified.
 
-**Karar** — Yazılım planı tamamlandı. Canlı model yanıtları ve saha kabulü henüz doğrulanmadı.
+**Karar** — CI bakımı tamamlandı. Canlı model yanıtları ve saha kabulü henüz doğrulanmadı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2878,6 +2878,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-40 | v1.40.0 | Usability and performance / Kullanım ve performans |
 | REV-41 | v1.41.0 | Cross-platform pilot kit and offline checks / Ortamlar arası pilot paketi ve çevrimdışı kontroller |
 | REV-42 | v1.42.0 | Release validation / Yayın doğrulaması |
+| REV-42.1 | v1.42.1 | Node.js 24 for GitHub Actions / GitHub Actions için Node.js 24 |
 
 ## Release checklist / Her revizyonda
 

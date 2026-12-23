@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.42.1 · REV-42.1
+
+- Pin actions/checkout v7.0.1 and actions/setup-python v7.1.0 to their Node.js 24 releases in both CI jobs. No changes to skill behavior, commands or project templates.
+- Her iki test işinde actions/checkout v7.0.1 ve actions/setup-python v7.1.0 bileşenlerini Node.js 24 kullanan sürümlerine sabitledik. Skill davranışı, komutlar ve proje şablonları değişmedi.
+
 ## v1.42.0 · REV-42
 
 - Add reproducible numerical checks and audit coverage. Flag circular retests and open NCRs linked through inspections. Show measured and target values together. Leave technical acceptance to the authorized reviewer. Excluding a step does not release its predecessors.

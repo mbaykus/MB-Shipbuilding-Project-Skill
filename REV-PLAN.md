@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-42 · v1.42.0
+**Current release** — REV-42.1 · v1.42.1
 
-**Güncel sürüm** — REV-42 · v1.42.0
+**Güncel sürüm** — REV-42.1 · v1.42.1
 
 **Next proposal** — None scheduled
 
 **Sıradaki öneri** — Planlanmış revizyon yok
 
-**Decision** — Software plan complete. Hosted model responses and field acceptance remain unverified.
+**Decision** — CI maintenance complete. Hosted model responses and field acceptance remain unverified.
 
-**Karar** — Yazılım planı tamamlandı. Canlı model yanıtları ve saha kabulü henüz doğrulanmadı.
+**Karar** — CI bakımı tamamlandı. Canlı model yanıtları ve saha kabulü henüz doğrulanmadı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -129,6 +129,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-40 | v1.40.0 | Usability and performance / Kullanım ve performans |
 | REV-41 | v1.41.0 | Cross-platform pilot kit and offline checks / Ortamlar arası pilot paketi ve çevrimdışı kontroller |
 | REV-42 | v1.42.0 | Release validation / Yayın doğrulaması |
+| REV-42.1 | v1.42.1 | Node.js 24 for GitHub Actions / GitHub Actions için Node.js 24 |
 
 ## Release checklist / Her revizyonda
 
