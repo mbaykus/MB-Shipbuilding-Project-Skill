@@ -1,4 +1,4 @@
-MB · v1.39.0 · Read only / Salt okunur · AGPL-3.0-only
+MB · v1.40.0 · Read only / Salt okunur · AGPL-3.0-only
 https://github.com/mbaykus/MB-Shipbuilding-Project-Skill
 
 

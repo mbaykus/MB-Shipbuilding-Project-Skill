@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.40.0 · REV-40
+
+- The homepage now separates chat, ZIP and editor setup and lists 119 commands and subcommands. Return to the earlier maker choice in the same open form. Hidden selections stay out of the summary and export. Deferred answers count separately. Keep draft JSON private. If saved labels conflict with indexes, review the original form before importing.
+- Ana sayfa sohbet, ZIP ve editör seçeneklerini ayırır ve 119 komut ve alt komutu listeler. Aynı açık formda önceki maker seçimine dön. Gizli seçimler özete ve dışa aktarıma girmez. Ertelenenler ayrı sayılır. JSON taslağını özel tut. Kayıtlı seçenek metni ile sıra numarası uyuşmazsa içe aktarmadan önce özgün formu kontrol et.
+
 ## v1.39.0 · REV-39
 
 - Keep live files outside the public repository. Copy blank templates into a private hull folder. Git ignores common private paths even under NB-105, but renamed files and tracked files still need review. Check the staged list before publishing.

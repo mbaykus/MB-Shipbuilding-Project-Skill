@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.39.0 · REV-39 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.40.0 · REV-40 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -259,3 +259,6 @@ Group costs by currency and cost code. Revised budget equals base plus unique si
 
 - **Project privacy** — Keep live files outside the public repository. Copy blank templates into a private hull folder. Git ignores common private paths even under NB-105, but renamed files and tracked files still need review. Check the staged list before publishing.
 - **Proje gizliliği** — Gerçek verileri açık kaynak deposunun dışında tut. Boş şablonları özel tekne klasörüne kopyala. Git, NB-105 altındaki yaygın özel yolları da dışlar. Yeniden adlandırılmış veya önceden izlenen dosyaları ayrıca denetle. Yayımdan önce eklenen dosyaları kontrol et.
+
+- **Usability and performance** — Return to the earlier maker choice in the same open form. Hidden selections stay out of the summary and export. Deferred answers count separately. Keep draft JSON private. If saved labels conflict with indexes, review the original form before importing.
+- **Kullanım ve performans** — Aynı açık formda önceki maker seçimine dön. Gizli seçimler özete ve dışa aktarıma girmez. Ertelenenler ayrı sayılır. JSON taslağını özel tut. Kayıtlı seçenek metni ile sıra numarası uyuşmazsa içe aktarmadan önce özgün formu kontrol et.

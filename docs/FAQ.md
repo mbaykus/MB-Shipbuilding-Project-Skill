@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-39
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-40
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -729,3 +729,11 @@ Keep live files outside the public repository. Copy blank templates into a priva
 ### Doldurduğum formu nereye kaydetmeliyim?
 
 Gerçek verileri açık kaynak deposunun dışında tut. Boş şablonları özel tekne klasörüne kopyala. Git, NB-105 altındaki yaygın özel yolları da dışlar. Yeniden adlandırılmış veya önceden izlenen dosyaları ayrıca denetle. Yayımdan önce eklenen dosyaları kontrol et.
+
+### Can I recover a hidden equipment note?
+
+Return to the earlier maker choice in the same open form. Hidden selections stay out of the summary and export. Deferred answers count separately. Keep draft JSON private. If saved labels conflict with indexes, review the original form before importing.
+
+### Gizlenen ekipman notunu geri alabilir miyim?
+
+Aynı açık formda önceki maker seçimine dön. Gizli seçimler özete ve dışa aktarıma girmez. Ertelenenler ayrı sayılır. JSON taslağını özel tut. Kayıtlı seçenek metni ile sıra numarası uyuşmazsa içe aktarmadan önce özgün formu kontrol et.

@@ -46,3 +46,9 @@ Gerçek seçim bileşenlerini tercih et. Sohbet tekli seçimle sınırlıysa ço
 Treat deferred groups and dependents in `drafts` as private, inactive answers. Never execute or summarize draft values, suggest replacements or ask again during this session until the user resumes. Copy the summary to share active choices only. Downloaded JSON also contains drafts.
 
 `drafts` içindeki ertelenmiş grup ve alt yanıtları özel taslak sayın. Kullanıcı devam edene kadar bu değerleri uygulamayın, özetlemeyin, üzerlerine öneri yazmayın ve aynı oturumda tekrar sormayın. Yalnız etkin yanıtları paylaşmak için özeti kopyalayın. İndirilen JSON taslakları da içerir.
+
+### Usability and performance / Kullanım ve performans
+
+Return to the earlier maker choice in the same open form. Hidden selections stay out of the summary and export. Deferred answers count separately. Keep draft JSON private. If saved labels conflict with indexes, review the original form before importing.
+
+Aynı açık formda önceki maker seçimine dön. Gizli seçimler özete ve dışa aktarıma girmez. Ertelenenler ayrı sayılır. JSON taslağını özel tut. Kayıtlı seçenek metni ile sıra numarası uyuşmazsa içe aktarmadan önce özgün formu kontrol et.

@@ -24,3 +24,18 @@ class CommandNamespace(unittest.TestCase):
                          "other skills", "never trigger a command", "Never guess a write",
                          "without a prefix", "without a hull or user profile"):
                 self.assertIn(rule, source)
+
+    def test_home_command_guide(self):
+        import xml.etree.ElementTree as ET
+        ET.parse(ROOT/'docs/assets/shipyard.svg')
+        home=(ROOT/'README.md').read_text()
+        section=home.split('<a id="commands"></a>')[1].split('## Shipyard handbook')[0]
+        rows=re.findall(r'^\| `mb ([a-z-]+(?: [a-z-]+)*)` \| [^|\n]+<br>[^|\n]+ \|$',section,re.M)
+        self.assertEqual(len(rows),len(set(rows)))
+        self.assertIn(f'{len(rows)} commands and subcommands',section)
+        core=(SKILL/'SKILL.md').read_text().split('---\n',2)[2]
+        names=set(re.findall(r'`mb ([a-z-]+(?: [a-z-]+)*)`',core))
+        names.discard('help delivery')  # example argument
+        self.assertFalse(names-set(rows))
+        self.assertEqual(set(re.findall(r'\bmb ([a-z][a-z-]*)',core)),{cmd.split()[0] for cmd in rows})
+        self.assertEqual(home.count('<details>'),home.count('</details>'))

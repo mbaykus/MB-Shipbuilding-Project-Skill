@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 390" width="1440" height="390" role="img" aria-labelledby="title">
+<title id="title">MB Shipbuilding Project Skill · Newbuilding / Yeni inşa</title>
+<defs>
+ <linearGradient id="sky"><stop stop-color="#061929"/><stop offset="1" stop-color="#10425a"/></linearGradient>
+ <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#95f0ff" opacity=".10"/></pattern>
+ <pattern id="ticks" width="20" height="16" patternUnits="userSpaceOnUse"><path d="M0 0v16M10 6v10" stroke="#83d1df"/></pattern>
+ <pattern id="ports" width="19" height="14" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="9" height="6" fill="#10374b"/></pattern>
+ <pattern id="truss" width="32" height="16" patternUnits="userSpaceOnUse"><path d="M0 16 16 0 32 16" fill="none" stroke="#6bc2cd" stroke-width="1.5"/></pattern>
+ <pattern id="rail" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M1 0v12M0 5h14M0 1h14" stroke="#d6f4f3" fill="none"/></pattern>
+ <g id="crane" fill="none" stroke="#61afc4" stroke-width="2">
+  <path d="M-33 270-9 42H9L33 270M-20 150h40M-7 44 10 83-13 117 18 150-25 199 27 247M-82 29 0-7 148 29M0-7v39"/>
+  <rect x="-88" y="29" width="280" height="16" fill="url(#truss)"/>
+  <path d="M125 45v86m5-86v86" stroke-width="1"/><path d="M125 130h5l-2 5q-2 7 3 4"/>
+  <path fill="#40859e" d="M-83 45h38v16h-38zM9 45h23v19H9z"/>
+ </g>
+ <g id="hatch" stroke="#c9eff0" fill="#285267"><path d="M0 0v-13h119V0M-3-13h125v-5H-3zM7-13V0m105 0v-13M37 0v-13m40 0v13"/></g>
+</defs>
+<rect width="1440" height="390" rx="16" fill="url(#sky)"/>
+<rect width="1440" height="390" rx="16" fill="url(#grid)"/>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="bold" fill="#f1fafb">
+ <rect x="54" y="60" width="117" height="72" rx="5" fill="#ff784a"/>
+ <text x="66" y="116" font-size="59" fill="#071e30">MB</text>
+ <text x="50" y="211" font-size="65" letter-spacing="-2">SHIPBUILDING</text>
+ <text x="51" y="274" font-size="57" letter-spacing="1" fill="#92e0e6">PROJECT SKILL</text>
+</g>
+<path stroke="#51869a" d="M55 322H1387M55 326H1387"/>
+<rect x="55" y="331" width="1332" height="16" fill="url(#ticks)" opacity=".7"/>
+<g opacity=".55"><use href="#crane" x="914" y="48"/><use href="#crane" transform="translate(1198 94) scale(-.8 .8)"/></g>
+<g fill="#92d7dd" opacity=".27"><path d="M542 320v-80h40v-12h18v19h84v73zm687 0v-91l48-16v16l48-16v16l63-16v107z"/></g>
+<g stroke="#cfeef0" stroke-width="2" fill="none">
+ <path d="M702 152V68m-17 19h34m-27-13h20m-27 30h34m-17-14-31 62m31-62 34 62m-67-2v-38m68 38v-32"/>
+ <path d="M650 240v-83h99v83M641 159h118v-16H641z" fill="#d9f1ef"/>
+ <path d="M645 151h110" stroke="#0b2a41" stroke-width="7" stroke-dasharray="11 4"/>
+ <path d="M647 166h106v60H647z" fill="url(#ports)"/>
+ <path d="M636 182h125m-125 14h125m-125 14h125m-134 15h148"/>
+ <path d="M599 223v-59l39 8v51" fill="#ff7749"/><path d="M599 174l39 8" stroke="#14364b" stroke-width="11"/>
+ <path d="M620 223h-25l7-17h14zM726 223l17-17h39l-9 17z" fill="#ff8651"/>
+ <path d="M582 237v-13h201v13M1289 228v-68m-10 15h20m-10-7 33 50m-33-50-28 58"/>
+</g>
+<g transform="translate(795 237)"><use href="#hatch"/><use href="#hatch" x="128"/><use href="#hatch" x="256"/><use href="#hatch" x="384"/></g>
+<path d="M554 237h651q83 0 163-39l-43 84-37 24H650l-25-25h-50z" fill="#c4e1e4" stroke="#e8f8f6" stroke-width="3"/>
+<path d="M576 281h749l-16 23h13q12 8-7 13H649l-24-36z" fill="#ec6744"/>
+<path d="M566 258h693q45 0 92-26" stroke="#245670" stroke-width="5" fill="none"/>
+<path d="M586 268h130" stroke="#204558" stroke-width="6" stroke-dasharray="7 10"/>
+<path d="M573 292h48l13 17h-61z" fill="#ec6744"/>
+<path d="M561 234h651q74 0 150-37" stroke="#d1f0ef" stroke-width="2" fill="none"/>
+<path d="M559 222h646v12H559z" fill="url(#rail)"/>
+<circle cx="1322" cy="236" r="6" fill="#0c3449"/>
+<path d="M535 282h854" stroke="#60e2e3" stroke-dasharray="34 5 4 5" stroke-width="2"/>
+<path d="M1370 57h26m-13-13v26M529 57h26m-13-13v26" stroke="#94d2e0"/>
+</svg>

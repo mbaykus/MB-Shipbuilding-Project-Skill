@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.39.0
+MB Shipbuilding Project Skill · Universal · v1.40.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.39.0 · REV-39 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.40.0 · REV-40 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -259,6 +259,9 @@ Group costs by currency and cost code. Revised budget equals base plus unique si
 
 - **Project privacy** — Keep live files outside the public repository. Copy blank templates into a private hull folder. Git ignores common private paths even under NB-105, but renamed files and tracked files still need review. Check the staged list before publishing.
 - **Proje gizliliği** — Gerçek verileri açık kaynak deposunun dışında tut. Boş şablonları özel tekne klasörüne kopyala. Git, NB-105 altındaki yaygın özel yolları da dışlar. Yeniden adlandırılmış veya önceden izlenen dosyaları ayrıca denetle. Yayımdan önce eklenen dosyaları kontrol et.
+
+- **Usability and performance** — Return to the earlier maker choice in the same open form. Hidden selections stay out of the summary and export. Deferred answers count separately. Keep draft JSON private. If saved labels conflict with indexes, review the original form before importing.
+- **Kullanım ve performans** — Aynı açık formda önceki maker seçimine dön. Gizli seçimler özete ve dışa aktarıma girmez. Ertelenenler ayrı sayılır. JSON taslağını özel tut. Kayıtlı seçenek metni ile sıra numarası uyuşmazsa içe aktarmadan önce özgün formu kontrol et.
 
 === references/activities.md ===
 # Master Newbuilding Activity List / Ana faaliyet listesi
@@ -564,6 +567,12 @@ Gerçek seçim bileşenlerini tercih et. Sohbet tekli seçimle sınırlıysa ço
 Treat deferred groups and dependents in `drafts` as private, inactive answers. Never execute or summarize draft values, suggest replacements or ask again during this session until the user resumes. Copy the summary to share active choices only. Downloaded JSON also contains drafts.
 
 `drafts` içindeki ertelenmiş grup ve alt yanıtları özel taslak sayın. Kullanıcı devam edene kadar bu değerleri uygulamayın, özetlemeyin, üzerlerine öneri yazmayın ve aynı oturumda tekrar sormayın. Yalnız etkin yanıtları paylaşmak için özeti kopyalayın. İndirilen JSON taslakları da içerir.
+
+### Usability and performance / Kullanım ve performans
+
+Return to the earlier maker choice in the same open form. Hidden selections stay out of the summary and export. Deferred answers count separately. Keep draft JSON private. If saved labels conflict with indexes, review the original form before importing.
+
+Aynı açık formda önceki maker seçimine dön. Gizli seçimler özete ve dışa aktarıma girmez. Ertelenenler ayrı sayılır. JSON taslağını özel tut. Kayıtlı seçenek metni ile sıra numarası uyuşmazsa içe aktarmadan önce özgün formu kontrol et.
 
 === references/document-management.md ===
 # Document control / Doküman yönetimi
@@ -2722,17 +2731,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-39 · v1.39.0
+**Current release** — REV-40 · v1.40.0
 
-**Güncel sürüm** — REV-39 · v1.39.0
+**Güncel sürüm** — REV-40 · v1.40.0
 
-**Next proposal** — REV-40 · Usability and performance
+**Next proposal** — REV-41 · Cross-platform pilot
 
-**Sıradaki öneri** — REV-40 · Kullanım ve performans
+**Sıradaki öneri** — REV-41 · Ortamlar arası pilot
 
-**Decision** — Continue the approved package.
+**Decision** — Await scope approval for REV-41. Field validation remains open.
 
-**Karar** — Onaylı pakete devam et.
+**Karar** — REV-41 kapsam onayını bekle. Saha doğrulaması açık.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2751,7 +2760,7 @@ Audit follow-up / Denetim takibi
 - REV-37 · Planning, WBS and supply / Planlama, WBS ve tedarik · Delivered / Tamamlandı
 - REV-38 · Claims and notices / Sözleşme ve bildirimler · Delivered / Tamamlandı
 - REV-39 · Project privacy / Proje gizliliği · Delivered / Tamamlandı
-- REV-40 · Usability and performance / Kullanım ve performans · Approved / Onaylandı
+- REV-40 · Usability and performance / Kullanım ve performans · Delivered / Tamamlandı
 - REV-41 · Cross-platform pilot / Ortamlar arası pilot · Proposed / Öneri
 - REV-42 · Release validation / Yayın doğrulaması · Proposed / Öneri
 
@@ -2848,6 +2857,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-37 | v1.37.0 | Planning, WBS and supply / Planlama, WBS ve tedarik |
 | REV-38 | v1.38.0 | Claims and notices / Sözleşme ve bildirimler |
 | REV-39 | v1.39.0 | Project privacy / Proje gizliliği |
+| REV-40 | v1.40.0 | Usability and performance / Kullanım ve performans |
 
 ## Release checklist / Her revizyonda
 

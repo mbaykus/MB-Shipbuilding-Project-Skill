@@ -8,7 +8,10 @@ class BilingualDocs(unittest.TestCase):
     def test_home(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertNotRegex(text, r"(?m)^#+ REV-\d")
-        self.assertLess(text.index("Download the skill"), text.index("Skill dosyasını indir"))
+        self.assertIn("Chat / Sohbet　↓ MB-Universal.txt](MB-Universal.txt?raw=true)",text)
+        self.assertIn("AI editor / AI editörü　→ SKILL.md](skills/mb-shipbuilding-project-skill/SKILL.md)",text)
+        self.assertIn("archive/refs/heads/main.zip",text)
+        self.assertTrue((ROOT/"docs/assets/shipyard.svg").is_file())
         self.assertLess(text.index("Which inspections"), text.index("Hangi muayeneler"))
 
     def test_guides(self):

@@ -1,35 +1,270 @@
-# MB Shipbuilding Project Skill
+# ![MB Shipbuilding Project Skill](docs/assets/shipyard.svg)
 
-[![v1.39.0](https://img.shields.io/badge/v1.39.0-REV--39-blue)](CHANGELOG.md)
+[![v1.40.0](https://img.shields.io/badge/v1.40.0-REV--40-0c435c)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
-![Markdown](https://img.shields.io/badge/format-Markdown-164568)
-![Registers](https://img.shields.io/badge/registers-14-126959)
+[![Checks / Testler](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions/workflows/checks.yml/badge.svg)](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions)
+[![Registers / Kayıtlar](https://img.shields.io/badge/registers-14-187b87)](templates/nb-tracker)
 
 <a id="english"></a>
 
-Track a shipbuilding project from contract to warranty in ChatGPT, Gemini, Claude or another AI assistant.
+**From contract to warranty.** Track drawings, inspections and delivery risks with ChatGPT, Gemini, Claude or another AI assistant. Ask in plain language and follow each action back to its record.
 
 <a id="türkçe"></a>
 
-Gemi inşa projenizi sözleşmeden garanti sonuna kadar ChatGPT, Gemini, Claude veya başka bir yapay zekâ asistanıyla takip edin.
+**Sözleşmeden garanti sonuna.** ChatGPT, Gemini, Claude veya başka bir yapay zekâ asistanıyla çizimleri, muayeneleri ve teslim risklerini takip edin. Sorunuzu günlük tersane diliyle sorun, her işin dayandığı kayda ulaşın.
 
-**[Download the skill / Skill dosyasını indir](MB-Universal.txt?raw=true)**
+[Guide / Kılavuz](docs/USER-GUIDE.md) · [Commands / Komutlar](#commands) · [FAQ / SSS](docs/FAQ.md) · [Roadmap / Revizyon planı](REV-PLAN.md)
 
-[Quick read-only review / Hızlı salt okunur inceleme](MB-Quick.txt?raw=true) · `mb today` · `mb weekly` · `mb resume`
+## Start here / Buradan başlayın
 
-Attach the file in chat with the records you can share. Try this request.
+**[01　Chat / Sohbet　↓ MB-Universal.txt](MB-Universal.txt?raw=true)**
 
-Dosyayı ve paylaşma yetkiniz olan kayıtları sohbete ekleyin. Şu isteği deneyin.
+Attach this single guide in a chat. It combines the core instructions, references and blank Markdown templates. Add only records you are authorized to share.
 
-> Use the attached guide. Which inspections are overdue, and who should follow up?
+Bu tek dosyayı sohbete yükleyin. Ana talimatları, referansları ve boş Markdown şablonlarını içerir. Yalnızca paylaşma yetkiniz olan proje kayıtlarını ekleyin.
+
+**[02　Full project / Tam proje　↓ ZIP](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/archive/refs/heads/main.zip)**
+
+Download the skill folder, Excel forms, offline selection screen and Python tools together. For a specific version, use [Releases](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/releases).
+
+Skill dosyasını, bağlı klasörleri, Excel formlarını, çevrimdışı seçim ekranını ve Python araçlarını birlikte indirin. Belirli bir sürüm için [Sürümler](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/releases) sayfasını kullanın.
+
+**[03　AI editor / AI editörü　→ SKILL.md](skills/mb-shipbuilding-project-skill/SKILL.md)**
+
+Open the repository in your editor. Point the agent to this entry file and keep the linked folders together. [Setup by platform](docs/UNIVERSAL.md)
+
+Depoyu editörünüzde açın. Ajana bu ana talimat dosyasını gösterin ve bağlı klasörleri birlikte tutun. [Platforma göre kurulum](docs/UNIVERSAL.md)
+
+## On the slipway / Kızakta
+
+**NB-DEMO　·　11 Aug 2026 / 11 Ağustos 2026　·　Fictional / Kurgusal**
+
+> Which inspections are overdue, and who should follow up? ITP-017 was due on 10 August. QA owns it. The hold point is still open.
 >
-> Ekli rehberi kullan. Hangi muayeneler gecikti, kim takip etmeli?
+> Hangi muayeneler gecikti, kim takip etmeli? ITP-017’nin termini 10 Ağustos’tu. Sorumlu kalite ekibi. Bekleme noktası hâlâ açık.
 
-[User guide / Kullanım kılavuzu](docs/USER-GUIDE.md) · [FAQ / SSS](docs/FAQ.md) · [Templates / Şablonlar](templates/nb-tracker)
+| Record / Kayıt | Status / Durum | Next action / Sonraki iş |
+|---|---|---|
+| **ITP-017** | 1 day overdue · HP open<br>1 gün gecikmiş · HP açık | QA to verify the signed release before work continues.<br>Kalite ekibi, işe devam edilmeden önce imzalı izni doğrulasın. |
 
-[Platform setup and handover / Platformlar ve sohbetler arası devir](docs/UNIVERSAL.md) · [Shared core / Ortak talimatlar](skills/mb-shipbuilding-project-skill/SKILL.md)
+**Try next / Sonraki adım**　`mb weekly` · `mb delivery` · `mb resume`
 
-[Find a command / Komut bul](docs/USER-GUIDE.md#task-index) · `mb help` · `mb demo`
+[Short read-only guide / Kısa salt okunur rehber](MB-Quick.txt?raw=true) · [Blank Excel form / Boş Excel formu](templates/intake/MB-Form.xlsx) · [Selection form / Seçim ekranı](templates/selection/MB-Choices.html?raw=true)
+
+<a id="commands"></a>
+
+## Command guide / Komut rehberi
+
+**119 commands and subcommands · 10 groups** — Expand a group and copy a command into chat. Add a hull, date or equipment tag when needed. Changes require authorization.
+
+**119 komut ve alt komut · 10 grup** — Başlığı açıp komutu sohbete kopyalayın. Gerektiğinde tekne, tarih veya ekipman kodu ekleyin. Kayıt değişikliği için yetki gerekir.
+
+`mb help delivery` · Delivery help / Teslim yardımı　 **·**　 `mb lookahead 14` · Next 14 days / Önümüzdeki 14 gün
+
+[Worked examples / Uygulamalı örnekler](docs/USER-GUIDE.md#task-index)
+
+<details>
+<summary><strong>01　Getting started / Başlangıç</strong> · 12</summary>
+
+| Command / Komut | Purpose / İşlev |
+|---|---|
+| `mb help` | Find commands by task<br>İşe göre komut bulur |
+| `mb demo` | Try a fictional hull<br>Kurgusal tekneyle örnek gösterir |
+| `mb init` | Create missing working registers<br>Eksik takip dosyalarını oluşturur |
+| `mb role` | Set your duties for this chat<br>Oturumdaki görevlerinizi tanımlar |
+| `mb role reset` | Clear the session role<br>Oturumdaki görev tercihini temizler |
+| `mb intake preview` | Compare the form with existing records<br>Formu mevcut kayıtlarla karşılaştırır |
+| `mb intake apply` | Save authorized form changes<br>Onaylanan form değişikliklerini kaydeder |
+| `mb intake resume` | Continue an incomplete intake<br>Yarım kalan bilgi girişine döner |
+| `mb profile` | List vessel profiles<br>Gemi profillerini listeler |
+| `mb profile preview` | Preview vessel-specific checks<br>Gemi tipine özgü kontrolleri gösterir |
+| `mb profile apply` | Save the chosen profiles<br>Seçilen profilleri tekneye kaydeder |
+| `mb profile custom` | Create a private profile template<br>Özel gemi profili şablonu oluşturur |
+
+</details>
+
+<details>
+<summary><strong>02　Daily work and handover / Günlük işler ve devir</strong> · 14</summary>
+
+| Command / Komut | Purpose / İşlev |
+|---|---|
+| `mb today` | Prioritize today’s work<br>Bugünün işlerini önceliklendirir |
+| `mb daily` | Brief the team on the day ahead<br>Günlük saha özetini hazırlar |
+| `mb tomorrow` | Check tomorrow’s preparations<br>Yarının hazırlıklarını kontrol eder |
+| `mb my-tasks` | Filter by your responsibilities<br>Sorumlu olduğunuz işleri süzer |
+| `mb overdue` | Show overdue work and owners<br>Geciken işleri ve sorumluları gösterir |
+| `mb waiting` | List pending replies and approvals<br>Beklenen yanıt ve onayları listeler |
+| `mb follow-up` | Identify who to contact next<br>Takip edilecek kişileri ve işleri belirler |
+| `mb blockers` | Find what prevents work<br>İşe engel olan konuları bulur |
+| `mb missing` | List missing inputs and evidence<br>Eksik bilgi ve belgeleri listeler |
+| `mb log` | Record a requested change<br>İstenen değişikliği ilgili kayda işler |
+| `mb daily-update` | Process field notes in existing records<br>Saha notlarını mevcut kayıtlara işler |
+| `mb end-day` | Prepare a shift handover<br>Vardiya devir özetini hazırlar |
+| `mb checkpoint` | Save a project snapshot in memory<br>Güncel durumu proje hafızasına kaydeder |
+| `mb resume` | Recall decisions and next actions<br>Kararları ve sıradaki işleri hatırlatır |
+
+</details>
+
+<details>
+<summary><strong>03　Planning and performance / Planlama ve performans</strong> · 15</summary>
+
+| Command / Komut | Purpose / İşlev |
+|---|---|
+| `mb review` | Check records for gaps and conflicts<br>Kayıt eksiklerini ve çelişkileri tarar |
+| `mb review activities` | Find the next applicable activity<br>Sıradaki uygun inşa faaliyetini bulur |
+| `mb weekly-plan` | Plan and track weekly commitments<br>Haftalık işleri planlar ve takip eder |
+| `mb weekly` | Summarize progress and exceptions<br>Haftalık ilerlemeyi ve sapmaları özetler |
+| `mb lookahead` | Preview work over a chosen period<br>Seçilen dönemin yaklaşan işlerini gösterir |
+| `mb milestones` | List project milestones<br>Proje kilometre taşlarını listeler |
+| `mb milestones preview` | Preview milestone changes<br>Kilometre taşı değişikliklerini gösterir |
+| `mb milestones impact` | Check schedule and payment effects<br>Termin ve ödeme etkilerini inceler |
+| `mb milestones apply` | Save approved selections<br>Onaylı kilometre taşı seçimlerini kaydeder |
+| `mb milestones history` | Trace previous selections<br>Önceki seçimleri ve dayanakları gösterir |
+| `mb cpm` | Calculate critical path and float<br>Kritik yolu ve bollukları hesaplar |
+| `mb cpm delay` | Test a delay scenario<br>Gecikmenin bitişe etkisini sınar |
+| `mb progress` | Compare planned and accepted quantities<br>Planlanan ve kabul edilen miktarları karşılaştırır |
+| `mb evm` | Calculate earned value indicators<br>Kazanılmış değer göstergelerini hesaplar |
+| `mb dashboard` | Combine schedule and progress<br>Programı ve ilerlemeyi tek raporda toplar |
+
+</details>
+
+<details>
+<summary><strong>04　Work breakdown / İş kırılımı</strong> · 8</summary>
+
+| Command / Komut | Purpose / İşlev |
+|---|---|
+| `mb wbs` | Show the work breakdown<br>İş kırılım yapısını gösterir |
+| `mb wbs area` | Find work by block or space<br>Blok veya mahal bazında iş bulur |
+| `mb wbs system` | Browse systems and subsystems<br>Sistem ve alt sistemleri gösterir |
+| `mb wbs tag` | Locate an equipment tag<br>Ekipman kodunun bağlı olduğu işi bulur |
+| `mb wbs packages` | List work packages<br>İş paketlerini listeler |
+| `mb wbs interfaces` | Check handoffs between trades<br>Disiplinler arası bağımlılıkları inceler |
+| `mb wbs map` | Match yard codes to the WBS<br>Tersane kodlarını WBS ile eşleştirir |
+| `mb wbs import` | Check and import an Excel breakdown<br>Excel iş kırılımını kontrol edip aktarır |
+
+</details>
+
+<details>
+<summary><strong>05　Drawings and documents / Çizimler ve belgeler</strong> · 8</summary>
+
+| Command / Komut | Purpose / İşlev |
+|---|---|
+| `mb docs` | Open document control options<br>Belge yönetimi seçeneklerini gösterir |
+| `mb docs folders` | Preview the project folder structure<br>Proje klasör yapısını gösterir |
+| `mb docs organize` | Propose filing locations<br>Belgeler için kayıt konumu önerir |
+| `mb docs find` | Locate a file and its revision<br>Dosya yolunu ve revizyonunu bulur |
+| `mb docs check` | Check missing or changed files<br>Eksik ve değişen dosyaları tarar |
+| `mb docs review` | Extract obligations and references<br>Belgedeki yükümlülük ve dayanakları çıkarır |
+| `mb docs compare` | Compare document revisions<br>Belge revizyonlarını karşılaştırır |
+| `mb docs apply` | Apply authorized document changes<br>Onaylı belge işlemlerini uygular |
+
+</details>
+
+<details>
+<summary><strong>06　Class, inspections and approvals / Klas, muayene ve onay</strong> · 13</summary>
+
+| Command / Komut | Purpose / İşlev |
+|---|---|
+| `mb rules` | Review class and flag applicability<br>Klas ve bayrak kurallarının kapsamını inceler |
+| `mb workflow` | Show the approval sequence<br>Onay sırasını gösterir |
+| `mb workflow preview` | Preview a workflow change<br>İş akışı değişikliğini önizler |
+| `mb workflow apply` | Save an approved workflow<br>Onaylanan iş akışını kaydeder |
+| `mb approval matrix` | Show decision responsibilities<br>Onay yetkilerini ve sorumluları gösterir |
+| `mb approvals` | List outstanding decisions<br>Beklenen kararları listeler |
+| `mb approvals mine` | Filter approvals by your role<br>Görevinizle ilgili onayları süzer |
+| `mb approvals overdue` | Find late approvals<br>Geciken onayları bulur |
+| `mb approval history` | Trace decisions by revision<br>Revizyona göre karar geçmişini gösterir |
+| `mb hold points` | List stops requiring release<br>Devam izni gereken bekleme noktalarını listeler |
+| `mb inspection request` | Draft a survey invitation<br>Muayene daveti taslağı hazırlar |
+| `mb release check` | Check evidence for proceeding<br>İşe devam izninin dayanağını kontrol eder |
+| `mb closure check` | Check evidence for closeout<br>Kapanış kanıtlarını inceler |
+
+</details>
+
+<details>
+<summary><strong>07　Risk, equipment and contracts / Risk, ekipman ve sözleşme</strong> · 11</summary>
+
+| Command / Komut | Purpose / İşlev |
+|---|---|
+| `mb risks` | Review the risk register<br>Risk kayıtlarını inceler |
+| `mb risks score` | Score likelihood and impact<br>Olasılık ve etkiyi puanlar |
+| `mb risks matrix` | Map risks to the approved scale<br>Riskleri onaylı matriste gösterir |
+| `mb risks schedule` | Identify schedule exposure<br>Termin risklerini belirler |
+| `mb risks supply` | Check procurement exposure<br>Tedarik risklerini inceler |
+| `mb risks technical` | Review technical and class issues<br>Teknik riskleri ve klas konularını tarar |
+| `mb risks actions` | Track mitigation owners and dates<br>Önlem sorumlularını ve terminleri izler |
+| `mb risks weekly` | Prepare weekly early warnings<br>Haftalık erken uyarıları hazırlar |
+| `mb supply` | Check arrival and installation margin<br>Ekipman varışını ve montaj payını kontrol eder |
+| `mb claims` | Review notices, time claims and guarantees<br>İhbar, süre uzatımı ve teminat tarihlerini inceler |
+| `mb weight` | Review mass and centre of gravity<br>Ağırlık ve ağırlık merkezi değişimini inceler |
+
+</details>
+
+<details>
+<summary><strong>08　Trials, docking and delivery / Tecrübeler, havuz ve teslim</strong> · 10</summary>
+
+| Command / Komut | Purpose / İşlev |
+|---|---|
+| `mb spaces` | Review tank and space closure<br>Tank ve mahal kapatma koşullarını inceler |
+| `mb handover` | Check system test and handover records<br>Sistem test ve devir kayıtlarını kontrol eder |
+| `mb delivery` | Identify delivery blockers<br>Teslim engellerini gösterir |
+| `mb pre-delivery` | Run the delivery readiness review<br>Teslim öncesi hazırlığı inceler |
+| `mb final-docking` | Review final docking scope<br>Son havuzlama kapsamını inceler |
+| `mb docking-checklist` | List outstanding dock work<br>Açık havuz işlerini listeler |
+| `mb underwater-inspection` | Check underwater inspection records<br>Su altı muayene kayıtlarını inceler |
+| `mb final-painting` | Check coating results and repairs<br>Son boya ölçümlerini ve rötuşları inceler |
+| `mb undocking-review` | Check holds before undocking<br>Havuzdan çıkış öncesi engelleri tarar |
+| `mb cosmetic-review` | Review visible finish defects<br>Görünür yüzey ve işçilik kusurlarını tarar |
+
+</details>
+
+<details>
+<summary><strong>09　Sister ships and templates / Kardeş gemiler ve şablonlar</strong> · 9</summary>
+
+| Command / Komut | Purpose / İşlev |
+|---|---|
+| `mb sister` | Prepare a sister-ship setup<br>Kardeş gemi kurulumunu hazırlar |
+| `mb sister compare` | Compare scope and design differences<br>Kapsam ve tasarım farklarını çıkarır |
+| `mb sister schedule` | Compare historical durations<br>Geçmiş iş sürelerini karşılaştırır |
+| `mb sister documents` | Identify shared documents<br>Ortak belgeleri ve etkilediği gemileri bulur |
+| `mb lessons` | Suggest checks from approved lessons<br>Onaylı derslerden kontrol önerir |
+| `mb templates` | List available company standards<br>Şirket standartlarını listeler |
+| `mb templates save` | Save approved reusable definitions<br>Onaylı tanımları şablona kaydeder |
+| `mb templates personal` | Review personal template preferences<br>Kişisel şablon tercihlerini gösterir |
+| `mb templates history` | Show template revisions<br>Şablon revizyonlarını gösterir |
+
+</details>
+
+<details>
+<summary><strong>10　Personalization and licensing / Kişiselleştirme ve lisans</strong> · 19</summary>
+
+| Command / Komut | Purpose / İşlev |
+|---|---|
+| `mb modules` | Show active and hidden modules<br>Açık ve gizli modülleri gösterir |
+| `mb modules hide` | Hide routine details<br>Rutin ayrıntıları gizler |
+| `mb modules show` | Restore a module to reports<br>Modülü yeniden rapora ekler |
+| `mb modules focus` | Prioritize selected disciplines<br>Seçilen disiplinleri öne alır |
+| `mb fields` | List custom fields<br>Özel alanları listeler |
+| `mb fields add` | Define a new field<br>Yeni alan tanımlar |
+| `mb fields set` | Enter a field value<br>Alan değerini girer |
+| `mb fields check` | Validate custom values<br>Özel alan değerlerini doğrular |
+| `mb fields archive` | Retire a field with its history<br>Alanı geçmişiyle arşivler |
+| `mb fields restore` | Restore an archived field<br>Arşivlenen alanı geri getirir |
+| `mb settings` | Show effective preferences<br>Geçerli tercihleri gösterir |
+| `mb settings project` | View shared project settings<br>Projenin ortak ayarlarını gösterir |
+| `mb settings personal` | View personal settings<br>Kişisel ayarları gösterir |
+| `mb settings explain` | Explain a setting’s source<br>Ayarın kaynağını açıklar |
+| `mb settings history` | Trace preference changes<br>Ayar değişikliklerini listeler |
+| `mb settings update` | Apply a requested preference<br>İstenen tercihi uygular |
+| `mb settings reset` | Reset selected preferences<br>Seçilen tercihleri sıfırlar |
+| `mb settings undo` | Revert a settings change<br>Ayar değişikliğini geri alır |
+| `mb commercial` | Explain software licensing options<br>Yazılımın ticari lisans seçeneklerini açıklar |
+
+</details>
+
+## Shipyard handbook / Tersane rehberi
+
+[81 activities / 81 faaliyet](skills/mb-shipbuilding-project-skill/references/activities.md) · [18 profiles / 18 profil](skills/mb-shipbuilding-project-skill/vessel-profiles/README.md) · [14 registers / 14 takip dosyası](templates/nb-tracker)
 
 <details>
 <summary>Workflows and tools / İş akışları ve araçlar</summary>
@@ -78,6 +313,9 @@ Dosyayı ve paylaşma yetkiniz olan kayıtları sohbete ekleyin. Şu isteği den
 
 </details>
 
+<details>
+<summary><strong>Project setup / Projeyi başlatma</strong></summary>
+
 ## Project setup / Projeyi başlatma
 
 [Guided intake / Adım adım bilgi girişi](docs/USER-GUIDE.md#guided-intake) · [Turkish prompts / Türkçe istemler](docs/KULLANIM-KILAVUZU.md#adım-adım-bilgi-girişi)
@@ -91,6 +329,11 @@ Dosyayı ve paylaşma yetkiniz olan kayıtları sohbete ekleyin. Şu isteği den
 [Shipyard terminology / Tersane terminolojisi](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
 [Import and resume / Aktarım ve devam](docs/USER-GUIDE.md#import-and-resume) — “Compare my workbook and show only changes.” / “Excel dosyamı karşılaştır, yalnızca değişiklikleri göster.”
+
+</details>
+
+<details>
+<summary><strong>Examples and roles / Örnekler ve görevler</strong></summary>
 
 ## Examples / Örnekler
 
@@ -115,6 +358,11 @@ Meslek tek başına görev belirlemez. “Gemi inşa mühendisiyim, bu projede k
 “I work on piping. What should I follow up on today?” / “Ben borucuyum. Bugün neyi takip edeyim?”
 
 [Role examples / Görev örnekleri](skills/mb-shipbuilding-project-skill/references/roles.md) · Optional, no extra form / İsteğe bağlı, ek form yok.
+
+</details>
+
+<details>
+<summary><strong>Installation and examples / Kurulum ve örnekler</strong></summary>
 
 ## Setup / Kurulum
 
@@ -175,6 +423,11 @@ Use `mb init` in a new project as an alternative to copying the templates manual
 
 Önce 00 dosyasına sözleşme dayanaklarını ve onay yetkilerini, 01 dosyasına onaylı tarihleri girin. [Kayıt tablosundan](#architecture--mimari) ilgili dosyayı seçin. Örnekte klas yorumu 11 Ağustos’ta hâlâ açıksa bir gün gecikmiştir. Yanıt gönderildiğinde klasın kabul belgesini bekleyin.
 
+</details>
+
+<details>
+<summary><strong>14 registers / 14 takip dosyası</strong></summary>
+
 ### Architecture / Mimari
 
 `skills/…/SKILL.md` → agent workflow / ajan iş akışı
@@ -197,6 +450,11 @@ Use `mb init` in a new project as an alternative to copying the templates manual
 | [11 · NCR](templates/nb-tracker/11-ncr-punchlist.md) | Nonconformities and punch list | Uygunsuzluklar ve eksikler |
 | [12 · VO](templates/nb-tracker/12-budget-vo.md) | Budget and variations | Bütçe ve değişiklikler |
 | [13 · COR](templates/nb-tracker/13-correspondence-mom-warranty.md) | Correspondence, minutes and warranty | Yazışma, toplantı tutanakları ve garanti |
+
+</details>
+
+<details>
+<summary><strong>Vessel profiles / Gemi profilleri</strong></summary>
 
 ## Vessel profiles / Gemi profilleri
 
@@ -223,7 +481,12 @@ Optional offline preview from the repository root / Depo kökünden isteğe bağ
 python3 skills/mb-shipbuilding-project-skill/preview.py 10 11
 ```
 
+</details>
+
 <a id="memory"></a>
+
+<details>
+<summary><strong>Project memory / Proje hafızası</strong></summary>
 
 ## Memory / Proje hafızası
 
@@ -251,6 +514,8 @@ mb resume Ana makine teslimatı ve açık klas yorumlarında nerede kaldık?
 With a confirmed hull, init and log save a handover after successful writes. Use checkpoint after manual edits. Closing the app does not trigger a save. Keep nb-tracker/memory/ private. In a separate project repository add /nb-tracker/memory/ to its own .gitignore before staging files.
 
 Tekne doğrulandıktan sonra init ve log başarılı yazma işlemlerinin sonunda devir kaydı oluşturur. Elle düzenleme sonrası checkpoint kullanın. Uygulamayı kapatmak kaydı tetiklemez. Ayrı bir proje deposunda dosyaları Git’e eklemeden önce o deponun .gitignore dosyasına /nb-tracker/memory/ satırını ekleyin.
+
+</details>
 
 ### Controls / Kayıt ve güvenlik
 

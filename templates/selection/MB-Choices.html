@@ -83,7 +83,11 @@ settings:['Settings and workflows|Ayarlar ve iş akışları',
 delivery:['Delivery readiness|Teslim hazırlığı',['checks','Review scope|İnceleme kapsamı','many','Final docking|Son havuz;Underwater hull|Su altı;Painting|Boya;Cosmetics|Kozmetik;Certificates|Sertifikalar;Manuals|Kılavuzlar;Spare parts|Yedekler;Training|Eğitim;Open items|Açık işler;Warranty|Garanti',[0,1,2,3,4,5,6,7,8,9]]]
 };
 const all=()=>forms[topic].slice(1);
-const visible=q=>!q[5]||state[q[5][0]]?.picks.includes(q[5][1]);
+function visible(q){
+ if(!q[5])return true;
+ const [id,index]=q[5];
+ return !!state[id]?.picks.includes(index) && visible(all().find(item=>item[0]===id));
+}
 const options=q=>q[3]?q[3].split(';'):[];
 const empty=()=>({deferred:false,picks:[],note:'',value:''});
 const answered=a=>a&&(a.deferred||a.picks.length||a.note.trim()||a.value);
@@ -93,25 +97,30 @@ function onHold(q){
  return !!state[q[0]]?.deferred || !!(parent && onHold(parent));
 }
 function update(){
- let lines=[t(forms[topic][0])];
+ let lines=[t(forms[topic][0])], completed=0, deferred=0;
  for(const q of all().filter(visible)){
-   const a=state[q[0]];if(!answered(a))continue;
+   const a=state[q[0]];
    if(onHold(q)){
+     deferred++;
      lines.push(t(q[1])+' — '+t('Deferred (draft only)|Ertelendi (yalnız taslak)'));
      continue;
    }
+   if(!answered(a))continue;
+   completed++;
    const out=a.picks.map(i=>t(options(q)[i]));
    if(a.value)out.push(a.value);
    if(a.note.trim())out.push(t('Note|Not')+' — '+a.note.trim());
    lines.push(t(q[1])+' — '+out.join(', '));
  }
  $('result').value=lines.join('\n');
- $('status').textContent=t('Answered|Yanıtlanan')+' '+(lines.length-1)+' / '+all().filter(visible).length;
+ const remaining=all().filter(visible).length-completed-deferred;
+ $('status').textContent=[t('Answered|Yanıtlanan')+' '+completed,
+   t('Deferred|Ertelenen')+' '+deferred,t('Remaining|Kalan')+' '+remaining].join(' · ');
  $('save').disabled=$('copy').disabled=lines.length===1;
 }
 function render(){
  document.documentElement.lang=tr?'tr':'en';
- const text={lang:'Türkçe|English',title:'Project choices|Proje seçimleri',sub:'Choose a task. Skip anything undecided. No project files will change.|Bir işlem seçin. Karar vermediğiniz alanları boş bırakın. Proje dosyaları değişmez.',quick:'Suggest for blanks|Boşlara öneri ekle',clear:'Clear choices|Seçimleri temizle',summary:'Review choices|Seçimleri gözden geçir',hint:'Copy into chat or download your answers. Files stay on this device.|Sohbete kopyalayın veya yanıtları indirin. Dosyalar cihazınızda kalır.',copy:'Copy answers|Yanıtları kopyala',save:'Download JSON|JSON indir',resume:'Load questions or saved answers (JSON)|Soruları veya kayıtlı yanıtları yükleyin (JSON)',privacy:'Download before switching tasks or closing. No automatic saving.|İşlem değiştirmeden veya kapatmadan önce indirin. Otomatik kayıt yoktur.'};
+ const text={lang:'Türkçe|English',title:'Project choices|Proje seçimleri',sub:'Choose a task. Skip anything undecided. No project files will change.|Bir işlem seçin. Karar vermediğiniz alanları boş bırakın. Proje dosyaları değişmez.',quick:'Suggest for blanks|Boşlara öneri ekle',clear:'Clear choices|Seçimleri temizle',summary:'Review choices|Seçimleri gözden geçir',hint:'Copy into chat or download your answers. Files stay on this device.|Sohbete kopyalayın veya yanıtları indirin. Dosyalar cihazınızda kalır.',copy:'Copy answers|Yanıtları kopyala',save:'Save private JSON|Özel JSON kaydet',resume:'Load questions or saved answers (JSON)|Soruları veya kayıtlı yanıtları yükleyin (JSON)',privacy:'Copy the summary to share. JSON includes deferred notes. Hidden branches stay in this form only.|Paylaşmak için özeti kopyalayın. JSON ertelenen notları da içerir. Gizli yanıtlar yalnız açık formda kalır.'};
  for(let [id,v] of Object.entries(text))$(id).textContent=t(v);
  $('topic').replaceChildren(...Object.entries(forms).map(([key,group])=>new Option(t(group[0]),key,false,key===topic)));
  $('questions').replaceChildren();
@@ -127,7 +136,7 @@ function render(){
     button.onchange=()=>{
      a.picks=type==='one'?[i]:button.checked?[...a.picks,i]:a.picks.filter(j=>j!==i);
      if(all().some(x=>x[5]?.[0]===id)){
-       for(let child of all())if(!visible(child))delete state[child[0]];
+       // Keep hidden answers in this session only. Summary and export filter by visibility.
        render();$(button.id).focus({preventScroll:true});
      }else update();
     };
@@ -169,8 +178,9 @@ $('copy').onclick=async()=>{
 const schema='mb.choices.v1';
 $('save').onclick=()=>{
  const saved=all().filter(q=>visible(q)&&answered(state[q[0]]));
- const answers=saved.filter(q=>!onHold(q)).map(q=>({id:q[0],...state[q[0]],choices:state[q[0]].picks.map(i=>options(q)[i])}));
- const drafts=saved.filter(onHold).map(q=>({id:q[0],...state[q[0]]}));
+ const encode=q=>({id:q[0],...state[q[0]],choices:state[q[0]].picks.map(i=>options(q)[i])});
+ const answers=saved.filter(q=>!onHold(q)).map(encode);
+ const drafts=saved.filter(onHold).map(encode);
  const data={schema,topic,answers,drafts,form:topic==='custom'?forms.custom:undefined,summary:$('result').value};
  const link=make('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));link.download='MB-'+topic+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
 };
@@ -206,6 +216,12 @@ $('file').onchange=async e=>{
    if(a.deferred!==undefined&&typeof a.deferred!=='boolean')throw Error();
    const q=group.find(item=>item[0]===a.id);
    if(!q||draft[a.id]||!Array.isArray(a.picks)||typeof a.value!=='string'||typeof a.note!=='string'||a.note.length>1500||new Set(a.picks).size!==a.picks.length||a.picks.some(i=>!Number.isInteger(i)||!options(q)[i])||(q[2]!=='many'&&a.picks.length>1))throw Error();
+   if(a.choices!==undefined && (!Array.isArray(a.choices) || a.choices.length!==a.picks.length ||
+       a.picks.some((index,i)=>a.choices[i]!==options(q)[index]))){
+     $('status').textContent=t('Choice mismatch. Review the original form.|Seçenek uyuşmuyor. Özgün formu kontrol edin.')+' '+t(q[1]);
+     $('status').scrollIntoView();
+     return;
+   }
    if(a.value){
     if(!['date','number'].includes(q[2]))throw Error();
     const field=make('input');field.type=q[2];if(q[2]==='number')field.min=1;field.value=a.value;

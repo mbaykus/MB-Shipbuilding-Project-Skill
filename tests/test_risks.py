@@ -116,3 +116,16 @@ class Risks(unittest.TestCase):
             path.write_text(path.read_text().replace('Demo pass','Başarısız'))
             out=r.weekly(root,'NB-DEMO','2028-03-02')
             self.assertIn('WLD-0001',[item['source'] for item in out['candidates']])
+
+    def test_large_register_preserves_order_and_rejects_duplicate(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            path=root/'11-data.md'
+            header='| ID | Evidence | Status |\n|---|---|---|\n'
+            rows=''.join(f'| NCR-{i:05} | Ref | Open |\n' for i in range(10000))
+            path.write_text(header+rows)
+            self.assertEqual(r.register(root,11)[-1]['ID'],'NCR-09999')
+            path.write_text(header+rows+'| NCR-09999 | Ref | Open |\n')
+            self.assertRaisesRegex(ValueError,'duplicate ID',r.register,root,11)
