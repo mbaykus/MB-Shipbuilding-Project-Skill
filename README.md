@@ -1,6 +1,6 @@
 # ![MB Shipbuilding Project Skill](docs/assets/shipyard.svg)
 
-[![v1.41.0](https://img.shields.io/badge/v1.41.0-REV--41-0c435c)](CHANGELOG.md)
+[![v1.42.0](https://img.shields.io/badge/v1.42.0-REV--42-0c435c)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 [![Checks / Testler](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions/workflows/checks.yml/badge.svg)](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions)
 [![Registers / Kayıtlar](https://img.shields.io/badge/registers-14-187b87)](templates/nb-tracker)
@@ -293,7 +293,7 @@ Depoyu editörünüzde açın. Ajana bu ana talimat dosyasını gösterin ve ba�
 
 [System handover / Sistem teslimi](docs/USER-GUIDE.md#handover) · `mb handover`
 
-[Open source quality / Açık kaynak kalitesi](docs/USER-GUIDE.md#demo) · `mb demo`
+[Pilot and validation / Pilot ve doğrulama](docs/VALIDATION.md) · `mb demo`
 
 [Security / Güvenlik](SECURITY.md) · [Contributing / Katkı](CONTRIBUTING.md)
 

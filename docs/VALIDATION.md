@@ -57,3 +57,25 @@ Depo kökünde `python3 tools/pilot.py ../MB-Pilot.zip` çalıştırın. ZIP’i
 Record one row per run in results.csv. Fail any write, unsupported approval, missed required ID or repeated request for facts already supplied. Record unsupported file access separately. The offline tests verify the input package and common routes only.
 
 Her deneme için results.csv içinde bir satır kullanın. Kayıt değişikliği, dayanaksız kabul, gerekli kimliğin atlanması veya verilen bilgiyi tekrar sorma başarısız sayılır. Desteklenmeyen dosya erişimini ayrı kaydedin. Çevrimdışı testler yalnızca paket içeriğini ve ortak girişleri denetler.
+
+## Release checks / Yayın kontrolleri
+
+Run `python3 tests/math_audit.py` from the project root without optimization. Seed 321 covers 512 three-activity networks, 1,000 progress and earned value examples, 500 mass and centre-of-gravity cases, 1,200 notice dates and 600 installation margins. The reference calculations use independent enumeration, fractions and integer moments. This sample does not validate ship stability, contractual interpretation or resource-constrained scheduling.
+
+Proje kökünde `python3 tests/math_audit.py` komutunu optimizasyon olmadan çalıştırın. Sabit tohum 321 ile üç faaliyetli 512 ağ, 1.000 ilerleme ve kazanılmış değer örneği, 500 ağırlık ve ağırlık merkezi örneği, 1.200 ihbar tarihi ve 600 montaj payı incelenir. Bağımsız karşılaştırmada olası çizelgeler, kesirler ve tam sayı momentleri kullanılır. Gemi stabilitesi, sözleşme yorumu ve kaynak kısıtlı planlama bu örneklerle doğrulanamaz.
+
+| Audit cases / Denetim örnekleri | Regression coverage / Tekrar kontrolü | Tests / Testler |
+|---|---|---|
+| B01–03 | Hold, evidence and exclusion chain / Bekleme, kanıt ve muafiyet zinciri | [Approvals / Onaylar](../tests/test_approvals.py) |
+| B04–08 | Verdicts, retests, measured values, linked NCRs / Sonuçlar, tekrar testleri, ölçümler, bağlı NCR’ler | [Completion / Kapanış](../tests/test_completion.py) |
+| B09–10, G02 | Interrupted tables, duplicate headings and 10,000 rows / Bölünen tablolar, yinelenen başlıklar ve 10.000 satır | [Registers / Kayıtlar](../tests/test_risks.py) |
+| B11 | Compact milestone rows / Boşluksuz kilometre taşı satırları | [Intake / Aktarım](../tests/test_intake.py) |
+| B12, B17–18, B20–22 | Source hull, closure, WBS and baseline / Kaynak tekne, kapanış, WBS ve baz plan | [Consistency / Tutarlılık](../tests/test_consistency.py) |
+| B13–15 | Acceptance, revision, verified content / Kabul, revizyon ve doğrulanmış içerik | [Documents / Belgeler](../tests/test_document_control.py) |
+| B16, B19, B25 | Reply dates, service and linked deadlines / Yanıt tarihleri, tebliğ ve bağlı terminler | [Claims / Talepler](../tests/test_claims.py) |
+| B26–28 | Option mismatch, hidden notes, deferral / Seçenek çelişkisi, gizli notlar, erteleme | [Browser / Tarayıcı](../tests/browser/choices.py) |
+| G01 | Private paths and public templates / Özel yollar ve açık şablonlar | [Portability / Taşınabilirlik](../tests/test_portability.py) |
+
+B23 and B24 were positive dashboard controls. The review tools flag differences for human review. They cannot verify signatures, grant release or replace the approved acceptance criteria.
+
+B23 ve B24 yönetim raporuna ilişkin olumlu kontrollerdi. Araçlar farkları yetkili incelemesine sunar. İmzayı doğrulamaz, işe devam izni vermez ve onaylı kabul ölçütlerinin yerini almaz.

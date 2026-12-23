@@ -108,3 +108,11 @@ class Approvals(unittest.TestCase):
         for marker in ('-', 'TBD', 'Pending','Bekleniyor','BEKLENİYOR','—','Onay bekliyor'):
             self.assertEqual(assess([step('X',decision=decision('X',reference=marker))])['X'],'unverified')
             self.assertEqual(assess([dict(id='X',applies=False,exclusion_ref=marker)])['X'],'unverified')
+
+    def test_exclusion_does_not_waive_ancestors(self):
+        a=step('A')
+        b=dict(id='B',after=['A'],applies=False,exclusion_ref='Scope 7')
+        c=step('C',after=['B'],decision=decision('C'))
+        self.assertEqual(assess([c,b,a])['C'],'predecessor pending')
+        a['decision']=decision('A')
+        self.assertEqual(assess([c,b,a])['C'],'documented')

@@ -55,6 +55,11 @@ def collect(records, anchors, scope, cutoff):
             selected.add(key)
     # Include reverse punch links without following unrelated work into other scopes.
     targets = selected.copy()
+    for key in targets:
+        if key in records and records[key][0] in (5,6,7,8,9):
+            for ref in links(records[key][1]):
+                if (ref in records and records[ref][0]==11) or ref.startswith('NCR-'):
+                    selected.add(ref)
     for key,(num,row) in records.items():
         if num == 11 and links(row) & targets:
             selected.add(key)
@@ -68,7 +73,7 @@ def collect(records, anchors, scope, cutoff):
                           fields={k:row.get(k) for k in ('Status','Evidence','Updated','Owner','Due',
                                   'Next action','Package ID','Stage','Stage date','Signed ref',
                                   'Receiving party','Dossier ref','Witness and verdict','Retest ID',
-                                  'Procedure rev','Prerequisite IDs','Test pack','Reinstatement',
+                                  'Measured','Target and units','Procedure rev','Prerequisite IDs','Test pack','Reinstatement',
                                   'Turnover','Related IDs','Result','Release ref','Severity','Verification and approver')
                                   if k in row}))
     return index
@@ -120,6 +125,9 @@ def handover(records, scope, cutoff):
             needed += ['Receiving party','Dossier ref']
         if stage=='COM':
             needed += ['Measured','Target and units']
+            values = [row.get(k,'') for k in ('Measured','Target and units')]
+            if all(known(v) for v in values) and len({' '.join(v.split()) for v in values})>1:
+                gaps.append('Compare with approved tolerance / Onaylı toleransla karşılaştır')
         for field in needed:
             if not known(row.get(field)):
                 gaps.append('Missing / Eksik · '+field)
@@ -142,15 +150,18 @@ def handover(records, scope, cutoff):
                 gaps.append('Check retest link / Tekrar deneyini doğrula')
             elif records[target][1].get('Stage')!=stage:
                 gaps.append('Different retest stage / Tekrar deneyi aşaması farklı')
-    graph = {key:sorted(links(records[key][1],('Prerequisite IDs',)) & set(anchors))
-             for key in sorted(anchors)}
-    try:
-        TopologicalSorter(graph).prepare()
-    except CycleError as err:
-        chain = err.args[1]
-        issues.append('Prerequisite cycle / Ön koşul döngüsü · '+' → '.join(chain))
-        for key in set(chain):
-            by_id[key]['issues'].append('Cyclic dependency / Döngüsel bağımlılık')
+    scope_ids = set(anchors)
+    for field, label in [('Prerequisite IDs','Prerequisite cycle / Ön koşul döngüsü'),
+                         ('Retest ID','Retest cycle / Tekrar deneyi döngüsü')]:
+        graph = {key:sorted(links(records[key][1],(field,)) & scope_ids)
+                 for key in sorted(anchors)}
+        try:
+            TopologicalSorter(graph).prepare()
+        except CycleError as err:
+            chain = err.args[1]
+            issues.append(label+' · '+' → '.join(chain))
+            for key in set(chain):
+                by_id[key]['issues'].append('Cyclic dependency / Döngüsel bağımlılık')
     for stage, ids in stages.items():
         if not ids:
             issues.append('Missing stage / Eksik aşama · '+stage)
@@ -160,7 +171,8 @@ def handover(records, scope, cutoff):
     for num in (6,9):
         if not any(item.get('register')==num for item in index):
             issues.append(f'Check links / Bağlantıları incele · {num:02}')
-    return dict(stages=stages,issues=issues,index=index)
+    return dict(stages=stages,issues=issues,index=index,
+                measurement_scope='Technical limits not checked / Teknik sınırlar doğrulanmadı')
 
 
 MODES = {'spaces':((5,6,7,8,9,11),spaces), 'handover':((6,9,10,11),handover)}

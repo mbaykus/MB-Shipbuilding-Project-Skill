@@ -94,6 +94,28 @@ class Handover(Tracker):
                 self.transfer=row
                 row.update({'Receiving party':'Demo','Dossier ref':'D1'})
 
+    def test_retest_cycle(self):
+        self.trial['Retest ID']='COM2'
+        self.add(10,'COM2',**{k:v for k,v in self.trial.items() if k not in ('ID','Retest ID')},
+                 **{'Retest ID':'COM1'})
+        out=self.run_check()[0]
+        self.assertEqual(out['attention_ids'],['COM1','COM2'])
+        self.assertIn('Retest cycle',' '.join(out['issues']))
+
+    def test_measurement_review(self):
+        self.trial['Measured']='2 bar'
+        out=self.run_check()[0]
+        self.assertIn('COM1',out['attention_ids'])
+        self.assertIn('not checked',out['measurement_scope'])
+        self.assertEqual(out['index'][0]['fields']['Measured'],'2 bar')
+
+    def test_indirect_ncr(self):
+        self.data[9][0]['Related IDs']='NCR-001'
+        self.add(11,'NCR-001',Status='Open')
+        self.add(11,'NCR-002',Status='Open')
+        out=self.run_check()[0]
+        self.assertEqual(out['attention_ids'],['NCR-001'])
+
     def test_complete_index(self):
         out=self.run_check()[0]
         self.assertFalse(out['issues'] or out['attention_ids'])

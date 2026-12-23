@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.42.0 · REV-42
+
+- Add reproducible numerical checks and audit coverage. Flag circular retests and open NCRs linked through inspections. Show measured and target values together. Leave technical acceptance to the authorized reviewer. Excluding a step does not release its predecessors.
+- Tekrarlanabilir sayısal testler ve denetim kapsamı eklendi. Döngüsel tekrar testlerini ve muayeneye bağlı açık NCR kayıtlarını işaretle. Ölçüm ve hedefi birlikte göster. Teknik kabulü yetkili kişiye bırak. Bir adımı kapsam dışı tutmak önceki adımlara devam izni vermez.
+
 ## v1.41.0 · REV-41
 
 - Use the same fictional NB-DEMO cases in clean sessions. Record missed IDs, repeated questions and unsupported approvals. Offline input checks alone do not validate a hosted model.

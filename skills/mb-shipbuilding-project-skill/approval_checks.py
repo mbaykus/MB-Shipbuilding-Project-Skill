@@ -51,6 +51,7 @@ def assess(steps):
         raise ValueError("unknown predecessor")
     result = {}
     latest = {}
+    cleared = {}
     for key in TopologicalSorter(graph).static_order():
         step = index[key]
         hold = hold_point({'Point type':step.get('point')})
@@ -58,11 +59,12 @@ def assess(steps):
         parents = graph[key]
         prior = max((latest[p] for p in parents), default=date.min)
         latest[key] = prior
+        parents_ready = all(cleared[p] for p in parents)
         if step.get("applies") is False and known(step.get("exclusion_ref")):
             status = "excluded"
         elif step.get("applies") is not True or not known(step.get("authority_ref")):
             status = "unverified"
-        elif any(result[p] not in ("documented", "excluded") for p in parents):
+        elif not parents_ready:
             status = "predecessor pending"
         elif not all(known(step.get(k)) for k in ("party", "revision", "action")):
             status = "unverified"
@@ -84,5 +86,7 @@ def assess(steps):
         else:
             latest[key] = decision["date"]
             status = "documented"
+        # An exclusion covers only this step. Earlier holds remain effective.
+        cleared[key] = parents_ready and status in ("documented", "excluded")
         result[key] = status
     return result

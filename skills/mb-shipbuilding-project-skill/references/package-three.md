@@ -28,6 +28,12 @@ Use the exact charter hull and yard. Tag existing rows in 10 with Package ID, St
 
 00’daki tekne ve tersane değerini aynen kullanın. 10’daki mevcut satırlara paket kodu, aşama, tarih ve imzalı belge referansını ekleyin. Related IDs üzerinden 06 montaj, test paketi ve eski duruma getirme kayıtlarını, 09 ITP izinlerini ve 11 eksiklerini bağlayın. Ön koşul ve tekrar deneylerini kendi kimlik alanlarında tutun. Örneğin MC satırı TR-0001, SYS-0001 ve ITP-0001’e bağlanır. COM satırı TR-0002’de TR-0001 ön koşulu, hedef, ölçüm ve sonuç bulunur. HO satırı TR-0003’te TR-0002, teslim alan taraf ve imzalı dosya referansı yer alır. Başarısız denemeleri koruyun. Tekrar testini, saha revizyonlarını, kılavuzları, yedekleri ve imzalı devreden iş mutabakatlarını ayrıca inceleyin.
 
-The helper reads 06, 09–11 and follows direct links plus reverse NCR references. It checks populated fields and dates, not document authenticity. Adapt the three-stage checklist to the approved scope. Review missing or nonapplicable items and unlinked work manually. Use choices.md for unresolved package selections, multiple IDs and custom notes.
+The helper reads 06, 09–11 and follows direct links, NCRs cited by linked work or inspections, and reverse NCR references. It checks populated fields and dates, not document authenticity. Adapt the three-stage checklist to the approved scope. Review missing or nonapplicable items and unlinked work manually. Use choices.md for unresolved package selections, multiple IDs and custom notes.
 
-Araç 06 ve 09–11 kayıtlarını, doğrudan bağlantıları ve ters NCR atıflarını tarar. Alanları ve tarihleri kontrol eder. Belge doğruluğunu yetkili kişi teyit eder. Üç aşamalı listeyi onaylı kapsama uyarlayın. Eksik, uygulanmayan veya bağlantısız işleri ayrıca inceleyin. Belirsiz paket seçimi, çoklu kimlik ve notlar için choices.md kullanın.
+Araç 06 ve 09–11 kayıtlarını, doğrudan bağlantıları, bağlı iş ve muayenelerin gösterdiği NCR kayıtlarını ve ters NCR atıflarını tarar. Alanları ve tarihleri kontrol eder. Belge doğruluğunu yetkili kişi teyit eder. Üç aşamalı listeyi onaylı kapsama uyarlayın. Eksik, uygulanmayan veya bağlantısız işleri ayrıca inceleyin. Belirsiz paket seçimi, çoklu kimlik ve notlar için choices.md kullanın.
+
+### Release validation / Yayın doğrulaması
+
+Flag circular retests and open NCRs linked through inspections. Show measured and target values together. Leave technical acceptance to the authorized reviewer. Excluding a step does not release its predecessors.
+
+Döngüsel tekrar testlerini ve muayeneye bağlı açık NCR kayıtlarını işaretle. Ölçüm ve hedefi birlikte göster. Teknik kabulü yetkili kişiye bırak. Bir adımı kapsam dışı tutmak önceki adımlara devam izni vermez.
