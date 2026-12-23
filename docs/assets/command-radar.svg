@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 182" width="960" height="182" role="img" aria-labelledby="title">
+<title id="title">119 commands in 10 groups / 10 grupta 119 komut</title>
+<defs>
+ <linearGradient id="sea" x2="1" y2="0.6"><stop stop-color="#071c2e"/><stop offset="1" stop-color="#10445a"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#b6f4ff" opacity=".09"/></pattern>
+ <pattern id="rule" width="20" height="14" patternUnits="userSpaceOnUse"><path d="M0 0v14M10 6v8" stroke="#7ac1ce" stroke-width="2"/></pattern>
+</defs>
+<rect width="960" height="182" rx="15" fill="url(#sea)"/>
+<rect width="960" height="182" rx="15" fill="url(#grid)"/>
+<g transform="translate(103 91)" fill="none" stroke="#73c6d4" stroke-width="1.5">
+<circle r="70"/><circle r="59"/><circle r="40"/><circle r="21"/>
+<path d="M-80 0h160M0-80V80M-49-49l98 98M-49 49l98-98" opacity=".6"/>
+<circle r="65" stroke-dasharray="2 6.51" stroke-width="5"/>
+<path d="M0 0L13-57A59 59 0 0 1 54-24Z" fill="#52d8cf" fill-opacity=".32" stroke="none"/>
+<path d="M0 0l55-24" stroke="#97ffeb" stroke-width="3"/>
+<g fill="#ff885b" stroke="none"><circle cx="36" cy="-21" r="6"/><circle cx="-29" cy="31" r="5"/><circle cx="-35" cy="-12" r="4"/></g></g>
+<text x="215" y="95" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" fill="#ff885b">119</text>
+<text x="356" y="69" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#f2fbff">Commands</text>
+<text x="356" y="109" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="400" fill="#92e0e6">Komut</text>
+<text x="638" y="95" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" fill="#ff885b">10</text>
+<text x="739" y="69" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#f2fbff">Groups</text>
+<text x="739" y="109" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="400" fill="#92e0e6">Grup</text>
+<rect x="219" y="139" width="700" height="14" fill="url(#rule)"/></svg>

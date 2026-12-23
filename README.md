@@ -1,3 +1,5 @@
+<a id="top"></a>
+
 # ![MB Shipbuilding Project Skill](docs/assets/shipyard.svg)
 
 [![v1.46.1](https://img.shields.io/badge/v1.46.1-REV--46.1-0c435c)](CHANGELOG.md)
@@ -7,15 +9,30 @@
 
 <a id="english"></a>
 
-**From contract to warranty.** Track drawings, inspections and delivery risks with ChatGPT, Gemini, Claude or another AI assistant. Ask in plain language and follow each action back to its record.
+**From contract to warranty.** Ask ChatGPT, Gemini, Claude or another AI assistant what is holding up delivery. Trace each answer to a drawing, inspection or project record.
 
 <a id="türkçe"></a>
 
-**Sözleşmeden garanti sonuna.** ChatGPT, Gemini, Claude veya başka bir yapay zekâ asistanıyla çizimleri, muayeneleri ve teslim risklerini takip edin. Sorunuzu günlük tersane diliyle sorun, her işin dayandığı kayda ulaşın.
+**Sözleşmeden garanti sonuna.** ChatGPT, Gemini, Claude veya başka bir yapay zekâ asistanına teslimi neyin geciktirdiğini sorun. Yanıttan ilgili çizime, muayeneye veya proje kaydına ulaşın.
 
-[Guide / Kılavuz](docs/USER-GUIDE.md) · [Commands / Komutlar](#commands) · [FAQ / SSS](docs/FAQ.md) · [Roadmap / Revizyon planı](REV-PLAN.md)
+[Start / Başla](#start)　·　[Demo / Örnek](#demo)　·　[Commands / Komutlar](#commands)　·　[Handbook / Rehber](#handbook)　·　[FAQ / SSS](docs/FAQ.md)
+
+<a id="start"></a>
 
 ## Start here / Buradan başlayın
+
+<p align="center">
+  <a href="https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/blob/main/MB-Universal.txt?raw=true"><img src="docs/assets/chat.svg" width="236" alt="Chat / Sohbet — MB-Universal.txt"></a>
+  <a href="https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/archive/refs/heads/main.zip"><img src="docs/assets/project.svg" width="236" alt="Full project / Tam proje — ZIP"></a>
+  <a href="https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/blob/main/skills/mb-shipbuilding-project-skill/SKILL.md"><img src="docs/assets/editor.svg" width="236" alt="AI editor / AI editörü — SKILL.md"></a>
+</p>
+
+**First time?** Attach `MB-Universal.txt` to a chat and paste the example below. Share only records you are authorized to use.
+
+**İlk kez mi kullanıyorsunuz?** `MB-Universal.txt` dosyasını sohbete ekleyip aşağıdaki örneği yapıştırın. Yalnızca paylaşma yetkiniz olan kayıtları kullanın.
+
+<details>
+<summary><strong>Which file do I need? / Hangi dosyayı seçmeliyim?</strong></summary>
 
 **[01　Chat / Sohbet　↓ MB-Universal.txt](MB-Universal.txt?raw=true)**
 
@@ -35,33 +52,57 @@ Open the repository in your editor. Point the agent to this entry file and keep 
 
 Depoyu editörünüzde açın. Ajana bu ana talimat dosyasını gösterin ve bağlı klasörleri birlikte tutun. [Platforma göre kurulum](docs/UNIVERSAL.md)
 
+[Short read-only guide / Kısa salt okunur rehber](MB-Quick.txt?raw=true) · [Blank Excel form / Boş Excel formu](templates/intake/MB-Form.xlsx) · [Selection form / Seçim ekranı](templates/selection/MB-Choices.html?raw=true)
+
+</details>
+
+<a id="demo"></a>
+
 ## On the slipway / Kızakta
 
-**NB-DEMO　·　11 Aug 2026 / 11 Ağustos 2026　·　Fictional / Kurgusal**
+**NB-DEMO**　·　Fictional inspection / Kurgusal muayene
 
-> Which inspections are overdue, and who should follow up? ITP-017 was due on 10 August. QA owns it. The hold point is still open.
+> Which inspections are overdue on 11 August 2026? QA’s ITP-017 was due on 10 August. The hold point is open. What should QA check before work resumes?
 >
-> Hangi muayeneler gecikti, kim takip etmeli? ITP-017’nin termini 10 Ağustos’tu. Sorumlu kalite ekibi. Bekleme noktası hâlâ açık.
+> Hangi muayeneler gecikti? Rapor tarihi 11 Ağustos 2026. Kalite ekibinin ITP-017 kaydında termin 10 Ağustos. Bekleme noktası açık. İşe devam etmeden önce ekip neyi doğrulamalı?
 
-| Record / Kayıt | Status / Durum | Next action / Sonraki iş |
-|---|---|---|
-| **ITP-017** | 1 day overdue · HP open<br>1 gün gecikmiş · HP açık | QA to verify the signed release before work continues.<br>Kalite ekibi, işe devam edilmeden önce imzalı izni doğrulasın. |
+![ITP-017 · Open hold point, 1 day overdue / Bekleme noktası açık, 1 gün gecikmiş](docs/assets/hold-point.svg)
 
-**Try next / Sonraki adım**　`mb weekly` · `mb delivery` · `mb resume`
+**Next action**　QA must verify the signed release for ITP-017 before work resumes.<br>
+**Sonraki iş**　Kalite ekibi, işe devam edilmeden önce ITP-017 için imzalı izni doğrulamalı.
 
-[Short read-only guide / Kısa salt okunur rehber](MB-Quick.txt?raw=true) · [Blank Excel form / Boş Excel formu](templates/intake/MB-Form.xlsx) · [Selection form / Seçim ekranı](templates/selection/MB-Choices.html?raw=true)
+<details>
+<summary><strong>Weekly reporting / Haftalık raporlama</strong> · 4</summary>
+
+## Weekly reporting / Haftalık raporlama
+
+| Request / İstek | What you get / Sonuç |
+|---|---|
+| `mb progress` | Compare the previous block report and flag scope changes.<br>Önceki blok raporuyla karşılaştırın, kapsam değişimini görün. |
+| `mb supply` · `mb risks weekly` | Review order deadlines and project risk bands.<br>En geç sipariş tarihlerini ve proje risk eşiklerini inceleyin. |
+| `mb intake preview` | Preview mapped Excel reports with [DATA-SOURCES.md](templates/intake/DATA-SOURCES.md).<br>Kaynak eşlemeleriyle Excel tablolarını kaydetmeden önizleyin. |
+| `mb weekly` · “owner report” / “armatör raporu” | Prepare a [private draft](templates/weekly/OWNER-REPORT.md) with dates and counts.<br>Veri tarihlerini ve adetleri gösteren armatör taslağını göndermeden hazırlayın. |
+
+</details>
 
 <a id="commands"></a>
 
 ## Command guide / Komut rehberi
 
-**119 commands and subcommands · 10 groups** — Expand a group and copy a command into chat. Add a hull, date or equipment tag when needed. Changes require authorization.
+![119 commands and subcommands · 10 groups / 119 komut ve alt komut · 10 grup](docs/assets/command-radar.svg)
 
-**119 komut ve alt komut · 10 grup** — Başlığı açıp komutu sohbete kopyalayın. Gerektiğinde tekne, tarih veya ekipman kodu ekleyin. Kayıt değişikliği için yetki gerekir.
+Expand a group and copy a command into chat. Add a hull, date or equipment tag as needed. Changes require authorization.
 
-`mb help delivery` · Delivery help / Teslim yardımı　 **·**　 `mb lookahead 14` · Next 14 days / Önümüzdeki 14 gün
+Grubu açıp komutu sohbete kopyalayın. Gerektiğinde tekne, tarih veya ekipman kodu ekleyin. Kayıt değişikliği için yetki gerekir.
 
-[Worked examples / Uygulamalı örnekler](docs/USER-GUIDE.md#task-index)
+| Try it / Deneyin | What you get / Sonuç |
+|---|---|
+| **`mb resume`** | Pick up where you left off.<br>Kaldığınız yerden devam edin. |
+| **`mb lookahead 14`** | See what is due in the next 14 days.<br>Önümüzdeki 14 günün işlerini görün. |
+| **`mb delivery`** | Identify delivery blockers.<br>Teslimi engelleyen işleri görün. |
+| **`mb help delivery`** | Get help with delivery checks.<br>Teslim kontrolleri için yardım alın. |
+
+[Worked examples / Uygulamalı örnekler](docs/USER-GUIDE.md#task-index)　·　[User guide / Kullanım kılavuzu](docs/USER-GUIDE.md)
 
 <details>
 <summary><strong>01　Getting started / Başlangıç</strong> · 12</summary>
@@ -262,12 +303,16 @@ Depoyu editörünüzde açın. Ajana bu ana talimat dosyasını gösterin ve ba�
 
 </details>
 
+<a id="handbook"></a>
+
 ## Shipyard handbook / Tersane rehberi
 
-[81 activities / 81 faaliyet](skills/mb-shipbuilding-project-skill/references/activities.md) · [18 profiles / 18 profil](skills/mb-shipbuilding-project-skill/vessel-profiles/README.md) · [14 registers / 14 takip dosyası](templates/nb-tracker)
+![81 activities · 18 vessel profiles · 14 registers / 81 faaliyet · 18 gemi profili · 14 kayıt](docs/assets/deck-plan.svg)
+
+[Activity list / Faaliyet listesi](skills/mb-shipbuilding-project-skill/references/activities.md) · [Vessel profiles / Gemi profilleri](skills/mb-shipbuilding-project-skill/vessel-profiles/README.md) · [Registers / Takip dosyaları](templates/nb-tracker)
 
 <details>
-<summary>Workflows and tools / İş akışları ve araçlar</summary>
+<summary><strong>Workflows and tools / İş akışları ve araçlar</strong></summary>
 
 [Company templates / Şirket şablonları](docs/USER-GUIDE.md#sister-ships) · `mb templates save`
 
@@ -458,7 +503,7 @@ Use `mb init` in a new project as an alternative to copying the templates manual
 
 ## Vessel profiles / Gemi profilleri
 
-[18 profiles / 18 profil](skills/mb-shipbuilding-project-skill/vessel-profiles/README.md) · [Custom template / Özel şablon](skills/mb-shipbuilding-project-skill/vessel-profiles/18-custom.md)
+[Vessel profiles / Gemi profilleri](skills/mb-shipbuilding-project-skill/vessel-profiles/README.md) · [Custom template / Özel şablon](skills/mb-shipbuilding-project-skill/vessel-profiles/18-custom.md)
 
 Upgrade by replacing the installed skill folder with the complete new folder. Preserve your tracker. Confirm the hull in 00. Preview one or more profiles, then apply the full selection to save screening rows in 00 and update memory. Review the scope before logging actual work. All prompts start unverified.
 
@@ -517,6 +562,9 @@ Tekne doğrulandıktan sonra init ve log başarılı yazma işlemlerinin sonunda
 
 </details>
 
+<details>
+<summary><strong>Record controls and safety / Kayıt ve güvenlik</strong></summary>
+
 ### Controls / Kayıt ve güvenlik
 
 Use YYYY-MM-DD, stable IDs and evidence references. Open, In progress, Blocked and Pending review are active. Closed and Cancelled retain history. Review, weekly and delivery are read-only. Human reviewers remain responsible for contractual, class, flag and safety decisions. Validate outputs against current approved documents. Keep live yard records outside this public repository. Ignore rules apply only within their Git scope and cannot protect already tracked files.
@@ -524,6 +572,12 @@ Use YYYY-MM-DD, stable IDs and evidence references. Open, In progress, Blocked a
 Tarihleri YYYY-MM-DD biçiminde girin. Kimlikleri koruyun. Bilinmeyen alanlarda TBD, uygulanmayan alanlarda N/A kullanın. Open açık, In progress devam ediyor, Blocked engellendi, Pending review inceleme bekliyor anlamındadır. Closed ve Cancelled kayıtlarının geçmişini saklayın. review, weekly ve delivery yalnızca okuma yapar.
 
 Her güncellemeden sonra değişiklikleri inceleyin. Klas, bayrak, emniyet ve sözleşme kararlarını yetkili kişiler doğrulamalıdır. Gerçek proje kayıtlarını açık depodan ayrı tutun. .gitignore yalnızca bulunduğu Git kapsamını etkiler ve daha önce izlenen dosyaları gizlemez.
+
+</details>
+
+> [!IMPORTANT]
+> Keep yard records private. Authorized reviewers must verify class, flag, safety and contractual decisions.<br>
+> Tersane kayıtlarını gizli tutun. Klas, bayrak, emniyet ve sözleşme kararlarını yetkili kişiler doğrulamalıdır.
 
 ## Community Edition / Topluluk sürümü
 
@@ -535,15 +589,6 @@ Her güncellemeden sonra değişiklikleri inceleyin. Klas, bayrak, emniyet ve s�
 
 [Release history / Sürüm geçmişi](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Roadmap / Revizyon planı](REV-PLAN.md)
 
-## Weekly reporting / Haftalık raporlama
-
-| Request / İstek | What you get / Sonuç |
-|---|---|
-| `mb progress` | Compare the previous block report and flag scope changes.<br>Önceki blok raporuyla karşılaştırın, kapsam değişimini görün. |
-| `mb supply` · `mb risks weekly` | Review order deadlines and project risk bands.<br>En geç sipariş tarihlerini ve proje risk eşiklerini inceleyin. |
-| `mb intake preview` | Preview mapped Excel reports with [DATA-SOURCES.md](templates/intake/DATA-SOURCES.md).<br>Kaynak eşlemeleriyle Excel tablolarını kaydetmeden önizleyin. |
-| `mb weekly` · “owner report” / “armatör raporu” | Prepare a [private draft](templates/weekly/OWNER-REPORT.md) with dates and counts.<br>Veri tarihlerini ve adetleri gösteren armatör taslağını göndermeden hazırlayın. |
-
 ## Contributing / Katkı
 
 Open a pull request with synthetic examples, keep all 14 templates blank and check the ID map against SKILL.md. Test in a disposable project with one overdue item and one missing reference.
@@ -551,3 +596,8 @@ Open a pull request with synthetic examples, keep all 14 templates blank and che
 Katkı talebinde kurgusal örnekler kullanın. 14 şablonu boş tutun ve kimlikleri SKILL.md ile karşılaştırın. Geçici bir projede gecikmiş bir kayıt ve eksik bir belge referansıyla kontrol yapın.
 
 [GNU AGPL v3](LICENSE) · [MIT legacy notice / Önceki MIT bildirimi](notices/MIT-v1.1.0.txt)
+
+
+---
+
+[↑ Back to top / Başa dön](#top)　·　[Guide / Kılavuz](docs/USER-GUIDE.md)　·　[FAQ / SSS](docs/FAQ.md)　·　[Roadmap / Revizyon planı](REV-PLAN.md)
