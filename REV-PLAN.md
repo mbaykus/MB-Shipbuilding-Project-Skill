@@ -1,12 +1,12 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-37 · v1.37.0
+**Current release** — REV-38 · v1.38.0
 
-**Güncel sürüm** — REV-37 · v1.37.0
+**Güncel sürüm** — REV-38 · v1.38.0
 
-**Next proposal** — REV-38 · Claims and notices
+**Next proposal** — REV-39 · Project privacy
 
-**Sıradaki öneri** — REV-38 · Sözleşme ve bildirimler
+**Sıradaki öneri** — REV-39 · Proje gizliliği
 
 **Decision** — Continue the approved package.
 
@@ -27,7 +27,7 @@ Audit follow-up / Denetim takibi
 - REV-35 · Production and trial verdicts / İmalat ve deney sonuçları · Delivered / Tamamlandı
 - REV-36 · Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam · Delivered / Tamamlandı
 - REV-37 · Planning, WBS and supply / Planlama, WBS ve tedarik · Delivered / Tamamlandı
-- REV-38 · Claims and notices / Sözleşme ve bildirimler · Approved / Onaylandı
+- REV-38 · Claims and notices / Sözleşme ve bildirimler · Delivered / Tamamlandı
 - REV-39 · Project privacy / Proje gizliliği · Approved / Onaylandı
 - REV-40 · Usability and performance / Kullanım ve performans · Approved / Onaylandı
 - REV-41 · Cross-platform pilot / Ortamlar arası pilot · Proposed / Öneri
@@ -124,6 +124,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-35 | v1.35.0 | Production and trial verdicts / İmalat ve deney sonuçları |
 | REV-36 | v1.36.0 | Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam |
 | REV-37 | v1.37.0 | Planning, WBS and supply / Planlama, WBS ve tedarik |
+| REV-38 | v1.38.0 | Claims and notices / Sözleşme ve bildirimler |
 
 ## Release checklist / Her revizyonda
 

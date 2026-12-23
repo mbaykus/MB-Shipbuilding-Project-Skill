@@ -29,6 +29,8 @@ class Claims(unittest.TestCase):
         self.assertFalse(self.result()['service_documented'])
         self.assertIsNone(self.result()['decision_backed_days'])
         self.letter['Service proof']='Receipt'
+        self.assertFalse(self.result()['service_documented'])
+        self.letter['Type']='Notice'
         self.row['Decision ref']='D1'
         self.assertTrue(self.result()['service_documented'])
         self.assertEqual(self.result()['decision_backed_days'],0)
@@ -41,6 +43,17 @@ class Claims(unittest.TestCase):
         self.row['Notice days']='-1'
         with self.assertRaises(ValueError):
             self.result()
+
+    def test_linked_deadline(self):
+        from tools.claims import review
+        from unittest.mock import patch
+        self.letter['Notice deadline']='2028-03-01'
+        other=dict(self.letter,ID='L2')
+        with patch('tools.claims.charter'), patch('tools.claims.register',
+                side_effect=[[self.letter,other],[self.row]]):
+            out=review(None,'DEMO',self.cut)
+        self.assertEqual([e['ID'] for e in out['events'] if e['event']=='Notice deadline'],['L2'])
+        self.assertEqual(out['claims'][0]['notice_id'],'L1')
 
     def test_tracker(self):
         with TemporaryDirectory() as tmp:
@@ -57,3 +70,19 @@ class Claims(unittest.TestCase):
             self.assertEqual(data['claims'][0]['requested_days'],5)
             with self.assertRaises(ValueError):
                 review(Path(tmp),'OTHER',self.cut)
+
+    def test_minutes_are_not_confirmed_service(self):
+        self.letter.update(Type='Meeting minutes',**{'Service proof':'Receipt'})
+        out=self.result()
+        self.assertTrue(out['service_recorded'])
+        self.assertFalse(out['service_documented'])
+        self.assertTrue(any('recipient' in msg for msg in out['review']))
+        self.assertEqual(out['days_to_earliest'],0)
+
+    def test_reply_dates(self):
+        from tools.document_control import outstanding
+        for value,expected in [('Pending',False),('2024-02-31',False),('45292',True),
+                               ('2024-01-01',True),('2025-01-01',False),('0',False)]:
+            out=outstanding([dict(G='45291',H=value)],'2024-01-02')[0]
+            self.assertEqual(out['replied'],expected,value)
+            self.assertEqual(out['timing'],'Overdue')

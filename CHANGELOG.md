@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.38.0 · REV-38
+
+- Keep the notice deadline visible. A recorded date and proof do not establish contractual service. Verify the clause, recipient and delivery method. Show an identical linked deadline once and retain both IDs. Pending in the reply date field is unanswered.
+- İhbar tarihini görünür tut. Tarih ve kanıt kaydı tek başına sözleşmeye uygun tebliği göstermez. Maddeyi, alıcıyı ve yöntemi doğrula. Bağlı aynı vade için iki kimliği tek satırda göster. Yanıt tarihinde Pending varsa yazıyı yanıtsız say.
+
 ## v1.37.0 · REV-37
 
 - A closed order needs receipt, release and evidence. Verify missing records before relying on closure. A WBS predecessor with TBD evidence still blocks its successor. Keep one baseline, scope and cutoff per progress report. Changing the source hull requires a fresh sister-ship preview.

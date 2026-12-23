@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.37.0
+MB Shipbuilding Project Skill · Universal · v1.38.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.37.0 · REV-37 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.38.0 · REV-38 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -253,6 +253,9 @@ Group costs by currency and cost code. Revised budget equals base plus unique si
 
 - **Planning, WBS and supply** — A closed order needs receipt, release and evidence. Verify missing records before relying on closure. A WBS predecessor with TBD evidence still blocks its successor. Keep one baseline, scope and cutoff per progress report. Changing the source hull requires a fresh sister-ship preview.
 - **Planlama, WBS ve tedarik** — Kapalı siparişte teslim alma, serbest bırakma ve kanıtı kontrol et. Eksik kayıt varsa kapanışı doğrula. Kanıtı TBD olan öncül iş, sonraki işi engeller. İlerleme raporunda tek baz plan, kapsam ve kesim tarihi kullan. Kaynak tekne değişirse kardeş gemi önizlemesini yenile.
+
+- **Claims and notices** — Keep the notice deadline visible. A recorded date and proof do not establish contractual service. Verify the clause, recipient and delivery method. Show an identical linked deadline once and retain both IDs. Pending in the reply date field is unanswered.
+- **Sözleşme ve bildirimler** — İhbar tarihini görünür tut. Tarih ve kanıt kaydı tek başına sözleşmeye uygun tebliği göstermez. Maddeyi, alıcıyı ve yöntemi doğrula. Bağlı aynı vade için iki kimliği tek satırda göster. Yanıt tarihinde Pending varsa yazıyı yanıtsız say.
 
 === references/activities.md ===
 # Master Newbuilding Activity List / Ana faaliyet listesi
@@ -1041,6 +1044,12 @@ Gerçek kullanımda kurgusal dosya yerine özel proje kopyasını kullanın. Tek
 Final CG equals baseline moments plus signed moment changes divided together by final mass. This is a mass balance only. Refer stability limits, free surface, GM, GZ, intact and damage cases to the responsible engineer and applicable approval authority.
 
 Her eksende başlangıç momenti ile işaretli moment değişimlerinin toplamını son ağırlığa bölün. Bu yalnızca ağırlık ve moment dengesidir. Stabilite sınırları, serbest yüzey, GM, GZ, hasarsız ve yaralı durum değerlendirmelerini sorumlu mühendise ve ilgili onay makamına iletin.
+
+### Claims and notices / Sözleşme ve bildirimler
+
+Keep the notice deadline visible. A recorded date and proof do not establish contractual service. Verify the clause, recipient and delivery method. Show an identical linked deadline once and retain both IDs. Pending in the reply date field is unanswered.
+
+İhbar tarihini görünür tut. Tarih ve kanıt kaydı tek başına sözleşmeye uygun tebliği göstermez. Maddeyi, alıcıyı ve yöntemi doğrula. Bağlı aynı vade için iki kimliği tek satırda göster. Yanıt tarihinde Pending varsa yazıyı yanıtsız say.
 
 === references/pre-delivery.md ===
 # Pre-delivery review / Teslim öncesi inceleme
@@ -2704,13 +2713,13 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-37 · v1.37.0
+**Current release** — REV-38 · v1.38.0
 
-**Güncel sürüm** — REV-37 · v1.37.0
+**Güncel sürüm** — REV-38 · v1.38.0
 
-**Next proposal** — REV-38 · Claims and notices
+**Next proposal** — REV-39 · Project privacy
 
-**Sıradaki öneri** — REV-38 · Sözleşme ve bildirimler
+**Sıradaki öneri** — REV-39 · Proje gizliliği
 
 **Decision** — Continue the approved package.
 
@@ -2731,7 +2740,7 @@ Audit follow-up / Denetim takibi
 - REV-35 · Production and trial verdicts / İmalat ve deney sonuçları · Delivered / Tamamlandı
 - REV-36 · Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam · Delivered / Tamamlandı
 - REV-37 · Planning, WBS and supply / Planlama, WBS ve tedarik · Delivered / Tamamlandı
-- REV-38 · Claims and notices / Sözleşme ve bildirimler · Approved / Onaylandı
+- REV-38 · Claims and notices / Sözleşme ve bildirimler · Delivered / Tamamlandı
 - REV-39 · Project privacy / Proje gizliliği · Approved / Onaylandı
 - REV-40 · Usability and performance / Kullanım ve performans · Approved / Onaylandı
 - REV-41 · Cross-platform pilot / Ortamlar arası pilot · Proposed / Öneri
@@ -2828,6 +2837,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-35 | v1.35.0 | Production and trial verdicts / İmalat ve deney sonuçları |
 | REV-36 | v1.36.0 | Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam |
 | REV-37 | v1.37.0 | Planning, WBS and supply / Planlama, WBS ve tedarik |
+| REV-38 | v1.38.0 | Claims and notices / Sözleşme ve bildirimler |
 
 ## Release checklist / Her revizyonda
 

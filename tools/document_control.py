@@ -135,7 +135,19 @@ def release_review(records, number, field_revision=None):
 def outstanding(rows, cutoff, owner=None):
     """One result per open dispatch line. Dates use the Excel 1900 system."""
     from datetime import date
-    limit = (date.fromisoformat(cutoff) - date(1899, 12, 30)).days
+    epoch = date(1899, 12, 30)
+    limit = (date.fromisoformat(cutoff) - epoch).days
+
+    def serial(value):
+        text = str(value or '').strip()
+        if re.fullmatch(r'[0-9]+(?:[.][0-9]+)?',text):
+            result = int(text.split('.')[0])
+        else:
+            result = (date.fromisoformat(text)-epoch).days
+        if not 61 <= result <= (date.max-epoch).days:
+            raise ValueError('Invalid Excel date')
+        return result
+
     result = []
     for r in rows:
         if owner and r.get('I') != owner:
@@ -143,12 +155,21 @@ def outstanding(rows, cutoff, owner=None):
         if r.get('J') in ('Closed', 'No reply required'):
             continue
         try:
-            due = int(float(r['G']))
+            due = serial(r['G'])
             state = 'Overdue' if due < limit else 'Due today' if due == limit else 'Upcoming'
         except (KeyError, ValueError, OverflowError):
             state = 'Verify due date'
+        replied = False
+        issue = None
+        if known(str(r.get('H') or '')):
+            try:
+                replied = serial(r['H']) <= limit
+            except (ValueError,OverflowError):
+                pass
+            if not replied:
+                issue = 'Verify reply date / Yanıt tarihini doğrula'
         result.append(dict(ref=r.get('A'), record=r.get('B'), owner=r.get('I'),
-                           replied=bool(r.get('H')), action=r.get('L'), timing=state))
+                           replied=replied, reply_review=issue, action=r.get('L'), timing=state))
     return result
 
 

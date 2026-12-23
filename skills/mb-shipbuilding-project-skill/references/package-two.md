@@ -31,3 +31,9 @@ Gerçek kullanımda kurgusal dosya yerine özel proje kopyasını kullanın. Tek
 Final CG equals baseline moments plus signed moment changes divided together by final mass. This is a mass balance only. Refer stability limits, free surface, GM, GZ, intact and damage cases to the responsible engineer and applicable approval authority.
 
 Her eksende başlangıç momenti ile işaretli moment değişimlerinin toplamını son ağırlığa bölün. Bu yalnızca ağırlık ve moment dengesidir. Stabilite sınırları, serbest yüzey, GM, GZ, hasarsız ve yaralı durum değerlendirmelerini sorumlu mühendise ve ilgili onay makamına iletin.
+
+### Claims and notices / Sözleşme ve bildirimler
+
+Keep the notice deadline visible. A recorded date and proof do not establish contractual service. Verify the clause, recipient and delivery method. Show an identical linked deadline once and retain both IDs. Pending in the reply date field is unanswered.
+
+İhbar tarihini görünür tut. Tarih ve kanıt kaydı tek başına sözleşmeye uygun tebliği göstermez. Maddeyi, alıcıyı ve yöntemi doğrula. Bağlı aynı vade için iki kimliği tek satırda göster. Yanıt tarihinde Pending varsa yazıyı yanıtsız say.

@@ -43,7 +43,12 @@ def notice(row, letters, cutoff):
     earliest = min(deadlines) if deadlines else None
     served = day(letter,'Service date')
     proof = letter.get('Service proof')
-    documented = bool(served and served<=cutoff and known(proof) and (not trigger or served>=trigger))
+    recorded = bool(served and served<=cutoff and known(proof) and (not trigger or served>=trigger))
+    kind = ' '.join((letter.get('Type') or '').casefold().replace('i\u0307','i').split())
+    documented = recorded and kind in {
+        'notice','formal notice','contractual notice','ihbar','bildirim','tebligat'}
+    if recorded:
+        flags.append('verify clause, recipient and method / madde, alıcı ve yöntemi doğrula')
     if not documented:
         flags.append('verify service / tebliği doğrula')
     if earliest and (served if documented else cutoff)>earliest:
@@ -57,7 +62,9 @@ def notice(row, letters, cutoff):
         'clause':row.get('Clause'),'trigger':trigger,'calculated':candidate,'recorded':due,
         'notice_id':link,'letter_deadline':day(letter,'Notice deadline'),
         'days_to_earliest':(earliest-cutoff).days if earliest else None,
-        'service_date':served,'service_proof':proof,'service_documented':documented,
+        'service_date':served,'service_proof':proof,'service_recorded':recorded,
+        'service_documented':documented,'service_type':kind or None,
+        'contractual_service':'Review required / İnceleme gerekli',
         'requested_days':requested,'decision_backed_days':granted,'decision':row.get('Decision ref'),
         'review':flags}
 
@@ -68,12 +75,19 @@ def review(root,hull,cutoff):
     claims = [notice(r,letters,cutoff) for r in register(root,12)
               if r.get('Status')!='Cancelled' and any(known(r.get(k)) for k in
               ('Clause','Notice deadline','Trigger date','Notice days','Notice ID','Requested EOT','Granted EOT'))]
+    # The claim already displays the linked notice. Keep independent letters
+    # and conflicting dates visible even on the same calendar day.
+    linked = {(c['notice_id'],c['letter_deadline']) for c in claims
+              if c['letter_deadline'] and all(d is None or d==c['letter_deadline']
+                                             for d in (c['recorded'],c['calculated']))}
     events = []
     for r in letters.values():
         if r.get('Status')=='Cancelled':
             continue
         for key in ('Renew by','Guarantee expiry','Notice deadline'):
             when = day(r,key)
+            if key=='Notice deadline' and (r['ID'],when) in linked:
+                continue
             if when:
                 events.append(common(r,cutoff) | {'event':key,'date':when,'days_left':(when-cutoff).days})
     return dict(hull=hull,cutoff=cutoff,claims=claims,events=sorted(events,key=lambda x:x['date']))
