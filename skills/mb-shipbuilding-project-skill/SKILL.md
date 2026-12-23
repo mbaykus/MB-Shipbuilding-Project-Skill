@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.34.0 · REV-34 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.35.0 · REV-35 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -244,3 +244,6 @@ Group costs by currency and cost code. Revised budget equals base plus unique si
 
 - **Hold points and decision evidence** — Treat H, HP, Hold, Hold Point and Bekleme noktası alike. Require an explicit documented release for the same step and revision. Pending, dashes and similar placeholders cannot prove a decision, delegation or exclusion.
 - **Bekleme noktaları ve karar kanıtları** — H, HP, Hold, Hold Point ve Bekleme noktası aynı kuralı izler. Aynı adım ve revizyon için belgeli işe devam izni ara. Bekleniyor, kısa çizgi ve benzeri geçici ifadeleri karar, yetki devri veya muafiyet dayanağı sayma.
+
+- **Production and trial verdicts** — Review adverse, conditional, ambiguous or mixed results in registers 05–08 and 10 even when closed. Use a clear final result such as “QC pass”. Keep the original result and link any signed retest. A positive label alone never establishes technical compliance.
+- **İmalat ve deney sonuçları** — 05–08 ve 10 kayıtlarında durum kapalı olsa bile olumsuz, şartlı, belirsiz veya çelişkili sonucu incele. “QC başarılı” gibi açık bir nihai sonuç kullan. İlk sonucu koru ve imzalı tekrar testini bağla. Olumlu ifade tek başına teknik uygunluğu kanıtlamaz.

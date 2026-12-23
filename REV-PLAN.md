@@ -1,12 +1,12 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-34 · v1.34.0
+**Current release** — REV-35 · v1.35.0
 
-**Güncel sürüm** — REV-34 · v1.34.0
+**Güncel sürüm** — REV-35 · v1.35.0
 
-**Next proposal** — REV-35 · Production and trial verdicts
+**Next proposal** — REV-36 · Register integrity and weekly coverage
 
-**Sıradaki öneri** — REV-35 · İmalat ve deney sonuçları
+**Sıradaki öneri** — REV-36 · Kayıt bütünlüğü ve haftalık kapsam
 
 **Decision** — Continue the approved package.
 
@@ -24,7 +24,7 @@ Audit follow-up / Denetim takibi
 
 - REV-33 · Verified delivery packages / Doğrulanmış teslim paketleri · Delivered / Tamamlandı
 - REV-34 · Hold points and decision evidence / Bekleme noktaları ve karar kanıtları · Delivered / Tamamlandı
-- REV-35 · Production and trial verdicts / İmalat ve deney sonuçları · Approved / Onaylandı
+- REV-35 · Production and trial verdicts / İmalat ve deney sonuçları · Delivered / Tamamlandı
 - REV-36 · Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam · Approved / Onaylandı
 - REV-37 · Planning, WBS and supply / Planlama, WBS ve tedarik · Proposed / Öneri
 - REV-38 · Claims and notices / Sözleşme ve bildirimler · Proposed / Öneri
@@ -121,6 +121,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-32.1 | v1.32.1 | Browser test setup / Tarayıcı testi kurulumu |
 | REV-33 | v1.33.0 | Verified delivery packages / Doğrulanmış teslim paketleri |
 | REV-34 | v1.34.0 | Hold points and decision evidence / Bekleme noktaları ve karar kanıtları |
+| REV-35 | v1.35.0 | Production and trial verdicts / İmalat ve deney sonuçları |
 
 ## Release checklist / Her revizyonda
 

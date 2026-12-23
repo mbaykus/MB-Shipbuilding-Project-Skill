@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-34
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-35
 
 [Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-34 · v1.34.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-35 · v1.35.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-34 · v1.34.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-35 · v1.35.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1259,3 +1259,11 @@ Treat H, HP, Hold, Hold Point and Bekleme noktası alike. Require an explicit do
 ### HP muayenesinin kabulü işe devam izni verir mi?
 
 H, HP, Hold, Hold Point ve Bekleme noktası aynı kuralı izler. Aynı adım ve revizyon için belgeli işe devam izni ara. Bekleniyor, kısa çizgi ve benzeri geçici ifadeleri karar, yetki devri veya muafiyet dayanağı sayma.
+
+### Can a closed coating check still require review?
+
+Review adverse, conditional, ambiguous or mixed results in registers 05–08 and 10 even when closed. Use a clear final result such as “QC pass”. Keep the original result and link any signed retest. A positive label alone never establishes technical compliance.
+
+### Kapatılmış boya kontrolü yeniden inceleme gerektirebilir mi?
+
+05–08 ve 10 kayıtlarında durum kapalı olsa bile olumsuz, şartlı, belirsiz veya çelişkili sonucu incele. “QC başarılı” gibi açık bir nihai sonuç kullan. İlk sonucu koru ve imzalı tekrar testini bağla. Olumlu ifade tek başına teknik uygunluğu kanıtlamaz.

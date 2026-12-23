@@ -4,6 +4,7 @@ from pathlib import Path
 import argparse
 import json
 import re
+import unicodedata
 
 
 # Load the same standalone rules when run as a CLI or imported as a package.
@@ -151,7 +152,27 @@ def supply(row, cutoff=None):
     return 'Verify inspection margin / Muayene payını doğrula'
 
 
+RESULT_FIELDS = {5:'Report and result', 6:'Installation check', 7:'Spec and result',
+                 8:'Test result and units', 10:'Witness and verdict'}
+
+
+def clear_result(text):
+    """Screen a recorded verdict only. Never infer compliance from measurements."""
+    value = unicodedata.normalize('NFC',text or '').casefold().replace('ı','i').replace('\u0307','').strip()
+    if not re.search(r'\b(pass|passed|accepted|başarili|uygun|kabul)\b[.! ]*$',value):
+        return False
+    return not re.search(
+        r'\?|\b(no|not|fail(?:ed)?|reject(?:ed)?|unsatisfactory|unacceptable|nok|'
+        r'conditional(?:ly)?|conditions?|provisional(?:ly)?|pending|except|but|'
+        r'başarisiz|değil|bekliyor|bekleniyor|şartli|koşullu|ret|red|edilmedi|'
+        r'uygunsuz|olumsuz|reddedildi|ancak|hariç)\b',value)
+
+
 def technical(number,row):
+    if number in RESULT_FIELDS:
+        if row.get('Status') == 'Closed' and not clear_result(row.get(RESULT_FIELDS[number])):
+            return 'Review final result / Nihai sonucu incele'
+        return None
     if number==9 and hold_point(row):
         if not known(row.get('Release ref')):
             return 'Escalate: hold without release evidence'

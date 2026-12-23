@@ -162,3 +162,22 @@ class Handover(Tracker):
         self.trial['Prerequisite IDs']='MC1'
         self.trial['Related IDs']='HO1'
         self.assertFalse(self.run_check()[0]['issues'])
+
+
+class FinalResults(unittest.TestCase):
+    def test_technical_and_trial_outcomes(self):
+        from tools.completion import findings
+        from tools.risks import technical
+        fields={5:'Report and result',6:'Installation check',7:'Spec and result',
+                8:'Test result and units',10:'Witness and verdict'}
+        for number,field in fields.items():
+            row={'Status':'Closed','Evidence':'E1','Updated':'2028-03-02','Procedure rev':'2'}
+            for result in ('Başarısız','Kabul edilmedi / Pass','Conditional pass',
+                           'ŞARTLI KABUL','Not OK / Pass','Failed then passed','?','Pass?'):
+                row[field]=result
+                self.assertTrue(findings(number,row,date(2028,3,2)),(field,result))
+                self.assertTrue(technical(number,row))
+            for result in ('QC pass','R1 • Başarılı','KABUL','QC uygun'):
+                row[field]=result
+                self.assertFalse(findings(number,row,date(2028,3,2)),(field,result))
+                self.assertIsNone(technical(number,row))

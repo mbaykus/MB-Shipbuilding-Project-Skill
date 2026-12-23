@@ -5,12 +5,11 @@ from datetime import date
 import json
 from pathlib import Path
 import re
-import unicodedata
 
 if __package__:
-    from .risks import charter, known, register, hold_point
+    from .risks import charter, known, register, hold_point, RESULT_FIELDS, clear_result
 else:
-    from risks import charter, known, register, hold_point
+    from risks import charter, known, register, hold_point, RESULT_FIELDS, clear_result
 
 
 def links(row, fields=('Related IDs',)):
@@ -23,9 +22,9 @@ def findings(number, row, cutoff):
     if row.get('Status') != 'Closed':
         issues.append('Check status / Durumu incele')
     required = {
-        5: ['Report and result'], 6: ['Installation check'], 7: ['Spec and result'],
-        8: ['Test result and units'], 9: ['Plan rev and step','Result'],
-        10: ['Procedure rev','Witness and verdict'],
+        **{n:[field] for n,field in RESULT_FIELDS.items()},
+        9: ['Plan rev and step','Result'],
+        10: ['Procedure rev',RESULT_FIELDS[10]],
         11: ['Verification and approver']
     }.get(number, [])
     if number == 9:
@@ -33,12 +32,9 @@ def findings(number, row, cutoff):
             required = required + ['Release ref']
         if row.get('Result','').casefold() not in ('pass','accepted','uygun','kabul'):
             issues.append('Check inspection result / Muayene sonucunu doğrula')
-    if number == 10:
-        # Accept only a clear final verdict. Unknown and mixed results need review.
-        verdict = unicodedata.normalize('NFC',row.get('Witness and verdict','')).casefold().replace('ı','i').replace('\u0307','').strip()
-        if (not re.search(r'\b(pass|passed|accepted|başarili|uygun|kabul)\b[.! ]*$', verdict)
-                or re.search(r'\b(not|failed|fail|rejected|başarisiz|değil|bekliyor|pending|şartli|ret)\b',verdict)):
-            issues.append('Verify verdict / Deney sonucunu doğrula')
+    if number in RESULT_FIELDS and not clear_result(row.get(RESULT_FIELDS[number])):
+        issues.append('Verify verdict / Deney sonucunu doğrula' if number == 10
+                      else 'Verify work result / İmalat sonucunu doğrula')
     for key in ['Evidence','Updated',*required]:
         if not known(row.get(key)):
             issues.append('Missing / Eksik · '+key)

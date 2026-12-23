@@ -48,3 +48,9 @@ Lead with the affected event and strongest supported finding. List all confirmed
 **Synthetic example / Kurgusal örnek** — NCR-0007 and TR-0012 concern one failed seal test. Contract DEMO §4 requires acceptance before delivery. Report one delivery blocker, both references and the missing signed retest. A missing cosmetic photograph alone is an evidence gap unless the governing requirement establishes a blocker.
 
 NCR-0007 ve TR-0012 aynı olumsuz sızdırmazlık testini gösteriyor. DEMO sözleşmesinin 4. maddesi teslimden önce kabul gerektiriyor. Tek engel, iki kayıt ve eksik imzalı tekrar testi bildirilir. Eksik görünüm fotoğrafı bağlayıcı koşul yoksa yalnızca kanıt eksiğidir.
+
+### Production and trial verdicts / İmalat ve deney sonuçları
+
+Review adverse, conditional, ambiguous or mixed results in registers 05–08 and 10 even when closed. Use a clear final result such as “QC pass”. Keep the original result and link any signed retest. A positive label alone never establishes technical compliance.
+
+05–08 ve 10 kayıtlarında durum kapalı olsa bile olumsuz, şartlı, belirsiz veya çelişkili sonucu incele. “QC başarılı” gibi açık bir nihai sonuç kullan. İlk sonucu koru ve imzalı tekrar testini bağla. Olumlu ifade tek başına teknik uygunluğu kanıtlamaz.
