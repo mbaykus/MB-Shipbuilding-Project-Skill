@@ -77,3 +77,9 @@ For `mb docs check` reconcile missing and unregistered paths, empty files, colli
 Arama, sayım veya paket öncesi kaynak ve alıcı yetkisini kontrol et. Checks sayfasında MDR kimliğine bağlı Access alanına Public, Internal, Confidential, Commercial veya Restricted yaz. Etiket sistem izni sağlamaz. Belirsiz dosyayı özel tut. İsimleri, yolları, konumu ve ticari verileri de yetkiye göre süz. Sınırlı alıcı için karma yetkili klasörü tarama. Çıktıyı özel tut.
 
 `mb docs check` ile kayıt dışı, kayıp, boş, değişmiş veya çakışan dosyaları ve bozuk önceki kayıt bağlarını karşılaştır. File History üzerinde H sütunundaki son doğrulanmış SHA-256 değerini kullan. J sütununda Verified olmalı. Hareketleri tarih sırasıyla sona ekle. Açıklanmamış değişikliği yeni başlangıç kabul etme. Eksik revizyonları yayın listesiyle doğrula. Okunamayanları belirt. Kendiliğinden düzeltme, silme veya gönderme.
+
+### Verified delivery packages / Doğrulanmış teslim paketleri
+
+Require one active issue per document number, a completed requirement with a real acceptance reference, and a matching verified SHA-256 in File History for that MDR ID. Keep one ID per hull and revision. Check before preview and staging. If history is missing, conflicting or changed, stop and request independent verification. Never replace the baseline from the current file automatically.
+
+Her doküman numarası için tek aktif yayın, gerçek kabul referansıyla tamamlanmış gereklilik ve ilgili MDR kimliğinin File History kaydında eşleşen doğrulanmış SHA-256 değeri ara. Her tekne ve revizyon için ayrı kimlik kullan. Önizlemede ve paket hazırlığında denetle. Geçmiş eksik, çelişkili veya içerik değişmişse dur ve bağımsız doğrulama iste. Mevcut dosyadan doğrulama değerini otomatik yenileme.

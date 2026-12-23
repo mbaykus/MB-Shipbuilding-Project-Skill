@@ -8,6 +8,11 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
+if __package__:
+    from .risks import known
+else:
+    from risks import known
+
 
 def digest(path):
     result = hashlib.sha256()
@@ -94,7 +99,7 @@ def requirements(rows, registered):
             raise ValueError('Missing or duplicate requirement ID')
         seen.add(key)
         state = row.get('G', 'Unknown')
-        if state == 'Complete' and (row.get('F') not in registered or not row.get('I')):
+        if state == 'Complete' and (row.get('F') not in registered or not known(row.get('I'))):
             state = 'Verify'
         result[state].append(key)
     return dict(result)
@@ -188,6 +193,20 @@ def photo_pairs(links, target):
     return result
 
 
+def verified_digests(events):
+    """One immutable MDR issue must resolve to one verified file digest."""
+    baseline = {}
+    for event in events:
+        if event.get('J') != 'Verified':
+            continue
+        key = event.get('B')
+        value = event.get('H','').lower()
+        if not re.fullmatch('[0-9a-f]{64}',value) or baseline.get(key,value) != value:
+            value = None
+        baseline[key] = value
+    return baseline
+
+
 def audit(root, book, hull):
     """Compare a private single-hull folder and the MDR. Do not change either."""
     if root.is_symlink() or not root.is_dir():
@@ -198,10 +217,7 @@ def audit(root, book, hull):
     else:
         from delivery_package import local
     records = index(read_rows(book,'Register'),hull)
-    baseline = {}
-    for event in read_rows(book,'File History'):
-        if event.get('J') == 'Verified' and re.fullmatch('[0-9a-fA-F]{64}',event.get('H','')):
-            baseline[event.get('B')] = event['H'].lower()
+    baseline = verified_digests(read_rows(book,'File History'))
     files = {k:v for k,v in scan(root) if root/k != book.absolute()
              and not k.startswith(('nb-tracker/', '.git/'))}
     result = duplicates(files)

@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-32.1
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-33
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -673,3 +673,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 **Does CI test live AI answers?** It checks files, tools and browser behavior. Use the separate pilot for hosted responses.
 
 **Otomatik testler canlı model yanıtlarını ölçüyor mu?** Dosyalar, araçlar ve tarayıcı sınanır. Canlı yanıtlar için ayrı pilot kullanılır.
+
+### Why is GA rev.04 on hold?
+
+Require one active issue per document number, a completed requirement with a real acceptance reference, and a matching verified SHA-256 in File History for that MDR ID. Keep one ID per hull and revision. Check before preview and staging. If history is missing, conflicting or changed, stop and request independent verification. Never replace the baseline from the current file automatically.
+
+### GA rev.04 neden bekliyor?
+
+Her doküman numarası için tek aktif yayın, gerçek kabul referansıyla tamamlanmış gereklilik ve ilgili MDR kimliğinin File History kaydında eşleşen doğrulanmış SHA-256 değeri ara. Her tekne ve revizyon için ayrı kimlik kullan. Önizlemede ve paket hazırlığında denetle. Geçmiş eksik, çelişkili veya içerik değişmişse dur ve bağımsız doğrulama iste. Mevcut dosyadan doğrulama değerini otomatik yenileme.

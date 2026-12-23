@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-32.1 · v1.32.1
+**Current release** — REV-33 · v1.33.0
 
-**Güncel sürüm** — REV-32.1 · v1.32.1
+**Güncel sürüm** — REV-33 · v1.33.0
 
-**Next proposal** — No pending proposal
+**Next proposal** — REV-34 · Hold points and decision evidence
 
-**Sıradaki öneri** — Bekleyen öneri yok
+**Sıradaki öneri** — REV-34 · Bekleme noktaları ve karar kanıtları
 
-**Decision** — Local checks complete. Field validation is separate.
+**Decision** — Continue the approved package.
 
-**Karar** — Yerel kontroller tamamlandı. Saha doğrulaması ayrıdır.
+**Karar** — Onaylı pakete devam et.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -19,6 +19,19 @@ This roadmap covers software development. For a vessel schedule, see the master 
 Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş programı için [ana faaliyet listesine](skills/mb-shipbuilding-project-skill/references/activities.md) bakın. “Revizyon planını göster” dendiğinde önce güncel sürümü, sıradaki işi ve bekleyen kararı özetleyin. Ayrıntıları istenirse açın.
 
 ## Package scope / Paket kapsamı
+
+Audit follow-up / Denetim takibi
+
+- REV-33 · Verified delivery packages / Doğrulanmış teslim paketleri · Delivered / Tamamlandı
+- REV-34 · Hold points and decision evidence / Bekleme noktaları ve karar kanıtları · Approved / Onaylandı
+- REV-35 · Production and trial verdicts / İmalat ve deney sonuçları · Approved / Onaylandı
+- REV-36 · Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam · Approved / Onaylandı
+- REV-37 · Planning, WBS and supply / Planlama, WBS ve tedarik · Proposed / Öneri
+- REV-38 · Claims and notices / Sözleşme ve bildirimler · Proposed / Öneri
+- REV-39 · Project privacy / Proje gizliliği · Proposed / Öneri
+- REV-40 · Usability and performance / Kullanım ve performans · Proposed / Öneri
+- REV-41 · Cross-platform pilot / Ortamlar arası pilot · Proposed / Öneri
+- REV-42 · Release validation / Yayın doğrulaması · Proposed / Öneri
 
 Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 
@@ -106,6 +119,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-31 | v1.31.0 | [Context and session continuity / Bağlam ve oturum sürekliliği](docs/USER-GUIDE.md#qa31) |
 | REV-32 | v1.32.0 | [Regression and portability / Regresyon ve taşınabilirlik](docs/USER-GUIDE.md#qa32) |
 | REV-32.1 | v1.32.1 | Browser test setup / Tarayıcı testi kurulumu |
+| REV-33 | v1.33.0 | Verified delivery packages / Doğrulanmış teslim paketleri |
 
 ## Release checklist / Her revizyonda
 

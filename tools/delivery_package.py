@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 from shutil import copyfileobj
 if __package__:
-    from .document_control import digest, index, read_rows, requirements
+    from .document_control import digest, index, read_rows, requirements, known, verified_digests
 else:
-    from document_control import digest, index, read_rows, requirements
+    from document_control import digest, index, read_rows, requirements, known, verified_digests
 
 GROUPS = ('01-As-Built-Drawings','02-Certificates','03-Equipment-Manuals',
           '04-Test-Reports','05-Spare-Parts','06-Special-Tools','07-Warranty','08-Delivery-Protocols')
@@ -33,6 +33,12 @@ def preview(root, book, hull, selection):
     obligations = read_rows(book,'Requirements')
     states = requirements(obligations, records)
     complete = set(states.get('Complete', []))
+    verified = verified_digests(read_rows(book,'File History'))
+    active = {}
+    for record in records.values():
+        if record.get('E','').strip().casefold() == 'yes':
+            number = record.get('A','').strip().casefold()
+            active[number] = active.get(number,0) + 1
     outputs = set()
     files = []
     for key, category in selection.items():
@@ -41,15 +47,18 @@ def preview(root, book, hull, selection):
         if (not accepted or category not in GROUPS or row.get('E') != 'Yes'
                 or (category == '01-As-Built-Drawings' and row.get('D') != 'As-Built')
                 or row.get('D') not in ('Approved','As-Built','AFC','IFC')
-                or not all(row.get(c) for c in 'ACUVW')):
+                or active.get(row.get('A','').strip().casefold()) != 1
+                or not all(known(row.get(c)) for c in 'ACUVW')):
             raise ValueError('Verify acceptance and issue: '+key)
         source = local(root,row)
         target = category+'/'+source.name
         if not source.is_file() or not source.stat().st_size or target.casefold() in outputs:
             raise ValueError('Empty, unavailable or conflicting file')
+        if digest(source) != verified.get(key):
+            raise ValueError('Verify File History / Dosya geçmişini doğrula · '+key)
         outputs.add(target.casefold())
         files.append(dict(id=key, number=row['A'], revision=row['C'], requirements=accepted,
-                          target=target, sha256=digest(source), source=source.relative_to(root).as_posix()))
+                          target=target, sha256=verified[key], source=source.relative_to(root).as_posix()))
     included = {a for f in files for a in f['requirements']}
     return dict(hull=hull, register=digest(book), files=files,
                 excluded=[x['A'] for x in obligations if x['A'] not in included])

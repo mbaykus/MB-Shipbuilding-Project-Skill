@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.32.1 · REV-32.1 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.33.0 · REV-33 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -238,3 +238,6 @@ Read [the catalog](vessel-profiles/README.md) and only the selected files beside
 Use a stated cutoff. Active means any status other than Closed or Cancelled. Overdue means active with Due earlier than cutoff. Look ahead from cutoff through cutoff + N − 1 calendar days, using the explicit range or effective lookahead_days (default 14). List unknown dates separately. Count main records once by ID, excluding auxiliary tables. Milestone variance in calendar days equals actual (otherwise forecast) minus baseline. Positive is late. Do not infer critical path without scheduling logic.
 
 Group costs by currency and cost code. Revised budget equals base plus unique signed approved VO deltas. Approval requires a decision reference. Bottom-up estimate at completion (EAC) equals actual plus outstanding commitments plus remaining uncommitted cost. Report EAC minus revised budget as projected overrun when positive. Show pending proposals separately. Never treat missing amounts as zero or add snapshots together.
+
+- **Verified delivery packages** — Require one active issue per document number, a completed requirement with a real acceptance reference, and a matching verified SHA-256 in File History for that MDR ID. Keep one ID per hull and revision. Check before preview and staging. If history is missing, conflicting or changed, stop and request independent verification. Never replace the baseline from the current file automatically.
+- **Doğrulanmış teslim paketleri** — Her doküman numarası için tek aktif yayın, gerçek kabul referansıyla tamamlanmış gereklilik ve ilgili MDR kimliğinin File History kaydında eşleşen doğrulanmış SHA-256 değeri ara. Her tekne ve revizyon için ayrı kimlik kullan. Önizlemede ve paket hazırlığında denetle. Geçmiş eksik, çelişkili veya içerik değişmişse dur ve bağımsız doğrulama iste. Mevcut dosyadan doğrulama değerini otomatik yenileme.

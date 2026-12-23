@@ -106,7 +106,10 @@ class Filing(unittest.TestCase):
             src.write_bytes(b'demo')
             row=dict(A='GA',C='04',D='As-Built',E='Yes',F='a.pdf',G='Plans/',L='M1',M='H',U='1',V='QA',W='rel')
             req=dict(A='R1',F='M1',G='Complete',I='ok')
-            with patch('tools.delivery_package.read_rows',side_effect=lambda b,k:[row] if k=='Register' else [req]):
+            from tools.document_control import digest
+            sheets={'Register':[row], 'Requirements':[req],
+                    'File History':[dict(B='M1',J='Verified',H=digest(src))]}
+            with patch('tools.delivery_package.read_rows',side_effect=lambda b,k:sheets[k]):
                 plan=preview(root,book,'H',{'M1':'01-As-Built-Drawings'})
                 stage(root,book,plan,root/'new')
                 self.assertEqual((root/'new/01-As-Built-Drawings/a.pdf').read_bytes(),src.read_bytes())
@@ -116,6 +119,10 @@ class Filing(unittest.TestCase):
                 src.write_bytes(b'changed')
                 with self.assertRaises(ValueError):
                     stage(root,book,plan,root/'stale')
+                with self.assertRaises(ValueError):
+                    preview(root,book,'H',{'M1':'01-As-Built-Drawings'})
+                self.assertFalse((root/'stale').exists())
+                src.write_bytes(b'demo')
                 row['D']='AFC'
                 with self.assertRaises(ValueError):
                     preview(root,book,'H',{'M1':'01-As-Built-Drawings'})
@@ -149,3 +156,37 @@ class Filing(unittest.TestCase):
             self.assertEqual(report['empty'],['GA/z.docx'])
             self.assertIn('GA/z.docx',report['archive_error'])
             self.assertEqual(len(report['broken_previous_id']),2)
+
+    def test_package_gates(self):
+        from tools.document_control import digest, requirements
+        from tools.delivery_package import preview
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve()
+            book=root/'mdr.xlsx'
+            book.touch()
+            (root/'Plans').mkdir()
+            src=root/'Plans/GA.pdf'
+            src.write_text('signed')
+            row=dict(A='GA',C='04',D='As-Built',E='Yes',F=src.name,G='Plans/',
+                     L='M1',M='H',U='1',V='QA',W='REL-1')
+            req=dict(A='R1',F='M1',G='Complete',I='Signed 1')
+            event=dict(B='M1',J='Verified',H=digest(src))
+            sheets={'Register':[row],'Requirements':[req],'File History':[event]}
+            def plan():
+                return preview(root,book,'H',{'M1':'01-As-Built-Drawings'})
+            with patch('tools.delivery_package.read_rows',side_effect=lambda b,k:sheets[k]):
+                for marker in ('Pending','Bekleniyor','-','TBD',''):
+                    req['I']=marker
+                    self.assertEqual(requirements([req],{'M1':row}),{'Verify':['R1']})
+                    self.assertRaises(ValueError,plan)
+                req['I']='Signed 1'
+                sheets['Register'].append(dict(row,L='M2',C='05'))
+                self.assertRaises(ValueError,plan)
+                sheets['Register'][1]['E']='No'
+                for history in ([],[dict(event,B='M2')],[event,dict(event,H='bad')],
+                                [event,dict(event,H='0'*64)]):
+                    sheets['File History']=history
+                    self.assertRaises(ValueError,plan)
+                sheets['File History']=[event]
+                self.assertEqual(plan()['files'][0]['revision'],'04')
