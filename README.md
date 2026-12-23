@@ -1,6 +1,6 @@
 # ![MB Shipbuilding Project Skill](docs/assets/shipyard.svg)
 
-[![v1.45.0](https://img.shields.io/badge/v1.45.0-REV--45-0c435c)](CHANGELOG.md)
+[![v1.46.0](https://img.shields.io/badge/v1.46.0-REV--46-0c435c)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 [![Checks / Testler](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions/workflows/checks.yml/badge.svg)](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions)
 [![Registers / Kayıtlar](https://img.shields.io/badge/registers-14-187b87)](templates/nb-tracker)
@@ -535,6 +535,15 @@ Her güncellemeden sonra değişiklikleri inceleyin. Klas, bayrak, emniyet ve s�
 
 [Release history / Sürüm geçmişi](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Roadmap / Revizyon planı](REV-PLAN.md)
 
+## Weekly reporting / Haftalık raporlama
+
+| Request / İstek | What you get / Sonuç |
+|---|---|
+| `mb progress` | Compare the previous block report and flag scope changes.<br>Önceki blok raporuyla karşılaştırın, kapsam değişimini görün. |
+| `mb supply` · `mb risks weekly` | Review order deadlines and project risk bands.<br>En geç sipariş tarihlerini ve proje risk eşiklerini inceleyin. |
+| `mb intake preview` | Preview mapped Excel reports with [DATA-SOURCES.md](templates/intake/DATA-SOURCES.md).<br>Kaynak eşlemeleriyle Excel tablolarını kaydetmeden önizleyin. |
+| `mb weekly` · “owner report” / “armatör raporu” | Prepare a [private draft](templates/weekly/OWNER-REPORT.md) with dates and counts.<br>Veri tarihlerini ve adetleri gösteren armatör taslağını göndermeden hazırlayın. |
+
 ## Contributing / Katkı
 
 Open a pull request with synthetic examples, keep all 14 templates blank and check the ID map against SKILL.md. Test in a disposable project with one overdue item and one missing reference.
@@ -542,15 +551,3 @@ Open a pull request with synthetic examples, keep all 14 templates blank and che
 Katkı talebinde kurgusal örnekler kullanın. 14 şablonu boş tutun ve kimlikleri SKILL.md ile karşılaştırın. Geçici bir projede gecikmiş bir kayıt ve eksik bir belge referansıyla kontrol yapın.
 
 [GNU AGPL v3](LICENSE) · [MIT legacy notice / Önceki MIT bildirimi](notices/MIT-v1.1.0.txt)
-
-For `mb progress`, compare an earlier same-hull JSON report with `--previous old.json`. Show reported and accepted changes in percentage points only where both totals exist. Flag changes in tonnes, stages, weights or exclusions and unknown prior weights. Group missing inputs in one question.
-
-`mb progress` ile aynı teknenin eski JSON raporunu `--previous old.json` üzerinden karşılaştırın. İki toplam da biliniyorsa bildirilen ve kabul edilen farkları yüzde puanla verin. Tonaj, kademe, ağırlık veya kapsam değişimini ve eski ağırlık eksiklerini belirtin. Eksikleri tek soruda gruplayın.
-
-`mb supply` and `mb risks weekly` check register 04 even without a delivery promise. Subtract Lead days and known Inspection days from Required on site. Mark omitted inspection time. Show both dates if Latest order differs and use the earlier one. Flag overdue orders, deadlines within 14 days and late or future Order dates. A PO, shipment or receipt without an Order date needs verification. Skip closed and cancelled orders.
-
-`mb supply` ve `mb risks weekly` teslim sözü olmadan da 04 kaydını kontrol eder. Sahada gereken tarihten tedarik süresini ve bilinen muayene günlerini çıkarın. Muayene payı hariçse belirtin. Elle girilen son tarih farklıysa ikisini gösterip erken olanı kullanın. Geciken, 14 gün içinde yaklaşan, geç veya ileri tarihli siparişleri belirtin. Sipariş no, sevk veya teslim varsa eksik sipariş tarihini doğrulayın. Kapalı ve iptal edilmiş siparişleri atlayın.
-
-For mapped yard Excel reports, use `mb intake preview` or “preview the steel sheet”. Copy `templates/intake/DATA-SOURCES.md` to the tracker. Use the report role, last date, frequency, authority and target. Show stale or unknown sources. Keep the MB-Form workflow unchanged. Group missing mappings in one question.
-
-Eşlenmiş tersane Excel raporları için `mb intake preview` veya “çelik tablosunu önizle” isteğini kullanın. DATA-SOURCES.md dosyasını takip klasörüne kopyalayın. Görev, son tarih, sıklık, yetki ve hedefi girin. Eski veya güncelliği bilinmeyen kaynakları gösterin. MB-Form akışını koruyun. Eksik eşlemeleri tek soruda gruplayın.

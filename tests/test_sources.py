@@ -156,3 +156,19 @@ class Sources(unittest.TestCase):
         path.write_text(template.replace('|  |  |  |  |  |','| NB-DEMO | 2027-01-01 |  |  |  |',1)
                          .replace('\n|  |  |  |  |\n','\n| B01 |  | 150 |  |\n',1),encoding='utf-8')
         self.assertIn('150',str(self.preview()['conflicts']))
+
+    def test_total_and_unmapped_acceptance(self):
+        self.rows.append(['Toplam',1,0.5,1])
+        self.rows.append(['',2,3,4])
+        out=self.preview()
+        self.assertIn('Toplam',str(out['issues']))
+        self.assertEqual(len(out['tables']['Progress']),6)
+        self.assertTrue(all(not r['Accepted %'] for r in out['tables']['Progress']))
+
+    def test_date_and_status_cli(self):
+        self.preview()
+        result=run_readonly(self.root,'data_sources.py',self.root,'--preview','S1',self.file)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertIn('Taslak, kaydedilmedi',result.stdout)
+        self.assertIn('| Block | Stage | Reported % | Accepted % |',result.stdout)
+        self.assertIn('eski veri',result.stdout)

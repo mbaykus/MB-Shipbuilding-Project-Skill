@@ -99,3 +99,25 @@ class Orders(unittest.TestCase):
         fill(self.root,4,[ROW],3)
         self.assertNotIn('order',review.screen(self.root,'NB-DEMO',DAY,'supply')['rows'][0])
         self.assertEqual(risks.weekly(self.root,'NB-DEMO',str(DAY),True)['risks'][0]['level'],'High')
+
+    def test_manual_and_evidence(self):
+        for field in ('Received','Shipped','PO and line'):
+            order=review.order_window(ROW|{field:'2027-01-03'},DAY)
+            self.assertIn('sipariş tarihi eksik',str(order))
+        for value,state in [('2027-01-20','soon'),('2027-01-21','planned'),
+                            ('2027-01-06','soon'),('2027-01-05','overdue')]:
+            order=review.order_window({'Latest order':value},DAY)
+            self.assertEqual(order['state'],state)
+
+    def test_reversed_dates(self):
+        data=ROW|{'Shipped':'2027-01-05','Received':'2027-01-01'}
+        self.assertIn('inconsistent',str(review.supply(data,DAY)))
+        for value in ('TBD','-','N/A',''):
+            self.assertEqual(review.order_window(ROW|{'Inspection days':value},DAY)['days_late'],6)
+
+    def test_bad_scale_cli(self):
+        fill(self.root,0,[dict(ID='R-2',Status='Open',Impact='5%',Probability='4')])
+        proc=run_readonly(self.root,'risks.py',self.root,'NB-DEMO',str(DAY),'--five-level')
+        self.assertNotEqual(proc.returncode,0)
+        self.assertIn('R-2',proc.stderr)
+        self.assertIn('Impact',proc.stderr)

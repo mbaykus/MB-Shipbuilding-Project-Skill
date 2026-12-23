@@ -583,3 +583,19 @@ class BlockProgress(unittest.TestCase):
         old['series']['accepted']['hull']=None
         self.assertIsNone(compare(now,old)['accepted'])
         self.assertTrue(compare(now,old)['weights_unknown'])
+
+    def test_previous_utf8_and_scope(self):
+        from test_orders import run_readonly
+        current=self.run_report()
+        old=self.root/'old.json'
+        current['date']='2027-01-01'
+        current['series']['reported']['hull']=10
+        current['total_tonnes']=300
+        del current['stage_weights']
+        old.write_text(json.dumps(current),encoding='utf-8')
+        proc=run_readonly(self.root,'block_progress.py',self.root,'--previous',old)
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        for phrase in ('+3,00 yüzde puan','Kapsam değişti','ağırlık değişimi denetlenemedi'):
+            self.assertIn(phrase,proc.stdout)
+        old.write_text('[]',encoding='utf-8')
+        self.assertNotEqual(run_readonly(self.root,'block_progress.py',self.root,'--previous',old).returncode,0)

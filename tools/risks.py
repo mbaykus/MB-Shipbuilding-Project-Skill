@@ -70,7 +70,7 @@ def register(root, number):
         if not any(parts) or parts[0].startswith('---'):
             continue
         if not known(parts[0]) or canonical(parts[0]) in seen:
-            raise ValueError(f'Missing or duplicate ID · {paths[0].name} L{line_no}')
+            raise ValueError(f'Missing or duplicate ID / Benzersiz kimlik girin · {parts[0]} · {paths[0].name} L{line_no}')
         seen.add(canonical(parts[0]))
         rows.append(dict(zip(header,parts)))
     if not started:
@@ -160,7 +160,11 @@ def matrix(rows):
         if not active(row):
             continue
         p,i=row.get('Probability'),row.get('Impact')
-        if score(p,i) is None:
+        try:
+            value = score(p,i)
+        except ValueError:
+            raise ValueError(f"{row['ID']} Probability / Impact: integers 1–5 / 1–5 tam sayı girin") from None
+        if value is None:
             pending.append(row['ID'])
         else:
             grid[int(p)-1][int(i)-1].append(row['ID'])
@@ -256,7 +260,10 @@ def actions(row,cutoff):
     missing=[key for key in fields if not known(row.get(key))]
     if not active(row):
         return dict(missing=missing, timing='Check closure' if 'Evidence' in missing else 'Inactive')
-    days=gap(row.get('Due'),cutoff)
+    try:
+        days=gap(row.get('Due'),cutoff)
+    except ValueError:
+        raise ValueError(f"{row.get('ID')} Due: expected YYYY-MM-DD / YYYY-MM-DD girin") from None
     timing=('Undated' if days is None else 'Overdue' if days<0 else
             'Today' if days==0 else 'Next 7 days' if days<=7 else 'Later')
     return dict(missing=missing,timing=timing)
@@ -299,12 +306,13 @@ def weekly(root, hull, cutoff, scale=False):
             try:
                 signal=(schedule(row) if number==1 else supply(row,day) if number==4
                         else technical(number,row))
+            except (ValueError,OverflowError):
+                signal='Verify date fields / Tarihleri doğrulayın · YYYY-MM-DD'
+            try:
                 due=gap(row.get('Due'),cutoff)
             except (ValueError,OverflowError):
-                signal='Verify date fields'
-                if number == 4 and any(known(row.get(k)) for k in ('Lead days','Latest order','Order date')):
-                    signal = (supply(row,day) or '') + ' · Verify Due / Termin tarihini doğrulayın'
                 due=None
+                signal=' · '.join(filter(None,[signal,'Check Due / Termin tarihini doğrulayın · YYYY-MM-DD']))
             if not signal and active(row) and due is not None and due<0:
                 signal='Overdue item'
             if signal:

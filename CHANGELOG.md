@@ -1,5 +1,11 @@
 # Changelog / Sürüm geçmişi
 
+## v1.46.0 · REV-46
+
+For `mb weekly` requests naming “owner report” or “armatör raporu”, use the owner draft. Leave ordinary weekly reviews unchanged. Show the source and data date for each section. Flag stale, missing, excluded, future and unassessed items. Group open questions once. Do not send the draft.
+
+`mb weekly` içinde “armatör raporu” veya “owner report” istenirse armatör taslağını kullanın. Normal haftalık incelemeyi koruyun. Her bölümde kaynak ve veri tarihini verin. Eski, eksik, kapsam dışı, ileri tarihli ve değerlendirilemeyen kayıtları belirtin. Soruları tek seferde gruplayın. Taslağı göndermeyin.
+
 ## v1.45.0 · REV-45
 
 For mapped yard Excel reports, use `mb intake preview` or “preview the steel sheet”. Copy `templates/intake/DATA-SOURCES.md` to the tracker. Use the report role, last date, frequency, authority and target. Show stale or unknown sources. Keep the MB-Form workflow unchanged. Group missing mappings in one question.

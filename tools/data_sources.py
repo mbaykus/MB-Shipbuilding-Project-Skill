@@ -147,6 +147,9 @@ def transform(raw,field,mode,epoch,loc,issues):
         return ''
     try:
         if mode=='date':
+            if re.fullmatch(r'[0-9]{1,7}\.[0-9]+',raw):
+                raw=raw.split('.')[0]
+                issues.append(f'{loc} · Date only / Yalnız tarih')
             return form.excel_date(raw,epoch)
         if field in ('Reported %','Accepted %') and bp.not_applicable(raw):
             return raw
@@ -193,8 +196,6 @@ def mapped_rows(sheet,rows,maps,target,epoch,issues):
         stage_key=canonical(stage)
         if field.endswith('%') and not stage_key and any(m[4]==field and m[5] for m in maps):
             raise ValueError(f'{loc}: ambiguous stage / belirsiz kademe')
-        if stage_key:
-            stages.setdefault(stage_key,stage)
         key=(field,stage_key)
         if key in bindings:
             raise ValueError(f'{loc} {stage}: duplicate target / yinelenen hedef')
@@ -205,6 +206,8 @@ def mapped_rows(sheet,rows,maps,target,epoch,issues):
             issues.append(loc+' · Missing or ambiguous column / Sütun yok veya belirsiz')
             continue
         col=matches[0]
+        if stage_key:
+            stages.setdefault(stage_key,stage)
         bindings[key]=(col,mode)
         used.add(col)
     for col in sorted(set().union(*(r.keys() for r in rows.values()))-used):
@@ -216,9 +219,14 @@ def mapped_rows(sheet,rows,maps,target,epoch,issues):
         return
     if stages and ('Stage','') in bindings:
         raise ValueError(f'{sheet} Stage: choose wide or long / geniş veya uzun tablo seçin')
+    if max(rows)<=start:
+        issues.append(f'{sheet} · No data rows / Veri satırı yok')
     for n in range(start+1,max(rows)+1):
         row=rows.get(n,{})
         ident=row.get(bindings[id_field,''][0],'')
+        if block and canonical(ident) in ('total','subtotal','grand total','toplam','ara toplam','genel toplam'):
+            issues.append(f'{sheet}!{n} {ident} · Review total row / Toplam satırını doğrulayın')
+            continue
         if not known(ident):
             issues.append(f'{sheet}!{n} · Skipped blank ID / Kimlik boş, atlandı')
             continue
@@ -357,6 +365,8 @@ def preview(root, requests=()):
             if (table,ident) in observations:
                 observations[table,ident].append(('Tracker / Kayıt',day,'?',row))
     for (table,ident),records in observations.items():
+        if len(records)<2:
+            continue
         for field in columns(table):
             if field in ('ID','Block','Stage'):
                 continue

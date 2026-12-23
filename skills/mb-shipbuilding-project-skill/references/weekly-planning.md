@@ -67,3 +67,17 @@ Illustrative routing only, never live data:
 “İkinci madde tamamlandı” refers only to a unique ID in the latest numbered list for this hull. If ambiguous ask which record. Treat completion as reported, Pending review without acceptance evidence. Do not close related work automatically.
 
 “Bugünü kapatalım” or “Wrap up today” returns verified completions dated today, separately reported progress, new issues, open carryovers with IDs, owners and dates, and tomorrow's first priority with its reason. Separate undated open issues from newly raised ones. Never close work by ending a shift. Only an explicit save request with access invokes checkpoint. If the same batch already saved a handover, reuse it. Otherwise return a copyable draft marked unsaved, following core handover fields. No background monitoring or notifications.
+
+## Weekly owner draft / Haftalık armatör taslağı
+
+For `mb weekly` requests naming “owner report” or “armatör raporu”, use the owner draft. Leave ordinary weekly reviews unchanged. Show the source and data date for each section. Flag stale, missing, excluded, future and unassessed items. Group open questions once. Do not send the draft.
+
+`mb weekly` içinde “armatör raporu” veya “owner report” istenirse armatör taslağını kullanın. Normal haftalık incelemeyi koruyun. Her bölümde kaynak ve veri tarihini verin. Eski, eksik, kapsam dışı, ileri tarihli ve değerlendirilemeyen kayıtları belirtin. Soruları tek seferde gruplayın. Taslağı göndermeyin.
+
+**What does the owner see?** Run `python3 tools/owner_report.py NB-DEMO/nb-tracker NB-DEMO 2027-01-06`. English is the default. Use `--lang tr`, `--previous old.json` or separately authorized `--details risks,orders`. The draft limits each section to five entries plus a remainder. Default risk and order sections contain counts. Check identifiers and any requested free text for sensitive content before sharing.
+
+**Armatör ne görür?** Varsayılan dil İngilizcedir. Türkçe için `--lang tr`, önceki blok raporu için `--previous old.json`, ayrıca yetkilendirilmiş ayrıntılar için `--details risks,orders` kullanın. Her bölümde beş kayıt ve kalan sayı gösterilir. Varsayılan risk ve sipariş bölümleri sayısaldır. Paylaşmadan önce kimlikleri ve istenen serbest metinleri gizlilik açısından inceleyin.
+
+Without Python use the same rules. Take block scope, coverage and percentage-point differences from the block report, never as whole-ship progress. Include late and uncertain pairs, open class IDs from 03, milestones and inspections from 01 and 09 for the next 14 days after cutoff. Use the five-level thresholds in 00 and project settings. Count outstanding overdue orders from 04. Use only open 13 rows explicitly prefixed “Owner decision:” or “Armatör kararı:” in Decision or defect. Show the ID and due date only. Use DATA-SOURCES frequencies where available. No invented dates.
+
+Python yoksa aynı kuralları uygulayın. Blok kapsamı, ölçüm oranı ve yüzde puan farkını blok raporundan alın. Bu tüm gemi ilerlemesi değildir. Geciken ve belirsiz çiftleri, 03 açık klas kayıtlarını, rapor gününden sonraki 14 gün için 01 kilometre taşlarını ve 09 muayenelerini gösterin. 00 ve proje ayarlarındaki beşli eşikleri kullanın. 04 kaydındaki verilmemiş gecikmiş siparişleri sayın. Yalnız 13 kaydında Decision or defect alanı “Owner decision:” veya “Armatör kararı:” ile başlayan açık işlerin kimliğini ve terminini gösterin. Varsa DATA-SOURCES sıklıklarını kullanın. Tarih uydurmayın.

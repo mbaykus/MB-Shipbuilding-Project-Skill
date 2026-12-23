@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-45 · v1.45.0
+**Current release** — REV-46 · v1.46.0
 
-**Güncel sürüm** — REV-45 · v1.45.0
+**Güncel sürüm** — REV-46 · v1.46.0
 
-**Next proposal** — REV-46 · Weekly owner report
+**Next proposal** — None scheduled
 
-**Sıradaki öneri** — REV-46 · Haftalık armatör raporu
+**Sıradaki öneri** — Planlanmış revizyon yok
 
-**Decision** — REV-45 complete. Live model and field validation have not been performed.
+**Decision** — REV-43–46 complete. Live model and field validation have not been performed.
 
-**Karar** — REV-45 tamamlandı. Canlı model ve saha doğrulaması yapılmadı.
+**Karar** — REV-43–46 tamamlandı. Canlı model ve saha doğrulaması yapılmadı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -137,6 +137,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-43.4 | v1.43.4 | Block report comparison / Blok raporu karşılaştırması |
 | REV-44 | v1.44.0 | Order deadlines and risk bands / Sipariş tarihleri ve risk eşikleri |
 | REV-45 | v1.45.0 | Source mapping and Excel preview / Kaynak eşleme ve Excel önizleme |
+| REV-46 | v1.46.0 | Weekly owner draft / Haftalık armatör taslağı |
 
 ## Release checklist / Her revizyonda
 
