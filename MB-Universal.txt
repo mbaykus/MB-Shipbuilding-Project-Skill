@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.33.0
+MB Shipbuilding Project Skill · Universal · v1.34.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.33.0 · REV-33 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.34.0 · REV-34 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -241,6 +241,9 @@ Group costs by currency and cost code. Revised budget equals base plus unique si
 
 - **Verified delivery packages** — Require one active issue per document number, a completed requirement with a real acceptance reference, and a matching verified SHA-256 in File History for that MDR ID. Keep one ID per hull and revision. Check before preview and staging. If history is missing, conflicting or changed, stop and request independent verification. Never replace the baseline from the current file automatically.
 - **Doğrulanmış teslim paketleri** — Her doküman numarası için tek aktif yayın, gerçek kabul referansıyla tamamlanmış gereklilik ve ilgili MDR kimliğinin File History kaydında eşleşen doğrulanmış SHA-256 değeri ara. Her tekne ve revizyon için ayrı kimlik kullan. Önizlemede ve paket hazırlığında denetle. Geçmiş eksik, çelişkili veya içerik değişmişse dur ve bağımsız doğrulama iste. Mevcut dosyadan doğrulama değerini otomatik yenileme.
+
+- **Hold points and decision evidence** — Treat H, HP, Hold, Hold Point and Bekleme noktası alike. Require an explicit documented release for the same step and revision. Pending, dashes and similar placeholders cannot prove a decision, delegation or exclusion.
+- **Bekleme noktaları ve karar kanıtları** — H, HP, Hold, Hold Point ve Bekleme noktası aynı kuralı izler. Aynı adım ve revizyon için belgeli işe devam izni ara. Bekleniyor, kısa çizgi ve benzeri geçici ifadeleri karar, yetki devri veya muafiyet dayanağı sayma.
 
 === references/activities.md ===
 # Master Newbuilding Activity List / Ana faaliyet listesi
@@ -490,6 +493,12 @@ Python 3.9+ entegrasyonları açık işler için `approval_checks.age` ile takvi
 Treat H, HP, Hold, Hold Point and Bekleme noktası alike. Reconcile rows across blank lines. A closed trial with a failed, mixed or unclear verdict still needs review. Preserve original wording and the full retest chain.
 
 H, HP, Hold, Hold Point ve Bekleme noktası aynı kontrolü gerektirir. Boş satırlardan sonraki kayıtları da sayın. Kapalı deneyde başarısız, çelişkili veya belirsiz sonucu inceleyin. İlk ifadeyi ve tekrar deney zincirini koruyun.
+
+### Hold points and decision evidence / Bekleme noktaları ve karar kanıtları
+
+Treat H, HP, Hold, Hold Point and Bekleme noktası alike. Require an explicit documented release for the same step and revision. Pending, dashes and similar placeholders cannot prove a decision, delegation or exclusion.
+
+H, HP, Hold, Hold Point ve Bekleme noktası aynı kuralı izler. Aynı adım ve revizyon için belgeli işe devam izni ara. Bekleniyor, kısa çizgi ve benzeri geçici ifadeleri karar, yetki devri veya muafiyet dayanağı sayma.
 
 === references/choices.md ===
 # Shared decision rules / Ortak karar kuralları
@@ -2668,13 +2677,13 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-33 · v1.33.0
+**Current release** — REV-34 · v1.34.0
 
-**Güncel sürüm** — REV-33 · v1.33.0
+**Güncel sürüm** — REV-34 · v1.34.0
 
-**Next proposal** — REV-34 · Hold points and decision evidence
+**Next proposal** — REV-35 · Production and trial verdicts
 
-**Sıradaki öneri** — REV-34 · Bekleme noktaları ve karar kanıtları
+**Sıradaki öneri** — REV-35 · İmalat ve deney sonuçları
 
 **Decision** — Continue the approved package.
 
@@ -2691,7 +2700,7 @@ Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş program
 Audit follow-up / Denetim takibi
 
 - REV-33 · Verified delivery packages / Doğrulanmış teslim paketleri · Delivered / Tamamlandı
-- REV-34 · Hold points and decision evidence / Bekleme noktaları ve karar kanıtları · Approved / Onaylandı
+- REV-34 · Hold points and decision evidence / Bekleme noktaları ve karar kanıtları · Delivered / Tamamlandı
 - REV-35 · Production and trial verdicts / İmalat ve deney sonuçları · Approved / Onaylandı
 - REV-36 · Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam · Approved / Onaylandı
 - REV-37 · Planning, WBS and supply / Planlama, WBS ve tedarik · Proposed / Öneri
@@ -2788,6 +2797,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-32 | v1.32.0 | [Regression and portability / Regresyon ve taşınabilirlik](docs/USER-GUIDE.md#qa32) |
 | REV-32.1 | v1.32.1 | Browser test setup / Tarayıcı testi kurulumu |
 | REV-33 | v1.33.0 | Verified delivery packages / Doğrulanmış teslim paketleri |
+| REV-34 | v1.34.0 | Hold points and decision evidence / Bekleme noktaları ve karar kanıtları |
 
 ## Release checklist / Her revizyonda
 

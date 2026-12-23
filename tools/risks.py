@@ -6,15 +6,19 @@ import json
 import re
 
 
-def known(value):
-    return (value or '').strip().casefold().replace('i\u0307','i') not in (
-        '', 'tbd', 'unknown', 'n/a', '-', '—', '–', 'bilinmiyor', 'pending', 'bekleniyor',
-        'onay bekliyor', 'beklemede', 'awaiting approval', 'not provided', 'yok')
+# Load the same standalone rules when run as a CLI or imported as a package.
+def _approval_rules():
+    from importlib.util import module_from_spec, spec_from_file_location
+    path = Path(__file__).resolve().parents[1]/'skills/mb-shipbuilding-project-skill/approval_checks.py'
+    spec = spec_from_file_location('mb_approval_checks',path)
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
-def hold_point(row):
-    return ' '.join(row.get('Point type','').casefold().split()) in {
-        'h','hp','hold','hold point','bekleme noktası'}
+_rules = _approval_rules()
+known = _rules.known
+hold_point = _rules.hold_point
 
 
 def cells(line):

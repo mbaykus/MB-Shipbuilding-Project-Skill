@@ -87,3 +87,9 @@ Python 3.9+ entegrasyonları açık işler için `approval_checks.age` ile takvi
 Treat H, HP, Hold, Hold Point and Bekleme noktası alike. Reconcile rows across blank lines. A closed trial with a failed, mixed or unclear verdict still needs review. Preserve original wording and the full retest chain.
 
 H, HP, Hold, Hold Point ve Bekleme noktası aynı kontrolü gerektirir. Boş satırlardan sonraki kayıtları da sayın. Kapalı deneyde başarısız, çelişkili veya belirsiz sonucu inceleyin. İlk ifadeyi ve tekrar deney zincirini koruyun.
+
+### Hold points and decision evidence / Bekleme noktaları ve karar kanıtları
+
+Treat H, HP, Hold, Hold Point and Bekleme noktası alike. Require an explicit documented release for the same step and revision. Pending, dashes and similar placeholders cannot prove a decision, delegation or exclusion.
+
+H, HP, Hold, Hold Point ve Bekleme noktası aynı kuralı izler. Aynı adım ve revizyon için belgeli işe devam izni ara. Bekleniyor, kısa çizgi ve benzeri geçici ifadeleri karar, yetki devri veya muafiyet dayanağı sayma.

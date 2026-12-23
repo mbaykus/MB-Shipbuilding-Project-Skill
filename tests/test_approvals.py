@@ -92,3 +92,19 @@ class Approvals(unittest.TestCase):
             self.assertIn(f"`mb {command}`", core)
             self.assertIn(f"| `mb {command}` |", ref)
             self.assertEqual(guide.count(f"| `mb {command}` |"), 2)
+
+    def test_hold_aliases_across_reviews(self):
+        from tools.risks import hold_point
+        for point in ('H','HP','Hold',' Hold  Point ','Bekleme noktası','BEKLEME NOKTASI'):
+            self.assertTrue(hold_point({'Point type':point}))
+            row=dict(step('X'),point=point,action='inspect')
+            self.assertEqual(assess([row])['X'],'awaiting release')
+            row['decision']=decision('X',action='inspect')
+            self.assertEqual(assess([row])['X'],'pending')
+            row.update(action='release',decision=decision('X'))
+            self.assertEqual(assess([row])['X'],'documented')
+
+    def test_placeholder_evidence(self):
+        for marker in ('-', 'TBD', 'Pending','Bekleniyor','BEKLENİYOR','—','Onay bekliyor'):
+            self.assertEqual(assess([step('X',decision=decision('X',reference=marker))])['X'],'unverified')
+            self.assertEqual(assess([dict(id='X',applies=False,exclusion_ref=marker)])['X'],'unverified')

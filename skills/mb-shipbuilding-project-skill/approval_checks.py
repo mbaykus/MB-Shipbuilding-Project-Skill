@@ -8,7 +8,14 @@ from graphlib import TopologicalSorter
 
 
 def known(value):
-    return isinstance(value, str) and value.strip().upper() not in {"", "TBD", "N/A", "UNKNOWN"}
+    return isinstance(value,str) and value.strip().casefold().replace('i\u0307','i') not in (
+        '', 'tbd', 'unknown', 'n/a', '-', '—', '–', 'bilinmiyor', 'pending', 'bekleniyor',
+        'onay bekliyor', 'beklemede', 'awaiting approval', 'not provided', 'yok')
+
+
+def hold_point(row):
+    return ' '.join((row.get('Point type') or '').casefold().replace('ı','i').replace('i\u0307','i').split()) in {
+        'h','hp','hold','hold point','bekleme noktasi'}
 
 
 def age(cutoff, started=None, due=None):
@@ -46,6 +53,7 @@ def assess(steps):
     latest = {}
     for key in TopologicalSorter(graph).static_order():
         step = index[key]
+        hold = hold_point({'Point type':step.get('point')})
         decision = step.get("decision") or {}
         parents = graph[key]
         prior = max((latest[p] for p in parents), default=date.min)
@@ -59,7 +67,7 @@ def assess(steps):
         elif not all(known(step.get(k)) for k in ("party", "revision", "action")):
             status = "unverified"
         elif not decision:
-            status = "awaiting release" if step.get("point") == "H" else "pending"
+            status = "awaiting release" if hold else "pending"
         elif (not known(decision.get("reference")) or not known(decision.get("signer"))
               or not isinstance(decision.get("date"), date)
               or decision["date"] < prior
@@ -71,7 +79,7 @@ def assess(steps):
             status = "blocked"
         elif (decision.get("outcome") != "accepted" or decision.get("conditions_open") is not False
               or decision.get("action") != step["action"]
-              or (step.get("point") == "H" and step["action"] != "release")):
+              or (hold and step["action"] != "release")):
             status = "pending"
         else:
             latest[key] = decision["date"]

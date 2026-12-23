@@ -1,12 +1,12 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-33 · v1.33.0
+**Current release** — REV-34 · v1.34.0
 
-**Güncel sürüm** — REV-33 · v1.33.0
+**Güncel sürüm** — REV-34 · v1.34.0
 
-**Next proposal** — REV-34 · Hold points and decision evidence
+**Next proposal** — REV-35 · Production and trial verdicts
 
-**Sıradaki öneri** — REV-34 · Bekleme noktaları ve karar kanıtları
+**Sıradaki öneri** — REV-35 · İmalat ve deney sonuçları
 
 **Decision** — Continue the approved package.
 
@@ -23,7 +23,7 @@ Bu plan yazılımın geliştirme sırasını gösterir. Bir teknenin iş program
 Audit follow-up / Denetim takibi
 
 - REV-33 · Verified delivery packages / Doğrulanmış teslim paketleri · Delivered / Tamamlandı
-- REV-34 · Hold points and decision evidence / Bekleme noktaları ve karar kanıtları · Approved / Onaylandı
+- REV-34 · Hold points and decision evidence / Bekleme noktaları ve karar kanıtları · Delivered / Tamamlandı
 - REV-35 · Production and trial verdicts / İmalat ve deney sonuçları · Approved / Onaylandı
 - REV-36 · Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam · Approved / Onaylandı
 - REV-37 · Planning, WBS and supply / Planlama, WBS ve tedarik · Proposed / Öneri
@@ -120,6 +120,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-32 | v1.32.0 | [Regression and portability / Regresyon ve taşınabilirlik](docs/USER-GUIDE.md#qa32) |
 | REV-32.1 | v1.32.1 | Browser test setup / Tarayıcı testi kurulumu |
 | REV-33 | v1.33.0 | Verified delivery packages / Doğrulanmış teslim paketleri |
+| REV-34 | v1.34.0 | Hold points and decision evidence / Bekleme noktaları ve karar kanıtları |
 
 ## Release checklist / Her revizyonda
 
