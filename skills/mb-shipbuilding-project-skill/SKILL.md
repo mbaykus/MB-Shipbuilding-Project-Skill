@@ -36,7 +36,7 @@ Use [Work breakdown structure / İş kırılım yapısı](references/wbs.md) for
 
 Use [Risk register / Risk kaydı](references/risks.md) for `mb risks weekly`, `mb risks actions`, `mb risks technical`, `mb risks supply`, `mb risks schedule`, `mb risks matrix`, `mb risks score`, `mb risks` and equivalent requests. / Eşdeğer doğal dil taleplerini de bu akışa yönlendir.
 
-Use [progress](references/progress.md) for `mb progress` and `mb evm` before generic reporting. / Fiziksel ilerleme ve kazanılmış değer için önce ilgili ölçüm kurallarını uygula.
+Use [progress](references/progress.md) for `mb progress` and `mb evm` before generic reporting. Route block, steel and hull production to BLOCK-PROGRESS.md. Keep WBS and earned value separate. / Blok, çelik ve tekne imalatında BLOCK-PROGRESS.md kullan. İş paketi ve kazanılmış değer hesaplarını ayrı tut.
 
 Use [`mb dashboard`](references/package-one.md) — Management dashboard / Yönetim raporu.
 
@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.42.1 · REV-42.1 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.43.0 · REV-43 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 

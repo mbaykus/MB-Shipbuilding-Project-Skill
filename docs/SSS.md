@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-42.1
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-43
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -561,6 +561,14 @@ No. Recalculate the network. Available float, competing branches and nonworking 
 ### 70. Dört iş günü uzayan iş teslimi dört gün geciktirir mi?
 
 Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan günler sonucu etkiler.
+
+### 71. Why is the hull percentage blank for one series?
+
+Check the missing pairs and tonnes. Each series has its own coverage. A positive acceptance without evidence is excluded. With partial data the report shows the measured scope only. A missing revised plan stays undefined. Late work uses the baseline finish when the pair has no revision.
+
+### 71. Bir seride tekne yüzdesi neden boş?
+
+Eksik çiftleri ve tonajları kontrol edin. Her serinin kapsamı ayrıdır. Kanıtsız pozitif kabul hesaba girmez. Eksik veride yalnız hesaplanabilen kapsam gösterilir. Revize plan girilmemişse tanımsız kalır. Geciken işler listesinde revizyonu olmayan çiftin baz bitişi kullanılır.
 
 <a id="dashboard"></a>
 

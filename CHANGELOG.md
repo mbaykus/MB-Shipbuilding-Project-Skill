@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.43.0 · REV-43
+
+- Extend `mb progress` with a private block tracker and a read-only report. Compare baseline, revised, reported and evidenced acceptance on matching scope. Show gaps and late work separately from WBS.
+- `mb progress` artık özel blok tablosunu salt okunur raporlar. Baz plan, revize plan, bildirilen ve kanıtlı kabulü ortak kapsamda karşılaştırır. Eksikleri ve geciken işleri WBS’den ayrı gösterir.
+
 ## v1.42.1 · REV-42.1
 
 - Pin actions/checkout v7.0.1 and actions/setup-python v7.1.0 to their Node.js 24 releases in both CI jobs. No changes to skill behavior, commands or project templates.

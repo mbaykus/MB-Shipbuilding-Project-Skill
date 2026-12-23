@@ -1,6 +1,6 @@
 # ![MB Shipbuilding Project Skill](docs/assets/shipyard.svg)
 
-[![v1.42.1](https://img.shields.io/badge/v1.42.1-REV--42.1-0c435c)](CHANGELOG.md)
+[![v1.43.0](https://img.shields.io/badge/v1.43.0-REV--43-0c435c)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 [![Checks / Testler](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions/workflows/checks.yml/badge.svg)](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions)
 [![Registers / Kayıtlar](https://img.shields.io/badge/registers-14-187b87)](templates/nb-tracker)
@@ -122,7 +122,7 @@ Depoyu editörünüzde açın. Ajana bu ana talimat dosyasını gösterin ve ba�
 | `mb milestones history` | Trace previous selections<br>Önceki seçimleri ve dayanakları gösterir |
 | `mb cpm` | Calculate critical path and float<br>Kritik yolu ve bollukları hesaplar |
 | `mb cpm delay` | Test a delay scenario<br>Gecikmenin bitişe etkisini sınar |
-| `mb progress` | Compare planned and accepted quantities<br>Planlanan ve kabul edilen miktarları karşılaştırır |
+| `mb progress` | Compare block production or work packages with plan<br>Blok imalatını veya iş paketlerini planla karşılaştırır |
 | `mb evm` | Calculate earned value indicators<br>Kazanılmış değer göstergelerini hesaplar |
 | `mb dashboard` | Combine schedule and progress<br>Programı ve ilerlemeyi tek raporda toplar |
 
@@ -275,7 +275,7 @@ Depoyu editörünüzde açın. Ajana bu ana talimat dosyasını gösterin ve ba�
 
 [Risk register / Risk kaydı](docs/USER-GUIDE.md#risks) · `mb risks`
 
-[Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer](docs/USER-GUIDE.md#progress) · `mb progress`
+[Block progress template / Blok ilerleme şablonu](templates/production/BLOCK-PROGRESS.md) · [Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer](docs/USER-GUIDE.md#progress) · `mb progress`
 
 [Critical path and schedule / Kritik yol ve iş programı](docs/USER-GUIDE.md#schedule) · `mb cpm`
 

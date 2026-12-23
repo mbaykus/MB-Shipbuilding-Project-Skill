@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-42.1
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-43
 
 [Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-42.1 · v1.42.1 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-43 · v1.43.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-42.1 · v1.42.1** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-43 · v1.43.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1013,6 +1013,26 @@ A pump due on 5 January is promised for 8 January. The three-day gap points to W
 <a id="progress"></a>
 
 ## Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer
+
+### Block production / Blok imalatı
+
+“Show steel progress and late blocks.” Use `mb progress`. For first setup, copy the [blank master](../templates/production/BLOCK-PROGRESS.md) to the private tracker alongside 00. Keep the same filename. Enter the exact hull ID from 00, report date, plan revisions and weight basis. Define stages totaling 100%, then enter each block’s tonnes once. Add one cumulative row for every block and stage. Keep the headings. Use YYYY-MM-DD. Log edits in History.
+
+“Çelik ilerlemesini ve geciken blokları göster.” `mb progress` kullanın. İlk kurulumda [boş şablonu](../templates/production/BLOCK-PROGRESS.md) aynı adla özel takip klasörüne, 00 kaydının yanına kopyalayın. 00’daki tekne numarasını aynen girin. Rapor tarihini, plan revizyonlarını ve ağırlık dayanağını yazın. Toplamı %100 olan kademeleri tanımlayın. Her bloğun tonajını yalnız blok listesine girin. Her blok ve kademe için tek bir birikimli satır tutun. Başlıkları koruyun. Tarihlerde YYYY-MM-DD kullanın. Değişiklikleri geçmişe yazın.
+
+```bash
+python3 tools/block_progress.py NB-DEMO/nb-tracker
+```
+
+**Fictional NB-DEMO · 2027-01-06.** With 100 t at 100% cutting and 300 t at 40%, cutting is 55%. A task running January 1–11 is planned at 6/11 or 54.55% by day end. This assumes linear calendar progress including both dates. Positive acceptance requires evidence. Leave unknowns blank. Zero means measured zero.
+
+**Kurgusal NB-DEMO · 2027-01-06.** Kesimde 100 t için %100 ve 300 t için %40 bildirildiyse kademe %55’tir. 1–11 Ocak işinde gün sonu planı 6/11, yani %54,55’tir. İki tarih dahil takvim günlerine doğrusal dağılım varsayılır. Pozitif kabul için kanıt gerekir. Bilinmeyeni boş bırakın. Sıfır ölçülmüş sıfırdır.
+
+Ask for several stages in one message, e.g. “Cutting and erection, with my note on B01.” No extra question if clear. See [coverage and late work](../skills/mb-shipbuilding-project-skill/references/progress.md). Use `--json` for structured output.
+
+Birden çok kademeyi tek mesajda isteyin. Örneğin “Kesim ve erection, B01 notumu da ekle.” İstek açıksa ek soru sorulmaz. [Kapsam ve geciken işler](../skills/mb-shipbuilding-project-skill/references/progress.md) kurallarına bakın. Yapılandırılmış çıktı için `--json` kullanın.
+
+### Work packages / İş paketleri
 
 `mb progress` — “Compare B12 with the approved plan at 8 January.” Use cumulative accepted quantities. `mb evm` — “Compare cost efficiency and plan performance.” Only for authorized cost data.
 
