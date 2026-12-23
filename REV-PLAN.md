@@ -68,40 +68,40 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-12.1 | v1.12.1 | [Chat command prefix and help / Sohbet komutlarında ön ek ve yardım](docs/USER-GUIDE.md#commands) |
 | REV-13 | v1.13.0 | [Project document review and cross-checking / Proje belgelerinin incelenmesi ve çapraz kontrolü](docs/USER-GUIDE.md#document-review) |
 | REV-13.1 | v1.13.1 | [Master Document Register / Ana belge takip tablosu](docs/USER-GUIDE.md#mdr) |
-| REV-13.2 | v1.13.2 | [Project folders and classification / Proje klasörleri ve sınıflandırma](docs/USER-GUIDE.md#document-control) |
-| REV-13.3 | v1.13.3 | [Register and duplicates / Belge takibi ve mükerrer dosyalar](docs/USER-GUIDE.md#document-control) |
-| REV-13.4 | v1.13.4 | [Document links and requirements / Belge ilişkileri ve gereklilikler](docs/USER-GUIDE.md#document-control) |
-| REV-13.5 | v1.13.5 | [Revision impact and field drawings / Revizyon etkisi ve saha resimleri](docs/USER-GUIDE.md#document-control) |
-| REV-13.6 | v1.13.6 | [Transmittals and owners / Gönderimler ve sorumlular](docs/USER-GUIDE.md#document-control) |
-| REV-13.7 | v1.13.7 | [Search and technical answers / Arama ve teknik yanıtlar](docs/USER-GUIDE.md#document-control) |
-| REV-13.8 | v1.13.8 | [Field photos and video / Saha fotoğraf ve videoları](docs/USER-GUIDE.md#document-control) |
-| REV-13.9 | v1.13.9 | [Delivery evidence and controlled copies / Teslim kanıtları ve kontrollü kopyalar](docs/USER-GUIDE.md#document-control) |
-| REV-13.10 | v1.13.10 | [Access and archive integrity / Erişim ve arşiv bütünlüğü](docs/USER-GUIDE.md#document-control) |
-| REV-13.11 | v1.13.11 | [Universal interactive selections / Evrensel etkileşimli seçimler](docs/USER-GUIDE.md#choices) |
-| REV-14 | v1.14.0 | [Company templates / Şirket şablonları](docs/USER-GUIDE.md#sister-ships) |
+| REV-13.2 | v1.13.2 | [Project folders and classification / Proje klasörleri ve sınıflandırma](docs/USER-GUIDE.md#document-folders) |
+| REV-13.3 | v1.13.3 | [Register and duplicates / Belge takibi ve mükerrer dosyalar](docs/USER-GUIDE.md#document-duplicates) |
+| REV-13.4 | v1.13.4 | [Document links and requirements / Belge ilişkileri ve gereklilikler](docs/USER-GUIDE.md#document-links) |
+| REV-13.5 | v1.13.5 | [Revision impact and field drawings / Revizyon etkisi ve saha resimleri](docs/USER-GUIDE.md#drawing-revisions) |
+| REV-13.6 | v1.13.6 | [Transmittals and owners / Gönderimler ve sorumlular](docs/USER-GUIDE.md#transmittals) |
+| REV-13.7 | v1.13.7 | [Search and technical answers / Arama ve teknik yanıtlar](docs/USER-GUIDE.md#document-search) |
+| REV-13.8 | v1.13.8 | [Field photos and video / Saha fotoğraf ve videoları](docs/USER-GUIDE.md#field-media) |
+| REV-13.9 | v1.13.9 | [Delivery evidence and controlled copies / Teslim kanıtları ve kontrollü kopyalar](docs/USER-GUIDE.md#delivery-evidence) |
+| REV-13.10 | v1.13.10 | [Access and archive integrity / Erişim ve arşiv bütünlüğü](docs/USER-GUIDE.md#archive-integrity) |
+| REV-13.11 | v1.13.11 | [Universal interactive selections / Evrensel etkileşimli seçimler](docs/USER-GUIDE.md#universal-choices) |
+| REV-14 | v1.14.0 | [Company templates / Şirket şablonları](docs/USER-GUIDE.md#company-templates) |
 | REV-14.1 | v1.14.1 | [Sister ship setup / Kardeş gemi kurulumu](docs/USER-GUIDE.md#sister-ships) |
-| REV-14.2 | v1.14.2 | [Design differences / Tasarım farkları](docs/USER-GUIDE.md#sister-ships) |
-| REV-14.3 | v1.14.3 | [Historical durations / Geçmiş süreler](docs/USER-GUIDE.md#sister-ships) |
-| REV-14.4 | v1.14.4 | [Lessons and prevention / Dersler ve önleyici kontroller](docs/USER-GUIDE.md#sister-ships) |
-| REV-14.5 | v1.14.5 | [Shared documents / Ortak belgeler](docs/USER-GUIDE.md#sister-ships) |
-| REV-14.6 | v1.14.6 | [Personal preferences / Kişisel tercihler](docs/USER-GUIDE.md#sister-ships) |
-| REV-14.7 | v1.14.7 | [Template history / Şablon geçmişi](docs/USER-GUIDE.md#sister-ships) |
+| REV-14.2 | v1.14.2 | [Design differences / Tasarım farkları](docs/USER-GUIDE.md#sister-compare) |
+| REV-14.3 | v1.14.3 | [Historical durations / Geçmiş süreler](docs/USER-GUIDE.md#sister-schedule) |
+| REV-14.4 | v1.14.4 | [Lessons and prevention / Dersler ve önleyici kontroller](docs/USER-GUIDE.md#lessons) |
+| REV-14.5 | v1.14.5 | [Shared documents / Ortak belgeler](docs/USER-GUIDE.md#sister-documents) |
+| REV-14.6 | v1.14.6 | [Personal preferences / Kişisel tercihler](docs/USER-GUIDE.md#personal-templates) |
+| REV-14.7 | v1.14.7 | [Template history / Şablon geçmişi](docs/USER-GUIDE.md#template-history) |
 | REV-15 | v1.15.0 | [Work breakdown structure / İş kırılım yapısı](docs/USER-GUIDE.md#wbs) |
-| REV-15.1 | v1.15.1 | [Blocks, zones and spaces / Blok, bölge ve mahal](docs/USER-GUIDE.md#wbs) |
-| REV-15.2 | v1.15.2 | [Systems and subsystems / Sistem ve alt sistem](docs/USER-GUIDE.md#wbs) |
-| REV-15.3 | v1.15.3 | [Equipment tags / Ekipman kodları](docs/USER-GUIDE.md#wbs) |
-| REV-15.4 | v1.15.4 | [Work packages / İş paketleri](docs/USER-GUIDE.md#wbs) |
-| REV-15.5 | v1.15.5 | [Discipline interfaces / Disiplinler arası bağımlılıklar](docs/USER-GUIDE.md#wbs) |
-| REV-15.6 | v1.15.6 | [Yard code mapping / Tersane kod eşleştirmesi](docs/USER-GUIDE.md#wbs) |
-| REV-15.7 | v1.15.7 | [Excel import / Excel aktarımı](docs/USER-GUIDE.md#wbs) |
+| REV-15.1 | v1.15.1 | [Blocks, zones and spaces / Blok, bölge ve mahal](docs/USER-GUIDE.md#wbs-area) |
+| REV-15.2 | v1.15.2 | [Systems and subsystems / Sistem ve alt sistem](docs/USER-GUIDE.md#wbs-system) |
+| REV-15.3 | v1.15.3 | [Equipment tags / Ekipman kodları](docs/USER-GUIDE.md#wbs-tag) |
+| REV-15.4 | v1.15.4 | [Work packages / İş paketleri](docs/USER-GUIDE.md#wbs-packages) |
+| REV-15.5 | v1.15.5 | [Discipline interfaces / Disiplinler arası bağımlılıklar](docs/USER-GUIDE.md#wbs-interfaces) |
+| REV-15.6 | v1.15.6 | [Yard code mapping / Tersane kod eşleştirmesi](docs/USER-GUIDE.md#wbs-map) |
+| REV-15.7 | v1.15.7 | [Excel import / Excel aktarımı](docs/USER-GUIDE.md#wbs-import) |
 | REV-16 | v1.16.0 | [Risk register / Risk kaydı](docs/USER-GUIDE.md#risks) |
-| REV-16.1 | v1.16.1 | [Likelihood and impact / Olasılık ve etki](docs/USER-GUIDE.md#risks) |
-| REV-16.2 | v1.16.2 | [Risk matrix / Risk matrisi](docs/USER-GUIDE.md#risks) |
-| REV-16.3 | v1.16.3 | [Schedule exposure / Termin riski](docs/USER-GUIDE.md#risks) |
-| REV-16.4 | v1.16.4 | [Supply exposure / Tedarik riski](docs/USER-GUIDE.md#risks) |
-| REV-16.5 | v1.16.5 | [Technical and class risks / Teknik riskler ve klas](docs/USER-GUIDE.md#risks) |
-| REV-16.6 | v1.16.6 | [Mitigation actions / Önleyici aksiyonlar](docs/USER-GUIDE.md#risks) |
-| REV-16.7 | v1.16.7 | [Weekly early warning / Haftalık erken uyarı](docs/USER-GUIDE.md#risks) |
+| REV-16.1 | v1.16.1 | [Likelihood and impact / Olasılık ve etki](docs/USER-GUIDE.md#risks-score) |
+| REV-16.2 | v1.16.2 | [Risk matrix / Risk matrisi](docs/USER-GUIDE.md#risks-matrix) |
+| REV-16.3 | v1.16.3 | [Schedule exposure / Termin riski](docs/USER-GUIDE.md#risks-schedule) |
+| REV-16.4 | v1.16.4 | [Supply exposure / Tedarik riski](docs/USER-GUIDE.md#risks-supply) |
+| REV-16.5 | v1.16.5 | [Technical and class risks / Teknik riskler ve klas](docs/USER-GUIDE.md#risks-technical) |
+| REV-16.6 | v1.16.6 | [Mitigation actions / Önleyici aksiyonlar](docs/USER-GUIDE.md#risks-actions) |
+| REV-16.7 | v1.16.7 | [Weekly early warning / Haftalık erken uyarı](docs/USER-GUIDE.md#risks-weekly) |
 | REV-17 | v1.17.0 | [Physical progress and earned value / Fiziksel ilerleme ve kazanılmış değer](docs/USER-GUIDE.md#progress) |
 | REV-18 | v1.18.0 | [Critical path and schedule / Kritik yol ve iş programı](docs/USER-GUIDE.md#schedule) |
 | REV-19 | v1.19.0 | [Management dashboard / Yönetim raporu](docs/USER-GUIDE.md#dashboard) |
@@ -110,7 +110,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-22 | v1.22.0 | [Contracts and claims / Sözleşme ve talepler](docs/USER-GUIDE.md#claims) |
 | REV-23 | v1.23.0 | [Weight and stability / Ağırlık ve stabilite](docs/USER-GUIDE.md#weight) |
 | REV-24 | v1.24.0 | [Tanks, blocks and spaces / Tank, blok ve mahal](docs/USER-GUIDE.md#spaces) |
-| REV-25 | v1.25.0 | [System handover / Sistem teslimi](docs/USER-GUIDE.md#handover) |
+| REV-25 | v1.25.0 | [System handover / Sistem teslimi](docs/USER-GUIDE.md#system-handover) |
 | REV-26 | v1.26.0 | [Open source quality / Açık kaynak kalitesi](docs/USER-GUIDE.md#demo) |
 | REV-27 | v1.27.0 | [Commercial scope / Ticari kapsam](docs/USER-GUIDE.md#commercial) |
 | REV-28 | v1.28.0 | [Closure evidence / Kapatma kanıtları](docs/USER-GUIDE.md#qa28) |

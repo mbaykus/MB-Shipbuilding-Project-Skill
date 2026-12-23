@@ -216,7 +216,7 @@ No. Ask [who owes a decision](USER-GUIDE.md#workflows-and-approvals) with the av
 
 ### 27. Onay matrisi doldurmak zorunda mıyım?
 
-Hayır. Mevcut kayıtlarla [kimden karar beklendiğini](KULLANIM-KILAVUZU.md#iş-akışları-ve-onaylar) sorun. Tekrar kullanacağınız kurallar için isteğe bağlı matris kaydedin.
+Hayır. Mevcut kayıtlarla [kimden karar beklendiğini](KULLANIM-KILAVUZU.md#onaylar-tr) sorun. Tekrar kullanacağınız kurallar için isteğe bağlı matris kaydedin.
 
 ### 28. Does a reply clear a hold point?
 

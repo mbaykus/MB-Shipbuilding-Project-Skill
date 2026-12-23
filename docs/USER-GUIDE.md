@@ -1,6 +1,8 @@
 # MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-46.2
 
-[Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
+[Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [FAQ / SSS](FAQ.md)
+
+[Company templates / Şirket şablonları](#company-templates) · [Sister ship setup / Kardeş gemi kurulumu](#sister-ships) · [Session handover / Oturum devri](#handover) · [System handover / Sistem teslimi](#system-handover)
 
 REV-46.2 · v1.46.2 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
@@ -638,6 +640,8 @@ Ask “Can we start this job?” with an existing ID. The assistant compares the
 
 To customize, copy the [optional matrix](../templates/approvals/APPROVAL-MATRIX.md) into your private tracker or ask the assistant to save a reviewed preview. Enter the hull and one row per step and party. For parallel reviews AP-0001 and AP-0002, list both as predecessors of AP-0003. Cite the approved document, revision and clause. Keep actual decisions in the linked registers. In read-only chat supply the current rows and retain the draft yourself.
 
+<a id="onaylar-tr"></a>
+
 ## İş akışları ve onaylar
 
 Mevcut kayıt numarasıyla “Bu işe başlayabilir miyiz?” diye sorun. Asistan mevcut kanıtı, eksikleri, etkilenen işi ve sıradaki sorumluyu karşılaştırır. [20 örnek akışı](../skills/mb-shipbuilding-project-skill/references/approvals.md) başlangıç için kullanın. Form zorunlu değildir. Yalnızca `mb workflow apply` yetkiyle incelenmiş tanımı kaydeder. Diğer istekler salt okunurdur.
@@ -729,11 +733,15 @@ See the [folder catalogue](../templates/project-structure/FOLDER-STRUCTURE.md) a
 | `mb docs check` | Compare inbox and register. / Gelenleri tabloyla karşılaştır. | Exceptions / Farklar |
 | `mb docs apply` (filing / taşıma) | Move only the reviewed GA file. / Yalnızca incelediğim GA dosyasını taşı. | Authorized changes or draft / Yetkili işlem veya taslak |
 
+<a id="document-folders"></a>
+
 ### Project folders and classification / Proje klasörleri ve sınıflandırma
 
 Preview `python3 tools/create_project.py /private/NB-025 90-Inbox 02-Engineering/General-Arrangement`. Append `--apply` to create those paths under an existing hull root. The helper only creates folders.
 
 Mevcut tekne kökünde üstteki komutla yolları inceleyin. Sonuna `--apply` ekleyince yalnızca seçilen klasörler oluşturulur.
+
+<a id="document-duplicates"></a>
 
 ### Register and duplicates / Belge takibi ve mükerrer dosyalar
 
@@ -741,11 +749,15 @@ Use Overview for totals and Register for records. File History tracks moves. Che
 
 Overview özeti, Register kayıtları, File History hareketleri, Checks bulguları gösterir. Üstteki yerel komut dosyaları değiştirmeden mükerrerleri raporlar. Çıktıyı özel tutun.
 
+<a id="document-links"></a>
+
 ### Document links and requirements / Belge ilişkileri ve gereklilikler
 
 Ask “Which emergency generator documents are missing?” Follow the tag across folders and compare against Requirements. Record one relationship per row.
 
 “Acil durum jeneratörünün hangi belgeleri eksik?” diye sorun. Ekipman koduyla farklı klasörleri tarayın. Her bağı ayrı satırda izleyin.
+
+<a id="drawing-revisions"></a>
 
 ### Revision impact and field drawings / Revizyon etkisi ve saha resimleri
 
@@ -753,11 +765,15 @@ Ask “Which emergency generator documents are missing?” Follow the tag across
 
 `mb docs compare` — Sahadaki R03, imalata yayımlanan R04 ve bekleyen R05’i karşılaştır. Etkilenen spool ve siparişleri göster.
 
+<a id="transmittals"></a>
+
 ### Transmittals and owners / Gönderimler ve sorumlular
 
 Ask “Show unanswered class submissions and my next two weeks of notices.” Review recipients and due dates in Transmittals.
 
 “Yanıtsız klas gönderimlerini ve önümüzdeki iki haftalık bildirimlerimi göster.” Alıcı ve terminleri Transmittals sayfasında kontrol edin.
+
+<a id="document-search"></a>
 
 ### Search and technical answers / Arama ve teknik yanıtlar
 
@@ -765,17 +781,23 @@ Ask “Show unanswered class submissions and my next two weeks of notices.” Re
 
 `mb docs find` — Dümen makinesi hidrolik şemasını bul. Üstteki yerel araç tek tekneye ait özgün sütun düzeninde kayıt alanlarını arar. Teknik yanıtlar için asistanın kaynak metni okuyabilmesi gerekir.
 
+<a id="field-media"></a>
+
 ### Field photos and video / Saha fotoğraf ve videoları
 
 Ask “Pair before and after evidence for NCR-0045.” Use `--tag NCR-0045` on the local register to list linked MDR IDs.
 
 “NCR-0045 için tamirat öncesi ve sonrası fotoğrafları eşleştir.” Yerel tabloda `--tag NCR-0045` ile bağlı MDR numaralarını listeleyin.
 
+<a id="delivery-evidence"></a>
+
 ### Delivery evidence and controlled copies / Teslim kanıtları ve kontrollü kopyalar
 
 Use `mb delivery` for gaps. In a quiet private workspace preview `python3 tools/delivery_package.py /private/NB-025 NB-025 MDR-012=03-Equipment-Manuals`. Save stdout as a new private plan.json. Review its exclusions, recipients and release evidence. Repeat with `--reviewed plan.json --apply /private/Delivery-Package` for a new staging folder. As-Built drawings require As-Built status. Only literal, accepted, active rows with Complete requirements and approval evidence qualify. Review 00-Document-Index/Index.json before any distribution.
 
 Eksikleri `mb delivery` ile görün. Yukarıdaki çıktıyı yeni bir özel plan.json dosyasına kaydedin. Kapsamı, alıcıyı ve onayları doğruladıktan sonra ek seçeneklerle yeni bir hazırlık klasörü oluşturun. As-Built resimler için As-Built durumu gerekir. Yalnızca geçerli, kabul kanıtlı ve Complete gerekliliğine bağlı kayıtlar alınır. Dağıtımdan önce dizini inceleyin.
+
+<a id="archive-integrity"></a>
 
 ### Access and archive integrity / Erişim ve arşiv bütünlüğü
 
@@ -795,6 +817,8 @@ Download the [offline form](../templates/selection/MB-Choices.html) and open it 
 
 “Yalnızca ana makine ve BWTS değişiyor” yazarsanız form açılmaz. Metin tabanlı sohbette gösterilen kodları `1C, 2A+C` gibi tek mesajda yanıtlayın. Her grupta Diğer / Kullanıcı notu alanı vardır.
 
+<a id="universal-choices"></a>
+
 ### Universal interactive selections / Evrensel etkileşimli seçimler
 
 Use native multiple choice where supported. Keep existing choices when adding an item.
@@ -803,15 +827,41 @@ Desteklenen ortamlarda gerçek çoklu seçim kullanın. Yeni bir seçenek eklerk
 
 `mb templates` — “Which company standards are available?” List accessible revisions and scope. / “Hangi şirket standartları var?” Erişilebilir sürümleri ve kapsamı listeler.
 
-<a id="sister-ships"></a>
+<a id="company-templates"></a>
 
 ## Company templates / Şirket şablonları
 
-### `mb templates save` · Company templates / Şirket şablonları
+### `mb templates save` · Save reusable definitions / Tekrar kullanılacak tanımları kaydet
 
 “Keep our yard layout and reporting format.” — Extract only selected definitions into a private COMPANY-TEMPLATE draft. Include folder rules, codes, activities, fields, roles, workflow steps, formats and calendar rules as applicable. Preview exclusions. Save only after review, never carrying live records, access or commercial terms.
 
 “Tersane klasörlerini ve rapor biçimini sakla.” — Yalnızca seçilen tanımları özel COMPANY-TEMPLATE taslağına çıkar. Klasör, kod, faaliyet, alan, görev, iş akışı, biçim ve takvim kurallarını kapsama göre seç. Hariç tutulanları göster. İnceleme sonrası izinle kaydet. Gerçekleşme, erişim ve ticari koşulları taşıma.
+
+<a id="personal-templates"></a>
+
+### `mb templates personal` · Personal preferences / Kişisel tercihler
+
+“Keep my Turkish reporting style.” — Store only explicitly requested presentation preferences in a private PERSONAL-TEMPLATE. Reuse them subject to the current request and project settings. Never assume the same employer, role, discipline, exclusions or rights on another hull.
+
+“Türkçe raporlama tercihimi koru.” — Yalnız istenen sunum tercihlerini özel PERSONAL-TEMPLATE içinde sakla. Güncel talep ve proje ayarlarını gözet. Yeni teknede önceki kurum, görev, disiplin, kapsam dışı alan veya yetkiyi varsayma.
+
+<a id="template-history"></a>
+
+### `mb templates history` · Template history / Şablon geçmişi
+
+“Show changes from 1.1 to 1.2.” — Pin the adopted template revision for each hull. Record a new immutable revision with predecessor, authorizing evidence and definition diff. Compare old, proposed and local overrides. Keep conflicts pending. Never update active projects automatically.
+
+“1.1 ile 1.2 arasındaki farkları göster.” — Teknenin kullandığı şablon sürümünü sabitle. Yeni sürümü öncül, yetki dayanağı ve tanım farkıyla geçmişe ekle. Eski, önerilen ve yerel değişiklikleri karşılaştır. Çakışmaları beklet. Etkin projeyi otomatik değiştirme.
+
+<a id="sister-ships"></a>
+
+## Sister ship setup / Kardeş gemi kurulumu
+
+### `mb sister` · Prepare a new hull / Yeni tekneyi hazırla
+
+“Prepare NB-026 from NB-025 without maker data.” — Verify both hulls independently and keep the source read-only. Use blank 00–13, weekly and memory masters. Preview selected definitions and pending checks. Reconfirm technical particulars, equipment, class, flag, milestones and requirements. Do not copy personal history, permissions, prices, actuals, certificates, NCRs or signatures. Read Reuse.json only as draft input.
+
+“NB-025 üzerinden NB-026 için maker verisi olmadan taslak hazırla.” — İki tekneyi ayrı doğrula ve kaynağı salt okunur tut. Boş 00–13, haftalık plan ve hafıza kullan. Tanım ve teyit listesini göster. Teknik özellik, ekipman, klas, bayrak, kilometre taşı ve gereklilikleri doğrula. Kişisel geçmiş, yetki, fiyat, gerçekleşme, sertifika, NCR veya imza taşıma. Reuse.json yalnızca taslak girdidir.
 
 ### Optional local setup / İsteğe bağlı yerel kurulum
 
@@ -825,11 +875,7 @@ python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 
 python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 NB-026 folders milestones reports --reviewed /private/review.json --apply /private/Series
 ```
 
-### `mb sister` · Sister ship setup / Kardeş gemi kurulumu
-
-“Prepare NB-026 from NB-025 without maker data.” — Verify both hulls independently and keep the source read-only. Use blank 00–13, weekly and memory masters. Preview selected definitions and pending checks. Reconfirm technical particulars, equipment, class, flag, milestones and requirements. Do not copy personal history, permissions, prices, actuals, certificates, NCRs or signatures. Read Reuse.json only as draft input.
-
-“NB-025 üzerinden NB-026 için maker verisi olmadan taslak hazırla.” — İki tekneyi ayrı doğrula ve kaynağı salt okunur tut. Boş 00–13, haftalık plan ve hafıza kullan. Tanım ve teyit listesini göster. Teknik özellik, ekipman, klas, bayrak, kilometre taşı ve gereklilikleri doğrula. Kişisel geçmiş, yetki, fiyat, gerçekleşme, sertifika, NCR veya imza taşıma. Reuse.json yalnızca taslak girdidir.
+<a id="sister-compare"></a>
 
 ### `mb sister compare` · Design differences / Tasarım farkları
 
@@ -837,11 +883,15 @@ python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 
 
 “Yalnızca ana makine ve BWTS değişiyor.” — İki değişikliği form açmadan al. Kaynaklı revizyonları karşılaştır. Ana makinede foundation, alignment, yardımcı devre, egzoz ve yük dengesini, BWTS için kapasite, bağlantı, onay ve testleri kontrol et. Hedef, disiplin, etki, kanıt ve aksiyonu göster.
 
+<a id="sister-schedule"></a>
+
 ### `mb sister schedule` · Historical durations / Geçmiş süreler
 
 “Estimate block assembly from the previous hull.” — Show planned versus actual working days for comparable work. State calendar, shifts and stoppages. Estimate hours divided by verified daily crew capacity, rounding up, or use an explicit range when uncertain. Keep predecessor links and target dates provisional. Never import actual dates as new progress.
 
 “Önceki tekneye göre blok montaj süresini tahmin et.” — Eşdeğer işlerin planlanan ve gerçekleşen iş günlerini göster. Takvim, vardiya ve duruşları açıkla. Adam-saati günlük doğrulanmış kapasiteye bölüp yukarı yuvarla. Belirsizlikte aralık ver. Öncül ve terminleri taslak tut. Eski tarihleri ilerleme sayma.
+
+<a id="lessons"></a>
 
 ### `mb lessons` · Lessons and prevention / Dersler ve önleyici kontroller
 
@@ -849,23 +899,13 @@ python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 
 
 “Ana makine oturtma öncesi nelere dikkat edelim?” — Yetkili LESSONS_LEARNED kaydını aşama, neden ve ekipmana göre süz. Paylaşıma uygun anonim dersleri aşama, sorumlu görev ve kanıtla önleyici kontrole dönüştür. Geciken maker resminde kesim öncesi yayını doğrula. Eski NCR kaydını açma veya kopyalama.
 
+<a id="sister-documents"></a>
+
 ### `mb sister documents` · Shared documents / Ortak belgeler
 
 “Which hulls need a review after GA R05?” — Link a controlled master to each authorized hull by document ID and pinned revision. Use 00-Common-Documents only with separate permission. Record the reference in Relationships with hull-specific release evidence. Leave Register paths inside each hull. Report affected hulls without switching active revisions.
 
 “GA R05 sonrası hangi tekneler incelenmeli?” — Ortak belgeyi yetkili teknelere belge kodu ve sabit revizyonla bağla. 00-Common-Documents için ayrı izin ara. Relationships içinde tekneye özel yayın dayanağını tut. Register yollarını tekne içinde bırak. Etkilenen tekneleri göster, geçerli revizyonu değiştirme.
-
-### `mb templates personal` · Personal preferences / Kişisel tercihler
-
-“Keep my Turkish reporting style.” — Store only explicitly requested presentation preferences in a private PERSONAL-TEMPLATE. Reuse them subject to the current request and project settings. Never assume the same employer, role, discipline, exclusions or rights on another hull.
-
-“Türkçe raporlama tercihimi koru.” — Yalnız istenen sunum tercihlerini özel PERSONAL-TEMPLATE içinde sakla. Güncel talep ve proje ayarlarını gözet. Yeni teknede önceki kurum, görev, disiplin, kapsam dışı alan veya yetkiyi varsayma.
-
-### `mb templates history` · Template history / Şablon geçmişi
-
-“Show changes from 1.1 to 1.2.” — Pin the adopted template revision for each hull. Record a new immutable revision with predecessor, authorizing evidence and definition diff. Compare old, proposed and local overrides. Keep conflicts pending. Never update active projects automatically.
-
-“1.1 ile 1.2 arasındaki farkları göster.” — Teknenin kullandığı şablon sürümünü sabitle. Yeni sürümü öncül, yetki dayanağı ve tanım farkıyla geçmişe ekle. Eski, önerilen ve yerel değişiklikleri karşılaştır. Çakışmaları beklet. Etkin projeyi otomatik değiştirme.
 
 <a id="wbs"></a>
 
@@ -877,11 +917,15 @@ python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 
 
 “NB-026 iş kırılımını göster.” — Sabit metin kodları ve açık üst kodlarla tekneye özgü ağaç kur. Tersane verilerini kullan. Mükerrer kod, döngü, eksik üst kod ve farklı tekneye ait satırları reddet. Alt işi bir kez say ve sözleşme kilometre taşlarını ayrı tut.
 
+<a id="wbs-area"></a>
+
 ### `mb wbs area` · Blocks, zones and spaces / Blok, bölge ve mahal
 
 “Show open B12 engine room work.” — Filter block, zone and space independently. Combine multiple choices within a field by union, then intersect fields. Cross-reference production records and show unlocated work separately. Do not guess a space from a block code.
 
 “B12 makine dairesindeki açık işleri göster.” — Blok, bölge ve mahali ayrı süz. Aynı alanda seçilenleri birleştir, alanların kesişimini al. Üretim kayıtlarına bağla ve konumu eksik işleri ayır. Bloktan mahal çıkarma.
+
+<a id="wbs-system"></a>
 
 ### `mb wbs system` · Systems and subsystems / Sistem ve alt sistem
 
@@ -889,11 +933,15 @@ python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 
 
 “Soğutma hatları hangi bloklardan geçiyor?” — Alt sistemi tüm mahallerde ana sisteme bağla. P&ID ve test sınırlarını doğrula. Ortak işleri çoğaltmadan sistem bazında göster.
 
+<a id="wbs-tag"></a>
+
 ### `mb wbs tag` · Equipment tags / Ekipman kodları
 
 “Where is P-001 used?” — Use hull and equipment tag together as the asset key. Permit several work steps for one tag. Flag conflicting primary systems, link MDR and PO references and preserve vendor aliases.
 
 “P-001 hangi işlerde kullanılıyor?” — Varlık anahtarı olarak tekne ile ekipman kodunu birlikte kullan. Tek ekipmana birden fazla adım bağla. Çakışan ana sistemleri işaretle. MDR ve sipariş bağlantılarını, üretici kodlarını koru.
+
+<a id="wbs-packages"></a>
 
 ### `mb wbs packages` · Work packages / İş paketleri
 
@@ -901,11 +949,15 @@ python3 tools/create_sister_ship.py templates/project-reuse/Example.json NB-025 
 
 “B12 boru iş paketlerini sorumluya göre göster.” — Her uygulanabilir iş için benzersiz paket kodu kullan. Disiplin, sorumlu, termin, durum, kanıt ve maliyet kodunu ayrı tut. Haftalık iş, muayene ve VO kayıtlarına bağla. Kanıtsız kapatma. Koddan maliyet çıkarma.
 
+<a id="wbs-interfaces"></a>
+
 ### `mb wbs interfaces` · Discipline interfaces / Disiplinler arası bağımlılıklar
 
 “What blocks first start?” — Trace direct and upstream predecessor packages across disciplines. Show open tasks, missing evidence, inspections and holds separately. Check utilities and maker attendance even if the dependency list is empty. Never authorize start-up.
 
 “İlk çalıştırmayı ne engelliyor?” — Disiplinler arası doğrudan ve dolaylı öncülleri izle. Açık iş, eksik kanıt, muayene ve bekleme noktalarını ayrı göster. Liste boşken de yardımcı sistemleri ve maker katılımını kontrol et. Çalıştırma izni verme.
+
+<a id="wbs-map"></a>
 
 ### `mb wbs map` · Yard code mapping / Tersane kod eşleştirmesi
 
@@ -924,6 +976,8 @@ python3 tools/wbs.py /private/MB-WBS.xlsx NB-026
 python3 tools/wbs.py /private/MB-WBS.xlsx NB-026 --block B12 --discipline Piping --blocked-by WP-30
 ```
 
+<a id="wbs-import"></a>
+
 ### `mb wbs import` · Excel import / Excel aktarımı
 
 “Check my WBS spreadsheet.” — Read only the WBS sheet and compare validated rows with existing project codes. Show added, changed, conflicting and unchanged items. Never overwrite a baseline. Require scoped approval before saving. The local helper exports a new full JSON snapshot only.
@@ -939,6 +993,8 @@ python3 tools/wbs.py /private/MB-WBS.xlsx NB-026 --block B12 --discipline Piping
 “What risks affect NB-026?” — Use the existing 00 risk register as the sole decision log for risks. Link a cause, uncertain event and consequence to a stable RSK ID, source, work package, owner and response. Distinguish an observed issue from a future threat or opportunity. Preview new candidates and deduplicate against open risks before authorized logging.
 
 “NB-026 için hangi riskler var?” — Riskler için mevcut 00 tablosunu tek ana kayıt olarak kullan. Neden, belirsiz olay ve sonucu kalıcı RSK kodu, kaynak, iş paketi, sorumlu ve önlemle bağla. Gerçekleşmiş sorun, olası tehdit ve fırsatı ayır. Yeni adayları açık risklerle karşılaştırıp yetkili kayıt öncesi göster.
+
+<a id="risks-score"></a>
 
 ### `mb risks score` · Likelihood and impact / Olasılık ve etki
 
@@ -958,11 +1014,15 @@ L Low / Düşük · M Moderate / Orta · H High / Yüksek · C Critical / Kritik
 | 2 | 2 L | 4 L | 6 M | 8 M | 10 H |
 | 1 | 1 L | 2 L | 3 L | 4 L | 5 M |
 
+<a id="risks-matrix"></a>
+
 ### `mb risks matrix` · Risk matrix / Risk matrisi
 
 “Show open risk IDs by priority.” — Group open IDs by likelihood row and impact column. Optional bands are 1–4 low, 5–9 moderate, 10–19 high, 20–25 critical. List unrated items separately. Escalate safety, class and release holds regardless of score.
 
 “Açık riskleri önceliklerine göre göster.” — Açık kodları olasılık satırı ve etki sütununda grupla. Örnek aralıklar 1–4 düşük, 5–9 orta, 10–19 yüksek, 20–25 kritiktir. Puansızları ayrı göster. Emniyet, klas ve yayın engellerini puandan bağımsız ilet.
+
+<a id="risks-schedule"></a>
 
 ### `mb risks schedule` · Schedule exposure / Termin riski
 
@@ -970,17 +1030,23 @@ L Low / Düşük · M Moderate / Orta · H High / Yüksek · C Critical / Kritik
 
 “Tahmin ne kadar gecikiyor?” — Onaylı plan, tahmin ve gerçekleşmeyi rapor tarihiyle ayrı karşılaştır. Takvim ve bağımlılıkları belirt. Kalem bazında takvim günü farkı ver. Çakışan gecikmeleri toplama, kritik yol veya ceza sonucu çıkarma.
 
+<a id="risks-supply"></a>
+
 ### `mb risks supply` · Supply exposure / Tedarik riski
 
 “Will the generator arrive on time?” — Compare promised arrival with required-on-site date and actual receipt. Check vendor drawings, maker approval, FAT notice, transport, certificates, spares and service slot. Flag zero buffer and link the affected package. An order alone cannot prove readiness.
 
 “Jeneratör zamanında gelecek mi?” — Vaat edilen tarihi sahada ihtiyaç tarihi ve gerçek teslimle karşılaştır. Maker resmi, onay, FAT bildirimi, lojistik, sertifika, yedek ve servis tarihini kontrol et. Sıfır tamponu işaretle ve pakete bağla. Sipariş tek başına hazır olunduğunu göstermez.
 
+<a id="risks-technical"></a>
+
 ### `mb risks technical` · Technical and class risks / Teknik riskler ve klas
 
 “Which holds may prevent testing?” — Cross-check drawing release, open class comments, hold points, inspection results and NCR verification by linked ID. Escalate missing releases even when marked closed. Distinguish routine review from a confirmed blocker. Never release work.
 
 “Hangi bekleme noktaları testi engelleyebilir?” — İlgili kimliklerle resim yayını, açık klas yorumları, bekleme noktası, muayene ve NCR doğrulamasını kontrol et. Kapalı görünse de eksik izni sorumluya ilet. Rutin inceleme ile doğrulanmış engeli ayır. İş izni verme.
+
+<a id="risks-actions"></a>
 
 ### `mb risks actions` · Mitigation actions / Önleyici aksiyonlar
 
@@ -1003,6 +1069,8 @@ python3 tools/risks.py /private/Series/NB-026/nb-tracker NB-026 2027-01-04 --fiv
 A pump due on 5 January is promised for 8 January. The three-day gap points to WP-20 and RSK-0001. If confirmed at P4 × I5, this risk scores 20. Check the shop sequence and approved mitigation before updating the weekly plan. A hold without release evidence appears separately.
 
 5 Ocak’ta gereken pompa için 8 Ocak taahhüdü var. Üç günlük fark WP-20 ve RSK-0001’e bağlı. Olasılık 4 ve etki 5 olarak teyit edilirse puan 20 olur. Haftalık planı değiştirmeden önce montaj sırası ve onaylı önlemi kontrol edin. İzni belgelenmemiş bekleme noktası ayrıca görünür.
+
+<a id="risks-weekly"></a>
 
 ### `mb risks weekly` · Weekly early warning / Haftalık erken uyarı
 
@@ -1206,7 +1274,7 @@ Apply choices.md throughout Package 3. Skip questions for clear requests. Offer 
 
 Paket 3 boyunca choices.md kurallarını uygula. Açık isteği tekrar sorma. Belirsiz kapsamları tek seferde çoklu seçim, Diğer / Notunuz ve A+C gibi metin seçeneğiyle sun. Eski kayıtlarda eksikleri gösteren kanıt taslağı hazırla. Yeni form zorunluluğu getirme. Seçim onay sağlamaz.
 
-<a id="handover"></a>
+<a id="system-handover"></a>
 
 ## System handover / Sistem teslimi
 

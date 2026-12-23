@@ -314,7 +314,9 @@ Grubu açıp komutu sohbete kopyalayın. Gerektiğinde tekne, tarih veya ekipman
 <details>
 <summary><strong>Workflows and tools / İş akışları ve araçlar</strong></summary>
 
-[Company templates / Şirket şablonları](docs/USER-GUIDE.md#sister-ships) · `mb templates save`
+[Company templates / Şirket şablonları](docs/USER-GUIDE.md#company-templates) · `mb templates save`
+
+[Sister ship setup / Kardeş gemi kurulumu](docs/USER-GUIDE.md#sister-ships) · `mb sister`
 
 [Work breakdown structure / İş kırılım yapısı](docs/USER-GUIDE.md#wbs) · `mb wbs`
 
@@ -336,7 +338,7 @@ Grubu açıp komutu sohbete kopyalayın. Gerektiğinde tekne, tarih veya ekipman
 
 [Tanks, blocks and spaces / Tank, blok ve mahal](docs/USER-GUIDE.md#spaces) · `mb spaces`
 
-[System handover / Sistem teslimi](docs/USER-GUIDE.md#handover) · `mb handover`
+[System handover / Sistem teslimi](docs/USER-GUIDE.md#system-handover) · `mb handover`
 
 [Pilot and validation / Pilot ve doğrulama](docs/VALIDATION.md) · `mb demo`
 
