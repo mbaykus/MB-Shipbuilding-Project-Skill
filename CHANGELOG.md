@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.43.1 · REV-43.1
+
+- Check decimal notation and duplicate codes. Show included tonnes, records after cutoff and jobs with unknown delay status. Group missing pairs, reject four more evidence placeholders and use UTF-8 for command-line output. Progress formulas are unchanged.
+- Ondalık yazım ve tekrarlanan kodlar denetlenir. Hesaba giren tonaj, rapor sonrasındaki kayıtlar ve gecikmesi değerlendirilemeyen işler gösterilir. Eksik çiftler gruplanır. Dört ek yer tutucu kanıt sayılmaz. Komut satırı UTF-8 kullanır. İlerleme formülleri korunmuştur.
+
 ## v1.43.0 · REV-43
 
 - Extend `mb progress` with a private block tracker and a read-only report. Compare baseline, revised, reported and evidenced acceptance on matching scope. Show gaps and late work separately from WBS.

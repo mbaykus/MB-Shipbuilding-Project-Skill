@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-43
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-43.1
 
 [Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-43 · v1.43.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-43.1 · v1.43.1 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-43 · v1.43.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-43.1 · v1.43.1** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1031,6 +1031,14 @@ python3 tools/block_progress.py NB-DEMO/nb-tracker
 Ask for several stages in one message, e.g. “Cutting and erection, with my note on B01.” No extra question if clear. See [coverage and late work](../skills/mb-shipbuilding-project-skill/references/progress.md). Use `--json` for structured output.
 
 Birden çok kademeyi tek mesajda isteyin. Örneğin “Kesim ve erection, B01 notumu da ekle.” İstek açıksa ek soru sorulmaz. [Kapsam ve geciken işler](../skills/mb-shipbuilding-project-skill/references/progress.md) kurallarına bakın. Yapılandırılmış çıktı için `--json` kullanın.
+
+**Tonnes.** Enter 1200 for twelve hundred tonnes. Both 1.200 and 1,200 mean 1.2 t and trigger a warning. Check the block count and total tonnes first. Enter 50 for 50%.
+
+**Jobs with unknown delay status.** Check the revised dates if a revision has no valid finish. A baseline date shown here is for reference only. If a finish has passed and reported progress is blank, verify the report before deciding whether the job is late. For older reports, check the warning about later records.
+
+**Tonaj.** Bin iki yüz ton için 1200 girin. 1.200 ve 1,200 yazımları 1,2 t okunur ve uyarı verir. Önce blok sayısını ve toplam tonajı kontrol edin. %50 için 50 girin.
+
+**Gecikmesi değerlendirilemeyen işler.** Revize bitiş geçersiz veya eksikse revize tarihleri kontrol edin. Buradaki baz bitiş yalnız bilgi amaçlıdır. Bitiş geçmiş ve bildirilen ilerleme boşsa gecikme kararı vermeden önce saha bildirimini doğrulayın. Geçmiş tarihli raporlarda daha yeni kayıtlar için üstteki uyarıya bakın.
 
 ### Work packages / İş paketleri
 

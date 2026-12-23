@@ -10,7 +10,8 @@ from graphlib import TopologicalSorter
 def known(value):
     return isinstance(value,str) and value.strip().casefold().replace('i\u0307','i') not in (
         '', 'tbd', 'unknown', 'n/a', '-', '—', '–', 'bilinmiyor', 'pending', 'bekleniyor',
-        'onay bekliyor', 'beklemede', 'awaiting approval', 'not provided', 'yok')
+        'onay bekliyor', 'beklemede', 'awaiting approval', 'not provided', 'yok',
+        'bekliyor', 'none', '?', 'yapılacak')
 
 
 def hold_point(row):

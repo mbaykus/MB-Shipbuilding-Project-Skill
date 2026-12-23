@@ -1,3 +1,7 @@
+import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from datetime import date
@@ -19,10 +23,10 @@ class BlockProgress(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
         charter = next((ROOT / 'templates/nb-tracker').glob('00-*.md'))
-        (self.root / charter.name).write_text(charter.read_text().replace(
-            '| Hull ID and yard |  |', '| Hull ID and yard | NB-DEMO |'))
+        (self.root / charter.name).write_text(charter.read_text(encoding='utf-8').replace(
+            '| Hull ID and yard |  |', '| Hull ID and yard | NB-DEMO |'), encoding='utf-8')
         self.file = self.root / 'BLOCK-PROGRESS.md'
-        self.master = (ROOT / 'templates/production' / self.file.name).read_text()
+        self.master = (ROOT / 'templates/production' / self.file.name).read_text(encoding='utf-8')
         self.stages = [['ST-01', 'Kesim', 10], ['ST-02', 'Blok imalat', 60],
                        ['ST-03', 'Erection', 30]]
         self.blocks = [['B01', '', 100, ''], ['B02', '', 300, '']]
@@ -38,14 +42,14 @@ class BlockProgress(unittest.TestCase):
             self.rows.append([block, stage, reported, accepted,
                               *(f'2027-01-{d:02}' if d else '' for d in dates), proof, DAY])
 
-    def run_report(self, hull='NB-DEMO'):
+    def run_report(self, hull='NB-DEMO', report=DAY):
         text = self.master
-        for width, rows in zip((5, 3, 4, 12), ([[hull, DAY, 'A', 'B', 't']], self.stages, self.blocks, self.rows)):
+        for width, rows in zip((5, 3, 4, 12), ([[hull, report, 'A', 'B', 't']], self.stages, self.blocks, self.rows)):
             blank = line([''] * width)
             text = text.replace('\n'+blank+'\n', '\n'+'\n'.join(map(line, rows))+'\n', 1)
-        self.file.write_text(text + '\n' + line([DAY, 'B01/ST-01', '', 100, 'QC-001', '']) + '\n')
+        self.file.write_text(text + '\n' + line([DAY, 'B01/ST-01', '', 100, 'QC-001', '']) + '\n', encoding='utf-8')
         result = calculate(self.root)
-        self.assertEqual(self.file.read_text(), text + '\n' + line([DAY, 'B01/ST-01', '', 100, 'QC-001', '']) + '\n')
+        self.assertEqual(self.file.read_text(encoding='utf-8'), text + '\n' + line([DAY, 'B01/ST-01', '', 100, 'QC-001', '']) + '\n')
         return result
 
     def test_totals(self):
@@ -153,6 +157,14 @@ class BlockProgress(unittest.TestCase):
         self.rows[2][4:6] = ['2027-01-12', DAY]
         o = self.run_report()
         self.assertEqual(len(o['warnings']),6)
+        self.assertCountEqual(o['warnings'], [
+            'B01/ST-01 · İlerleme var, gerçek başlangıç yok',
+            'B01/ST-01 · %100, gerçek bitiş yok',
+            'B01/ST-02 · Kabul edilen bildirilenden yüksek',
+            'B01/ST-02 · Gerçek bitişi başlangıçtan önce',
+            'B01/ST-02 · Gerçek tarih rapor tarihinden sonra',
+            'B01/ST-03 · Baz plan bitişi başlangıçtan önce',
+        ])
         self.assertIsNone(o['series']['base']['hull'])
         self.assertNotIn('B01/ST-03', str(o['late']))
 
@@ -173,17 +185,13 @@ class BlockProgress(unittest.TestCase):
         self.assertEqual(o['excluded'], ['B01', 'B02'])
 
     def test_cli_snapshot(self):
-        import json
-        import subprocess
-        import sys
-
         self.run_report()
         before = {p: p.read_bytes() for p in self.root.iterdir()}
         cmd = [sys.executable, str(ROOT / 'tools/block_progress.py'), str(self.root)]
-        report = subprocess.check_output(cmd, text=True)
+        report = subprocess.check_output(cmd, encoding='utf-8')
         self.assertIn('Tekne %13,00', report)
         self.assertIn('Tekne %10,75', report)
-        obj = json.loads(subprocess.check_output(cmd + ['--json'], text=True))
+        obj = json.loads(subprocess.check_output(cmd + ['--json'], encoding='utf-8'))
         self.assertEqual(obj['series']['base']['hull'], 14.77)
         self.assertEqual(before, {p: p.read_bytes() for p in self.root.iterdir()})
 
@@ -191,3 +199,143 @@ class BlockProgress(unittest.TestCase):
         self.rows[0].pop()
         with self.assertRaises(ValueError):
             self.run_report()
+
+    def test_mass_summary(self):
+        out = self.run_report()
+        self.assertEqual((out['block_count'], out['total_tonnes']), (2, 400))
+        self.assertIn('2 blok · 400 t', render(out))
+
+    def test_ambiguous_mass(self):
+        for raw, expected in [('1.200', '1,2'), ('1,200', '1,2'), ('185.250', '185,25')]:
+            with self.subTest(raw=raw):
+                self.blocks[0][2] = raw
+                self.blocks[1][2] = '185,250'
+                out = self.run_report()
+                lines = render(out).splitlines()
+                self.assertIn(f'B01 {raw} = {expected} t okundu', lines[2])
+                self.assertIn('B02 185,250 = 185,25 t okundu', lines[2])
+                self.assertEqual(render(out).count('Tonaj yazımını kontrol edin'), 1)
+                self.assertAlmostEqual(out['total_tonnes'], float(expected.replace(',', '.'))+185.25)
+
+    def test_plain_mass(self):
+        for raw in ('1200', '1200.5', '100,5', '0.125'):
+            self.blocks[0][2] = raw
+            out = self.run_report()
+            self.assertNotIn('Tonaj yazımını kontrol edin', render(out))
+            self.assertEqual(out['block_count'], 2)
+        for raw in ('1.234,5', '1E+3', '1_000', '9E+999999'):
+            self.blocks[0][2] = raw
+            out = self.run_report()
+            self.assertEqual(out['excluded'], ['B01'])
+            self.assertEqual((out['block_count'], out['total_tonnes']), (1, 300))
+
+    def test_bad_numbers(self):
+        for raw in ('1E+1', '1.234,5', '50%', '101'):
+            with self.subTest(raw=raw):
+                self.rows[3][2] = raw
+                with self.assertRaisesRegex(ValueError, 'B02/ST-01 Reported.*0–100.* / .*%'):
+                    self.run_report()
+        self.rows[3][2] = 40
+        self.stages[0][2] = '1E+1'
+        with self.assertRaisesRegex(ValueError, 'ST-01 Weight.*0–100.* / '):
+            self.run_report()
+
+    def test_report_format(self):
+        for bad in ('20270106', '2027-02-30', ''):
+            with self.assertRaisesRegex(ValueError, 'Report date.*YYYY-MM-DD.* / '):
+                self.run_report(report=bad)
+
+    def test_case_duplicates(self):
+        for table, code in [(self.blocks, 'b01'), (self.stages, 'st-01'), (self.rows, 'b01')]:
+            with self.subTest(code=code):
+                table.append([code, *table[0][1:]])
+                with self.assertRaisesRegex(ValueError, '(?i)'+code):
+                    self.run_report()
+                table.pop()
+
+    def test_case_lookup(self):
+        expected = self.run_report()
+        self.rows[0][:2] = ['b01', 'st-01']
+        self.assertEqual(self.run_report(), expected)
+        self.rows[0][8] = ''
+        self.assertIn('B01/ST-01', render(self.run_report()))
+
+    def test_uncertain_late(self):
+        finish = '2027-01-04'
+        for dates in [('2027-01-02',''), ('2027-01-02','bad'), ('bad',finish),
+                      (DAY,finish), ('','')]:
+            with self.subTest(dates=dates):
+                self.rows[1][5:8] = [finish,*dates]
+                self.rows[1][2] = 50 if any(dates) else ''
+                out = self.run_report()
+                self.assertEqual(out['late'], [])
+                self.assertEqual(len(out['late_unknown']), 1)
+                report = render(out)
+                self.assertIn('Kesin geciken iş yok, aşağıdakiler değerlendirilemedi.', report)
+                self.assertNotIn('Mevcut verilerde tespit edilmedi.', report)
+                section = report.split('Gecikmesi değerlendirilemeyen işler')[1]
+                self.assertIn('B01/ST-02', section)
+                self.assertIn(finish, section)
+                self.assertIn('Revize' if any(dates) else 'Bildirilen', section)
+
+    def test_mixed_delays(self):
+        self.rows[0][7] = ''
+        self.rows[1][7] = '2027-01-04'
+        self.rows[3][7] = ''
+        out = self.run_report()
+        self.assertEqual(out['late'], [('B01/ST-02', 'revised', '2027-01-04', 50)])
+        self.assertEqual(len(out['late_unknown']), 1)
+        self.assertNotIn('Kesin geciken iş yok', render(out))
+
+    def test_future_pairs(self):
+        out = self.run_report(report='2027-01-03')
+        self.assertIn('Bazı kayıtlar rapor tarihinden sonraya ait (6 çift). '
+                      'İlerleme ve sapmalar bu tarihi yansıtmayabilir.', render(out).splitlines()[:4])
+        self.assertEqual(out['series']['reported']['hull'], 13)
+        self.rows[1][8] = '2027-01-07'
+        self.assertIn('(1 çift)', render(self.run_report()).splitlines()[2])
+
+    def test_missing_groups(self):
+        self.blocks = [[f'B{i:03}', '', 1, ''] for i in range(200)]
+        self.stages = [[f'ST-{i:02}', 'Kesim', '12.5'] for i in range(1,9)]
+        self.rows = []
+        out = self.run_report()
+        self.assertEqual(len(out['series']['reported']['missing']), 1600)
+        text = render(out)
+        self.assertIn('ST-02 · 200 blok, tümü', text)
+        self.assertLessEqual(max(map(len, text.splitlines())), 300)
+        self.assertLess(len(text.splitlines()), 100)
+
+    def test_partial_group(self):
+        self.rows.pop()
+        self.assertIn('ST-03 · 1 blok · B02', render(self.run_report()))
+
+    def test_placeholders(self):
+        from tools.risks import known
+        for proof in ('Bekliyor', 'None', '?', 'yapılacak'):
+            with self.subTest(proof=proof):
+                self.assertFalse(known(proof))
+                self.rows[1][10] = proof
+                self.assertEqual(self.run_report()['series']['accepted']['coverage'], 85)
+        self.assertTrue(known('QC-002'))
+        self.assertTrue(known('QC-002 Bekliyor'))
+
+    def test_cli_utf8(self):
+        self.run_report()
+        cmd = [sys.executable, str(ROOT / 'tools/block_progress.py'), str(self.root)]
+        for opts in ([], ['--json']):
+            with self.subTest(opts=opts):
+                proc = subprocess.run(cmd + opts, env=dict(os.environ, PYTHONIOENCODING='cp1254'),
+                                      capture_output=True, encoding='utf-8')
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                if opts:
+                    self.assertEqual(json.loads(proc.stdout)['total_tonnes'], 400)
+                else:
+                    self.assertIn('−', proc.stdout)
+
+    def test_overflow(self):
+        from decimal import localcontext
+        with localcontext() as ctx:
+            ctx.Emax = 3
+            with self.assertRaisesRegex(ValueError, 'Numeric.* / '):
+                self.run_report()

@@ -1,15 +1,21 @@
 """Read one hull's private BLOCK-PROGRESS.md. No changes or network access."""
 import argparse
 import json
+import math
+import re
+import sys
+import textwrap
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, DecimalException
 from pathlib import Path
 
 if __package__:
     from .progress import amount, ratio, required, rounded
+    from .wbs import canonical
     from .risks import cells, charter, known
 else:
     from progress import amount, ratio, required, rounded
+    from wbs import canonical
     from risks import cells, charter, known
 
 
@@ -59,7 +65,34 @@ def tables(path):
 
 
 def number(value, key):
+    if not re.fullmatch(r'[0-9]+(?:[.,][0-9]+)?', value):
+        raise ValueError(f'{key}: enter plain digits with one optional decimal separator / '
+                         'Binlik ayırıcı kullanmadan sayı girin')
     return amount(value.replace(',', '.'), key)
+
+
+def percentage(value, key):
+    message = f'{key}: enter 0–100 without % / 0–100 arası, % işaretsiz girin'
+    try:
+        result = number(value, key)
+    except ValueError:
+        raise ValueError(message) from None
+    if result > 100:
+        raise ValueError(message)
+    return result
+
+
+def parse_day(raw):
+    if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', raw):
+        raise ValueError
+    return date.fromisoformat(raw)
+
+
+def formatted(value):
+    text = format(value, 'f')
+    if '.' in text:
+        text = text.rstrip('0').rstrip('.')
+    return text.replace('.', ',')
 
 
 def planned(start, finish, cutoff):
@@ -71,16 +104,18 @@ def planned(start, finish, cutoff):
 def unique(rows, label):
     seen = set()
     for row in rows:
-        key = required(row[0], label)
+        if not known(row[0]):
+            raise ValueError(f'{label}: enter a code / Kod girin')
+        key = canonical(row[0])
         if key in seen:
-            raise ValueError('Check ID / Kimliği doğrulayın · ' + key)
+            raise ValueError(f'{label} {row[0]}: enter a unique code / Benzersiz kod girin')
         seen.add(key)
         yield row
     if not seen:
         raise ValueError('Missing / Eksik · ' + label)
 
 
-def read_pair(row, cutoff, warnings, late):
+def read_pair(row, cutoff, warnings, late, late_unknown, future):
     key = '/'.join(row[:2])
 
     def flag(message):
@@ -89,17 +124,15 @@ def read_pair(row, cutoff, warnings, late):
     def percent(value, field):
         if not known(value):
             return None
-        result = number(value, key + ' ' + field)
-        if result > 100:
-            raise ValueError(f'{key} · {field} 0–100')
-        return result
+        return percentage(value, key + ' ' + field)
 
-    def day(raw, field):
-        if known(raw):
+    def day(index, field):
+        if known(row[index]):
             try:
-                return date.fromisoformat(raw)
+                return parse_day(row[index])
             except ValueError:
-                flag(field + ' tarihi geçersiz')
+                column = HEADERS['Progress'].split('|')[index]
+                flag(f'{column}: enter YYYY-MM-DD / {field} için YYYY-MM-DD girin')
         return None
 
     reported = percent(row[2], 'Reported')
@@ -114,8 +147,8 @@ def read_pair(row, cutoff, warnings, late):
     ends = {}
     for name, index in [('base', 4), ('revised', 6), ('actual', 8)]:
         label = 'Gerçek' if name == 'actual' else LABELS[name]
-        start = day(row[index], label + ' başlangıç')
-        end = day(row[index+1], label + ' bitiş')
+        start = day(index, label + ' başlangıç')
+        end = day(index+1, label + ' bitiş')
         inverted = start and end and end < start
         if inverted:
             flag(label + ' bitişi başlangıçtan önce')
@@ -125,20 +158,31 @@ def read_pair(row, cutoff, warnings, late):
             if 100 in (accepted, reported) and not end:
                 flag('%100, gerçek bitiş yok')
             if any(d and d > cutoff for d in (start, end)):
+                future.add(key)
                 flag('Gerçek tarih rapor tarihinden sonra')
         else:
             values[name] = None
             if start and end and not inverted:
                 values[name] = planned(start, end, cutoff)
-            if end and not inverted:
+            if end and not inverted and (start or not known(row[index])):
                 ends[name] = end
             if bool(start) != bool(end):
                 flag(label + ' tarih aralığı eksik')
     source = 'revised' if any(map(known, row[6:8])) else 'base'
-    if source in ends and ends[source] < cutoff and reported is not None and reported < 100:
-        late.append((key, source, ends[source].isoformat(), rounded(reported)))
-    updated = day(row[11], 'Güncelleme')
+    finish = ends.get(source)
+    if source == 'revised' and not finish and reported != 100:
+        late_unknown.append(dict(pair=key, reason='Revize plan bitişi eksik veya geçersiz',
+                                 source=source, finish=None,
+                                 baseline_info=ends['base'].isoformat() if 'base' in ends else None))
+    elif finish and finish < cutoff:
+        if reported is None:
+            late_unknown.append(dict(pair=key, reason='Bildirilen ilerleme eksik',
+                                     source=source, finish=finish.isoformat(), baseline_info=None))
+        elif reported < 100:
+            late.append((key, source, finish.isoformat(), rounded(reported)))
+    updated = day(11, 'Güncelleme')
     if updated and updated > cutoff:
+        future.add(key)
         flag('Güncelleme rapor tarihinden sonra')
     return values
 
@@ -190,42 +234,76 @@ def summarize(weights, tonnes, records, defined):
 
 
 def calculate(root):
+    try:
+        return snapshot(root)
+    except (DecimalException, OverflowError):
+        raise ValueError('Numeric overflow: check tonnes and percentages / '
+                         'Sayı taşması, tonaj ve yüzdeleri kontrol edin') from None
+
+
+def snapshot(root):
     data = tables(root / 'BLOCK-PROGRESS.md')
     if len(data['Project']) != 1:
         raise ValueError('One project required / Tek proje gerekli')
     hull, report, baseline, revised, basis = data['Project'][0]
-    charter(root, required(hull, 'Hull ID'))
-    cutoff = date.fromisoformat(required(report, 'Report date'))
+    try:
+        charter(root, required(hull, 'Hull ID'))
+    except ValueError as error:
+        raise ValueError(f'Hull ID: verify register 00 / Tekne numarasını 00 ile doğrulayın · {error}') from None
+    try:
+        cutoff = parse_day(report)
+    except ValueError:
+        raise ValueError('Report date: enter YYYY-MM-DD / Rapor tarihini YYYY-MM-DD girin') from None
     weights, names, tonnes = {}, {}, {}
     for code, name, weight in unique(data['Stages'], 'Stage'):
-        names[code] = required(name, code)
-        weights[code] = number(weight, code)
+        if not known(name):
+            raise ValueError(f'{code} Name: enter a stage name / Kademe adı girin')
+        names[code] = name
+        weights[code] = percentage(weight, code + ' Weight')
     if sum(weights.values()) != 100:
         raise ValueError('Weights must total 100% / Kademe ağırlıkları toplamı %100 olmalı')
+    mass_notes = []
     for block, _, raw, _ in unique(data['Blocks'], 'Block'):
         try:
-            tonnes[block] = number(raw, block) or None
+            mass = number(raw, block + ' Tonnes')
         except ValueError:
-            tonnes[block] = None
-    records, warnings, late = {}, [], []
+            mass = None
+        tonnes[block] = mass or None
+        if mass and mass >= 1 and re.fullmatch(r'[0-9]{1,3}[.,][0-9]{3}', raw):
+            mass_notes.append(f'{block} {raw} = {formatted(mass)} t okundu')
+    included = [t for t in tonnes.values() if t is not None]
+    total = sum(included, ZERO) if included else None
+    if total is not None and not math.isfinite(float(total)):
+        raise OverflowError
+    blocks = {canonical(b): b for b in tonnes}
+    stages = {canonical(s): s for s in weights}
+    records, warnings, late, late_unknown, future = {}, [], [], [], set()
     defined = {'base': set(), 'revised': set()}
     for row in data['Progress']:
-        b, s = row[:2]
-        if b not in tonnes or s not in weights or (b, s) in records:
-            raise ValueError(f'Unknown or duplicate pair / Tanımsız veya yinelenen çift · {b}/{s}')
-        records[b, s] = read_pair(row, cutoff, warnings, late)
+        b = blocks.get(canonical(row[0]))
+        s = stages.get(canonical(row[1]))
+        if not b or not s:
+            raise ValueError(f'{row[0]}/{row[1]} Block/Stage: use listed codes / Listedeki kodları girin')
+        if (b, s) in records:
+            raise ValueError(f'{b}/{s} Block/Stage: enter one row per pair / Her çift için tek satır girin')
+        records[b, s] = read_pair([b, s, *row[2:]], cutoff, warnings, late, late_unknown, future)
         for name, i in [('base', 4), ('revised', 6)]:
             if any(map(known, row[i:i+2])):
                 defined[name].add(s)
+    absent = []
     for b in tonnes:
         for s in weights:
             if (b, s) not in records:
-                warnings.append(f'{b}/{s} · Eksik blok-kademe çifti')
+                absent.append(f'{b}/{s}')
                 records[b, s] = {}
+    if absent:
+        warnings.append(f'Eksik blok-kademe çifti · {len(absent)}')
     series, comparisons = summarize(weights, tonnes, records, defined)
     return dict(title='Tekne blok imalat ilerlemesi', hull=hull, date=report,
                 assumption='Gün sonu, iki tarih dahil, takvim günlerine doğrusal dağılım varsayımı.',
                 baseline=baseline, revised=revised, basis=basis, names=names,
+                block_count=len(included), total_tonnes=float(total) if included else None,
+                mass_notes=mass_notes, future_pairs=len(future), late_unknown=late_unknown,
                 excluded=[b for b, t in tonnes.items() if t is None],
                 series=series, comparisons=comparisons, warnings=warnings, late=late)
 
@@ -239,11 +317,20 @@ def render(result):
             return '<%100'
         return pct(item['coverage'])
 
-    lines = [result['title'], result['hull'] + ' · ' + result['date'], result['assumption'],
-             'Bildirilen ilerleme kalite kabulü değildir.']
+    lines = [result['title'], result['hull'] + ' · ' + result['date']]
+    if result['mass_notes']:
+        lines.append('Tonaj yazımını kontrol edin · ' + ' · '.join(result['mass_notes']))
+    if result['future_pairs']:
+        lines.append(f"Bazı kayıtlar rapor tarihinden sonraya ait ({result['future_pairs']} çift). "
+                     "İlerleme ve sapmalar bu tarihi yansıtmayabilir.")
+    total = result['total_tonnes']
+    mass = formatted(Decimal(str(total))) + ' t' if total is not None else '—'
+    lines.extend([f"Hesaba giren · {result['block_count']} blok · {mass}", result['assumption'],
+                  'Bildirilen ilerleme kalite kabulü değildir.'])
     if result['excluded']:
-        lines.append('Hesap yalnız tonajı bilinen bloklar için. Kapsam hesaplanamaz. Hariç tutulanlar · '
-                     + ', '.join(result['excluded']))
+        lines.append('Hesap yalnız tonajı bilinen bloklar için. Kapsam hesaplanamaz.')
+        lines.extend(textwrap.wrap('Hariç tutulanlar · ' + ', '.join(result['excluded']), 110))
+        lines.append('Tonnes: enter positive tonnes without grouping / Pozitif tonajı binlik ayırıcı olmadan girin')
     for key, item in result['series'].items():
         label = LABELS[key]
         if len(item['undefined']) == len(result['names']):
@@ -258,7 +345,17 @@ def render(result):
             display = 'Plan tanımlı değil' if code in item['undefined'] else pct(value)
             lines.append(f"  {code} {result['names'][code]} · {display}")
         if item['missing']:
-            lines.append('Eksik çiftler · ' + ', '.join(item['missing']))
+            lines.append('Eksik çiftler')
+            groups = {}
+            for pair in item['missing']:
+                block, stage = pair.rsplit('/', 1)
+                groups.setdefault(stage, []).append(block)
+            for stage, blocks in groups.items():
+                label = f'{stage} · {len(blocks)} blok'
+                if len(blocks) == result['block_count'] + len(result['excluded']):
+                    lines.append(label + ', tümü')
+                else:
+                    lines.extend(textwrap.wrap(label + ' · ' + ', '.join(blocks), 110))
     lines.append('\nSapma · ortak kapsam')
     for key, item in result['comparisons'].items():
         actual, plan = key.split('-')
@@ -270,13 +367,25 @@ def render(result):
     for pair, source, finish, value in result['late']:
         lines.append(f'{pair} · {LABELS[source]} · {finish} · bildirilen {pct(value)}')
     if not result['late']:
-        lines.append('Mevcut verilerde tespit edilmedi.')
+        lines.append('Kesin geciken iş yok, aşağıdakiler değerlendirilemedi.' if result['late_unknown']
+                     else 'Mevcut verilerde tespit edilmedi.')
+    if result['late_unknown']:
+        lines.append('\nGecikmesi değerlendirilemeyen işler')
+        for item in result['late_unknown']:
+            detail = f"{item['pair']} · {item['reason']}"
+            if item['baseline_info']:
+                detail += ' · Baz bitiş (bilgi) ' + item['baseline_info']
+            if item['finish']:
+                detail += f" · {LABELS[item['source']]} {item['finish']}"
+            lines.append(detail)
     if result['warnings']:
         lines.extend(['\nKontrol gereken kayıtlar', *result['warnings']])
     return '\n'.join(lines)
 
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('tracker', type=Path)
     parser.add_argument('--json', action='store_true')

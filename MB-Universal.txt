@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.43.0
+MB Shipbuilding Project Skill · Universal · v1.43.1
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.43.0 · REV-43 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.43.1 · REV-43.1 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -1180,6 +1180,18 @@ Review adverse, conditional, ambiguous or mixed results in registers 05–08 and
 **Kapsam.** Her seri için verisi olan çiftlerin ağırlığını tüm çiftlerin ağırlığına böl. Eksik çiftleri ve kademe ortalamalarını göster. Kapsam eksikse yalnız hesaplanabilen kısmı ve kapsamını ver. Geçersiz veya eksik tonajlı blokları listele, yalnız tonajı bilinen blokları göster, kapsam yüzdesi verme. Bildirilen ve kabul edileni her planla ayrı ayrı ortak çiftlerde karşılaştır. Ortak kapsamı ve yüzde puan farkını yaz. Tanımsız plan ve sapmayı boş bırak. Bildirim kabul değildir. Kanıtsız pozitif kabulü işaretle ve hesap dışı bırak. Sıfır girilmiş değerdir, boş bilinmeyendir.
 
 **Kontroller.** Eksik çiftleri, ters tarihleri, rapor sonrasındaki gerçek tarihleri, ilerlemede eksik gerçek başlangıcı, %100’de eksik gerçek bitişi ve bildirimi aşan kabulü işaretle. Kendiliğinden düzeltme yapma. Geciken işlerde bildirilen %100 altında ve bitiş rapor gününden önce olmalı. Çiftin revize bitişini, revizyon yoksa baz bitişini kaynağıyla göster. Eksik revize plan serisini baz planla doldurma.
+
+### Report checks with or without Python / Python ile veya Python olmadan rapor kontrolleri
+
+- Use digits with at most one decimal point or comma followed by digits. No thousands separators, exponents or % signs. Stop on invalid weights or percentages. Exclude invalid tonnes. Show the included block count and total tonnes. When one to three integer digits with a positive value precede exactly three decimal places, read as decimal and combine all warnings at the top (1.200 means 1.2 t).
+- Match block and stage codes by trimming and case folding. Use listed spelling. Stop on duplicate definitions or pairs. Group missing pairs by stage with counts. Treat exact placeholders “Bekliyor”, “None”, “?” and “yapılacak” as unknown evidence.
+- Report jobs with unknown delay status separately. If a revision lacks a valid finish and reported progress is not confirmed at 100%, show the reason and valid baseline finish for information only. Also list past valid finishes with missing reported progress. Never infer zero or claim no delays when these cases exist.
+- Count each pair with a later update, actual start or actual finish once. Warn at the top that progress and variances may not represent the report date. Keep those rows in the calculations.
+
+- Rakam kullanın. Tek nokta veya virgülden sonra ondalık rakamlar gelebilir. Binlik ayırıcı, üs veya % işareti kullanmayın. Geçersiz ağırlık veya yüzdede durun. Geçersiz tonajı dışarıda tutun. Hesaba giren blok sayısını ve tonajı gösterin. Sıfırdan büyük bir ila üç basamaklı tam kısımdan sonra tam üç ondalık hane varsa ondalık okuyun. Uyarıları başta tek satırda toplayın (1.200, 1,2 t okunur).
+- Blok ve kademe kodlarında dış boşlukları temizleyin ve büyük/küçük harf ayrımı yapmadan eşleştirin. Listedeki yazımı koruyun. Tekrarlanan tanım veya çiftte durun. Eksik çiftleri kademeye göre sayıp gruplayın. “Bekliyor”, “None”, “?” ve “yapılacak” tam eşleşmede kanıt sayılmaz.
+- Gecikmesi değerlendirilemeyen işleri ayrı gösterin. Revizyonda geçerli bitiş yoksa ve bildirilen ilerleme %100 olarak doğrulanmamışsa nedeni yazın. Geçerli baz bitişini yalnız bilgi olarak gösterin. Geçerli bitişi geçmiş, bildirimi boş işleri de listeleyin. Sıfır varsaymayın. Bu durumlarda gecikme yok demeyin.
+- Güncelleme, gerçek başlangıç veya gerçek bitişi rapor tarihinden sonra olan her çifti bir kez sayın. İlerleme ve sapmaların rapor tarihini yansıtmayabileceğini başta belirtin. Bu satırları hesapta tutun.
 
 === references/risks.md ===
 # Risk register / Risk kaydı
@@ -2608,6 +2620,10 @@ Copy to the verified private tracker on approval. Keep one cumulative snapshot p
 
 Onayla doğrulanmış özel takip klasörüne kopyalayın. Tekne başına tek bir güncel birikimli tablo tutun. Tarihleri YYYY-MM-DD, yüzdeleri 0 ile 100 arasında girin. Bilinmeyeni boş bırakın. Sıfırın üzerinde kabul için kanıt belirtin. Değişiklikleri geçmişe işleyin.
 
+Enter tonnes without thousands separators (1200 or 1200.5). Enter percentages without the % sign.
+
+Tonajı binlik ayırıcı kullanmadan girin (1200 veya 1200,5). Yüzdeleri % işareti olmadan yazın.
+
 ## Project / Proje
 
 | Hull ID | Report date | Baseline revision | Revised schedule | Weight basis |
@@ -2808,17 +2824,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-43 · v1.43.0
+**Current release** — REV-43.1 · v1.43.1
 
-**Güncel sürüm** — REV-43 · v1.43.0
+**Güncel sürüm** — REV-43.1 · v1.43.1
 
 **Next proposal** — REV-44 · Order dates and risk thresholds
 
 **Sıradaki öneri** — REV-44 · Sipariş tarihleri ve risk eşikleri
 
-**Decision** — REV-43 complete. REV-44 requires design approval before implementation. Hosted model responses and field acceptance remain unverified.
+**Decision** — REV-43.1 complete. REV-44 requires design approval before implementation. Hosted model responses and field acceptance remain unverified.
 
-**Karar** — REV-43 tamamlandı. REV-44 için uygulamadan önce tasarım onayı gerekiyor. Canlı model yanıtları ve saha kabulü henüz doğrulanmadı.
+**Karar** — REV-43.1 tamamlandı. REV-44 için uygulamadan önce tasarım onayı gerekiyor. Canlı model yanıtları ve saha kabulü henüz doğrulanmadı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2939,6 +2955,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-42 | v1.42.0 | Release validation / Yayın doğrulaması |
 | REV-42.1 | v1.42.1 | Node.js 24 for GitHub Actions / GitHub Actions için Node.js 24 |
 | REV-43 | v1.43.0 | Hull block production progress / Tekne blok imalat ilerlemesi |
+| REV-43.1 | v1.43.1 | Block report validation and delay checks / Blok raporunda veri ve gecikme kontrolleri |
 
 ## Release checklist / Her revizyonda
 
