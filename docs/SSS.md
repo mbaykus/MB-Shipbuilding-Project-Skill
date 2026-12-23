@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-43.1
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-43.2
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -564,11 +564,11 @@ Ağı yeniden hesaplayın. Mevcut bolluk, diğer kollar ve çalışılmayan gün
 
 ### 71. Why is the hull percentage blank for one series?
 
-Check the missing pairs and tonnes. Each series has its own coverage. A positive acceptance without evidence is excluded. With partial data the report shows the measured scope only. A missing revised plan stays undefined. Late work uses the baseline finish when the pair has no revision. An invalid revision is flagged separately.
+Check the missing pairs and tonnes. Each series has its own coverage. A positive acceptance without evidence is excluded. With partial data the report shows the measured scope only. A missing revised plan stays undefined. Late work uses the baseline finish when the pair has no revision. If the selected plan has dates but no usable finish, jobs without a 100% report appear under unknown delay status.
 
 ### 71. Bir seride tekne yüzdesi neden boş?
 
-Eksik çiftleri ve tonajları kontrol edin. Her serinin kapsamı ayrıdır. Kanıtsız pozitif kabul hesaba girmez. Eksik veride yalnız hesaplanabilen kapsam gösterilir. Revize plan girilmemişse tanımsız kalır. Geciken işler listesinde revizyonu olmayan çiftin baz bitişi kullanılır. Geçersiz revizyon ayrıca işaretlenir.
+Eksik çiftleri ve tonajları kontrol edin. Her serinin kapsamı ayrıdır. Kanıtsız pozitif kabul hesaba girmez. Eksik veride yalnız hesaplanabilen kapsam gösterilir. Revize plan girilmemişse tanımsız kalır. Geciken işler listesinde revizyonu olmayan çiftin baz bitişi kullanılır. Kullanılan planda tarih girilmiş ancak geçerli bitiş yoksa %100 bildirilmeyen işler “Gecikmesi değerlendirilemeyen işler” bölümünde gösterilir.
 
 <a id="dashboard"></a>
 

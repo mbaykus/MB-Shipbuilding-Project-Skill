@@ -339,3 +339,43 @@ class BlockProgress(unittest.TestCase):
             ctx.Emax = 3
             with self.assertRaisesRegex(ValueError, 'Numeric.* / '):
                 self.run_report()
+
+    def baseline_only(self, start, finish, reported=40):
+        self.rows[3][2] = reported
+        self.rows[3][4:8] = [start, finish, '', '']
+        return self.run_report()
+
+    def assert_unknown_baseline(self, start, finish):
+        out = self.baseline_only(start, finish)
+        self.assertEqual(out['late'], [])
+        self.assertEqual(out['late_unknown'], [
+            dict(pair='B02/ST-01', reason='Baz plan bitişi eksik veya geçersiz',
+                 source='base', finish=None, baseline_info=None)])
+        text = render(out)
+        self.assertNotIn('Mevcut verilerde tespit edilmedi.', text)
+        self.assertIn('B02/ST-01 · Baz plan bitişi eksik veya geçersiz', text)
+
+    def test_baseline_invalid_start(self):
+        self.assert_unknown_baseline('01.01.2027', '2027-01-04')
+
+    def test_baseline_invalid_finish(self):
+        self.assert_unknown_baseline('2027-01-01', '04.01.2027')
+
+    def test_baseline_inverted(self):
+        self.assert_unknown_baseline('2027-01-05', '2027-01-04')
+
+    def test_baseline_missing_finish(self):
+        self.assert_unknown_baseline('2027-01-01', '')
+
+    def test_baseline_finish_only(self):
+        out = self.baseline_only('', '2027-01-04')
+        self.assertEqual(out['late'], [('B02/ST-01', 'base', '2027-01-04', 40)])
+        self.assertEqual(out['late_unknown'], [])
+
+    def test_baseline_no_plan(self):
+        out = self.baseline_only('', '')
+        self.assertEqual((out['late'], out['late_unknown']), ([], []))
+
+    def test_baseline_complete_invalid_start(self):
+        out = self.baseline_only('01.01.2027', '2027-01-04', reported=100)
+        self.assertEqual((out['late'], out['late_unknown']), ([], []))

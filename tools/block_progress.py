@@ -170,10 +170,12 @@ def read_pair(row, cutoff, warnings, late, late_unknown, future):
                 flag(label + ' tarih aralığı eksik')
     source = 'revised' if any(map(known, row[6:8])) else 'base'
     finish = ends.get(source)
-    if source == 'revised' and not finish and reported != 100:
-        late_unknown.append(dict(pair=key, reason='Revize plan bitişi eksik veya geçersiz',
+    has_plan = source == 'revised' or any(map(known, row[4:6]))
+    if has_plan and not finish and reported != 100:
+        late_unknown.append(dict(pair=key, reason=f'{LABELS[source]} bitişi eksik veya geçersiz',
                                  source=source, finish=None,
-                                 baseline_info=ends['base'].isoformat() if 'base' in ends else None))
+                                 baseline_info=ends['base'].isoformat()
+                                 if source == 'revised' and 'base' in ends else None))
     elif finish and finish < cutoff:
         if reported is None:
             late_unknown.append(dict(pair=key, reason='Bildirilen ilerleme eksik',

@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.43.2 · REV-43.2
+
+- Flag unknown delay status when the selected plan has dates but no usable finish and reported progress is below 100% or missing. A valid finish alone still supports the delay check. Undated pairs stay out of both lists.
+- Kullanılan planda tarih girilmiş ancak geçerli bitiş yoksa ve bildirilen ilerleme %100’ün altında veya boşsa işin gecikmesi değerlendirilemez. Tek başına geçerli bitiş gecikme kontrolüne yeter. Tarihsiz çiftler iki listeye de girmez.
+
 ## v1.43.1 · REV-43.1
 
 - Check decimal notation and duplicate codes. Show included tonnes, records after cutoff and jobs with unknown delay status. Group missing pairs, reject four more evidence placeholders and use UTF-8 for command-line output. Progress formulas are unchanged.
