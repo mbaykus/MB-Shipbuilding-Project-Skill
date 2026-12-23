@@ -15,6 +15,15 @@ else:
     from wbs import canonical
 
 
+SOCIETIES = {
+    'american bureau of shipping', 'bureau veritas', 'china classification society',
+    'croatian register of shipping', 'det norske veritas', 'indian register of shipping',
+    'korean register', 'korean register of shipping', "lloyd's register",
+    'nippon kaiji kyokai', 'polish register of shipping', 'registro italiano navale',
+    'türk loydu', 'turk loydu',
+}
+
+
 def short(value):
     return ' '.join(value.split())[:60] if risks.known(value) else '—'
 
@@ -146,6 +155,9 @@ def report(root, hull, cutoff, lang='en', details=(), previous=None):
                          tr(' pp',' yüzde puan'))
             if delta['scope_changed']:
                 lines.append(tr('Scope changed. Change includes scope effects.','Kapsam değişti, fark yalnız yapılan işi göstermez.'))
+            if delta['block_tonnes_unknown']:
+                lines.append(tr('Block tonnage changes could not be checked',
+                                'Önceki raporda blok tonajı değişimi denetlenemedi'))
             if delta['weights_unknown']:
                 lines.append(tr('Previous weights unknown','Önceki ağırlıklar bilinmiyor'))
             if None in (delta['reported'],delta['accepted']):
@@ -184,9 +196,10 @@ def report(root, hull, cutoff, lang='en', details=(), previous=None):
         if not risks.active(row):
             continue
         authority=canonical(row.get('Authority',''))
-        if re.search(r'\b(class|klas|classification|dnv|abs|lr|bv|rina|classnk|kr|ccs|tl)\b',authority):
+        authority=' '.join(authority.replace('’', "'").replace('i\u0307','i').split())
+        if authority in SOCIETIES or re.search(r'\b(class|klas|classification|dnv|abs|lr|bv|rina|classnk|kr|ccs|tl|crs|irs|prs|nk)\b',authority):
             comments.append(row['ID'])
-        elif authority not in ('flag','bayrak','tq'):
+        elif authority not in ('flag','flag administration','bayrak','bayrak idaresi','tq'):
             pending.append(row['ID']+' · Authority')
     if rows[3]:
         list_rows(comments,pending)
@@ -256,13 +269,20 @@ def report(root, hull, cutoff, lang='en', details=(), previous=None):
 
     section(tr('Owner decisions requested','Armatörden beklenen kararlar'),source(13))
     decisions=[]
+    unprefixed=0
     for row in rows[13]:
         text=row.get('Decision or defect','')
-        if risks.active(row) and re.match(r'^(owner decision|armatör kararı)\s*:\s*\S',text,re.I):
+        if not risks.active(row):
+            continue
+        if re.match(r'^(owner decision|armatör kararı)\s*:\s*\S',text,re.I):
             due=selected_date(row,'Due')
             decisions.append(row['ID']+(f' · {due}' if due else ''))
+        else:
+            unprefixed+=1
     if rows[13]:
         lines.append(compact(decisions) or '—')
+        if unprefixed:
+            lines.append(tr('Open records without prefix','öneksiz açık kayıt')+f' {unprefixed}')
     return '  \n'.join(lines)
 
 

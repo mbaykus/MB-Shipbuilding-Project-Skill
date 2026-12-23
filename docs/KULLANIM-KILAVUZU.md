@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-46
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-46.1
 
 [Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-46 · v1.46.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-46.1 · v1.46.1 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-46 · v1.46.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-46.1 · v1.46.1** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1407,3 +1407,25 @@ For `mb weekly` requests naming “owner report” or “armatör raporu”, use
 Without Python use the same rules. Take block scope, coverage and percentage-point differences from the block report, never as whole-ship progress. Include late and uncertain pairs, open class IDs from 03, milestones and inspections from 01 and 09 for the next 14 days after cutoff. Use the five-level thresholds in 00 and project settings. Count outstanding overdue orders from 04. Use only open 13 rows explicitly prefixed “Owner decision:” or “Armatör kararı:” in Decision or defect. Show the ID and due date only. Use DATA-SOURCES frequencies where available. No invented dates.
 
 Python yoksa aynı kuralları uygulayın. Blok kapsamı, ölçüm oranı ve yüzde puan farkını blok raporundan alın. Bu tüm gemi ilerlemesi değildir. Geciken ve belirsiz çiftleri, 03 açık klas kayıtlarını, rapor gününden sonraki 14 gün için 01 kilometre taşlarını ve 09 muayenelerini gösterin. 00 ve proje ayarlarındaki beşli eşikleri kullanın. 04 kaydındaki verilmemiş gecikmiş siparişleri sayın. Yalnız 13 kaydında Decision or defect alanı “Owner decision:” veya “Armatör kararı:” ile başlayan açık işlerin kimliğini ve terminini gösterin. Varsa DATA-SOURCES sıklıklarını kullanın. Tarih uydurmayın.
+
+## Report checks / Rapor kontrolleri
+
+Compare block IDs and tonnes per block in both progress and owner reports. A swap can change progress even when total tonnes stay constant. If an older JSON lacks `block_tonnes`, state that block tonnage changes could not be checked.
+
+İlerleme ve armatör raporlarında blok kodlarını ve her bloğun tonajını karşılaştırın. Toplam tonaj aynı kalsa da tonajların yer değiştirmesi ilerlemeyi değiştirebilir. Eski JSON dosyasında `block_tonnes` yoksa blok tonajı değişiminin denetlenemediğini belirtin.
+
+Within one source, merge matching IDs across sheets (block and stage for progress). Reject duplicates on one sheet. Leave conflicting fields blank and show both values with sheet names. NB-DEMO can use Steel for progress and Plan for dates.
+
+Aynı kaynakta farklı sayfalardaki aynı kimlikleri birleştirin. İlerlemede blok ve kademeyi birlikte kullanın. Tek sayfada tekrarı reddedin. Çelişen alanı boş bırakın, iki değeri sayfa adlarıyla gösterin. NB-DEMO için ilerleme Steel, tarihler Plan sayfasında olabilir.
+
+Match header text first. A column letter also works under a blank header. Flag empty columns. Show mapped cell errors and missing results by address first. Group saved formula results by sheet and column. Only numeric Excel cells accept exponents and round to 12 significant digits. Compare numeric fields by value, so 50 and 50.0 agree. Keep text safeguards for 1E3 and 1.200.
+
+Önce başlık metnini eşleyin. Başlık boşsa sütun harfiyle okuyun. Boş sütunları belirtin. Önce eşlenen hücre hatalarını ve eksik sonuçları adresleriyle verin. Kayıtlı formül sonuçlarını sayfa ve sütuna göre gruplayın. Yalnız sayısal Excel hücrelerinde üslü gösterimi kabul edin ve en çok 12 anlamlı basamak kullanın. Sayısal alanlarda 50 ve 50,0 eşittir. Metin olarak girilen 1E3 reddedilir, 1.200 için ayırıcı uyarısı verilir.
+
+Recognize full IACS society names and Türk Loydu in register 03. Keep unknown authorities for review. Count open entries in 13 without a decision prefix. Hide their IDs and contents.
+
+03 kaydında IACS üyesi klas kuruluşlarının tam adlarını ve Türk Loydu’nu tanıyın. Bilinmeyen kuruluşları kontrolde tutun. 13 kaydında karar öneki olmayan açık satırların yalnız sayısını verin. Kimlik ve içerik göstermeyin.
+
+If lead time, inspection days or order date is invalid, keep the order status unknown. Name the invalid field and flag a valid recorded latest order date that has passed. Do not infer days late.
+
+Tedarik süresi, muayene günü veya sipariş tarihi hatalıysa durumu belirsiz tutun. Hatalı alanı belirtin. Geçerli kayıtlı son sipariş tarihi geçmişse gösterin. Gecikme günü hesaplamayın.

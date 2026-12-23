@@ -1,6 +1,7 @@
 """Read-only tracker source review and mapped XLSX preview."""
 import argparse
 from collections import defaultdict
+from decimal import Decimal, DecimalException, localcontext
 from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
@@ -74,7 +75,17 @@ def catalog(root, hull=None):
     return vessel,stamp,sources,data['Mapping']
 
 
-def workbook(path, selected, issues):
+class ExcelCell(str):
+    # Retain XLSX type and diagnostics until the mapping selects columns.
+    def __new__(cls, text, numeric, formula, error):
+        cell = super().__new__(cls, text)
+        cell.numeric = numeric
+        cell.cached = formula and bool(text)
+        cell.error = error
+        return cell
+
+
+def workbook(path, selected):
     if (path.suffix.lower()!='.xlsx' or path.is_symlink() or not path.is_file()
             or path.stat().st_size>LIMIT):
         raise ValueError('Local .xlsx only, up to 32 MiB / En çok 32 MiB yerel .xlsx gerekli')
@@ -115,9 +126,8 @@ def workbook(path, selected, issues):
                     kind=cell.get('t','n')
                     raw=cell.findtext('{*}v','')
                     loc=f'{name}!{address}'
-                    if cell.find('{*}f') is not None:
-                        issues.append(loc+(' · Cached formula / formül sonucu, dosyanın son kaydedildiği hâli'
-                                           if raw and kind!='e' else ' · Missing cache / formül sonucu eksik'))
+                    formula=cell.find('{*}f') is not None
+                    error=''
                     if kind=='s' and raw:
                         if not raw.isdigit() or int(raw)>=len(strings):
                             raise ValueError(loc+' · bad string index / geçersiz metin dizini')
@@ -125,12 +135,14 @@ def workbook(path, selected, issues):
                     elif kind=='inlineStr':
                         raw=''.join(t.text or '' for t in cell.findall('.//{*}t'))
                     elif kind not in ('str','n','d','b','s'):
-                        issues.append(f'{loc} · Cell error / Hücre hatası {raw}')
+                        error=f'{loc} · Cell error / Hücre hatası {raw}'
                         raw=''
                     remaining-=len(raw)
                     if remaining<0:
                         raise ValueError('Expanded text exceeds 32 MiB / Metin sınırı aşıldı')
-                    row[match[1]]=raw.strip()
+                    if formula and not raw.strip() and not error:
+                        error=loc+' · Missing cache / formül sonucu eksik'
+                    row[match[1]]=ExcelCell(raw.strip(),kind=='n',formula,error)
         return sheets,epoch
 
 
@@ -142,20 +154,46 @@ def columns(target):
                 if x.startswith('| ID |'))
 
 
+NUMERIC = {'Reported %','Accepted %','Tonnes (t)','Inspection days','Lead days','Impact','Probability'}
+
+
+def comparison_key(field,value):
+    if field in NUMERIC:
+        try:
+            return bp.number(value,field)
+        except ValueError:
+            pass  # Preserve non-numeric markers and invalid tracker text.
+    return value
+
+
+def excel_number(raw):
+    if not re.fullmatch(r'[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?',raw):
+        raise ValueError
+    value=Decimal(raw)
+    if not -324 <= value.adjusted() <= 308:
+        raise ValueError
+    with localcontext() as ctx:
+        ctx.prec=12
+        return bp.formatted(+value).replace(',','.')
+
+
 def transform(raw,field,mode,epoch,loc,issues):
     if not known(raw):
         return ''
     try:
         if mode=='date':
+            if getattr(raw,'numeric',False):
+                raw=excel_number(raw)
             if re.fullmatch(r'[0-9]{1,7}\.[0-9]+',raw):
                 raw=raw.split('.')[0]
                 issues.append(f'{loc} · Date only / Yalnız tarih')
             return form.excel_date(raw,epoch)
         if field in ('Reported %','Accepted %') and bp.not_applicable(raw):
             return raw
-        if mode=='x100' or field in ('Reported %','Accepted %','Tonnes (t)','Inspection days',
-                                     'Lead days','Impact','Probability'):
-            if re.fullmatch(r'[1-9][0-9]{0,2}[.,][0-9]{3}',raw):
+        if mode=='x100' or field in NUMERIC:
+            if getattr(raw,'numeric',False):
+                raw=excel_number(raw)
+            elif re.fullmatch(r'[1-9][0-9]{0,2}[.,][0-9]{3}',raw):
                 issues.append(f'{loc} {raw} · Check decimal separator / Ondalık ayırıcıyı doğrulayın')
             value=bp.number(raw,field)
             if mode=='x100':
@@ -166,13 +204,13 @@ def transform(raw,field,mode,epoch,loc,issues):
                 raise ValueError
             return bp.formatted(value).replace(',','.') if mode=='x100' else raw
         return raw
-    except (ValueError,OverflowError):
+    except (ValueError,OverflowError,DecimalException):
         expected='YYYY-MM-DD or Excel serial / Excel seri tarihi' if mode=='date' else 'plain number / sade sayı'
         issues.append(f'{loc} {field} · {expected}')
         return ''
 
 
-def mapped_rows(sheet,rows,maps,target,epoch,issues):
+def mapped_rows(sheet,rows,maps,target,epoch,issues,errors,summaries):
     block=target=='BLOCK-PROGRESS'
     fields=columns('Blocks')+columns('Progress') if block else columns(target)
     numbers={m[2] for m in maps}
@@ -182,7 +220,7 @@ def mapped_rows(sheet,rows,maps,target,epoch,issues):
     header=rows.get(start,{})
     if not any(header.values()):
         issues.append(f'{sheet}!{start} · Missing header / Başlık yok')
-        return
+    available={col for row in rows.values() for col in row}
     used=set()
     bindings={}
     stages={}
@@ -200,9 +238,9 @@ def mapped_rows(sheet,rows,maps,target,epoch,issues):
         if key in bindings:
             raise ValueError(f'{loc} {stage}: duplicate target / yinelenen hedef')
         matches=[k for k,v in header.items() if v and canonical(v)==canonical(src)]
-        if not matches and src.upper() in header:
+        if not matches and src.upper() in available:
             matches=[src.upper()]
-        if len(matches)!=1 or not header[matches[0]]:
+        if len(matches)!=1:
             issues.append(loc+' · Missing or ambiguous column / Sütun yok veya belirsiz')
             continue
         col=matches[0]
@@ -210,7 +248,19 @@ def mapped_rows(sheet,rows,maps,target,epoch,issues):
             stages.setdefault(stage_key,stage)
         bindings[key]=(col,mode)
         used.add(col)
-    for col in sorted(set().union(*(r.keys() for r in rows.values()))-used):
+    for col in sorted(used):
+        cells=[row[col] for n,row in rows.items() if n>start and col in row]
+        label=f'{sheet}!{col}'
+        if not any(cells):
+            issues.append(label+' · Empty column / Boş sütun')
+        elif not header.get(col):
+            issues.append(label+' · Blank header, mapped by letter / başlık boş, harfle eşlendi')
+        errors.extend(c.error for c in cells if c.error)
+        count=sum(c.cached for c in cells)
+        if count:
+            summaries.append(f'Cached formula results at last save / {label} · {count} hücre · '
+                             'formül sonucu, dosyanın son kaydedildiği hâli')
+    for col in sorted(available-used):
         issues.append(f'{sheet}!{col} {header.get(col,"")} · Unmapped / Eşlenmedi')
     ratios=defaultdict(list)
     id_field='Block' if block else 'ID'
@@ -219,8 +269,9 @@ def mapped_rows(sheet,rows,maps,target,epoch,issues):
         return
     if stages and ('Stage','') in bindings:
         raise ValueError(f'{sheet} Stage: choose wide or long / geniş veya uzun tablo seçin')
-    if max(rows)<=start:
+    if max(rows,default=0)<=start:
         issues.append(f'{sheet} · No data rows / Veri satırı yok')
+        return
     for n in range(start+1,max(rows)+1):
         row=rows.get(n,{})
         ident=row.get(bindings[id_field,''][0],'')
@@ -307,6 +358,7 @@ def check_dates(table, row, label, issues):
 def preview(root, requests=()):
     hull,stamp,sources,maps=catalog(root)
     issues,conflicts=[],[]
+    errors,summaries=[],[]
     tables=defaultdict(list)
     batches=defaultdict(list)
     observations=defaultdict(list)
@@ -333,27 +385,39 @@ def preview(root, requests=()):
                 groups[entry[1]].append(entry)
         if not groups:
             issues.append(sid+' · No mapping / Eşleme yok')
-        notes=[]
+        notes,cell_errors,cached=[],[],[]
         try:
-            sheets,epoch=workbook(Path(path),groups,notes)
+            sheets,epoch=workbook(Path(path),groups)
         except (BadZipFile,ZipError,ET.ParseError,ValueError,KeyError,TypeError,AttributeError,
                 OSError,RuntimeError,OverflowError,EOFError,LookupError) as exc:
             raise ValueError(f'{sid} File: readable local .xlsx required / geçerli yerel .xlsx gerekli · {exc}') from None
-        ids=set()
+        grouped=defaultdict(list)
         for sheet,bindings in groups.items():
+            ids=set()
             if sheet not in sheets:
                 notes.append(f'{sheet} · Missing sheet / Sayfa yok')
                 continue
-            for table,values in mapped_rows(sheet,sheets[sheet],bindings,target,epoch,notes):
+            for table,values in mapped_rows(sheet,sheets[sheet],bindings,target,epoch,notes,cell_errors,cached):
                 ident=identity(table,values)
                 if (table,ident) in ids:
                     raise ValueError(f'{sid} {sheet} {table} {"/".join(ident)}: duplicate ID / yinelenen kimlik')
                 ids.add((table,ident))
-                row={k:values.get(k,'') for k in columns(table)}
-                check_dates(table,row,f'{sid} {sheet} {"/".join(ident)}',issues)
-                tables[table].append(row)
-                batches[sid,table].append(row)
-                observations[table,ident].append((sid,source['Last data date'],source['Authoritative'],row))
+                grouped[table,ident].append(values)
+                observations[table,ident].append((sid,source['Last data date'],source['Authoritative'],values,sheet))
+        for (table,ident),parts in grouped.items():
+            row={}
+            for field in columns(table):
+                present=[part[field] for part in parts if known(part.get(field))]
+                # Identity was already matched canonically. Never resolve a disagreement by sheet order.
+                if field not in ('Block','Stage','ID') and len({comparison_key(field,v) for v in present})>1:
+                    row[field]=''
+                else:
+                    row[field]=present[0] if present else ''
+            check_dates(table,row,f'{sid} {"/".join(ident)}',issues)
+            tables[table].append(row)
+            batches[sid,table].append(row)
+        errors.extend(f'{sid} · {msg}' for msg in cell_errors)
+        summaries.extend(f'{sid} · {msg}' for msg in cached)
         issues.extend(f'{sid} · {msg}' for msg in notes)
     for table in tables:
         existing=set()
@@ -363,18 +427,18 @@ def preview(root, requests=()):
                 raise ValueError(f'{table} {ident}: duplicate ID / yinelenen kimlik')
             existing.add(ident)
             if (table,ident) in observations:
-                observations[table,ident].append(('Tracker / Kayıt',day,'?',row))
+                observations[table,ident].append(('Tracker / Kayıt',day,'?',row,''))
     for (table,ident),records in observations.items():
         if len(records)<2:
             continue
         for field in columns(table):
             if field in ('ID','Block','Stage'):
                 continue
-            values=[dict(source=s,date=d,authority=a,value=r[field])
-                    for s,d,a,r in records if known(r.get(field))]
-            if len({v['value'] for v in values})>1:
+            values=[dict(source=s,date=d,authority=a,value=r[field],sheet=sheet)
+                    for s,d,a,r,sheet in records if known(r.get(field))]
+            if len({comparison_key(field,v['value']) for v in values})>1:
                 conflicts.append(dict(table=table,id='/'.join(ident),field=field,values=values))
-    return dict(hull=hull,date=stamp,sources=list(sources.values()),issues=issues,
+    return dict(hull=hull,date=stamp,sources=list(sources.values()),issues=errors+issues+summaries,
                 conflicts=conflicts,tables=dict(tables),markdown=markdown(batches) if requests else '')
 
 
@@ -386,7 +450,7 @@ def render(data):
         lines.append('No sources / Kaynak yok')
     lines.extend(data['issues'])
     for item in data['conflicts']:
-        values=' | '.join(f"{v['source']} ({v['date'] or '—'}, {v['authority']}) {v['value']}"
+        values=' | '.join(f"{v['source']} {v['sheet']} ({v['date'] or '—'}, {v['authority']}) {v['value']}"
                           for v in item['values'])
         lines.append(f"Conflict / Çelişki · {item['table']} {item['id']} {item['field']} · {values}")
     lines.append(data['markdown'])

@@ -72,3 +72,7 @@ For `mb progress`, compare an earlier same-hull JSON report with `--previous old
 **Can an unverified exclusion hide a delay?** Keep it missing in all series. If the selected finish is overdue or unusable, flag the delay as unknown. Unknown acceptance placeholders are blank. Check a valid actual finish below 100% reported.
 
 **Doğrulanmamış kapsam dışı iş gecikmeyi gizler mi?** Dört seride eksik tutun. Seçilen bitiş geçmiş veya geçersizse gecikmeyi belirsiz gösterin. Kabuldeki yer tutucular boştur. Geçerli gerçek bitişte %100 altı bildirimi kontrol edin.
+
+Compare block IDs and tonnes per block in both progress and owner reports. A swap can change progress even when total tonnes stay constant. If an older JSON lacks `block_tonnes`, state that block tonnage changes could not be checked.
+
+İlerleme ve armatör raporlarında blok kodlarını ve her bloğun tonajını karşılaştırın. Toplam tonaj aynı kalsa da tonajların yer değiştirmesi ilerlemeyi değiştirebilir. Eski JSON dosyasında `block_tonnes` yoksa blok tonajı değişiminin denetlenemediğini belirtin.

@@ -347,6 +347,7 @@ def snapshot(root):
                 assumption='Gün sonu, iki tarih dahil, takvim günlerine doğrusal dağılım varsayımı.',
                 baseline=baseline, revised=revised, basis=basis, names=names,
                 stage_weights={k: float(v) for k, v in weights.items()},
+                block_tonnes={b:float(t) if t is not None else None for b,t in tonnes.items()},
                 block_count=len(included), total_tonnes=float(total) if included else None,
                 not_applicable=[dict(pair='/'.join(k), reason=v) for k, v in omitted.items()],
                 not_applicable_share=omitted_share,
@@ -362,10 +363,15 @@ def compare(current, old):
         def pairs(data):
             return sorted((canonical(i['pair']), i['reason']) for i in data.get('not_applicable', []))
         unknown = 'stage_weights' not in old
+        def masses(data):
+            return {canonical(code):mass for code,mass in data['block_tonnes'].items()}
+        mass_unknown = old.get('block_tonnes') is None
         changed = (old['total_tonnes'] != current['total_tonnes'] or old['names'] != current['names']
+                   or (not mass_unknown and masses(old) != masses(current))
                    or pairs(old) != pairs(current)
                    or (not unknown and old['stage_weights'] != current['stage_weights']))
-        result = dict(date=old['date'], scope_changed=changed, weights_unknown=unknown)
+        result = dict(date=old['date'], scope_changed=changed, weights_unknown=unknown,
+                      block_tonnes_unknown=mass_unknown)
         for field in ('reported', 'accepted'):
             before, after = (data['series'][field]['hull'] for data in (old, current))
             if before is not None and (type(before) not in (float, int) or not 0 <= before <= 100):
@@ -406,6 +412,8 @@ def render(result):
             lines.append(LABELS[field] + ' · ' + diff)
         if delta['scope_changed']:
             lines.append('Kapsam değişti, fark yalnız yapılan işi göstermez')
+        if delta['block_tonnes_unknown']:
+            lines.append('Önceki raporda blok tonajı değişimi denetlenemedi')
         if delta['weights_unknown']:
             lines.append('Önceki raporda ağırlık değişimi denetlenemedi')
     if result['mass_notes']:

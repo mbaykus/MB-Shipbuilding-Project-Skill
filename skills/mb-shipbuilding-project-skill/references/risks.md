@@ -77,3 +77,7 @@ Yinelenen başlık veya bölünmüş tablo için dosya ve satırı göster. Vard
 **Which risk bands apply?** For an approved five-level scale use `PROJECT-SETTINGS.md` key `risk.bands` (default 20/10/5, descending integers 25–1). Stop scoring if invalid. Show trend and fallback from 00. Flag unknown trends and missing critical fallbacks. Group missing inputs in one question. Run `python3 tools/risks.py NB-DEMO/nb-tracker NB-DEMO 2027-01-06 --five-level`.
 
 **Hangi risk eşikleri geçerli?** Onaylı beşli ölçekte `risk.bands` kullanın (varsayılan 20/10/5, 25–1 azalan tam sayılar). Geçersizse puanlamayı durdurun. 00 kaydından eğilim ve yedek planı gösterin. Bilinmeyen eğilimi ve kritik risklerde eksik planı işaretleyin. Eksikleri tek soruda gruplayın.
+
+If lead time, inspection days or order date is invalid, keep the order status unknown. Name the invalid field and flag a valid recorded latest order date that has passed. Do not infer days late.
+
+Tedarik süresi, muayene günü veya sipariş tarihi hatalıysa durumu belirsiz tutun. Hatalı alanı belirtin. Geçerli kayıtlı son sipariş tarihi geçmişse gösterin. Gecikme günü hesaplamayın.

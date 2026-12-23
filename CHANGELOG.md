@@ -1,5 +1,15 @@
 # Changelog / Sürüm geçmişi
 
+## v1.46.1 · REV-46.1
+
+- Compare tonnes per block and flag older snapshots without that detail.
+- Merge complementary sheets, flag conflicts, read columns under blank headers, group cached formulas and clean numeric Excel values.
+- Recognize full class society names, count unprefixed open records privately and keep past order deadlines visible when inputs are invalid.
+
+- Her bloğun tonajı karşılaştırılır. Eski raporda bu bilgi yoksa uyarı verilir.
+- Birbirini tamamlayan sayfalar birleştirilir, çelişkiler gösterilir. Başlıksız sütunlar harfle okunur, kayıtlı formüller gruplanır ve sayısal Excel değerleri yuvarlanır.
+- Klas kuruluşlarının tam adları tanınır. Öneksiz açık kayıtların yalnız sayısı verilir. Hatalı girdiler geçmiş son sipariş tarihini gizlemez.
+
 ## v1.46.0 · REV-46
 
 For `mb weekly` requests naming “owner report” or “armatör raporu”, use the owner draft. Leave ordinary weekly reviews unchanged. Show the source and data date for each section. Flag stale, missing, excluded, future and unassessed items. Group open questions once. Do not send the draft.

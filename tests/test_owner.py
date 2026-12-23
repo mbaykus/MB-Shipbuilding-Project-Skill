@@ -126,3 +126,40 @@ class Owner(unittest.TestCase):
         self.assertIn('D-3',self.report())
         self.assertNotIn('Order-DEMO',self.report('--details','risks'))
         self.assertNotIn('Risk-DEMO',self.report('--details','orders'))
+
+    def test_owner_block_mass(self):
+        old = self.root/'previous.json'
+        data = self.out | {'date':'2027-01-01','block_tonnes':{'B01':300,'B02':100}}
+        old.write_text(json.dumps(data),encoding='utf-8')
+        self.assertIn('Scope changed',self.report('--previous',old))
+        del data['block_tonnes']
+        old.write_text(json.dumps(data),encoding='utf-8')
+        self.assertIn('blok tonajı değişimi denetlenemedi',self.report('--lang','tr','--previous',old))
+
+    def test_society_names(self):
+        names = ['Türk Loydu',"Lloyd's Register",'Bureau Veritas','American Bureau of Shipping',
+                 'China Classification Society','Croatian Register of Shipping','Det Norske Veritas',
+                 'Indian Register of Shipping','Korean Register','Nippon Kaiji Kyokai',
+                 'Polish Register of Shipping','Registro Italiano Navale','Lloyd’s Register']
+        for name in names:
+            with self.subTest(name=name):
+                fill(self.root,3,[{'ID':'C-01','Authority':name}])
+                self.assertNotIn('unassessed',self.report())
+        fill(self.root,3,[{'ID':'C-01','Authority':'Flag Administration'},
+                          {'ID':'C-02','Authority':'Bayrak İdaresi'},
+                          {'ID':'C-03','Authority':''},{'ID':'C-04','Authority':'Other'}])
+        out=self.report()
+        self.assertNotIn('C-01',out)
+        self.assertNotIn('C-02',out)
+        self.assertIn('C-03 · Authority',out)
+        self.assertIn('C-04 · Authority',out)
+
+    def test_owner_unprefixed_count(self):
+        fill(self.root,13,[{'ID':'D-1','Status':'Open','Decision or defect':'Owner decision: hidden'},
+                           {'ID':'D-2','Status':'Open','Decision or defect':'Private-DEMO'},
+                           {'ID':'D-3','Status':'Closed','Decision or defect':'closed'}])
+        text=self.report('--lang','tr')
+        self.assertIn('öneksiz açık kayıt 1',text)
+        self.assertIn('D-1',text)
+        for token in ('D-2','D-3','hidden','Private-DEMO'):
+            self.assertNotIn(token,text)

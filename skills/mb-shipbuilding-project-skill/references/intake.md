@@ -59,3 +59,11 @@ Eşlenmiş tersane Excel raporları için `mb intake preview` veya “çelik tab
 NB-DEMO · Map Code to Block with none. Map Cut and Build to Reported % with stages ST-01 and ST-02 and x100 for fractions. Use date for Excel dates. Never infer Accepted %. List unmapped columns, skips and both sides of conflicts with dates and authority. Never choose a source. Show the draft first. Only a separate explicit approval permits normal tracker edits.
 
 NB-DEMO · Code → Block için none seçin. Kesim ve imalat sütunlarını ST-01 ve ST-02 ile Reported % alanına eşleyin. Oranlar için x100, Excel tarihi için date kullanın. Kabulü varsaymayın. Eşlenmemiş sütunları, atlanan satırları ve çelişen değerleri tarih ve yetkiyle gösterin. Kaynağı seçmeyin. Önizlemeden sonra kayıt değişikliği yalnız açık onay ve mevcut kurallarla yapılır.
+
+Within one source, merge matching IDs across sheets (block and stage for progress). Reject duplicates on one sheet. Leave conflicting fields blank and show both values with sheet names. NB-DEMO can use Steel for progress and Plan for dates.
+
+Aynı kaynakta farklı sayfalardaki aynı kimlikleri birleştirin. İlerlemede blok ve kademeyi birlikte kullanın. Tek sayfada tekrarı reddedin. Çelişen alanı boş bırakın, iki değeri sayfa adlarıyla gösterin. NB-DEMO için ilerleme Steel, tarihler Plan sayfasında olabilir.
+
+Match header text first. A column letter also works under a blank header. Flag empty columns. Show mapped cell errors and missing results by address first. Group saved formula results by sheet and column. Only numeric Excel cells accept exponents and round to 12 significant digits. Compare numeric fields by value, so 50 and 50.0 agree. Keep text safeguards for 1E3 and 1.200.
+
+Önce başlık metnini eşleyin. Başlık boşsa sütun harfiyle okuyun. Boş sütunları belirtin. Önce eşlenen hücre hatalarını ve eksik sonuçları adresleriyle verin. Kayıtlı formül sonuçlarını sayfa ve sütuna göre gruplayın. Yalnız sayısal Excel hücrelerinde üslü gösterimi kabul edin ve en çok 12 anlamlı basamak kullanın. Sayısal alanlarda 50 ve 50,0 eşittir. Metin olarak girilen 1E3 reddedilir, 1.200 için ayırıcı uyarısı verilir.

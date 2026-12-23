@@ -84,6 +84,7 @@ def order_window(row, cutoff):
                 fail(key,'0–36500 calendar days / tam takvim günü')
             return int(raw)
 
+    manual = None
     try:
         manual = when('Latest order')
         ordered = when('Order date')
@@ -135,6 +136,10 @@ def order_window(row, cutoff):
         notes.append(str(error))
     except OverflowError:
         notes.append(f"{row.get('ID')} Lead days: check date range / tarih aralığını kontrol edin")
+    if manual and result['state'] == 'unknown' and not result['recorded']:
+        result['recorded'] = str(manual)
+        if manual < cutoff:
+            notes.append(f'Valid latest order date {manual} has passed / geçerli son sipariş tarihi {manual} geçmiş')
     return result
 
 

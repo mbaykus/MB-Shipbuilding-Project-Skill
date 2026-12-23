@@ -172,3 +172,92 @@ class Sources(unittest.TestCase):
         self.assertIn('Taslak, kaydedilmedi',result.stdout)
         self.assertIn('| Block | Stage | Reported % | Accepted % |',result.stdout)
         self.assertIn('eski veri',result.stdout)
+
+    def two_sheets(self, second, field, mode):
+        # Combine two synthetic sheets in a temporary NB-DEMO workbook.
+        with ZipFile(xlsx(self.file,self.rows)) as first:
+            parts={n:first.read(n) for n in first.namelist()}
+        with ZipFile(xlsx(self.root/'plan.xlsx',second)) as other:
+            parts['xl/worksheets/p.xml']=other.read('xl/worksheets/s.xml')
+        for name,end,extra in [('xl/workbook.xml',b'</sheets>',b'<sheet name="Plan" r:id="p"/>'),
+                               ('xl/_rels/workbook.xml.rels',b'</Relationships>',
+                                b'<Relationship Id="p" Type="test/worksheet" Target="worksheets/p.xml"/>')]:
+            parts[name]=parts[name].replace(end,extra+end)
+        with ZipFile(self.file,'w') as archive:
+            for name,content in parts.items():
+                archive.writestr(name,content)
+        self.maps.extend([['S1','Plan',1,'Code','Block','','none'],
+                          ['S1','Plan',1,'B',field,'ST-01',mode]])
+        return self.read('--preview','S1',self.file)
+
+    def test_merge_sheets(self):
+        result=self.two_sheets([['Code','Start'],['b01','2027-01-01']],'Baseline start','date')
+        rows=result['tables']['Progress']
+        self.assertEqual(len(rows),6)
+        self.assertEqual((rows[0]['Block'],rows[0]['Reported %'],rows[0]['Baseline start']),
+                         ('B01','100','2027-01-01'))
+
+    def test_sheet_conflict(self):
+        result=self.two_sheets([['Code','Cut'],['B02',51]],'Reported %','none')
+        self.assertEqual(result['tables']['Progress'][3]['Reported %'],'')
+        self.assertEqual(len(result['conflicts']),1)
+        for token in ('Steel','Plan','40','51'):
+            self.assertIn(token,str(result['conflicts']))
+
+    def test_same_sheet_duplicate(self):
+        self.rows.append(['b02',0.5])
+        error=self.read('--preview','S1',xlsx(self.file,self.rows),fail=True)
+        self.assertIn('duplicate ID',error)
+
+    def test_letter_blank_header(self):
+        self.rows[0][1]=''
+        data=self.preview()
+        self.assertEqual(str(data['issues']).count('başlık boş, harfle eşlendi'),1)
+        self.assertEqual(data['tables']['Progress'][0]['Reported %'],'100')
+        self.rows[0][1]='Cut'
+        self.assertNotIn('başlık boş',str(self.preview()['issues']))
+        self.rows[0][4]='B'
+        self.rows[1][4]='0.6'
+        self.assertEqual(self.preview()['tables']['Progress'][0]['Reported %'],'60')
+
+    def test_empty_column(self):
+        self.rows[1][1]=self.rows[2][1]=''
+        self.assertIn('Steel!B ·',str(self.preview()['issues']))
+
+    def test_formula_groups(self):
+        formula=('n','<f>1</f><v>0.5</v>')
+        self.maps=self.maps[:1]+[['S1','Steel',1,c,'Reported %',f'ST-{c}','x100'] for c in 'BCDEFGH']
+        self.rows=[['Code',*list('BCDEFGH')]]+[[f'B{i:03}',*([formula]*7)] for i in range(200)]
+        grouped=self.preview()['issues']
+        self.assertEqual(len(grouped),7)
+        for col in 'BCDEFGH':
+            self.assertIn(f'Steel!{col} · 200 hücre · formül sonucu',str(grouped))
+        self.rows[50][2]=('e','<v>#REF!</v>')
+        self.rows[60][3]=('n','<f>1</f>')
+        notes=self.preview()['issues']
+        groups=[s for s in notes if 'dosyanın son' in s]
+        self.assertEqual(len(groups),7)
+        self.assertIn('Steel!B · 200 hücre · formül sonucu',str(groups))
+        self.assertIn('Steel!C51',str(notes[:2]))
+        self.assertIn('Steel!D61',str(notes[:2]))
+        self.maps=self.maps[:2]
+        notes=self.preview()['issues']
+        self.assertEqual(sum('dosyanın son' in s for s in notes),1)
+
+    def test_excel_numeric_precision(self):
+        self.rows[1][1:4]=[('n','<v>0.28999999999999998</v>'),('n','<v>5.0000000000000001E-3</v>'),'1E3']
+        data=self.preview()
+        self.assertEqual([r['Reported %'] for r in data['tables']['Progress'][:3]],['29','0.5',''])
+        self.assertIn('D2',str(data['issues']))
+        self.maps=self.maps[:1]+[['S1','Steel',1,'B','Tonnes (t)','','none']]
+        self.rows[1][1]='1.200'
+        self.assertIn('Ondalık ayırıcı',str(self.preview()['issues']))
+
+    def test_numeric_conflict(self):
+        self.maps=self.maps[:1]+[['S1','Steel',1,'B','Tonnes (t)','','none']]
+        self.sources.append(['S2',*self.sources[0][1:]])
+        self.maps += [['S2',*r[1:]] for r in self.maps]
+        a=xlsx(self.file,[self.rows[0],['B01','50']])
+        for raw,expected in [('50.0',0),('51',1)]:
+            b=xlsx(self.root/'other.xlsx',[self.rows[0],['B01',raw]])
+            self.assertEqual(len(self.read('--preview','S1',a,'--preview','S2',b)['conflicts']),expected)

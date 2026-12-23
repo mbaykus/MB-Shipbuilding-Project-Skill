@@ -599,3 +599,32 @@ class BlockProgress(unittest.TestCase):
             self.assertIn(phrase,proc.stdout)
         old.write_text('[]',encoding='utf-8')
         self.assertNotEqual(run_readonly(self.root,'block_progress.py',self.root,'--previous',old).returncode,0)
+
+    def test_block_mass_scope(self):
+        from tools.block_progress import compare
+        old = self.run_report() | {'date':'2027-01-01'}
+        self.assertFalse(compare(self.run_report(), old)['scope_changed'])
+        self.blocks[0][2], self.blocks[1][2] = 300, 100
+        now = self.run_report()
+        delta = compare(now, old)
+        self.assertEqual(delta['reported'], 18)
+        self.assertTrue(delta['scope_changed'])
+        self.assertEqual(now['block_tonnes'], {'B01':300, 'B02':100})
+        self.assertIn('Kapsam değişti', render(now | {'previous':delta}))
+
+    def test_replaced_block(self):
+        from tools.block_progress import compare
+        old = self.run_report() | {'date':'2027-01-01'}
+        self.blocks[1][0] = 'B03'
+        for row in self.rows[3:]:
+            row[0] = 'B03'
+        self.assertTrue(compare(self.run_report(),old)['scope_changed'])
+
+    def test_legacy_block_mass(self):
+        from tools.block_progress import compare
+        now = self.run_report()
+        old = now | {'date':'2027-01-01'}
+        old.pop('block_tonnes',None)
+        diff = compare(now,old)
+        self.assertFalse(diff['scope_changed'])
+        self.assertIn('blok tonajı değişimi denetlenemedi',render(now | {'previous':diff}))

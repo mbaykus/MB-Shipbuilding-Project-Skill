@@ -121,3 +121,15 @@ class Orders(unittest.TestCase):
         self.assertNotEqual(proc.returncode,0)
         self.assertIn('R-2',proc.stderr)
         self.assertIn('Impact',proc.stderr)
+
+    def test_deadline_with_bad_input(self):
+        for key,value in [('Lead days','60 gün'),('Inspection days','5.0'),('Order date','bad')]:
+            with self.subTest(field=key):
+                row=ROW|{'Latest order':'2026-12-01',key:value}
+                window=review.order_window(row,DAY)
+                self.assertEqual(window['state'],'unknown')
+                self.assertIsNone(window['days_late'])
+                self.assertIn(key,str(window['notes']))
+                self.assertIn('geçerli son sipariş tarihi 2026-12-01 geçmiş',str(window['notes']))
+                self.assertIn('2026-12-01',risks.supply(row,DAY))
+        self.assertNotIn('geçmiş',str(review.order_window(ROW|{'Latest order':str(DAY),'Lead days':'bad'},DAY)))
