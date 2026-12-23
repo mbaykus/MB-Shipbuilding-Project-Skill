@@ -14,6 +14,6 @@ class Commercial(unittest.TestCase):
             self.assertTrue((ROOT/name).is_file())
 
     def test_roadmap(self):
-        history=(ROOT/'REV-PLAN.md').read_text()
+        history=(ROOT/'ROADMAP.md').read_text()
         for i in range(19,28):
-            self.assertEqual(history.count(f'| REV-{i} | v1.{i}.0 |'),1)
+            self.assertEqual(history.count(f'| v1.{i}.0 |'),1)

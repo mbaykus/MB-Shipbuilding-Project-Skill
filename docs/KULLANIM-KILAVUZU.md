@@ -1,16 +1,16 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-46.2
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · v1.46.3
 
 [Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [FAQ / SSS](FAQ.md)
 
 [Company templates / Şirket şablonları](#company-templates) · [Sister ship setup / Kardeş gemi kurulumu](#sister-ships) · [Session handover / Oturum devri](#handover) · [System handover / Sistem teslimi](#system-handover)
 
-REV-46.2 · v1.46.2 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+v1.46.3 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-46.2 · v1.46.2** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**v1.46.3** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -76,13 +76,13 @@ Rol, dosya erişimi veya onay yetkisi vermez. Ortak proje kayıtlarına yazılma
 
 ## Report language
 
-“Review open NCRs in English” selects English. Mixed Turkish-English requests default to Turkish while retaining equipment IDs, units and accepted abbreviations. Use `python3 skills/mb-shipbuilding-project-skill/preview.py 08 --lang en` for the English offline preview. Custom text remains as supplied. Ask “Show the [software roadmap](../REV-PLAN.md)” for the current and proposed revisions.
+“Review open NCRs in English” selects English. Mixed Turkish-English requests default to Turkish while retaining equipment IDs, units and accepted abbreviations. Use `python3 skills/mb-shipbuilding-project-skill/preview.py 08 --lang en` for the English offline preview. Custom text remains as supplied. Ask “Show the [software roadmap](../ROADMAP.md)” for the current and proposed versions.
 
 ## Rapor ve ekran dili
 
 “Main engine first start öncesi açık işleri göster” dediğinizde başlık “Ana makinenin ilk çalıştırması öncesi açık işler” olur. “Bu raporu armatöre İngilizce hazırla” diyerek tek raporun dilini değiştirebilirsiniz. [Terimler ve örnek ekran](../skills/mb-shipbuilding-project-skill/references/terminology.md).
 
-`python3 skills/mb-shipbuilding-project-skill/preview.py 08` römorkör önizlemesini Türkçe gösterir. İngilizce için sonuna `--lang en` ekleyin. Özel profil metinleri girildiği biçimde kalır. “Revizyon planını göster” isteği [yazılım sürümlerini](../REV-PLAN.md) özetler.
+`python3 skills/mb-shipbuilding-project-skill/preview.py 08` römorkör önizlemesini Türkçe gösterir. İngilizce için sonuna `--lang en` ekleyin. Özel profil metinleri girildiği biçimde kalır. “Yol haritasını göster” isteği [yazılım sürümlerini](../ROADMAP.md) özetler.
 
 <a id="task-index"></a>
 

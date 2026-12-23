@@ -26,6 +26,12 @@ For a private contact request, use a blank issue with only the title. Never desc
 
 Özel iletişim talebinde yalnızca başlıkla boş kayıt açın. Olayı herkese açık bir formda anlatmayın.
 
+## Versions and commits / Sürümler ve commit mesajları
+
+Follow [Semantic Versioning](ROADMAP.md) and [Conventional Commits](https://www.conventionalcommits.org/). Use a short English subject with a Turkish translation on the same line or in the body. Use `fix:`, `feat:`, `docs:`, `test:`, `refactor:`, `ci:` or `chore:` to describe the change. Mark breaking changes with `!`. Keep the version in the tag and release heading. Do not renumber published tags or rewrite old commits.
+
+[Anlamsal sürümleme](ROADMAP.md) ve [Conventional Commits](https://www.conventionalcommits.org/) kurallarını izleyin. Kısa İngilizce başlıktan sonra aynı satıra veya açıklamaya Türkçesini yazın. Değişikliğe uygun ön ek kullanın. Uyumsuz değişiklikleri `!` ile belirtin. Sürüm numarasını etikette ve yayın başlığında gösterin. Yayımlanmış etiketleri ve geçmiş commit’leri değiştirmeyin.
+
 ## Release review / Yayın incelemesi
 
 After approval, push the reviewed main commit and its annotated tag. Wait for Community checks on main. Run “Prepare release draft” on main. It checks VERSION against the tag and commit, then prepares the first CHANGELOG entry and three downloads (project ZIP, Universal and Quick). Inspect the draft and files before publishing as Latest. A tag alone does not update Latest. Do not move past tags or overwrite earlier releases.

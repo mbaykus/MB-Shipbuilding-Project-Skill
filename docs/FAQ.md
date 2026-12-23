@@ -1,4 +1,4 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · REV-46.2
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · v1.46.3
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
@@ -156,11 +156,11 @@ Hayır. Kişiselleştirme için ilk bakılan bilgidir. Form!C7 hücresine veya s
 
 ### 20. Can I mix languages?
 
-Yes. Mixed Turkish-English prompts default to Turkish. Ask for English when required. See the [roadmap](../REV-PLAN.md) for planned features.
+Yes. Mixed Turkish-English prompts default to Turkish. Ask for English when required. See the [roadmap](../ROADMAP.md) for planned features.
 
 ### 20. Türkçe ve İngilizce terimleri birlikte kullanabilir miyim?
 
-Evet. Örneğin “FAT sonrası punch list açıklarını göster” isteğine Türkçe yanıt verilir. İngilizce rapor da isteyebilirsiniz. [Revizyon planı](../REV-PLAN.md) her sürümde güncellenir.
+Evet. Örneğin “FAT sonrası punch list açıklarını göster” isteğine Türkçe yanıt verilir. İngilizce rapor da isteyebilirsiniz. [Yol haritası](../ROADMAP.md) her sürümde güncellenir.
 
 ### 21. Do I need a file every day?
 

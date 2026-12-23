@@ -2,7 +2,7 @@
 
 # ![MB Shipbuilding Project Skill](docs/assets/shipyard.svg)
 
-[![v1.46.2](https://img.shields.io/badge/v1.46.2-REV--46.2-0c435c)](CHANGELOG.md)
+[![v1.46.3](https://img.shields.io/badge/version-v1.46.3-0c435c)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 [![Checks / Testler](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions/workflows/checks.yml/badge.svg)](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions)
 [![Registers / Kayıtlar](https://img.shields.io/badge/registers-14-187b87)](templates/nb-tracker)
@@ -547,9 +547,9 @@ python3 skills/mb-shipbuilding-project-skill/preview.py 10 11
 | LESSONS_LEARNED.md | Outcomes and suggested improvements | Sonuçlar ve alınan dersler |
 | SESSION_LOG.md | Changes and next steps | Değişiklikler ve sonraki adımlar |
 
-**Upgrade from REV-00.** Back up your installed skill and replace it with the complete new skill folder, including templates. Keep your working registers. Confirm the hull in 00, then run checkpoint once. Start a new session in the same project and run resume. Check cited IDs against the registers. A missing memory folder should produce a read-only summary. A different hull header should stop the handover.
+**Upgrade from v1.0.0.** Back up your installed skill and replace it with the complete new skill folder, including templates. Keep your working registers. Confirm the hull in 00, then run checkpoint once. Start a new session in the same project and run resume. Check cited IDs against the registers. A missing memory folder should produce a read-only summary. A different hull header should stop the handover.
 
-**REV-00’dan geçiş.** Kurulu beceriyi yedekleyip şablonları içeren yeni beceri klasörüyle değiştirin. Çalışma kayıtlarınızı koruyun. 00 dosyasında tekne numarasını doğrulayıp checkpoint çalıştırın. Aynı projede yeni bir oturum açıp resume ile kayıt kimliklerini kontrol edin. Hafıza yoksa ajan kayıtları salt okunur özetler. Tekne numaraları uyuşmazsa devir durur.
+**v1.0.0 sürümünden geçiş.** Kurulu beceriyi yedekleyip şablonları içeren yeni beceri klasörüyle değiştirin. Çalışma kayıtlarınızı koruyun. 00 dosyasında tekne numarasını doğrulayıp checkpoint çalıştırın. Aynı projede yeni bir oturum açıp resume ile kayıt kimliklerini kontrol edin. Hafıza yoksa ajan kayıtları salt okunur özetler. Tekne numaraları uyuşmazsa devir durur.
 
 ```text
 mb checkpoint
@@ -589,7 +589,7 @@ Her güncellemeden sonra değişiklikleri inceleyin. Klas, bayrak, emniyet ve s�
 
 [Licensing and commercial inquiries / Lisans ve ticari talepler](LICENSING.md) · [Safety / Emniyet](DISCLAIMER.md) · [Contributions / Katkı](CONTRIBUTING.md) · [Brand / Marka](TRADEMARK.md)
 
-[Release history / Sürüm geçmişi](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Roadmap / Revizyon planı](REV-PLAN.md)
+[Release history / Sürüm geçmişi](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Roadmap / Yol haritası](ROADMAP.md)
 
 ## Contributing / Katkı
 
@@ -604,4 +604,4 @@ Katkı talebinde kurgusal örnekler kullanın. 14 şablonu boş tutun ve kimlikl
 
 ---
 
-[↑ Back to top / Başa dön](#top)　·　[Guide / Kılavuz](docs/USER-GUIDE.md)　·　[FAQ / SSS](docs/FAQ.md)　·　[Roadmap / Revizyon planı](REV-PLAN.md)
+[↑ Back to top / Başa dön](#top)　·　[Guide / Kılavuz](docs/USER-GUIDE.md)　·　[FAQ / SSS](docs/FAQ.md)　·　[Roadmap / Yol haritası](ROADMAP.md)

@@ -1,4 +1,4 @@
-# Community Edition · REV-01A
+# Community Edition licensing / Topluluk sürümü lisansı
 
 Maintainer / Proje sorumlusu — [@mbaykus](https://github.com/mbaykus)
 

@@ -92,11 +92,11 @@ For milestone selection, intake, impact checks and any report or calculation usi
 
 After hull checks, apply [settings](references/settings.md) before choosing report language, presentation, work calendar or lookahead. Resolve only relevant keys. Never request an empty settings form. Route `mb settings`, `mb settings project`, `mb settings personal`, `mb settings explain`, `mb settings history`, `mb settings update`, `mb settings reset`, `mb settings undo` and natural equivalents here before generic log, weekly or role routing. Read-only by default. Project changes use the dedicated settings history. Keep private preferences out of shared files.
 
-## Reports, screens and revision plan / Raporlar, ekranlar ve revizyon planı
+## Reports, screens and roadmap / Raporlar, ekranlar ve yol haritası
 
 Use [shipbuilding terminology](references/terminology.md) for all summaries, reports, previews, prompts, notices and handovers. Default to Turkish for Turkish, mixed Turkish-English and language-neutral commands. Honor an explicit target language, the applicable project report preference or an otherwise clear different conversation language. Translate display labels only. Preserve original technical identifiers and source quotations. In Turkish use “Kayıt · Bulgu · Sorumlu · Termin · Sıradaki iş” when a table helps. Keep source status codes unchanged in stored rows.
 
-For “revizyon planını göster”, “sıradaki yazılım revizyonu” or “roadmap”, use the bundled REV-PLAN.md or the file at repository root. Summarize the current release, next proposal and decision in the snapshot. Never represent planned features as available. Keep product planning separate from ship construction milestones and drawing revisions.
+For “yol haritasını göster”, “revizyon planını göster”, “sıradaki yazılım sürümü” or “roadmap”, use the bundled ROADMAP.md or the file at repository root. Summarize the current release, next proposal and decision in the snapshot. Never represent planned features as available. Keep product planning separate from ship construction milestones and drawing revisions.
 
 ## Universal operating rules / Ortak çalışma kuralları
 
@@ -110,7 +110,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.46.2 · REV-46.2 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.46.3 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 

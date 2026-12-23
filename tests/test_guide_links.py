@@ -7,7 +7,7 @@ from tools.build_universal import ROOT
 class GuideLinks(unittest.TestCase):
     def setUp(self):
         self.home = (ROOT/'README.md').read_text(encoding='utf-8')
-        self.plan = (ROOT/'REV-PLAN.md').read_text(encoding='utf-8')
+        self.plan = (ROOT/'ROADMAP.md').read_text(encoding='utf-8')
         self.guide = (ROOT/'docs/USER-GUIDE.md').read_text(encoding='utf-8')
 
     def test_home_destinations(self):
