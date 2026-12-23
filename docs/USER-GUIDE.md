@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-44
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-45
 
 [Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-44 · v1.44.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-45 · v1.45.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-44 · v1.44.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-45 · v1.45.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1379,3 +1379,17 @@ For `mb progress`, compare an earlier same-hull JSON report with `--previous old
 **Which risk bands apply?** For an approved five-level scale use `PROJECT-SETTINGS.md` key `risk.bands` (default 20/10/5, descending integers 25–1). Stop scoring if invalid. Show trend and fallback from 00. Flag unknown trends and missing critical fallbacks. Group missing inputs in one question. Run `python3 tools/risks.py NB-DEMO/nb-tracker NB-DEMO 2027-01-06 --five-level`.
 
 **Hangi risk eşikleri geçerli?** Onaylı beşli ölçekte `risk.bands` kullanın (varsayılan 20/10/5, 25–1 azalan tam sayılar). Geçersizse puanlamayı durdurun. 00 kaydından eğilim ve yedek planı gösterin. Bilinmeyen eğilimi ve kritik risklerde eksik planı işaretleyin. Eksikleri tek soruda gruplayın.
+
+## Source mapping and Excel preview / Kaynak eşleme ve Excel önizleme
+
+For mapped yard Excel reports, use `mb intake preview` or “preview the steel sheet”. Copy `templates/intake/DATA-SOURCES.md` to the tracker. Use the report role, last date, frequency, authority and target. Show stale or unknown sources. Keep the MB-Form workflow unchanged. Group missing mappings in one question.
+
+Eşlenmiş tersane Excel raporları için `mb intake preview` veya “çelik tablosunu önizle” isteğini kullanın. DATA-SOURCES.md dosyasını takip klasörüne kopyalayın. Görev, son tarih, sıklık, yetki ve hedefi girin. Eski veya güncelliği bilinmeyen kaynakları gösterin. MB-Form akışını koruyun. Eksik eşlemeleri tek soruda gruplayın.
+
+**How do I compare files?** Run `python3 tools/data_sources.py NB-DEMO/nb-tracker --preview S1 steel.xlsx --preview S2 other.xlsx`. Only explicitly supplied workbooks are opened. Use `--json` for structured output. Without a file, check freshness only. A source is stale after the last data date plus its frequency. Limits are 32 MiB, 500 archive entries and row 100000. Never execute formulas, macros or links. Mark cached results. Leave errors and unavailable results blank.
+
+**Dosyaları nasıl karşılaştırırım?** Her dosya için `--preview` seçeneğini tekrarlayın. Yalnız açıkça verilen dosyalar açılır. Dosya verilmezse yalnız güncellik incelenir. Son veri tarihi ile sıklık toplamı geçince veri eskidir. Sınırlar 32 MiB, 500 arşiv girdisi ve 100000. satırdır. Formül, makro veya bağlantı çalıştırmayın. Kayıtlı sonucu belirtin. Hataları ve eksik sonuçları boş bırakın.
+
+NB-DEMO · Map Code to Block with none. Map Cut and Build to Reported % with stages ST-01 and ST-02 and x100 for fractions. Use date for Excel dates. Never infer Accepted %. List unmapped columns, skips and both sides of conflicts with dates and authority. Never choose a source. Show the draft first. Only a separate explicit approval permits normal tracker edits.
+
+NB-DEMO · Code → Block için none seçin. Kesim ve imalat sütunlarını ST-01 ve ST-02 ile Reported % alanına eşleyin. Oranlar için x100, Excel tarihi için date kullanın. Kabulü varsaymayın. Eşlenmemiş sütunları, atlanan satırları ve çelişen değerleri tarih ve yetkiyle gösterin. Kaynağı seçmeyin. Önizlemeden sonra kayıt değişikliği yalnız açık onay ve mevcut kurallarla yapılır.

@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.44.0
+MB Shipbuilding Project Skill · Universal · v1.45.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -110,7 +110,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.44.0 · REV-44 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.45.0 · REV-45 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -292,6 +292,20 @@ For `mb progress`, compare an earlier same-hull JSON report with `--previous old
 **Which risk bands apply?** For an approved five-level scale use `PROJECT-SETTINGS.md` key `risk.bands` (default 20/10/5, descending integers 25–1). Stop scoring if invalid. Show trend and fallback from 00. Flag unknown trends and missing critical fallbacks. Group missing inputs in one question. Run `python3 tools/risks.py NB-DEMO/nb-tracker NB-DEMO 2027-01-06 --five-level`.
 
 **Hangi risk eşikleri geçerli?** Onaylı beşli ölçekte `risk.bands` kullanın (varsayılan 20/10/5, 25–1 azalan tam sayılar). Geçersizse puanlamayı durdurun. 00 kaydından eğilim ve yedek planı gösterin. Bilinmeyen eğilimi ve kritik risklerde eksik planı işaretleyin. Eksikleri tek soruda gruplayın.
+
+## Source mapping and Excel preview / Kaynak eşleme ve Excel önizleme
+
+For mapped yard Excel reports, use `mb intake preview` or “preview the steel sheet”. Copy `templates/intake/DATA-SOURCES.md` to the tracker. Use the report role, last date, frequency, authority and target. Show stale or unknown sources. Keep the MB-Form workflow unchanged. Group missing mappings in one question.
+
+Eşlenmiş tersane Excel raporları için `mb intake preview` veya “çelik tablosunu önizle” isteğini kullanın. DATA-SOURCES.md dosyasını takip klasörüne kopyalayın. Görev, son tarih, sıklık, yetki ve hedefi girin. Eski veya güncelliği bilinmeyen kaynakları gösterin. MB-Form akışını koruyun. Eksik eşlemeleri tek soruda gruplayın.
+
+**How do I compare files?** Run `python3 tools/data_sources.py NB-DEMO/nb-tracker --preview S1 steel.xlsx --preview S2 other.xlsx`. Only explicitly supplied workbooks are opened. Use `--json` for structured output. Without a file, check freshness only. A source is stale after the last data date plus its frequency. Limits are 32 MiB, 500 archive entries and row 100000. Never execute formulas, macros or links. Mark cached results. Leave errors and unavailable results blank.
+
+**Dosyaları nasıl karşılaştırırım?** Her dosya için `--preview` seçeneğini tekrarlayın. Yalnız açıkça verilen dosyalar açılır. Dosya verilmezse yalnız güncellik incelenir. Son veri tarihi ile sıklık toplamı geçince veri eskidir. Sınırlar 32 MiB, 500 arşiv girdisi ve 100000. satırdır. Formül, makro veya bağlantı çalıştırmayın. Kayıtlı sonucu belirtin. Hataları ve eksik sonuçları boş bırakın.
+
+NB-DEMO · Map Code to Block with none. Map Cut and Build to Reported % with stages ST-01 and ST-02 and x100 for fractions. Use date for Excel dates. Never infer Accepted %. List unmapped columns, skips and both sides of conflicts with dates and authority. Never choose a source. Show the draft first. Only a separate explicit approval permits normal tracker edits.
+
+NB-DEMO · Code → Block için none seçin. Kesim ve imalat sütunlarını ST-01 ve ST-02 ile Reported % alanına eşleyin. Oranlar için x100, Excel tarihi için date kullanın. Kabulü varsaymayın. Eşlenmemiş sütunları, atlanan satırları ve çelişen değerleri tarih ve yetkiyle gösterin. Kaynağı seçmeyin. Önizlemeden sonra kayıt değişikliği yalnız açık onay ve mevcut kurallarla yapılır.
 
 === references/activities.md ===
 # Master Newbuilding Activity List / Ana faaliyet listesi
@@ -849,6 +863,20 @@ Kaynakları, ilgili satırları ve bağımlılıklarını önizlemeyle yeniden k
 At interruption, return a copyable intake handover with hull, workbook revision, confirmed IDs, unresolved IDs, conflicts and next step. Persist only via an authorized checkpoint or post-log handover. Reconcile on resume using actual rows over memory. Do not inherit edit permission or replay old approvals. In a read-only chat show draft rows and say nothing was saved.
 
 Kesintide tekne, form revizyonu, doğrulanmış kimlikler, çözülemeyen maddeler, çelişkiler ve sıradaki işi içeren kopyalanabilir devir özeti verin. Yalnız yetkili checkpoint veya kayıt sonrası devirle saklayın. Devam ederken gerçek kayıtları esas alın. Eski düzenleme yetkisini veya onayı taşımayın. Salt okunur sohbette taslak satırları gösterin ve kaydedilmediğini belirtin.
+
+## Source mapping and Excel preview / Kaynak eşleme ve Excel önizleme
+
+For mapped yard Excel reports, use `mb intake preview` or “preview the steel sheet”. Copy `templates/intake/DATA-SOURCES.md` to the tracker. Use the report role, last date, frequency, authority and target. Show stale or unknown sources. Keep the MB-Form workflow unchanged. Group missing mappings in one question.
+
+Eşlenmiş tersane Excel raporları için `mb intake preview` veya “çelik tablosunu önizle” isteğini kullanın. DATA-SOURCES.md dosyasını takip klasörüne kopyalayın. Görev, son tarih, sıklık, yetki ve hedefi girin. Eski veya güncelliği bilinmeyen kaynakları gösterin. MB-Form akışını koruyun. Eksik eşlemeleri tek soruda gruplayın.
+
+**How do I compare files?** Run `python3 tools/data_sources.py NB-DEMO/nb-tracker --preview S1 steel.xlsx --preview S2 other.xlsx`. Only explicitly supplied workbooks are opened. Use `--json` for structured output. Without a file, check freshness only. A source is stale after the last data date plus its frequency. Limits are 32 MiB, 500 archive entries and row 100000. Never execute formulas, macros or links. Mark cached results. Leave errors and unavailable results blank.
+
+**Dosyaları nasıl karşılaştırırım?** Her dosya için `--preview` seçeneğini tekrarlayın. Yalnız açıkça verilen dosyalar açılır. Dosya verilmezse yalnız güncellik incelenir. Son veri tarihi ile sıklık toplamı geçince veri eskidir. Sınırlar 32 MiB, 500 arşiv girdisi ve 100000. satırdır. Formül, makro veya bağlantı çalıştırmayın. Kayıtlı sonucu belirtin. Hataları ve eksik sonuçları boş bırakın.
+
+NB-DEMO · Map Code to Block with none. Map Cut and Build to Reported % with stages ST-01 and ST-02 and x100 for fractions. Use date for Excel dates. Never infer Accepted %. List unmapped columns, skips and both sides of conflicts with dates and authority. Never choose a source. Show the draft first. Only a separate explicit approval permits normal tracker edits.
+
+NB-DEMO · Code → Block için none seçin. Kesim ve imalat sütunlarını ST-01 ve ST-02 ile Reported % alanına eşleyin. Oranlar için x100, Excel tarihi için date kullanın. Kabulü varsaymayın. Eşlenmemiş sütunları, atlanan satırları ve çelişen değerleri tarih ve yetkiyle gösterin. Kaynağı seçmeyin. Önizlemeden sonra kayıt değişikliği yalnız açık onay ve mevcut kurallarla yapılır.
 
 === references/milestones.md ===
 # Project milestones / Projeye özel kilometre taşları
@@ -2675,6 +2703,37 @@ Bilinmeyen değerler için TBD, uygulanmayanlar için N/A kullanın. İzlenebili
 |---|---|---|---|---|---|
 |  |  |  |  |  |  |
 
+=== templates/intake/DATA-SOURCES.md ===
+# Data sources / Veri kaynakları
+
+Copy to the private tracker. Use a role, ISO dates and whole calendar days. Location is a label only. Use target 00, 04 or BLOCK-PROGRESS. Map one worksheet at a time by exact heading or column letter. Enter the destination column name. For a wide table repeat the field with a different Stage per column. Transform with none, x100 or date. Select Yes or No for authority. A preview never updates records.
+
+Özel takip klasörüne kopyalayın. Görev, ISO tarih ve tam takvim günü girin. Konum yalnız etikettir. Hedef 00, 04 veya BLOCK-PROGRESS olabilir. Her sayfayı tam başlık veya sütun harfiyle eşleyin. Hedef sütun adını girin. Geniş tabloda aynı alanı farklı kademe kodlarıyla tekrarlayın. Dönüşüm none, x100 veya date olabilir. Yetkili kaynak için Yes veya No girin. Önizleme kayıtları değiştirmez.
+
+## Project / Proje
+
+| Hull ID | Report date |
+|---|---|
+|  |  |
+
+## Sources / Kaynaklar
+
+| Source ID | Report | Content | Updated by role | Frequency days | Last data date | Location | Authoritative | Target |
+|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |
+
+## Mapping / Eşleme
+
+| Source ID | Sheet | Header row | Source column | Target field | Stage | Transform |
+|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |
+
+## History / Geçmiş
+
+| Date | Source ID | Before | After | Reason | Role |
+|---|---|---|---|---|---|
+|  |  |  |  |  |  |
+
 === templates/production/BLOCK-PROGRESS.md ===
 # Hull block production progress / Tekne blok imalat ilerlemesi
 
@@ -2894,17 +2953,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-44 · v1.44.0
+**Current release** — REV-45 · v1.45.0
 
-**Güncel sürüm** — REV-44 · v1.44.0
+**Güncel sürüm** — REV-45 · v1.45.0
 
-**Next proposal** — REV-45 · Source mapping
+**Next proposal** — REV-46 · Weekly owner report
 
-**Sıradaki öneri** — REV-45 · Kaynak eşleme
+**Sıradaki öneri** — REV-46 · Haftalık armatör raporu
 
-**Decision** — REV-44 complete. Live model and field validation have not been performed.
+**Decision** — REV-45 complete. Live model and field validation have not been performed.
 
-**Karar** — REV-44 tamamlandı. Canlı model ve saha doğrulaması yapılmadı.
+**Karar** — REV-45 tamamlandı. Canlı model ve saha doğrulaması yapılmadı.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -3030,6 +3089,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-43.3 | v1.43.3 | Non-applicable block stages / Bloklarda uygulanmayan kademeler |
 | REV-43.4 | v1.43.4 | Block report comparison / Blok raporu karşılaştırması |
 | REV-44 | v1.44.0 | Order deadlines and risk bands / Sipariş tarihleri ve risk eşikleri |
+| REV-45 | v1.45.0 | Source mapping and Excel preview / Kaynak eşleme ve Excel önizleme |
 
 ## Release checklist / Her revizyonda
 

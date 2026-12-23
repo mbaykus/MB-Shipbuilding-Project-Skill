@@ -1,5 +1,6 @@
 """Optional MB workbook import / İsteğe bağlı MB form aktarımı (Python 3.9+)."""
 import argparse
+from contextlib import contextmanager
 import hashlib
 from io import BytesIO
 import json
@@ -44,8 +45,9 @@ def excel_date(value, epoch1904=False):
     return value
 
 
-def read_workbook(path):
-    """Read only the two input sheets. Never evaluate formulas or follow links."""
+@contextmanager
+def workbook_xml(path):
+    """Bound archive size and reject active content before reading worksheet XML."""
     with ZipFile(path) as z:
         names = z.namelist()
         if (len(names) != len(set(names)) or len(names) > 500
@@ -58,6 +60,12 @@ def read_workbook(path):
                 raise ValueError("unsupported XML")
             return ET.fromstring(data)
 
+        yield names, xml
+
+
+def read_workbook(path):
+    """Read only the two input sheets. Never evaluate formulas or follow links."""
+    with workbook_xml(path) as (names, xml):
         book = xml("xl/workbook.xml")
         props = book.find("{*}workbookPr")
         epoch = props is not None and props.get("date1904") in ("1", "true")

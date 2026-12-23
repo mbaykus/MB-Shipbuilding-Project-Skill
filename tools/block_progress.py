@@ -31,7 +31,7 @@ LABELS = {'base': 'Baz plan', 'revised': 'Revize plan',
 ZERO = Decimal(0)
 
 
-def tables(path):
+def tables(path, headers=HEADERS):
     if path.is_symlink() or not path.is_file():
         raise ValueError('Check working copy / Çalışma kopyasını doğrulayın')
     data = {}
@@ -44,18 +44,18 @@ def tables(path):
             section = line[3:].split(' / ')[0]
             if section == 'History':
                 break
-            if section not in HEADERS or section in data:
+            if section not in headers or section in data:
                 raise ValueError(f'Check section / Bölümü doğrulayın L{n}')
             data[section] = []
             continue
         if section is None:
             continue
         row = cells(line)
-        expected = HEADERS[section].split('|')
+        expected = headers[section].split('|')
         if not line.startswith('|') or not line.endswith('|') or len(row) != len(expected):
             raise ValueError(f'Check table / Tabloyu doğrulayın L{n}')
         data[section].append(row)
-    for section, header in HEADERS.items():
+    for section, header in headers.items():
         rows = data.get(section, [])
         if len(rows) < 2 or rows[0] != header.split('|') or any(
                 x.strip(':').strip('-') or x.count('-') < 3 for x in rows[1]):
