@@ -1,6 +1,6 @@
 # ![MB Shipbuilding Project Skill](docs/assets/shipyard.svg)
 
-[![v1.43.3](https://img.shields.io/badge/v1.43.3-REV--43.3-0c435c)](CHANGELOG.md)
+[![v1.43.4](https://img.shields.io/badge/v1.43.4-REV--43.4-0c435c)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 [![Checks / Testler](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions/workflows/checks.yml/badge.svg)](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions)
 [![Registers / Kayıtlar](https://img.shields.io/badge/registers-14-187b87)](templates/nb-tracker)
@@ -542,3 +542,7 @@ Open a pull request with synthetic examples, keep all 14 templates blank and che
 Katkı talebinde kurgusal örnekler kullanın. 14 şablonu boş tutun ve kimlikleri SKILL.md ile karşılaştırın. Geçici bir projede gecikmiş bir kayıt ve eksik bir belge referansıyla kontrol yapın.
 
 [GNU AGPL v3](LICENSE) · [MIT legacy notice / Önceki MIT bildirimi](notices/MIT-v1.1.0.txt)
+
+For `mb progress`, compare an earlier same-hull JSON report with `--previous old.json`. Show reported and accepted changes in percentage points only where both totals exist. Flag changes in tonnes, stages, weights or exclusions and unknown prior weights. Group missing inputs in one question.
+
+`mb progress` ile aynı teknenin eski JSON raporunu `--previous old.json` üzerinden karşılaştırın. İki toplam da biliniyorsa bildirilen ve kabul edilen farkları yüzde puanla verin. Tonaj, kademe, ağırlık veya kapsam değişimini ve eski ağırlık eksiklerini belirtin. Eksikleri tek soruda gruplayın.

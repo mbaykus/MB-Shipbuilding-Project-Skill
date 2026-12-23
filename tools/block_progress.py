@@ -144,10 +144,11 @@ def read_pair(row, cutoff, warnings, late, late_unknown, future):
         future.add(key)
         flag('Güncelleme rapor tarihinden sonra')
 
-    if not_applicable(row[2]):
+    unresolved = not_applicable(row[2])
+    if unresolved:
         # Unresolved exclusions remain in the denominator with no series values.
         conflict = []
-        if row[3] and not not_applicable(row[3]):
+        if known(row[3]) and not not_applicable(row[3]):
             conflict.append('Kabul edilen %')
         if known(row[8]):
             conflict.append('Gerçek başlangıç')
@@ -159,14 +160,13 @@ def read_pair(row, cutoff, warnings, late, late_unknown, future):
                    'uygulanmıyorsa çelişen alanları boş bırakın.')
         if not known(row[10]):
             flag('Uygulanmaz için neden yazılmamış · Kanıt hücresine neden veya kaynak yazın.')
-        if conflict or not known(row[10]):
-            return {}
-        if any(map(known, row[4:8])):
-            flag('Uygulanmaz işte plan tarihi var')
-        return {'reason': row[10]}
+        if not conflict and known(row[10]):
+            if any(map(known, row[4:8])):
+                flag('Uygulanmaz işte plan tarihi var')
+            return {'reason': row[10]}
 
-    reported = percent(row[2], 'Reported')
-    accepted = percent(row[3], 'Accepted')
+    reported = None if unresolved else percent(row[2], 'Reported')
+    accepted = None if unresolved else percent(row[3], 'Accepted')
     if reported is not None and accepted is not None and accepted > reported:
         flag('Kabul edilen bildirilenden yüksek')
     values = {'reported': reported, 'accepted': accepted}
@@ -183,6 +183,8 @@ def read_pair(row, cutoff, warnings, late, late_unknown, future):
         if inverted:
             flag(label + ' bitişi başlangıçtan önce')
         if name == 'actual':
+            if end and not inverted and reported is not None and reported < 100:
+                flag('Gerçek bitiş var, bildirilen %100 değil')
             if (accepted or reported) and not start:
                 flag('İlerleme var, gerçek başlangıç yok')
             if 100 in (accepted, reported) and not end:
@@ -201,6 +203,13 @@ def read_pair(row, cutoff, warnings, late, late_unknown, future):
     source = 'revised' if any(map(known, row[6:8])) else 'base'
     finish = ends.get(source)
     has_plan = source == 'revised' or any(map(known, row[4:6]))
+    if unresolved:
+        if has_plan and (not finish or finish < cutoff):
+            late_unknown.append(dict(pair=key, reason='Uygulanmaz kaydı doğrulanmadı',
+                                     source=source, finish=finish.isoformat() if finish else None,
+                                     baseline_info=ends['base'].isoformat() if not finish
+                                     and source == 'revised' and 'base' in ends else None))
+        return {}
     if has_plan and not finish and reported != 100:
         late_unknown.append(dict(pair=key, reason=f'{LABELS[source]} bitişi eksik veya geçersiz',
                                  source=source, finish=None,
@@ -337,12 +346,44 @@ def snapshot(root):
     return dict(title='Tekne blok imalat ilerlemesi', hull=hull, date=report,
                 assumption='Gün sonu, iki tarih dahil, takvim günlerine doğrusal dağılım varsayımı.',
                 baseline=baseline, revised=revised, basis=basis, names=names,
+                stage_weights={k: float(v) for k, v in weights.items()},
                 block_count=len(included), total_tonnes=float(total) if included else None,
                 not_applicable=[dict(pair='/'.join(k), reason=v) for k, v in omitted.items()],
                 not_applicable_share=omitted_share,
                 mass_notes=mass_notes, future_pairs=len(future), late_unknown=late_unknown,
                 excluded=[b for b, t in tonnes.items() if t is None],
                 series=series, comparisons=comparisons, warnings=warnings, late=late)
+
+
+def compare(current, old):
+    try:
+        if canonical(old['hull']) != canonical(current['hull']) or parse_day(old['date']) >= parse_day(current['date']):
+            raise ValueError
+        def pairs(data):
+            return sorted((canonical(i['pair']), i['reason']) for i in data.get('not_applicable', []))
+        unknown = 'stage_weights' not in old
+        changed = (old['total_tonnes'] != current['total_tonnes'] or old['names'] != current['names']
+                   or pairs(old) != pairs(current)
+                   or (not unknown and old['stage_weights'] != current['stage_weights']))
+        result = dict(date=old['date'], scope_changed=changed, weights_unknown=unknown)
+        for field in ('reported', 'accepted'):
+            before, after = (data['series'][field]['hull'] for data in (old, current))
+            if before is not None and (type(before) not in (float, int) or not 0 <= before <= 100):
+                raise ValueError
+            result[field] = None if None in (before, after) else rounded(Decimal(str(after))-Decimal(str(before)))
+        return result
+    except (ValueError, KeyError, AttributeError, TypeError):
+        raise ValueError('Previous JSON: same hull, earlier YYYY-MM-DD and 0–100 percentages required / '
+                         'Önceki JSON aynı tekne, daha eski YYYY-MM-DD ve 0–100 yüzdeleri içermeli') from None
+
+
+def previous(current, path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError('Previous: regular JSON file required / Önceki rapor JSON dosyası olmalı')
+    try:
+        return compare(current, json.loads(path.read_text(encoding='utf-8-sig')))
+    except (json.JSONDecodeError, UnicodeError, RecursionError):
+        raise ValueError('Invalid previous JSON / Önceki JSON geçersiz') from None
 
 
 def render(result):
@@ -355,6 +396,18 @@ def render(result):
         return pct(item['coverage'])
 
     lines = [result['title'], result['hull'] + ' · ' + result['date']]
+    if 'previous' in result:
+        delta = result['previous']
+        lines.append('Önceki rapora göre fark · ' + delta['date'])
+        for field in ('reported','accepted'):
+            value = delta[field]
+            diff = (f'{value:+.2f} yüzde puan'.replace('.', ',') if value is not None
+                    else 'Tekne yüzdesi eksik, fark hesaplanamadı')
+            lines.append(LABELS[field] + ' · ' + diff)
+        if delta['scope_changed']:
+            lines.append('Kapsam değişti, fark yalnız yapılan işi göstermez')
+        if delta['weights_unknown']:
+            lines.append('Önceki raporda ağırlık değişimi denetlenemedi')
     if result['mass_notes']:
         lines.append('Tonaj yazımını kontrol edin · ' + ' · '.join(result['mass_notes']))
     if result['future_pairs']:
@@ -473,10 +526,13 @@ if __name__ == '__main__':
     sys.stderr.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('tracker', type=Path)
+    parser.add_argument('--previous', type=Path)
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
     try:
         report = calculate(args.tracker)
+        if args.previous:
+            report["previous"] = previous(report, args.previous)
     except (ValueError, OSError) as error:
         parser.error(str(error))
     print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else render(report))

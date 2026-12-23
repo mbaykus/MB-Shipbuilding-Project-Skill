@@ -110,7 +110,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.43.3 · REV-43.3 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.43.4 · REV-43.4 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -272,3 +272,13 @@ Group costs by currency and cost code. Revised budget equals base plus unique si
 
 - **Release validation** — Flag circular retests and open NCRs linked through inspections. Show measured and target values together. Leave technical acceptance to the authorized reviewer. Excluding a step does not release its predecessors.
 - **Yayın doğrulaması** — Döngüsel tekrar testlerini ve muayeneye bağlı açık NCR kayıtlarını işaretle. Ölçüm ve hedefi birlikte göster. Teknik kabulü yetkili kişiye bırak. Bir adımı kapsam dışı tutmak önceki adımlara devam izni vermez.
+
+## Block report comparison / Blok raporu karşılaştırması
+
+For `mb progress`, compare an earlier same-hull JSON report with `--previous old.json`. Show reported and accepted changes in percentage points only where both totals exist. Flag changes in tonnes, stages, weights or exclusions and unknown prior weights. Group missing inputs in one question.
+
+`mb progress` ile aynı teknenin eski JSON raporunu `--previous old.json` üzerinden karşılaştırın. İki toplam da biliniyorsa bildirilen ve kabul edilen farkları yüzde puanla verin. Tonaj, kademe, ağırlık veya kapsam değişimini ve eski ağırlık eksiklerini belirtin. Eksikleri tek soruda gruplayın.
+
+**Can an unverified exclusion hide a delay?** Keep it missing in all series. If the selected finish is overdue or unusable, flag the delay as unknown. Unknown acceptance placeholders are blank. Check a valid actual finish below 100% reported.
+
+**Doğrulanmamış kapsam dışı iş gecikmeyi gizler mi?** Dört seride eksik tutun. Seçilen bitiş geçmiş veya geçersizse gecikmeyi belirsiz gösterin. Kabuldeki yer tutucular boştur. Geçerli gerçek bitişte %100 altı bildirimi kontrol edin.

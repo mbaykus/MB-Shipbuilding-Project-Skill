@@ -1,5 +1,11 @@
 # Changelog / Sürüm geçmişi
 
+## v1.43.4 · REV-43.4
+
+For `mb progress`, compare an earlier same-hull JSON report with `--previous old.json`. Show reported and accepted changes in percentage points only where both totals exist. Flag changes in tonnes, stages, weights or exclusions and unknown prior weights. Group missing inputs in one question.
+
+`mb progress` ile aynı teknenin eski JSON raporunu `--previous old.json` üzerinden karşılaştırın. İki toplam da biliniyorsa bildirilen ve kabul edilen farkları yüzde puanla verin. Tonaj, kademe, ağırlık veya kapsam değişimini ve eski ağırlık eksiklerini belirtin. Eksikleri tek soruda gruplayın.
+
 ## v1.43.3 · REV-43.3
 
 - Exclude explicitly marked block stages with a reason from progress, coverage, variance and delay checks. Show their weight share and explain how a scope change affects the hull percentage. Missing or conflicting entries stay in scope as unknown.

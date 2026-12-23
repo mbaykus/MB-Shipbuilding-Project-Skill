@@ -62,3 +62,13 @@ Geçerli uygulanmayan çiftleri tüm serilerin, kapsamın ve ortak sapmaların p
 At block setup and when stages are missing, briefly explain “Not applicable” and the required reason. Never infer it from blanks, absent rows or N/A. Only the user can select it. If a decision is needed, group missing pairs by stage in one question. Accept multiple choices, custom notes and plain text. Skip questions when clear. Keep both notices in summaries when relevant. Give the entry hint once for missing reported pairs. Show the excluded count, weight share if known and the warning that percentages may change without new work.
 
 Blok takibini kurarken ve eksik kademe bulunduğunda “Uygulanmaz” seçeneğini ve gerekçe şartını kısaca açıklayın. Boş hücreden, eksik satırdan veya N/A ifadesinden bu sonucu çıkarmayın. Yalnız kullanıcı seçebilir. Karar gerekiyorsa eksik çiftleri kademeye göre gruplayıp tek soruda sorun. Çoklu seçim, özel not ve düz metin kabul edin. Yanıt açıksa tekrar sormayın. Özette ilgili iki bildirimi koruyun. Bildirilen ilerlemede eksik çiftler varsa giriş ipucunu bir kez verin. Kapsam dışı çift sayısını, biliniyorsa ağırlık payını ve iş yapılmadan yüzdenin değişebileceği uyarısını gösterin.
+
+## Block report comparison / Blok raporu karşılaştırması
+
+For `mb progress`, compare an earlier same-hull JSON report with `--previous old.json`. Show reported and accepted changes in percentage points only where both totals exist. Flag changes in tonnes, stages, weights or exclusions and unknown prior weights. Group missing inputs in one question.
+
+`mb progress` ile aynı teknenin eski JSON raporunu `--previous old.json` üzerinden karşılaştırın. İki toplam da biliniyorsa bildirilen ve kabul edilen farkları yüzde puanla verin. Tonaj, kademe, ağırlık veya kapsam değişimini ve eski ağırlık eksiklerini belirtin. Eksikleri tek soruda gruplayın.
+
+**Can an unverified exclusion hide a delay?** Keep it missing in all series. If the selected finish is overdue or unusable, flag the delay as unknown. Unknown acceptance placeholders are blank. Check a valid actual finish below 100% reported.
+
+**Doğrulanmamış kapsam dışı iş gecikmeyi gizler mi?** Dört seride eksik tutun. Seçilen bitiş geçmiş veya geçersizse gecikmeyi belirsiz gösterin. Kabuldeki yer tutucular boştur. Geçerli gerçek bitişte %100 altı bildirimi kontrol edin.

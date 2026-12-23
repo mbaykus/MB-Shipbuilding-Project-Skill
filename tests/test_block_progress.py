@@ -530,3 +530,56 @@ class BlockProgress(unittest.TestCase):
         section = render(self.run_report()).split('\nUygulanmayan işler\n')[1]
         self.assertLessEqual(max(map(len,section.splitlines())),110)
         self.assertEqual(section.count('ST-01'),1)
+
+    def test_na_unverified_deadline(self):
+        for start, end, revision, unknown in [
+            ('2027-01-01','2027-01-04','','base'), ('','2027-01-20','',''),
+            ('','','',''), ('','2027-01-04','2027-01-20',''),
+            ('01.01.2027','2027-01-04','','base'), ('','2027-01-04','bad','revised'),
+            ('',DAY,'','')]:
+            self.mark_na()
+            self.rows[3][4:8] = [start,end,'2027-01-02' if revision else '',revision]
+            self.rows[3][10] = ''
+            o = self.run_report()
+            self.check_unresolved(o)
+            self.assertEqual([i['source'] for i in o['late_unknown']], [unknown] if unknown else [])
+            if unknown:
+                self.assertIn('Uygulanmaz kaydı doğrulanmadı',render(o))
+                self.assertNotIn('Mevcut verilerde tespit edilmedi.',render(o))
+            if '.' in start:
+                self.assertIn('YYYY-MM-DD',render(o))
+
+    def test_na_conflict_deadline(self):
+        for accepted in ['-', 'N/A', 'TBD', 0, 40, 'bad', '']:
+            self.mark_na()
+            self.rows[3][3] = accepted
+            self.rows[3][4:6] = ['2027-01-01','2027-01-04']
+            if accepted == '':
+                self.rows[3][8] = '2027-01-02'
+            o = self.run_report()
+            valid = accepted in ('-', 'N/A', 'TBD')
+            self.assertEqual(bool(o['late_unknown']), not valid)
+            self.assertEqual(o['not_applicable_share'],7.5 if valid else 0)
+            self.assertEqual('çelişki' in render(o), not valid)
+
+    def test_finish_below_full(self):
+        self.rows[3][9] = '2027-01-05'
+        o = self.run_report()
+        self.assertIn('Gerçek bitiş var, bildirilen %100 değil',render(o))
+        self.assertEqual(o['series']['reported']['hull'],13)
+
+    def test_previous(self):
+        from tools.block_progress import compare
+        now = self.run_report()
+        old = dict(self.run_report(), date='2027-01-01')
+        old['series']['reported']['hull'] = 10
+        self.assertEqual(compare(now,old)['reported'],3)
+        for change in [dict(date=DAY),dict(hull='OTHER'),dict(date='bad')]:
+            with self.assertRaises(ValueError):
+                compare(now,dict(old,**change))
+        old['stage_weights']['ST-01']=20
+        self.assertTrue(compare(now,old)['scope_changed'])
+        del old['stage_weights']
+        old['series']['accepted']['hull']=None
+        self.assertIsNone(compare(now,old)['accepted'])
+        self.assertTrue(compare(now,old)['weights_unknown'])
