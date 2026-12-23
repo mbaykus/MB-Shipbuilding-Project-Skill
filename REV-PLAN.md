@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-40 · v1.40.0
+**Current release** — REV-41 · v1.41.0
 
-**Güncel sürüm** — REV-40 · v1.40.0
+**Güncel sürüm** — REV-41 · v1.41.0
 
-**Next proposal** — REV-41 · Cross-platform pilot
+**Next proposal** — REV-42 · Release validation
 
-**Sıradaki öneri** — REV-41 · Ortamlar arası pilot
+**Sıradaki öneri** — REV-42 · Yayın doğrulaması
 
-**Decision** — Await scope approval for REV-41. Field validation remains open.
+**Decision** — Continue the approved package.
 
-**Karar** — REV-41 kapsam onayını bekle. Saha doğrulaması açık.
+**Karar** — Onaylı pakete devam et.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -30,8 +30,8 @@ Audit follow-up / Denetim takibi
 - REV-38 · Claims and notices / Sözleşme ve bildirimler · Delivered / Tamamlandı
 - REV-39 · Project privacy / Proje gizliliği · Delivered / Tamamlandı
 - REV-40 · Usability and performance / Kullanım ve performans · Delivered / Tamamlandı
-- REV-41 · Cross-platform pilot / Ortamlar arası pilot · Proposed / Öneri
-- REV-42 · Release validation / Yayın doğrulaması · Proposed / Öneri
+- REV-41 · Cross-platform pilot kit and offline checks / Ortamlar arası pilot paketi ve çevrimdışı kontroller · Delivered / Tamamlandı
+- REV-42 · Release validation / Yayın doğrulaması · Approved / Onaylandı
 
 Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 
@@ -127,6 +127,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-38 | v1.38.0 | Claims and notices / Sözleşme ve bildirimler |
 | REV-39 | v1.39.0 | Project privacy / Proje gizliliği |
 | REV-40 | v1.40.0 | Usability and performance / Kullanım ve performans |
+| REV-41 | v1.41.0 | Cross-platform pilot kit and offline checks / Ortamlar arası pilot paketi ve çevrimdışı kontroller |
 
 ## Release checklist / Her revizyonda
 

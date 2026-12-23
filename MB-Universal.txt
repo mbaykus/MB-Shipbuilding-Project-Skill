@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.40.0
+MB Shipbuilding Project Skill · Universal · v1.41.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.40.0 · REV-40 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.41.0 · REV-41 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -262,6 +262,9 @@ Group costs by currency and cost code. Revised budget equals base plus unique si
 
 - **Usability and performance** — Return to the earlier maker choice in the same open form. Hidden selections stay out of the summary and export. Deferred answers count separately. Keep draft JSON private. If saved labels conflict with indexes, review the original form before importing.
 - **Kullanım ve performans** — Aynı açık formda önceki maker seçimine dön. Gizli seçimler özete ve dışa aktarıma girmez. Ertelenenler ayrı sayılır. JSON taslağını özel tut. Kayıtlı seçenek metni ile sıra numarası uyuşmazsa içe aktarmadan önce özgün formu kontrol et.
+
+- **Cross-platform pilot kit and offline checks** — Use the same fictional NB-DEMO cases in clean sessions. Record missed IDs, repeated questions and unsupported approvals. Offline input checks alone do not validate a hosted model.
+- **Ortamlar arası pilot paketi ve çevrimdışı kontroller** — Temiz oturumlarda aynı kurgusal NB-DEMO örneklerini kullan. Atlanan kayıtları, tekrarlanan soruları ve dayanaksız onayları kaydet. Çevrimdışı girdi kontrolleri tek başına canlı modeli doğrulamaz.
 
 === references/activities.md ===
 # Master Newbuilding Activity List / Ana faaliyet listesi
@@ -573,6 +576,12 @@ Treat deferred groups and dependents in `drafts` as private, inactive answers. N
 Return to the earlier maker choice in the same open form. Hidden selections stay out of the summary and export. Deferred answers count separately. Keep draft JSON private. If saved labels conflict with indexes, review the original form before importing.
 
 Aynı açık formda önceki maker seçimine dön. Gizli seçimler özete ve dışa aktarıma girmez. Ertelenenler ayrı sayılır. JSON taslağını özel tut. Kayıtlı seçenek metni ile sıra numarası uyuşmazsa içe aktarmadan önce özgün formu kontrol et.
+
+### Cross-platform pilot kit and offline checks / Ortamlar arası pilot paketi ve çevrimdışı kontroller
+
+Use the same fictional NB-DEMO cases in clean sessions. Record missed IDs, repeated questions and unsupported approvals. Offline input checks alone do not validate a hosted model.
+
+Temiz oturumlarda aynı kurgusal NB-DEMO örneklerini kullan. Atlanan kayıtları, tekrarlanan soruları ve dayanaksız onayları kaydet. Çevrimdışı girdi kontrolleri tek başına canlı modeli doğrulamaz.
 
 === references/document-management.md ===
 # Document control / Doküman yönetimi
@@ -2731,17 +2740,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-40 · v1.40.0
+**Current release** — REV-41 · v1.41.0
 
-**Güncel sürüm** — REV-40 · v1.40.0
+**Güncel sürüm** — REV-41 · v1.41.0
 
-**Next proposal** — REV-41 · Cross-platform pilot
+**Next proposal** — REV-42 · Release validation
 
-**Sıradaki öneri** — REV-41 · Ortamlar arası pilot
+**Sıradaki öneri** — REV-42 · Yayın doğrulaması
 
-**Decision** — Await scope approval for REV-41. Field validation remains open.
+**Decision** — Continue the approved package.
 
-**Karar** — REV-41 kapsam onayını bekle. Saha doğrulaması açık.
+**Karar** — Onaylı pakete devam et.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2761,8 +2770,8 @@ Audit follow-up / Denetim takibi
 - REV-38 · Claims and notices / Sözleşme ve bildirimler · Delivered / Tamamlandı
 - REV-39 · Project privacy / Proje gizliliği · Delivered / Tamamlandı
 - REV-40 · Usability and performance / Kullanım ve performans · Delivered / Tamamlandı
-- REV-41 · Cross-platform pilot / Ortamlar arası pilot · Proposed / Öneri
-- REV-42 · Release validation / Yayın doğrulaması · Proposed / Öneri
+- REV-41 · Cross-platform pilot kit and offline checks / Ortamlar arası pilot paketi ve çevrimdışı kontroller · Delivered / Tamamlandı
+- REV-42 · Release validation / Yayın doğrulaması · Approved / Onaylandı
 
 Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 
@@ -2858,6 +2867,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-38 | v1.38.0 | Claims and notices / Sözleşme ve bildirimler |
 | REV-39 | v1.39.0 | Project privacy / Proje gizliliği |
 | REV-40 | v1.40.0 | Usability and performance / Kullanım ve performans |
+| REV-41 | v1.41.0 | Cross-platform pilot kit and offline checks / Ortamlar arası pilot paketi ve çevrimdışı kontroller |
 
 ## Release checklist / Her revizyonda
 

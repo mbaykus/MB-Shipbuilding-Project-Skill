@@ -1,5 +1,10 @@
 # Changelog / Sürüm geçmişi
 
+## v1.41.0 · REV-41
+
+- Use the same fictional NB-DEMO cases in clean sessions. Record missed IDs, repeated questions and unsupported approvals. Offline input checks alone do not validate a hosted model.
+- Temiz oturumlarda aynı kurgusal NB-DEMO örneklerini kullan. Atlanan kayıtları, tekrarlanan soruları ve dayanaksız onayları kaydet. Çevrimdışı girdi kontrolleri tek başına canlı modeli doğrulamaz.
+
 ## v1.40.0 · REV-40
 
 - The homepage now separates chat, ZIP and editor setup and lists 119 commands and subcommands. Return to the earlier maker choice in the same open form. Hidden selections stay out of the summary and export. Deferred answers count separately. Keep draft JSON private. If saved labels conflict with indexes, review the original form before importing.

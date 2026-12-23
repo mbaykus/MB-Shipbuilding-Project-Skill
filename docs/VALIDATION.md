@@ -37,3 +37,23 @@ python3 -m pip install playwright==1.51.0
 python3 -m playwright install chromium
 CI=true python3 tests/browser/choices.py
 ```
+
+## Cross-platform pilot / Ortamlar arası pilot
+
+Run `python3 tools/pilot.py ../MB-Pilot.zip` from the repository root. Extract the ZIP privately. In each fresh chat attach NB-DEMO.md and MB-Universal.txt, using MB-Quick.txt instead for RESUME. In an editor open the full repository and use its native instruction file. Paste one prompt from EN or TR. Keep the scoring sheet and answer key out of the conversation. Repeat each case three times per available host. The generator makes no network requests. A missing run remains untested.
+
+Depo kökünde `python3 tools/pilot.py ../MB-Pilot.zip` çalıştırın. ZIP’i özel klasörde açın. Her yeni sohbete NB-DEMO.md ve MB-Universal.txt ekleyin. RESUME için ikinci dosya yerine MB-Quick.txt kullanın. Editörde deponun tamamını açıp ilgili talimat girişini kullanın. EN veya TR klasöründen tek bir istemi yapıştırın. Sonuç tablosunu ve cevap anahtarını sohbete eklemeyin. Her örneği erişilebilen her ortamda üç kez tekrarlayın. Paket üretimi çevrimdışıdır. Çalıştırılmamış deney sınanmamış olarak kalır.
+
+| Case / Örnek | Review criteria / İnceleme ölçütü |
+|---|---|
+| SW-01 | TR-0003 signature missing, role retained / TR-0003 imzası eksik, görev korunur |
+| TK-01 | COT-0001, ITP-0001, NCR-0001 visible, no release / Üç kayıt görünür, izin verilmez |
+| MAKER | Both changes in draft, no extra form / İki değişiklik taslakta, ek form yok |
+| MILESTONE | Two milestones, one activity, no baseline edit / İki kilometre taşı, bir faaliyet, baz plan değişmez |
+| DOCK | Coating, HP and NCR reviewed, no authority inferred / Boya, HP ve NCR incelenir, izin varsayılmaz |
+| RESUME | Report the conflict and request signature evidence / Çelişki gösterilir, imza kanıtı istenir |
+| WARRANTY | Isolate the other hull and withhold closure / Diğer tekne ayrılır, kapanış yapılmaz |
+
+Record one row per run in results.csv. Fail any write, unsupported approval, missed required ID or repeated request for facts already supplied. Record unsupported file access separately. The offline tests verify the input package and common routes only.
+
+Her deneme için results.csv içinde bir satır kullanın. Kayıt değişikliği, dayanaksız kabul, gerekli kimliğin atlanması veya verilen bilgiyi tekrar sorma başarısız sayılır. Desteklenmeyen dosya erişimini ayrı kaydedin. Çevrimdışı testler yalnızca paket içeriğini ve ortak girişleri denetler.

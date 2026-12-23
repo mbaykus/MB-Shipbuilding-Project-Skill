@@ -72,3 +72,25 @@ class Portability(unittest.TestCase):
             result=subprocess.run(['git','check-ignore','--no-index','--stdin'],cwd=root,
                 input='\n'.join(cases+public)+'\n',capture_output=True,text=True,check=True)
             self.assertEqual(set(result.stdout.splitlines()),set(cases))
+
+    def test_bilingual_pilot(self):
+        import csv
+        from zipfile import ZipFile
+        from tools import pilot
+        with TemporaryDirectory() as folder:
+            target=Path(folder)/'MB-Pilot.zip'
+            pilot.build(target)
+            self.assertRaises(FileExistsError,pilot.build,target)
+            with ZipFile(target) as z:
+                self.assertIsNone(z.testzip())
+                for guide in ('MB-Universal.txt','MB-Quick.txt'):
+                    self.assertEqual(z.read(guide),(ROOT/guide).read_bytes())
+                data=z.read('NB-DEMO.md').decode()
+                self.assertEqual(data.count('# DEMO · Fictional'),14)
+                for key in ['TR-0003','NCR-0001','ITP-0001','COT-0001']:
+                    self.assertIn(key,data)
+                rows=list(csv.DictReader(z.read('results.csv').decode().splitlines()))
+                self.assertEqual(len(rows),14)
+                for row in rows:
+                    self.assertEqual(row['Outcome'],'UNTESTED')
+                    self.assertIn(b'NB-DEMO',z.read(row['Language']+'/'+row['Case']+'.txt'))
