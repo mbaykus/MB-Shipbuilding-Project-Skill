@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-36
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-37
 
 [Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-36 · v1.36.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-37 · v1.37.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-36 · v1.36.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-37 · v1.37.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1275,3 +1275,11 @@ Flag duplicate headers and interrupted tables with file and line. Put shift note
 ### NCR defteri neden okunamadı?
 
 Yinelenen başlık veya bölünmüş tablo için dosya ve satırı göster. Vardiya notlarını son satırdan sonra tut. Kaynak okunamadığında haftalık incelemeyi eksik işaretle ve tekrar okuyana kadar sorun yok deme.
+
+### Why is pump installation still on the weekly list?
+
+A closed order needs receipt, release and evidence. Verify missing records before relying on closure. A WBS predecessor with TBD evidence still blocks its successor. Keep one baseline, scope and cutoff per progress report. Changing the source hull requires a fresh sister-ship preview.
+
+### Pompa montajı neden hâlâ haftalık listede?
+
+Kapalı siparişte teslim alma, serbest bırakma ve kanıtı kontrol et. Eksik kayıt varsa kapanışı doğrula. Kanıtı TBD olan öncül iş, sonraki işi engeller. İlerleme raporunda tek baz plan, kapsam ve kesim tarihi kullan. Kaynak tekne değişirse kardeş gemi önizlemesini yenile.

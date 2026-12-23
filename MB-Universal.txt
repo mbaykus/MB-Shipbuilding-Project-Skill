@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.36.0
+MB Shipbuilding Project Skill · Universal · v1.37.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.36.0 · REV-36 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.37.0 · REV-37 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -250,6 +250,9 @@ Group costs by currency and cost code. Revised budget equals base plus unique si
 
 - **Register integrity and weekly coverage** — Flag duplicate headers and interrupted tables with file and line. Put shift notes after the last row. If a source is unavailable, mark the weekly review incomplete and withhold any all-clear until reread.
 - **Kayıt bütünlüğü ve haftalık kapsam** — Yinelenen başlık veya bölünmüş tablo için dosya ve satırı göster. Vardiya notlarını son satırdan sonra tut. Kaynak okunamadığında haftalık incelemeyi eksik işaretle ve tekrar okuyana kadar sorun yok deme.
+
+- **Planning, WBS and supply** — A closed order needs receipt, release and evidence. Verify missing records before relying on closure. A WBS predecessor with TBD evidence still blocks its successor. Keep one baseline, scope and cutoff per progress report. Changing the source hull requires a fresh sister-ship preview.
+- **Planlama, WBS ve tedarik** — Kapalı siparişte teslim alma, serbest bırakma ve kanıtı kontrol et. Eksik kayıt varsa kapanışı doğrula. Kanıtı TBD olan öncül iş, sonraki işi engeller. İlerleme raporunda tek baz plan, kapsam ve kesim tarihi kullan. Kaynak tekne değişirse kardeş gemi önizlemesini yenile.
 
 === references/activities.md ===
 # Master Newbuilding Activity List / Ana faaliyet listesi
@@ -1535,6 +1538,12 @@ Read only the WBS sheet and compare validated rows with existing project codes. 
 
 Yalnızca WBS sayfasını oku ve doğrulanan satırları proje kodlarıyla karşılaştır. Yeni, değişen, çelişkili ve aynı kayıtları göster. Onaylı planı ezme. Yazma için kapsamlı izin ara. Yerel araç yeni tam JSON kopyası çıkarır.
 
+### Planning, WBS and supply / Planlama, WBS ve tedarik
+
+A closed order needs receipt, release and evidence. Verify missing records before relying on closure. A WBS predecessor with TBD evidence still blocks its successor. Keep one baseline, scope and cutoff per progress report. Changing the source hull requires a fresh sister-ship preview.
+
+Kapalı siparişte teslim alma, serbest bırakma ve kanıtı kontrol et. Eksik kayıt varsa kapanışı doğrula. Kanıtı TBD olan öncül iş, sonraki işi engeller. İlerleme raporunda tek baz plan, kapsam ve kesim tarihi kullan. Kaynak tekne değişirse kardeş gemi önizlemesini yenile.
+
 === references/weekly-planning.md ===
 # Weekly plan and daily view / Haftalık plan ve günlük görünüm
 
@@ -2695,17 +2704,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-36 · v1.36.0
+**Current release** — REV-37 · v1.37.0
 
-**Güncel sürüm** — REV-36 · v1.36.0
+**Güncel sürüm** — REV-37 · v1.37.0
 
-**Next proposal** — REV-37 · Planning, WBS and supply
+**Next proposal** — REV-38 · Claims and notices
 
-**Sıradaki öneri** — REV-37 · Planlama, WBS ve tedarik
+**Sıradaki öneri** — REV-38 · Sözleşme ve bildirimler
 
-**Decision** — Await scope approval for REV-37. Field validation remains open.
+**Decision** — Continue the approved package.
 
-**Karar** — REV-37 kapsam onayını bekle. Saha doğrulaması açık.
+**Karar** — Onaylı pakete devam et.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2721,10 +2730,10 @@ Audit follow-up / Denetim takibi
 - REV-34 · Hold points and decision evidence / Bekleme noktaları ve karar kanıtları · Delivered / Tamamlandı
 - REV-35 · Production and trial verdicts / İmalat ve deney sonuçları · Delivered / Tamamlandı
 - REV-36 · Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam · Delivered / Tamamlandı
-- REV-37 · Planning, WBS and supply / Planlama, WBS ve tedarik · Proposed / Öneri
-- REV-38 · Claims and notices / Sözleşme ve bildirimler · Proposed / Öneri
-- REV-39 · Project privacy / Proje gizliliği · Proposed / Öneri
-- REV-40 · Usability and performance / Kullanım ve performans · Proposed / Öneri
+- REV-37 · Planning, WBS and supply / Planlama, WBS ve tedarik · Delivered / Tamamlandı
+- REV-38 · Claims and notices / Sözleşme ve bildirimler · Approved / Onaylandı
+- REV-39 · Project privacy / Proje gizliliği · Approved / Onaylandı
+- REV-40 · Usability and performance / Kullanım ve performans · Approved / Onaylandı
 - REV-41 · Cross-platform pilot / Ortamlar arası pilot · Proposed / Öneri
 - REV-42 · Release validation / Yayın doğrulaması · Proposed / Öneri
 
@@ -2818,6 +2827,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-34 | v1.34.0 | Hold points and decision evidence / Bekleme noktaları ve karar kanıtları |
 | REV-35 | v1.35.0 | Production and trial verdicts / İmalat ve deney sonuçları |
 | REV-36 | v1.36.0 | Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam |
+| REV-37 | v1.37.0 | Planning, WBS and supply / Planlama, WBS ve tedarik |
 
 ## Release checklist / Her revizyonda
 

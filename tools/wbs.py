@@ -4,6 +4,11 @@ import argparse
 import json
 import re
 
+if __package__:
+    from .risks import known
+else:
+    from risks import known
+
 FIELDS = ['Hull','Code','Parent','Title']
 
 FIELDS += ['Block', 'Zone', 'Space']
@@ -46,7 +51,7 @@ def validate(rows, hull):
             packages.add(key)
             if row.get("Due"):
                 date.fromisoformat(row["Due"])
-            if row.get("Status")=="Closed" and not row.get("Evidence"):
+            if row.get("Status")=="Closed" and not known(row.get("Evidence")):
                 raise ValueError("Missing completion evidence")
         key = canonical(row['Code'])
         if key in nodes:
@@ -91,7 +96,7 @@ def dependencies(rows):
 def blockers(rows, package):
     edges=dependencies(rows)
     pending={canonical(r['Package']) for r in rows if r.get('Package') and
-             (r.get('Status')!='Closed' or not r.get('Evidence'))}
+             (r.get('Status')!='Closed' or not known(r.get('Evidence')))}
     key=canonical(package)
     seen=set()
     stack=edges[key][:]

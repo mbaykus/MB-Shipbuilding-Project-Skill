@@ -34,3 +34,35 @@ class Consistency(unittest.TestCase):
             data['baseline'][field]='other'
             with self.assertRaises(ValueError):
                 weight.calculate(data)
+
+
+class PlanningEvidence(unittest.TestCase):
+    def test_dependency_and_reuse(self):
+        from tools import wbs,reuse,create_sister_ship as ship
+        rows=[dict(Hull='X',Code=k,Title=k,Package=k,Discipline='P',Evidence='TBD',Status='Closed') for k in 'AB']
+        rows[1].update(Predecessors='A',Status='Open')
+        self.assertRaises(ValueError,wbs.validate,rows,'X')
+        self.assertEqual(wbs.blockers(rows,'B'),['a'])
+        rows[0]['Evidence']='QC-1'
+        self.assertFalse(wbs.blockers(rows,'B'))
+        lesson=dict(tag='ME',check='QC',basis='Pending',approved_for_reuse=True)
+        self.assertFalse(reuse.preventive_checks([lesson],['ME']))
+        template=dict(name='Test',revision='1',definitions={'reports':['Weekly']})
+        self.assertNotEqual(ship.plan(template,'A','C',['reports']),ship.plan(template,'B','C',['reports']))
+
+    def test_context(self):
+        for key in ('baseline','cutoff','scope'):
+            data=progress.read(PLAN/'Progress-Example.json')
+            data['items'][0][key]='OTHER'
+            self.assertRaises(ValueError,progress.progress,data)
+
+    def test_closure(self):
+        row={'ID':'PO-1','Status':'Closed','Required on site':'2028-03-04',
+             'ETA':'2028-03-06','Inspection days':'2'}
+        self.assertIn('closure',risks.supply(row,CUT))
+        row.update(Received='2028-03-01',Released='2028-03-02',Evidence='QC-1')
+        self.assertIsNone(risks.supply(row,CUT))
+        hp={'Status':'Cancelled','Point type':'HP'}
+        self.assertIn('cancellation',risks.technical(9,hp))
+        hp['Evidence']='Cancellation 1'
+        self.assertIsNone(risks.technical(9,hp))

@@ -191,9 +191,10 @@ def compare_events(events, tracker):
         return
     matches = {}
     for line in milestones.read_text(encoding="utf-8").splitlines():
-        if not line.startswith("| MS-"):
+        line = line.strip()
+        if not re.match(r"^\|\s*MS-",line):
             continue
-        cells = [x.strip() for x in line.strip("|").split("|")]
+        cells = [x.strip().replace(r"\|","|") for x in re.split(r"(?<!\\)\|",line[1:].removesuffix("|"))]
         if len(cells) == 14:
             matches.setdefault(" ".join(cells[1].casefold().split()), []).append(cells)
     for event in events:

@@ -132,15 +132,19 @@ def schedule(row):
 
 
 def supply(row, cutoff=None):
-    if not active(row):
+    if row.get('Status') == 'Cancelled':
         return None
     # Import lazily because review also uses the register reader.
-    if cutoff is not None or any(known(row.get(k)) for k in ('ETA','Inspection days','Received','Released')):
+    if row.get('Status') == 'Closed' or cutoff is not None or any(known(row.get(k)) for k in ('ETA','Inspection days','Received','Released')):
         if __package__:
             from .review import supply as readiness
         else:
             from review import supply as readiness
         detail = readiness(row,cutoff or date.today())
+        if row.get('Status') == 'Closed':
+            if not detail['closure_review']:
+                return None
+            return ' · '.join(detail['review'])
         margin = detail['margin_days']
         if margin is not None:
             if margin <= 0:
@@ -184,6 +188,8 @@ def technical(number,row):
             return 'Review final result / Nihai sonucu incele'
         return None
     if number==9 and hold_point(row):
+        if row.get('Status')=='Cancelled':
+            return None if known(row.get('Evidence')) else 'Verify cancellation / İptali doğrula'
         if not known(row.get('Release ref')):
             return 'Escalate: hold without release evidence'
     if number==11 and row.get('Status')=='Closed' and not known(row.get('Verification and approver')):

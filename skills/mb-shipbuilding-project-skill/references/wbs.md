@@ -51,3 +51,9 @@ Keep the original local code and its revision in private mapping records. Resolv
 Read only the WBS sheet and compare validated rows with existing project codes. Show added, changed, conflicting and unchanged items. Never overwrite a baseline. Require scoped approval before saving. The local helper exports a new full JSON snapshot only.
 
 Yalnızca WBS sayfasını oku ve doğrulanan satırları proje kodlarıyla karşılaştır. Yeni, değişen, çelişkili ve aynı kayıtları göster. Onaylı planı ezme. Yazma için kapsamlı izin ara. Yerel araç yeni tam JSON kopyası çıkarır.
+
+### Planning, WBS and supply / Planlama, WBS ve tedarik
+
+A closed order needs receipt, release and evidence. Verify missing records before relying on closure. A WBS predecessor with TBD evidence still blocks its successor. Keep one baseline, scope and cutoff per progress report. Changing the source hull requires a fresh sister-ship preview.
+
+Kapalı siparişte teslim alma, serbest bırakma ve kanıtı kontrol et. Eksik kayıt varsa kapanışı doğrula. Kanıtı TBD olan öncül iş, sonraki işi engeller. İlerleme raporunda tek baz plan, kapsam ve kesim tarihi kullan. Kaynak tekne değişirse kardeş gemi önizlemesini yenile.

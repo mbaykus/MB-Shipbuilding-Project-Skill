@@ -51,6 +51,11 @@ class Intake(unittest.TestCase):
             intake.compare_events(events, tracker)
             self.assertEqual(events[0]["status"], "conflict")
 
+            (tracker / "01-milestones.md").write_text("|" + "|".join(row) + "|")
+            events[0]["status"]="review"
+            intake.compare_events(events,tracker)
+            self.assertEqual(events[0]["status"],"conflict")
+
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)

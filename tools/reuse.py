@@ -1,5 +1,10 @@
 """Small pure checks on authorized, sanitized inputs only."""
 
+if __package__:
+    from .risks import known
+else:
+    from risks import known
+
 
 def compare(reference, candidate):
     result = {}
@@ -28,7 +33,7 @@ def durations(days, weekdays=(0,1,2,3,4), holidays=()):
 def preventive_checks(lessons, tags):
     return sorted({(r['tag'],r['check']) for r in lessons
                    if r.get('approved_for_reuse') is True and r.get('tag') in tags
-                   and r.get('check') and r.get('basis')})
+                   and r.get('check') and known(r.get('basis'))})
 
 
 def affected_hulls(links, document, revision):

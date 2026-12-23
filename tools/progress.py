@@ -39,6 +39,9 @@ def packages(data, wbs=None):
         key = canonical(required(row.get('id'), 'package ID'))
         if key in items or row.get('hull', hull) != hull:
             raise ValueError('Duplicate package or different hull: ' + key)
+        for field in ('baseline','cutoff','scope'):
+            if field in row and row[field] != data[field]:
+                raise ValueError(f'Conflicting {field} / Bağlam uyuşmazlığı · {key}')
         items[key] = row
     if not items:
         raise ValueError('No work packages')

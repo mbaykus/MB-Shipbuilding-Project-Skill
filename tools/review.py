@@ -91,7 +91,9 @@ def supply(row, cutoff):
         flags.append('unknown margin / süre payı belirsiz')
     elif buffer<0:
         flags.append('late for installation / montaja gecikme')
-    if row.get('Status')=='Closed' and not dates['Released']:
+    closure_review = row.get('Status')=='Closed' and not (
+        dates['Received'] and dates['Released'] and known(row.get('Evidence')))
+    if closure_review:
         flags.append('check closure / kapanışı doğrula')
     missing = [k for k in ('Maker','Maker approval','PO and line','Vendor data','FAT record',
                            'Receipt and certificates','Evidence') if not known(row.get(k))
@@ -99,7 +101,7 @@ def supply(row, cutoff):
     fields = ['Package and tag','Maker','Long lead','Maker approval','PO and line','Vendor data',
               'FAT record','Shipment ref','Receipt and certificates','Inspection days',*dates]
     return common(row,cutoff) | {k:row.get(k) or 'TBD' for k in fields} | {
-        'arrival_basis':basis,'arrival_slip_days':(arrival-promise).days if arrival and promise else None,
+        'closure_review':closure_review,'arrival_basis':basis,'arrival_slip_days':(arrival-promise).days if arrival and promise else None,
         'ready_date':ready.isoformat() if ready else None,
         'ready_basis':'recorded release' if dates['Released'] else 'estimate' if ready else None,
         'margin_days':buffer,'missing':missing,'review':flags}

@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-36 · v1.36.0
+**Current release** — REV-37 · v1.37.0
 
-**Güncel sürüm** — REV-36 · v1.36.0
+**Güncel sürüm** — REV-37 · v1.37.0
 
-**Next proposal** — REV-37 · Planning, WBS and supply
+**Next proposal** — REV-38 · Claims and notices
 
-**Sıradaki öneri** — REV-37 · Planlama, WBS ve tedarik
+**Sıradaki öneri** — REV-38 · Sözleşme ve bildirimler
 
-**Decision** — Await scope approval for REV-37. Field validation remains open.
+**Decision** — Continue the approved package.
 
-**Karar** — REV-37 kapsam onayını bekle. Saha doğrulaması açık.
+**Karar** — Onaylı pakete devam et.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -26,10 +26,10 @@ Audit follow-up / Denetim takibi
 - REV-34 · Hold points and decision evidence / Bekleme noktaları ve karar kanıtları · Delivered / Tamamlandı
 - REV-35 · Production and trial verdicts / İmalat ve deney sonuçları · Delivered / Tamamlandı
 - REV-36 · Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam · Delivered / Tamamlandı
-- REV-37 · Planning, WBS and supply / Planlama, WBS ve tedarik · Proposed / Öneri
-- REV-38 · Claims and notices / Sözleşme ve bildirimler · Proposed / Öneri
-- REV-39 · Project privacy / Proje gizliliği · Proposed / Öneri
-- REV-40 · Usability and performance / Kullanım ve performans · Proposed / Öneri
+- REV-37 · Planning, WBS and supply / Planlama, WBS ve tedarik · Delivered / Tamamlandı
+- REV-38 · Claims and notices / Sözleşme ve bildirimler · Approved / Onaylandı
+- REV-39 · Project privacy / Proje gizliliği · Approved / Onaylandı
+- REV-40 · Usability and performance / Kullanım ve performans · Approved / Onaylandı
 - REV-41 · Cross-platform pilot / Ortamlar arası pilot · Proposed / Öneri
 - REV-42 · Release validation / Yayın doğrulaması · Proposed / Öneri
 
@@ -123,6 +123,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-34 | v1.34.0 | Hold points and decision evidence / Bekleme noktaları ve karar kanıtları |
 | REV-35 | v1.35.0 | Production and trial verdicts / İmalat ve deney sonuçları |
 | REV-36 | v1.36.0 | Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam |
+| REV-37 | v1.37.0 | Planning, WBS and supply / Planlama, WBS ve tedarik |
 
 ## Release checklist / Her revizyonda
 

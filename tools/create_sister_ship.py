@@ -39,7 +39,7 @@ def plan(data, source, target, choices):
     if not choices or set(choices)-set(data['definitions']):
         raise ValueError('Select template categories')
     rules = data['definitions']
-    return {'hull':target,'template':data['name'],'revision':data['revision'],
+    return {'source':source,'hull':target,'template':data['name'],'revision':data['revision'],
             'definitions':{k:rules[k] for k in choices if k not in CANDIDATES},
             'pending':{k:rules[k] for k in choices if k in CANDIDATES}}
 
