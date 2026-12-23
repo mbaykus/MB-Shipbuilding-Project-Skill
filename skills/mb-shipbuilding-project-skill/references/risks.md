@@ -48,9 +48,9 @@ Her önlemi sorumlu, termin, tetikleyici, yedek plan ve dayanakla 00 kaydına ba
 
 ## Weekly integration / Haftalık bağlantı
 
-Review 00 and linked 01–13 rows, WBS and weekly entries within the user’s authorized scope. The optional local screen covers 00, 01, 02, 03, 04, 09 and 11 only. Identify source coverage, unresolved release holds, critical risks, actions due through cutoff + 7 calendar days and missing owners. Distinguish future risk from current delay. Use one line per risk with package, source, trigger, action, owner, due date and residual assessment. Show all critical blockers, then no more than three next actions unless expanded. Use the existing weekly plan for selected writes. No daily file, scheduled scan or outgoing notice.
+Review 00 and linked 01–13 rows, WBS and weekly entries within the user’s authorized scope. The optional local screen covers 00–11 only, including closed production and trial verdicts in 05–08 and 10. Identify source coverage, unresolved release holds, critical risks, actions due through cutoff + 7 calendar days and missing owners. Distinguish future risk from current delay. Use one line per risk with package, source, trigger, action, owner, due date and residual assessment. Show all critical blockers, then no more than three next actions unless expanded. Use the existing weekly plan for selected writes. No daily file, scheduled scan or outgoing notice.
 
-Yetkili kapsamda 00, ilişkili 01–13, WBS ve haftalık planı incele. İsteğe bağlı yerel tarama yalnız 00, 01, 02, 03, 04, 09 ve 11’i okur. Kaynak kapsamını, izni bekleyen işleri, kritik riskleri, rapor tarihinden sonraki yedi takvim gününe kadar aksiyonları ve eksik sorumluları göster. Mevcut gecikme ile olası riski ayır. Her risk için paket, kaynak, tetikleyici, aksiyon, sorumlu, termin ve kalan riski tek satırda ver. Tüm kritik engelleri ve ardından en fazla üç aksiyonu özetle. Seçilen kayıtlar için mevcut haftalık planı kullan. Günlük dosya oluşturma ve bildirim gönderme.
+Yetkili kapsamda 00, ilişkili 01–13, WBS ve haftalık planı incele. İsteğe bağlı yerel tarama yalnız 00–11 aralığını okur. 05–08 ve 10 içinde kapatılan işlerin sonuçlarını da inceler. Kaynak kapsamını, izni bekleyen işleri, kritik riskleri, rapor tarihinden sonraki yedi takvim gününe kadar aksiyonları ve eksik sorumluları göster. Mevcut gecikme ile olası riski ayır. Her risk için paket, kaynak, tetikleyici, aksiyon, sorumlu, termin ve kalan riski tek satırda ver. Tüm kritik engelleri ve ardından en fazla üç aksiyonu özetle. Seçilen kayıtlar için mevcut haftalık planı kullan. Günlük dosya oluşturma ve bildirim gönderme.
 
 ## Weekly early warning / Haftalık erken uyarı · `mb risks weekly`
 
@@ -61,3 +61,9 @@ Show urgent holds before ranked risks and the next seven days of actions. Reuse 
 Use the same receipt, ETA, promise and inspection basis as `mb supply`. Show one action per ID with the margin and any contradictory dates. Flag loops in handover prerequisites. Pending evidence cannot support physical progress, service or an extension. Reject inconsistent baseline units.
 
 `mb supply` ile aynı varış, ETA, taahhüt ve muayene esasını kullanın. Kimlik başına tek aksiyonda süre payını ve çelişen tarihleri gösterin. Devir ön koşulu döngülerini belirtin. Bekleyen kanıtla ilerleme, tebliğ veya süre uzatımı doğrulanmaz. Çelişen baz birimlerini reddedin.
+
+### Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam
+
+Flag duplicate headers and interrupted tables with file and line. Put shift notes after the last row. If a source is unavailable, mark the weekly review incomplete and withhold any all-clear until reread.
+
+Yinelenen başlık veya bölünmüş tablo için dosya ve satırı göster. Vardiya notlarını son satırdan sonra tut. Kaynak okunamadığında haftalık incelemeyi eksik işaretle ve tekrar okuyana kadar sorun yok deme.

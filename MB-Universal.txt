@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.35.0
+MB Shipbuilding Project Skill · Universal · v1.36.0
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -106,7 +106,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.35.0 · REV-35 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.36.0 · REV-36 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -247,6 +247,9 @@ Group costs by currency and cost code. Revised budget equals base plus unique si
 
 - **Production and trial verdicts** — Review adverse, conditional, ambiguous or mixed results in registers 05–08 and 10 even when closed. Use a clear final result such as “QC pass”. Keep the original result and link any signed retest. A positive label alone never establishes technical compliance.
 - **İmalat ve deney sonuçları** — 05–08 ve 10 kayıtlarında durum kapalı olsa bile olumsuz, şartlı, belirsiz veya çelişkili sonucu incele. “QC başarılı” gibi açık bir nihai sonuç kullan. İlk sonucu koru ve imzalı tekrar testini bağla. Olumlu ifade tek başına teknik uygunluğu kanıtlamaz.
+
+- **Register integrity and weekly coverage** — Flag duplicate headers and interrupted tables with file and line. Put shift notes after the last row. If a source is unavailable, mark the weekly review incomplete and withhold any all-clear until reread.
+- **Kayıt bütünlüğü ve haftalık kapsam** — Yinelenen başlık veya bölünmüş tablo için dosya ve satırı göster. Vardiya notlarını son satırdan sonra tut. Kaynak okunamadığında haftalık incelemeyi eksik işaretle ve tekrar okuyana kadar sorun yok deme.
 
 === references/activities.md ===
 # Master Newbuilding Activity List / Ana faaliyet listesi
@@ -1159,9 +1162,9 @@ Her önlemi sorumlu, termin, tetikleyici, yedek plan ve dayanakla 00 kaydına ba
 
 ## Weekly integration / Haftalık bağlantı
 
-Review 00 and linked 01–13 rows, WBS and weekly entries within the user’s authorized scope. The optional local screen covers 00, 01, 02, 03, 04, 09 and 11 only. Identify source coverage, unresolved release holds, critical risks, actions due through cutoff + 7 calendar days and missing owners. Distinguish future risk from current delay. Use one line per risk with package, source, trigger, action, owner, due date and residual assessment. Show all critical blockers, then no more than three next actions unless expanded. Use the existing weekly plan for selected writes. No daily file, scheduled scan or outgoing notice.
+Review 00 and linked 01–13 rows, WBS and weekly entries within the user’s authorized scope. The optional local screen covers 00–11 only, including closed production and trial verdicts in 05–08 and 10. Identify source coverage, unresolved release holds, critical risks, actions due through cutoff + 7 calendar days and missing owners. Distinguish future risk from current delay. Use one line per risk with package, source, trigger, action, owner, due date and residual assessment. Show all critical blockers, then no more than three next actions unless expanded. Use the existing weekly plan for selected writes. No daily file, scheduled scan or outgoing notice.
 
-Yetkili kapsamda 00, ilişkili 01–13, WBS ve haftalık planı incele. İsteğe bağlı yerel tarama yalnız 00, 01, 02, 03, 04, 09 ve 11’i okur. Kaynak kapsamını, izni bekleyen işleri, kritik riskleri, rapor tarihinden sonraki yedi takvim gününe kadar aksiyonları ve eksik sorumluları göster. Mevcut gecikme ile olası riski ayır. Her risk için paket, kaynak, tetikleyici, aksiyon, sorumlu, termin ve kalan riski tek satırda ver. Tüm kritik engelleri ve ardından en fazla üç aksiyonu özetle. Seçilen kayıtlar için mevcut haftalık planı kullan. Günlük dosya oluşturma ve bildirim gönderme.
+Yetkili kapsamda 00, ilişkili 01–13, WBS ve haftalık planı incele. İsteğe bağlı yerel tarama yalnız 00–11 aralığını okur. 05–08 ve 10 içinde kapatılan işlerin sonuçlarını da inceler. Kaynak kapsamını, izni bekleyen işleri, kritik riskleri, rapor tarihinden sonraki yedi takvim gününe kadar aksiyonları ve eksik sorumluları göster. Mevcut gecikme ile olası riski ayır. Her risk için paket, kaynak, tetikleyici, aksiyon, sorumlu, termin ve kalan riski tek satırda ver. Tüm kritik engelleri ve ardından en fazla üç aksiyonu özetle. Seçilen kayıtlar için mevcut haftalık planı kullan. Günlük dosya oluşturma ve bildirim gönderme.
 
 ## Weekly early warning / Haftalık erken uyarı · `mb risks weekly`
 
@@ -1172,6 +1175,12 @@ Show urgent holds before ranked risks and the next seven days of actions. Reuse 
 Use the same receipt, ETA, promise and inspection basis as `mb supply`. Show one action per ID with the margin and any contradictory dates. Flag loops in handover prerequisites. Pending evidence cannot support physical progress, service or an extension. Reject inconsistent baseline units.
 
 `mb supply` ile aynı varış, ETA, taahhüt ve muayene esasını kullanın. Kimlik başına tek aksiyonda süre payını ve çelişen tarihleri gösterin. Devir ön koşulu döngülerini belirtin. Bekleyen kanıtla ilerleme, tebliğ veya süre uzatımı doğrulanmaz. Çelişen baz birimlerini reddedin.
+
+### Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam
+
+Flag duplicate headers and interrupted tables with file and line. Put shift notes after the last row. If a source is unavailable, mark the weekly review incomplete and withhold any all-clear until reread.
+
+Yinelenen başlık veya bölünmüş tablo için dosya ve satırı göster. Vardiya notlarını son satırdan sonra tut. Kaynak okunamadığında haftalık incelemeyi eksik işaretle ve tekrar okuyana kadar sorun yok deme.
 
 === references/roles.md ===
 # Role guide / Göreve göre yardım
@@ -2686,17 +2695,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === REV-PLAN.md ===
 # MB Shipbuilding Project Skill · Roadmap / Revizyon planı
 
-**Current release** — REV-35 · v1.35.0
+**Current release** — REV-36 · v1.36.0
 
-**Güncel sürüm** — REV-35 · v1.35.0
+**Güncel sürüm** — REV-36 · v1.36.0
 
-**Next proposal** — REV-36 · Register integrity and weekly coverage
+**Next proposal** — REV-37 · Planning, WBS and supply
 
-**Sıradaki öneri** — REV-36 · Kayıt bütünlüğü ve haftalık kapsam
+**Sıradaki öneri** — REV-37 · Planlama, WBS ve tedarik
 
-**Decision** — Continue the approved package.
+**Decision** — Await scope approval for REV-37. Field validation remains open.
 
-**Karar** — Onaylı pakete devam et.
+**Karar** — REV-37 kapsam onayını bekle. Saha doğrulaması açık.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -2711,7 +2720,7 @@ Audit follow-up / Denetim takibi
 - REV-33 · Verified delivery packages / Doğrulanmış teslim paketleri · Delivered / Tamamlandı
 - REV-34 · Hold points and decision evidence / Bekleme noktaları ve karar kanıtları · Delivered / Tamamlandı
 - REV-35 · Production and trial verdicts / İmalat ve deney sonuçları · Delivered / Tamamlandı
-- REV-36 · Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam · Approved / Onaylandı
+- REV-36 · Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam · Delivered / Tamamlandı
 - REV-37 · Planning, WBS and supply / Planlama, WBS ve tedarik · Proposed / Öneri
 - REV-38 · Claims and notices / Sözleşme ve bildirimler · Proposed / Öneri
 - REV-39 · Project privacy / Proje gizliliği · Proposed / Öneri
@@ -2808,6 +2817,7 @@ Quality review · REV-28–32 / Kalite denetimi · REV-28–32
 | REV-33 | v1.33.0 | Verified delivery packages / Doğrulanmış teslim paketleri |
 | REV-34 | v1.34.0 | Hold points and decision evidence / Bekleme noktaları ve karar kanıtları |
 | REV-35 | v1.35.0 | Production and trial verdicts / İmalat ve deney sonuçları |
+| REV-36 | v1.36.0 | Register integrity and weekly coverage / Kayıt bütünlüğü ve haftalık kapsam |
 
 ## Release checklist / Her revizyonda
 

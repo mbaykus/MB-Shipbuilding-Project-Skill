@@ -33,17 +33,26 @@ def register(root, number):
     rows=[]
     header=[]
     started=False
+    interrupted=None
+    seen=set()
     for line_no, line in enumerate(paths[0].read_text(encoding='utf8').splitlines(),1):
         line = line.strip()
         if not line:
             continue
         if not line.startswith('|'):
             if started:
-                break
+                if interrupted is None:
+                    interrupted=line_no
             continue
+        if interrupted is not None:
+            if cells(line) == ['Date','Record or field','Before','After','Reason and source','Changed by']:
+                break
+            raise ValueError(f'Interrupted table / Bölünmüş tablo · {paths[0].name} L{interrupted} → L{line_no}')
         parts=cells(line)
         if not started:
             if parts[0]=='ID' and 'Evidence' in parts and 'Status' in parts:
+                if len(set(k.casefold() for k in parts)) != len(parts) or '' in parts:
+                    raise ValueError(f'Check headers / Başlıkları doğrula · {paths[0].name} L{line_no}')
                 header=parts
                 started=True
             continue
@@ -51,8 +60,9 @@ def register(root, number):
             raise ValueError(f'Unexpected table layout · {paths[0].name} L{line_no}')
         if not any(parts) or parts[0].startswith('---'):
             continue
-        if not known(parts[0]) or any(r['ID']==parts[0] for r in rows):
-            raise ValueError('Missing or duplicate ID')
+        if not known(parts[0]) or parts[0] in seen:
+            raise ValueError(f'Missing or duplicate ID · {paths[0].name} L{line_no}')
+        seen.add(parts[0])
         rows.append(dict(zip(header,parts)))
     if not started:
         raise ValueError('Missing table')
@@ -217,7 +227,7 @@ def weekly(root, hull, cutoff, scale=False):
         if active(row):
             for ref in re.findall(r'\b[A-Z]+-\d+\b',row['Related IDs']):
                 linked.setdefault(ref,[]).append(row['ID'])
-    for number in (1,2,3,4,9,11):
+    for number in range(1,12):
         try:
             entries=register(root,number)
         except (OSError,ValueError) as error:
@@ -238,6 +248,7 @@ def weekly(root, hull, cutoff, scale=False):
                 item=dict(source=row['ID'],signal=signal,owner=row.get('Owner'),due=row.get('Due'),
                           evidence=row['Evidence'],linked=linked.get(row['ID'],[]))
                 result['escalations' if signal.startswith('Escalate') else 'candidates'].append(item)
+    result['coverage_complete'] = not result['unavailable']
     result['risks'].sort(key=lambda r:(-(r.get('score') or 0),r['due'] or '9999',r['id']))
     return result
 

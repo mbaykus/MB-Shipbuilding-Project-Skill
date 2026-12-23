@@ -78,3 +78,41 @@ class Risks(unittest.TestCase):
             self.assertEqual(out['candidates'][0]['linked'],['RSK-0001'])
             self.assertEqual(len(out['escalations']),1)
             self.assertEqual(before,{f:f.read_bytes() for f in root.rglob('*') if f.is_file()})
+
+    def test_interrupted_or_duplicate_header(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from datetime import date
+        from tools import demo, completion
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)/'demo'
+            demo.create(root)
+            path=next(root.glob('11-*.md'))
+            original=path.read_text()
+            for broken in (original.replace('| NCR-0001 |','Vardiya notu\n| NCR-0001 |'),
+                           original.replace('| Next action |','| Status |'),
+                           original.replace('| Next action |','| status |')):
+                path.write_text(broken)
+                with self.assertRaisesRegex(ValueError,r'11-.* L\d+'):
+                    r.register(root,11)
+                out=r.weekly(root,'NB-DEMO','2028-03-02')
+                self.assertNotIn('11',out['coverage'])
+                self.assertFalse(out['coverage_complete'])
+                self.assertTrue(out['unavailable'][0].startswith('11 '))
+                with self.assertRaises(ValueError):
+                    completion.review(root,'NB-DEMO',date(2028,3,2),'handover',['SW-01'])
+            path.write_text(original.replace('| NCR-0001 |','\n| NCR-0001 |')+'\nEnd note\n')
+            self.assertEqual(r.register(root,11)[0]['ID'],'NCR-0001')
+            self.assertTrue(r.weekly(root,'NB-DEMO','2028-03-02')['coverage_complete'])
+
+    def test_weekly_closed_work_with_adverse_result(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from tools import demo
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)/'demo'
+            demo.create(root)
+            path=next(root.glob('05-*.md'))
+            path.write_text(path.read_text().replace('Demo pass','Başarısız'))
+            out=r.weekly(root,'NB-DEMO','2028-03-02')
+            self.assertIn('WLD-0001',[item['source'] for item in out['candidates']])
