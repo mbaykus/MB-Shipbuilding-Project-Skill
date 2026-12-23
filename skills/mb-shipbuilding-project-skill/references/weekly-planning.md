@@ -89,3 +89,11 @@ Compare block IDs and tonnes per block in both progress and owner reports. A swa
 Recognize full IACS society names and Türk Loydu in register 03. Keep unknown authorities for review. Count open entries in 13 without a decision prefix. Hide their IDs and contents.
 
 03 kaydında IACS üyesi klas kuruluşlarının tam adlarını ve Türk Loydu’nu tanıyın. Bilinmeyen kuruluşları kontrolde tutun. 13 kaydında karar öneki olmayan açık satırların yalnız sayısını verin. Kimlik ve içerik göstermeyin.
+
+**How much changed this week?** Compare reported and accepted work separately. Use hull totals when both exist. Otherwise match block and stage codes with valid values in both reports. Weight the differences with current tonnes × current stage weight. Divide by the matched weight. Show its share of current applicable work. With missing tonnes, label the result “known-tonnage blocks only” and withhold the coverage percentage. If old pair data or overlap is missing, state that no change can be calculated.
+
+**Bu hafta ne kadar ilerledik?** Bildirilen işi ve kabulü ayrı karşılaştırın. Her iki tekne toplamı varsa bunları kullanın. Aksi halde iki raporda da geçerli değeri olan blok ve kademe kodlarını eşleyin. Farkları güncel tonaj × güncel kademe ağırlığıyla çarpıp toplamı ortak ağırlığa bölün. Güncel uygulanabilir işteki ortak payı gösterin. Tonaj eksikse “yalnız tonajı bilinen bloklar” yazın ve kapsam yüzdesi vermeyin. Eski çift verisi veya ortak iş yoksa farkın hesaplanamadığını belirtin.
+
+**NB-DEMO** · With B02/ST-03 unreported, the measurable result is 16.77 at 77.50% coverage. B01/ST-02 moving from 40 to 50 adds 1.94 percentage points on common scope. Label these figures in the owner draft. Count unfinished rows without any plan date by stage as unassessed. Exclude valid non-applicable rows. Group missing actual dates by stage and reason. Keep row details in JSON.
+
+**NB-DEMO** · B02/ST-03 bildirilmemişse hesaplanabilen sonuç 16,77 ve kapsam %77,50 olur. B01/ST-02’nin 40’tan 50’ye çıkması ortak kapsamda +1,94 yüzde puan getirir. Armatör taslağında bu değerlerin kapsamını belirtin. Plan tarihi bulunmayan bitmemiş işleri kademeye göre sayın, gecikmenin değerlendirilemediğini yazın. Geçerli uygulanmaz işleri saymayın. Eksik gerçek tarihleri kademe ve nedene göre gruplayın. Satır ayrıntılarını JSON’da tutun.

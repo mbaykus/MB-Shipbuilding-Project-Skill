@@ -1,0 +1,33 @@
+name: Calculation / Hesaplama
+description: Check a result / Sonucu kontrol edin
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public form. Use NB-DEMO only. For vulnerabilities follow SECURITY.md.
+        Herkese açık form. Yalnız NB-DEMO kullanın. Güvenlik açıkları için SECURITY.md dosyasını izleyin.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Alan
+      multiple: true
+      options:
+        - Progress / İlerleme
+        - Dates / Tarihler
+        - Risk
+        - Coverage / Kapsam
+        - Other / Diğer
+  - type: textarea
+    id: example
+    attributes:
+      label: Inputs, units, expected and actual values / Girdiler, birimler, beklenen ve alınan değerler
+      description: Include any other choice here. / Diğer seçeneğini burada açıklayabilirsiniz.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy / Gizlilik
+      options:
+        - label: No real project data or secrets / Gerçek proje verisi veya gizli bilgi yok
+          required: true

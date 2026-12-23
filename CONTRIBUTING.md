@@ -19,3 +19,15 @@ python3 tools/build_universal.py
 python3 -m unittest discover -s tests
 python3 tools/demo.py
 ```
+
+[Code of conduct / Davranış kuralları](CODE_OF_CONDUCT.md) · [Accessibility / Erişilebilirlik](ACCESSIBILITY.md) · [Issue forms / Bildirim formları](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/issues/new/choose)
+
+For a private contact request, use a blank issue with only the title. Never describe the incident in a public form.
+
+Özel iletişim talebinde yalnızca başlıkla boş kayıt açın. Olayı herkese açık bir formda anlatmayın.
+
+## Release review / Yayın incelemesi
+
+After approval, push the reviewed main commit and its annotated tag. Wait for Community checks on main. Run “Prepare release draft” on main. It checks VERSION against the tag and commit, then prepares the first CHANGELOG entry and three downloads (project ZIP, Universal and Quick). Inspect the draft and files before publishing as Latest. A tag alone does not update Latest. Do not move past tags or overwrite earlier releases.
+
+Onaydan sonra incelenen main commit’ini ve açıklamalı etiketi gönderin. Ana dalın Community checks sonucunu bekleyin. Ana dalda “Prepare release draft” işini çalıştırın. VERSION, etiket ve commit eşleştirilir. CHANGELOG’un ilk kaydı ve üç indirme dosyası (proje ZIP’i, Universal ve Quick) hazırlanır. Taslağı ve dosyaları inceleyip Latest olarak yayımlayın. Etiket tek başına Latest bilgisini değiştirmez. Eski etiketleri taşımayın veya önceki yayınların üzerine yazmayın.

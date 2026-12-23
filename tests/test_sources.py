@@ -261,3 +261,44 @@ class Sources(unittest.TestCase):
         for raw,expected in [('50.0',0),('51',1)]:
             b=xlsx(self.root/'other.xlsx',[self.rows[0],['B01',raw]])
             self.assertEqual(len(self.read('--preview','S1',a,'--preview','S2',b)['conflicts']),expected)
+
+    def test_subtotal_counts(self):
+        self.rows.extend([[v,1] for v in ['7 blok','7 blok','1 blok','1 block','8 BLOCKS']])
+        data=self.preview()
+        self.assertEqual(len(data['tables']['Progress']),6)
+        self.assertEqual(sum('Toplam' in s for s in data['issues']),5)
+        self.rows.append(['b01',1])
+        self.assertIn('duplicate ID',self.read('--preview','S1',xlsx(self.file,self.rows),fail=True))
+
+    def test_numeric_mass(self):
+        self.maps=self.maps[:1]+[['S1','Steel',1,'B','Tonnes (t)','','none']]
+        self.rows=[['Code','t'],['B01',('n','<v>32.178</v>')],['B02','1.200'],['B03',('n','<v>100</v>')]]
+        data=self.preview()
+        self.assertEqual([r['Tonnes (t)'] for r in data['tables']['Blocks']],['32.1780','1.200','100'])
+        self.assertEqual(sum('Ondalık ayırıcı' in s for s in data['issues']),1)
+
+    def test_sheet_noise(self):
+        self.maps=self.maps[:1]+[['S1','Steel',1,'B','Baseline start','ST-01','date']]
+        zero=('n','<f>0</f><v>0</v>')
+        self.rows=[['Code','Date','Extra','Note',''],['B01',zero],['B02',zero],['B03','bad'],[],[]]
+        data=self.preview()
+        notes=data['issues']
+        self.assertIn('Steel!B4',notes[0])
+        self.assertEqual(sum('Eşlenmedi' in n for n in notes),1)
+        self.assertEqual(sum('Kimlik boş' in n for n in notes),1)
+        self.assertNotIn('Steel!E',str(notes))
+        self.assertIn('Steel!B · 2',str(notes))
+        self.assertIn('B3',str(data['issue_details']))
+        self.assertFalse(data['tables']['Progress'][0]['Baseline start'])
+
+    def test_conflict_addresses(self):
+        data=self.two_sheets([['Code','Cut'],['B02',51]],'Reported %','none')
+        self.assertIn('Steel!B3',str(data['conflicts']))
+        self.assertIn('Plan!B2',str(data['conflicts']))
+
+    def test_zero_date_without_transform(self):
+        self.maps=self.maps[:1]+[['S1','Steel',1,'B','Updated','ST-01','none']]
+        self.rows=[['Code','Date'],['B01',('n','<v>0</v>')],['B02','0']]
+        data=self.preview()
+        self.assertEqual([r['Updated'] for r in data['tables']['Progress']],['','0'])
+        self.assertIn('Steel!B2',str(data['issue_details']))

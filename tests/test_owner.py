@@ -163,3 +163,27 @@ class Owner(unittest.TestCase):
         self.assertIn('D-1',text)
         for token in ('D-2','D-3','hidden','Private-DEMO'):
             self.assertNotIn(token,text)
+
+    def test_missing_plan(self):
+        for row in self.demo.rows:
+            row[4:8]=['']*4
+        self.demo.run_report()
+        self.assertIn('Plan tarihi yok, gecikme kontrol edilemedi · 5 iş',self.report('--lang','tr'))
+        self.assertIn('5 tasks',self.report())
+
+    def test_scope_and_weekly(self):
+        self.assertNotIn('Hesaplanabilen kapsam',self.report('--lang','tr'))
+        self.demo.rows[-1][2]=''
+        self.demo.rows[1][2]=40
+        prev=self.root/'previous.json'
+        prev.write_text(json.dumps(self.demo.run_report(report='2027-01-05')),encoding='utf-8')
+        self.demo.rows[1][2]=50
+        self.demo.run_report()
+        text=self.report('--lang','tr','--previous',prev)
+        self.assertIn('Hesaplanabilen kapsam 16,77 (kapsam %77,50)',text)
+        self.assertIn('Ortak kapsamda fark',text)
+        self.assertIn('+1,94',text)
+        self.assertNotIn('hesaplanamadı',text)
+        self.demo.blocks.append(['B03','','',''])
+        self.demo.run_report()
+        self.assertIn('tonajı bilinen bloklar',self.report('--lang','tr'))

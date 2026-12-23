@@ -1,14 +1,14 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-46.1
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · REV-46.2
 
 [Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
 
-REV-46.1 · v1.46.1 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+REV-46.2 · v1.46.2 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**REV-46.1 · v1.46.1** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**REV-46.2 · v1.46.2** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -1362,9 +1362,9 @@ Döngüsel tekrar testlerini ve muayeneye bağlı açık NCR kayıtlarını işa
 
 ## Block report comparison / Blok raporu karşılaştırması
 
-For `mb progress`, compare an earlier same-hull JSON report with `--previous old.json`. Show reported and accepted changes in percentage points only where both totals exist. Flag changes in tonnes, stages, weights or exclusions and unknown prior weights. Group missing inputs in one question.
+For `mb progress`, compare an earlier same-hull JSON report with `--previous old.json`. Use common scope when a hull total is missing. Flag changes in tonnes, stages, weights or exclusions and unknown prior weights. Group missing inputs in one question.
 
-`mb progress` ile aynı teknenin eski JSON raporunu `--previous old.json` üzerinden karşılaştırın. İki toplam da biliniyorsa bildirilen ve kabul edilen farkları yüzde puanla verin. Tonaj, kademe, ağırlık veya kapsam değişimini ve eski ağırlık eksiklerini belirtin. Eksikleri tek soruda gruplayın.
+`mb progress` ile aynı teknenin eski JSON raporunu `--previous old.json` üzerinden karşılaştırın. Tekne toplamı eksikse ortak kapsamı kullanın. Tonaj, kademe, ağırlık veya kapsam değişimini ve eski ağırlık eksiklerini belirtin. Eksikleri tek soruda gruplayın.
 
 **Can an unverified exclusion hide a delay?** Keep it missing in all series. If the selected finish is overdue or unusable, flag the delay as unknown. Unknown acceptance placeholders are blank. Check a valid actual finish below 100% reported.
 
@@ -1429,3 +1429,21 @@ Recognize full IACS society names and Türk Loydu in register 03. Keep unknown a
 If lead time, inspection days or order date is invalid, keep the order status unknown. Name the invalid field and flag a valid recorded latest order date that has passed. Do not infer days late.
 
 Tedarik süresi, muayene günü veya sipariş tarihi hatalıysa durumu belirsiz tutun. Hatalı alanı belirtin. Geçerli kayıtlı son sipariş tarihi geçmişse gösterin. Gecikme günü hesaplamayın.
+
+## Partial reports / Eksik verili raporlar
+
+**How much changed this week?** Compare reported and accepted work separately. Use hull totals when both exist. Otherwise match block and stage codes with valid values in both reports. Weight the differences with current tonnes × current stage weight. Divide by the matched weight. Show its share of current applicable work. With missing tonnes, label the result “known-tonnage blocks only” and withhold the coverage percentage. If old pair data or overlap is missing, state that no change can be calculated.
+
+**Bu hafta ne kadar ilerledik?** Bildirilen işi ve kabulü ayrı karşılaştırın. Her iki tekne toplamı varsa bunları kullanın. Aksi halde iki raporda da geçerli değeri olan blok ve kademe kodlarını eşleyin. Farkları güncel tonaj × güncel kademe ağırlığıyla çarpıp toplamı ortak ağırlığa bölün. Güncel uygulanabilir işteki ortak payı gösterin. Tonaj eksikse “yalnız tonajı bilinen bloklar” yazın ve kapsam yüzdesi vermeyin. Eski çift verisi veya ortak iş yoksa farkın hesaplanamadığını belirtin.
+
+**NB-DEMO** · With B02/ST-03 unreported, the measurable result is 16.77 at 77.50% coverage. B01/ST-02 moving from 40 to 50 adds 1.94 percentage points on common scope. Label these figures in the owner draft. Count unfinished rows without any plan date by stage as unassessed. Exclude valid non-applicable rows. Group missing actual dates by stage and reason. Keep row details in JSON.
+
+**NB-DEMO** · B02/ST-03 bildirilmemişse hesaplanabilen sonuç 16,77 ve kapsam %77,50 olur. B01/ST-02’nin 40’tan 50’ye çıkması ortak kapsamda +1,94 yüzde puan getirir. Armatör taslağında bu değerlerin kapsamını belirtin. Plan tarihi bulunmayan bitmemiş işleri kademeye göre sayın, gecikmenin değerlendirilemediğini yazın. Geçerli uygulanmaz işleri saymayın. Eksik gerçek tarihleri kademe ve nedene göre gruplayın. Satır ayrıntılarını JSON’da tutun.
+
+**Excel** · Skip subtotal IDs such as “7 blok”, “1 block” and “8 blocks”. Reject duplicate real IDs on one sheet. Write numeric tonnes such as 32.178 as 32.1780. Keep separator warnings for text such as 1.200. Treat numeric zero in a date mapping as blank and count it by column. Group empty IDs and unmapped columns by sheet. Ignore unused empty columns without headers. Show errors, invalid dates and conflicts first with their addresses.
+
+**Excel** · “7 blok”, “1 block” ve “8 blocks” gibi ara toplamları atlayın. Aynı sayfada yinelenen gerçek kodları reddedin. Sayısal 32.178 tonajını 32.1780 yazın. Metin 1.200 için ayırıcı uyarısını koruyun. Tarih dönüşümündeki sayısal sıfırı boş bırakıp sütuna göre sayın. Boş kimlikleri ve eşlenmemiş sütunları sayfaya göre gruplayın. Kullanılmayan başlıksız ve boş sütunları atlayın. Hataları, geçersiz tarihleri ve çelişkileri adresleriyle önce gösterin.
+
+**Trend** · Accept ↑ Rising, → Stable and ↓ Falling. Warn if the arrow contradicts the word or the word is unknown. Preserve the entry.
+
+**Eğilim** · ↑ Artıyor, → Sabit ve ↓ Azalıyor geçerlidir. Ok ve sözcük çelişiyorsa veya sözcük bilinmiyorsa uyarın. Kaydı koruyun.

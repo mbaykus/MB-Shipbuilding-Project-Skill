@@ -1,0 +1,32 @@
+name: Feature request / Özellik önerisi
+description: Suggest a change / Değişiklik önerin
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public form. Use NB-DEMO only. For vulnerabilities follow SECURITY.md.
+        Herkese açık form. Yalnız NB-DEMO kullanın. Güvenlik açıkları için SECURITY.md dosyasını izleyin.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Alan
+      multiple: true
+      options:
+        - Tracking / Takip
+        - Reporting / Raporlama
+        - Usability / Kullanım kolaylığı
+        - Other / Diğer
+  - type: textarea
+    id: example
+    attributes:
+      label: Task, current friction and desired outcome / Görev, zorluk ve beklenen fayda
+      description: Include any other choice here. / Diğer seçeneğini burada açıklayabilirsiniz.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy / Gizlilik
+      options:
+        - label: No real project data or secrets / Gerçek proje verisi veya gizli bilgi yok
+          required: true

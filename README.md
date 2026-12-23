@@ -2,7 +2,7 @@
 
 # ![MB Shipbuilding Project Skill](docs/assets/shipyard.svg)
 
-[![v1.46.1](https://img.shields.io/badge/v1.46.1-REV--46.1-0c435c)](CHANGELOG.md)
+[![v1.46.2](https://img.shields.io/badge/v1.46.2-REV--46.2-0c435c)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 [![Checks / Testler](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions/workflows/checks.yml/badge.svg)](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions)
 [![Registers / Kayıtlar](https://img.shields.io/badge/registers-14-187b87)](templates/nb-tracker)
@@ -590,6 +590,8 @@ Her güncellemeden sonra değişiklikleri inceleyin. Klas, bayrak, emniyet ve s�
 [Release history / Sürüm geçmişi](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Roadmap / Revizyon planı](REV-PLAN.md)
 
 ## Contributing / Katkı
+
+[Report a problem or idea / Sorun veya öneri bildir](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/issues/new/choose) · [Code of conduct / Davranış kuralları](CODE_OF_CONDUCT.md) · [Accessibility / Erişilebilirlik](ACCESSIBILITY.md) · [Private reporting / Özel bildirim](SECURITY.md)
 
 Open a pull request with synthetic examples, keep all 14 templates blank and check the ID map against SKILL.md. Test in a disposable project with one overdue item and one missing reference.
 

@@ -1,0 +1,33 @@
+name: Documentation / Belge ve erişilebilirlik
+description: Report a barrier or unclear text / Engel veya belirsiz metin bildirin
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public form. Use NB-DEMO only. For vulnerabilities follow SECURITY.md.
+        Herkese açık form. Yalnız NB-DEMO kullanın. Güvenlik açıkları için SECURITY.md dosyasını izleyin.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Alan
+      multiple: true
+      options:
+        - Guide / Kılavuz
+        - Translation / Çeviri
+        - Accessibility / Erişilebilirlik
+        - Example / Örnek
+        - Other / Diğer
+  - type: textarea
+    id: example
+    attributes:
+      label: Page, environment, task and desired change / Sayfa, ortam, görev ve öneri
+      description: Include any other choice here. / Diğer seçeneğini burada açıklayabilirsiniz.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy / Gizlilik
+      options:
+        - label: No real project data or secrets / Gerçek proje verisi veya gizli bilgi yok
+          required: true

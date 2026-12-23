@@ -148,8 +148,15 @@ def risk_details(row, level):
     messages = []
     if level=='Critical' and not known(plan):
         messages.append('Missing fallback / yedek plan eksik')
-    if known(trend) and canonical(trend) not in ('rising','stable','falling','artıyor','sabit','azalıyor'):
-        messages.append('Check trend / eğilimi doğrulayın')
+    if known(trend):
+        expected = {'rising':'↑', 'artıyor':'↑', 'stable':'→', 'sabit':'→', 'falling':'↓', 'azalıyor':'↓'}
+        word = canonical(trend)
+        arrow = word[0] if word.startswith(('↑','→','↓')) else ''
+        direction = expected.get(word[len(arrow):].strip())
+        if not direction:
+            messages.append('Check trend / eğilimi doğrulayın')
+        elif arrow and arrow != direction:
+            messages.append('Arrow conflicts with trend / Ok ile eğilim çelişiyor')
     return dict(fallback=plan,trend=trend,warnings=messages)
 
 

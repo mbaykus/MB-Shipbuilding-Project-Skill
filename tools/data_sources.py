@@ -154,6 +154,9 @@ def columns(target):
                 if x.startswith('| ID |'))
 
 
+DATE_FIELDS = {'Baseline start','Baseline finish','Revised start','Revised finish','Actual start',
+               'Actual finish','Updated','Due','Promised arrival','Required on site','Build due',
+               'Build complete','Shipped','ETA','Received','Released','Latest order','Order date'}
 NUMERIC = {'Reported %','Accepted %','Tonnes (t)','Inspection days','Lead days','Impact','Probability'}
 
 
@@ -193,6 +196,8 @@ def transform(raw,field,mode,epoch,loc,issues):
         if mode=='x100' or field in NUMERIC:
             if getattr(raw,'numeric',False):
                 raw=excel_number(raw)
+                if field=='Tonnes (t)' and re.fullmatch(r'[0-9]+[.][0-9]{3}',raw):
+                    raw+='0'
             elif re.fullmatch(r'[1-9][0-9]{0,2}[.,][0-9]{3}',raw):
                 issues.append(f'{loc} {raw} · Check decimal separator / Ondalık ayırıcıyı doğrulayın')
             value=bp.number(raw,field)
@@ -210,7 +215,15 @@ def transform(raw,field,mode,epoch,loc,issues):
         return ''
 
 
-def mapped_rows(sheet,rows,maps,target,epoch,issues,errors,summaries):
+class MappedValue(str):
+    # Keep cell provenance through wide-to-long conversion and sheet merges.
+    def __new__(cls, text, address):
+        value=super().__new__(cls,text)
+        value.address=address
+        return value
+
+
+def mapped_rows(sheet,rows,maps,target,epoch,issues,errors,summaries,details):
     block=target=='BLOCK-PROGRESS'
     fields=columns('Blocks')+columns('Progress') if block else columns(target)
     numbers={m[2] for m in maps}
@@ -260,8 +273,13 @@ def mapped_rows(sheet,rows,maps,target,epoch,issues,errors,summaries):
         if count:
             summaries.append(f'Cached formula results at last save / {label} · {count} hücre · '
                              'formül sonucu, dosyanın son kaydedildiği hâli')
-    for col in sorted(available-used):
-        issues.append(f'{sheet}!{col} {header.get(col,"")} · Unmapped / Eşlenmedi')
+    populated={col for n,row in rows.items() if n>=start for col,c in row.items() if c or c.error}
+    unmapped=[f'{sheet}!{col} {header.get(col,"")}'.rstrip() for col in sorted(populated-used)]
+    if unmapped:
+        details['unmapped']=unmapped
+        summaries.append(f'{sheet} · Unmapped / Eşlenmedi · '+', '.join(unmapped))
+    blanks=[]
+    zero_dates=defaultdict(set)
     ratios=defaultdict(list)
     id_field='Block' if block else 'ID'
     if (id_field,'') not in bindings:
@@ -275,16 +293,25 @@ def mapped_rows(sheet,rows,maps,target,epoch,issues,errors,summaries):
     for n in range(start+1,max(rows)+1):
         row=rows.get(n,{})
         ident=row.get(bindings[id_field,''][0],'')
-        if block and canonical(ident) in ('total','subtotal','grand total','toplam','ara toplam','genel toplam'):
-            issues.append(f'{sheet}!{n} {ident} · Review total row / Toplam satırını doğrulayın')
+        if block and (canonical(ident) in ('total','subtotal','grand total','toplam','ara toplam','genel toplam')
+                      or re.fullmatch(r'[0-9]+\s+(blok|blocks?)',canonical(ident))):
+            issues.append(f'{sheet}!{n} {ident} · Skipped subtotal / Toplam satırı atlandı')
             continue
         if not known(ident):
-            issues.append(f'{sheet}!{n} · Skipped blank ID / Kimlik boş, atlandı')
+            blanks.append(n)
             continue
         base={}
         wide=defaultdict(dict)
         for (field,stage),(col,mode) in bindings.items():
-            value=transform(row.get(col,''),field,mode,epoch,f'{sheet}!{col}{n}',issues)
+            raw=row.get(col,'')
+            loc=f'{sheet}!{col}{n}'
+            if (mode=='date' or field in DATE_FIELDS) and getattr(raw,'numeric',False) and re.fullmatch(
+                    r'[+-]?0+(?:[.]0+)?(?:[eE][+-]?[0-9]+)?',raw):
+                zero_dates[col].add(loc)
+                value=''
+            else:
+                target_notes=errors if mode=='date' else issues
+                value=MappedValue(transform(raw,field,mode,epoch,loc,target_notes),loc)
             if field.endswith('%') and mode=='none' and value and not bp.not_applicable(value):
                 ratios[col].append(bp.number(value,field))
             (wide[stage] if stage else base)[field]=value
@@ -301,6 +328,13 @@ def mapped_rows(sheet,rows,maps,target,epoch,issues,errors,summaries):
             yield 'Progress',progress
         elif len(progress)>1 or len(base)==1:
             issues.append(f'{sheet}!{n} Stage · Map stage / Kademeyi eşleyin')
+    if blanks:
+        details['blank_ids']=blanks
+        summaries.append(f'{sheet} · Skipped blank IDs / Kimlik boş, atlandı · {len(blanks)}'
+                         f' · {blanks[0]}–{blanks[-1]}')
+    for col,locations in zero_dates.items():
+        details.setdefault('zero_dates',{})[col]=sorted(locations)
+        summaries.append(f'{sheet}!{col} · {len(locations)} · Zero dates left blank / Sıfır tarihler boş bırakıldı')
     for col,values in ratios.items():
         if values and max(values)<=1:
             issues.append(f'{sheet}!{col} · Possible fraction, select x100 / oran olabilir, x100 seçin')
@@ -350,15 +384,16 @@ def check_dates(table, row, label, issues):
             continue
         try:
             if bp.parse_day(row[finish]) < bp.parse_day(row[start]):
-                issues.append(f'{label} {finish} before start / {start} öncesinde')
+                issues.append(f'{label} {getattr(row[finish],"address","")} {finish} before start / {start} öncesinde')
         except ValueError:
-            issues.append(f'{label} {start}, {finish} · Expected / Beklenen YYYY-MM-DD')
+            issues.append(f'{label} {getattr(row[start],"address","")} {getattr(row[finish],"address","")} {start}, {finish} · Expected / Beklenen YYYY-MM-DD')
 
 
 def preview(root, requests=()):
     hull,stamp,sources,maps=catalog(root)
     issues,conflicts=[],[]
     errors,summaries=[],[]
+    details=[]
     tables=defaultdict(list)
     batches=defaultdict(list)
     observations=defaultdict(list)
@@ -397,7 +432,9 @@ def preview(root, requests=()):
             if sheet not in sheets:
                 notes.append(f'{sheet} · Missing sheet / Sayfa yok')
                 continue
-            for table,values in mapped_rows(sheet,sheets[sheet],bindings,target,epoch,notes,cell_errors,cached):
+            detail=dict(source=sid,sheet=sheet)
+            details.append(detail)
+            for table,values in mapped_rows(sheet,sheets[sheet],bindings,target,epoch,notes,cell_errors,cached,detail):
                 ident=identity(table,values)
                 if (table,ident) in ids:
                     raise ValueError(f'{sid} {sheet} {table} {"/".join(ident)}: duplicate ID / yinelenen kimlik')
@@ -413,7 +450,7 @@ def preview(root, requests=()):
                     row[field]=''
                 else:
                     row[field]=present[0] if present else ''
-            check_dates(table,row,f'{sid} {"/".join(ident)}',issues)
+            check_dates(table,row,f'{sid} {"/".join(ident)}',errors)
             tables[table].append(row)
             batches[sid,table].append(row)
         errors.extend(f'{sid} · {msg}' for msg in cell_errors)
@@ -434,12 +471,13 @@ def preview(root, requests=()):
         for field in columns(table):
             if field in ('ID','Block','Stage'):
                 continue
-            values=[dict(source=s,date=d,authority=a,value=r[field],sheet=sheet)
+            values=[dict(source=s,date=d,authority=a,value=r[field],sheet=sheet,
+                         address=getattr(r[field],'address',''))
                     for s,d,a,r,sheet in records if known(r.get(field))]
             if len({comparison_key(field,v['value']) for v in values})>1:
                 conflicts.append(dict(table=table,id='/'.join(ident),field=field,values=values))
     return dict(hull=hull,date=stamp,sources=list(sources.values()),issues=errors+issues+summaries,
-                conflicts=conflicts,tables=dict(tables),markdown=markdown(batches) if requests else '')
+                issue_details=details,conflicts=conflicts,tables=dict(tables),markdown=markdown(batches) if requests else '')
 
 
 def render(data):
@@ -448,11 +486,11 @@ def render(data):
         lines.append(' · '.join(row[k] or '—' for k in ('Source ID','Report','Last data date','status')))
     if not data['sources']:
         lines.append('No sources / Kaynak yok')
-    lines.extend(data['issues'])
     for item in data['conflicts']:
-        values=' | '.join(f"{v['source']} {v['sheet']} ({v['date'] or '—'}, {v['authority']}) {v['value']}"
+        values=' | '.join(f"{v['source']} {v['address'] or v['sheet']} ({v['date'] or '—'}, {v['authority']}) {v['value']}"
                           for v in item['values'])
         lines.append(f"Conflict / Çelişki · {item['table']} {item['id']} {item['field']} · {values}")
+    lines.extend(data['issues'])
     lines.append(data['markdown'])
     return '\n'.join(lines)
 

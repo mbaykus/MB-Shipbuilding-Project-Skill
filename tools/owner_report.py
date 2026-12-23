@@ -137,7 +137,13 @@ def report(root, hull, cutoff, lang='en', details=(), previous=None):
             coverage=fmt(item['coverage'])
             if item['partial'] and item['coverage']==100:
                 coverage='<100'
-            metrics.append(f"{labels[key]} {fmt(item['hull'])} ({coverage})")
+            if item['hull'] is None and item['scope'] is not None:
+                limit = (tr('known-tonnage blocks only','yalnız tonajı bilinen bloklar')
+                         if item['coverage'] is None else tr(f'coverage {coverage}%',f'kapsam %{coverage}'))
+                label = tr('Measurable scope','Hesaplanabilen kapsam')
+                metrics.append(f"{labels[key]} · {label} {fmt(item['scope'])} ({limit})")
+            else:
+                metrics.append(f"{labels[key]} {fmt(item['hull'])} ({coverage})")
         lines.append(' · '.join(metrics))
         for key in ('reported','accepted'):
             comparisons=[]
@@ -150,9 +156,10 @@ def report(root, hull, cutoff, lang='en', details=(), previous=None):
             lines.append(labels[key]+tr(' Δ pp · ',' Δ yüzde puan · ')+' · '.join(comparisons))
         if previous:
             delta=bp.previous(progress,previous)
-            lines.append(tr('Change since ','Fark ')+delta['date']+' · '+
-                         ' · '.join(labels[k]+' '+fmt(delta[k],True) for k in ('reported','accepted'))+
-                         tr(' pp',' yüzde puan'))
+            totals = [labels[k]+' '+fmt(delta[k],True) for k in ('reported','accepted')
+                      if k not in delta['common']]
+            lines.append(tr('Change since ','Fark ')+delta['date']+
+                         (' · '+' · '.join(totals)+tr(' pp',' yüzde puan') if totals else ''))
             if delta['scope_changed']:
                 lines.append(tr('Scope changed. Change includes scope effects.','Kapsam değişti, fark yalnız yapılan işi göstermez.'))
             if delta['block_tonnes_unknown']:
@@ -160,7 +167,13 @@ def report(root, hull, cutoff, lang='en', details=(), previous=None):
                                 'Önceki raporda blok tonajı değişimi denetlenemedi'))
             if delta['weights_unknown']:
                 lines.append(tr('Previous weights unknown','Önceki ağırlıklar bilinmiyor'))
-            if None in (delta['reported'],delta['accepted']):
+            for key,item in delta['common'].items():
+                share = '<100' if item['partial'] and item['coverage']==100 else fmt(item['coverage'])
+                limit = (tr('known-tonnage blocks only','yalnız tonajı bilinen bloklar')
+                         if item['coverage'] is None else tr(f'coverage {share}%',f'kapsam %{share}'))
+                lines.append(labels[key] + tr(' · Common scope change ',' · Ortak kapsamda fark ')+
+                             fmt(item['pp'],True)+tr(' pp',' yüzde puan')+f' ({limit})')
+            if any(delta[k] is None and k not in delta['common'] for k in ('reported','accepted')):
                 lines.append(tr('Missing hull total prevents comparison','Tekne yüzdesi eksik, ilgili fark hesaplanamadı'))
         count=len(progress['not_applicable'])
         if count:
@@ -188,7 +201,10 @@ def report(root, hull, cutoff, lang='en', details=(), previous=None):
             reason=('unverified exclusion' if 'Uygulanmaz' in item['reason'] else
                     'missing progress' if item['finish'] else 'invalid plan')
             pending.append(item['pair']+' '+tr(reason,item['reason']))
-        list_rows(late,pending)
+        if late or pending or not progress['unplanned']:
+            list_rows(late,pending)
+        if progress['unplanned']:
+            lines.append(bp.unplanned_note(progress, lang=='en'))
 
     section(tr('Open class comments','Açık klas yorumları'),source(3))
     comments,pending=[],[]

@@ -210,6 +210,7 @@ def read_pair(row, cutoff, warnings, late, late_unknown, future):
                                      baseline_info=ends['base'].isoformat() if not finish
                                      and source == 'revised' and 'base' in ends else None))
         return {}
+    values['unplanned'] = not has_plan and reported != 100
     if has_plan and not finish and reported != 100:
         late_unknown.append(dict(pair=key, reason=f'{LABELS[source]} bitişi eksik veya geçersiz',
                                  source=source, finish=None,
@@ -338,6 +339,14 @@ def snapshot(root):
     # Separate only validated exclusions after checking duplicates and absent rows.
     omitted = {k: v['reason'] for k, v in records.items() if 'reason' in v}
     applicable = {k: v for k, v in records.items() if k not in omitted}
+    unplanned = {}
+    pair_values = []
+    for (block, stage), record in applicable.items():
+        if record.get('unplanned'):
+            unplanned[stage] = unplanned.get(stage, 0) + 1
+        pair_values.append(dict(block=block, stage=stage, **{
+            name: float(record[name]) if record.get(name) is not None else None
+            for name in ('reported', 'accepted')}))
     omitted_share = None
     if None not in tonnes.values():
         skipped = sum((tonnes[b] * weights[s] for b, s in omitted), ZERO)
@@ -351,9 +360,49 @@ def snapshot(root):
                 block_count=len(included), total_tonnes=float(total) if included else None,
                 not_applicable=[dict(pair='/'.join(k), reason=v) for k, v in omitted.items()],
                 not_applicable_share=omitted_share,
+                unplanned=unplanned, pair_values=pair_values,
                 mass_notes=mass_notes, future_pairs=len(future), late_unknown=late_unknown,
                 excluded=[b for b, t in tonnes.items() if t is None],
                 series=series, comparisons=comparisons, warnings=warnings, late=late)
+
+
+def unplanned_note(data, english=False):
+    counts = data['unplanned']
+    count = sum(counts.values())
+    label = (f'No plan dates, delay not assessed · {count} tasks' if english else
+             f'Plan tarihi yok, gecikme kontrol edilemedi · {count} iş')
+    return label + ' · ' + ', '.join(f'{stage} ({n})' for stage,n in counts.items())
+
+
+def common_change(current, old, field):
+    # Use the current applicable work for the denominator, including missing rows.
+    def index(data):
+        result = {}
+        for pair in data['pair_values']:
+            key = canonical(pair['block']), canonical(pair['stage'])
+            value = pair[field]
+            if key in result or (value is not None and
+                                 (type(value) not in (float, int) or not 0 <= value <= 100)):
+                raise ValueError
+            result[key] = None if value is None else Decimal(str(value))
+        return result
+
+    before, after = index(old), index(current)
+    tonnes = {canonical(k): Decimal(str(v)) for k,v in current['block_tonnes'].items() if v is not None}
+    weights = {canonical(k): Decimal(str(v)) for k,v in current['stage_weights'].items()}
+    total = covered = change = ZERO
+    for key, value in after.items():
+        block, stage = key
+        if block not in tonnes:
+            continue
+        mass = tonnes[block] * weights[stage]
+        total += mass
+        if value is not None and before.get(key) is not None:
+            covered += mass
+            change += mass * (value - before[key])
+    if covered:
+        return dict(pp=rounded(change / covered), partial=covered < total or bool(current['excluded']),
+                    coverage=None if current['excluded'] else rounded(100 * covered / total))
 
 
 def compare(current, old):
@@ -370,13 +419,17 @@ def compare(current, old):
                    or (not mass_unknown and masses(old) != masses(current))
                    or pairs(old) != pairs(current)
                    or (not unknown and old['stage_weights'] != current['stage_weights']))
-        result = dict(date=old['date'], scope_changed=changed, weights_unknown=unknown,
+        result = dict(date=old['date'], common={}, scope_changed=changed, weights_unknown=unknown,
                       block_tonnes_unknown=mass_unknown)
         for field in ('reported', 'accepted'):
             before, after = (data['series'][field]['hull'] for data in (old, current))
             if before is not None and (type(before) not in (float, int) or not 0 <= before <= 100):
                 raise ValueError
             result[field] = None if None in (before, after) else rounded(Decimal(str(after))-Decimal(str(before)))
+            if result[field] is None and old.get('pair_values') and current.get('pair_values'):
+                change = common_change(current, old, field)
+                if change:
+                    result['common'][field] = change
         return result
     except (ValueError, KeyError, AttributeError, TypeError):
         raise ValueError('Previous JSON: same hull, earlier YYYY-MM-DD and 0–100 percentages required / '
@@ -409,6 +462,10 @@ def render(result):
             value = delta[field]
             diff = (f'{value:+.2f} yüzde puan'.replace('.', ',') if value is not None
                     else 'Tekne yüzdesi eksik, fark hesaplanamadı')
+            if field in delta['common']:
+                item = delta['common'][field]
+                scope = 'yalnız tonajı bilinen bloklar' if item['coverage'] is None else 'kapsam ' + share(item)
+                diff = f"Ortak kapsamda fark {item['pp']:+.2f} yüzde puan".replace('.', ',') + ' · ' + scope
             lines.append(LABELS[field] + ' · ' + diff)
         if delta['scope_changed']:
             lines.append('Kapsam değişti, fark yalnız yapılan işi göstermez')
@@ -502,7 +559,9 @@ def render(result):
     lines.append('\nGeciken işler')
     for pair, source, finish, value in result['late']:
         lines.append(f'{pair} · {LABELS[source]} · {finish} · bildirilen {pct(value)}')
-    if not result['late']:
+    if result['unplanned']:
+        lines.append(unplanned_note(result))
+    elif not result['late']:
         lines.append('Kesin geciken iş yok, aşağıdakiler değerlendirilemedi.' if result['late_unknown']
                      else 'Mevcut verilerde tespit edilmedi.')
     if result['late_unknown']:
@@ -519,7 +578,19 @@ def render(result):
 
 def finish_report(lines, result, omitted):
     if result['warnings']:
-        lines.extend(['\nKontrol gereken kayıtlar', *result['warnings']])
+        lines.append('\nKontrol gereken kayıtlar')
+        stages = {f"{r['block']}/{r['stage']}":r['stage'] for r in result['pair_values']}
+        counts = {}
+        for warning in result['warnings']:
+            pair, _, reason = warning.rpartition(' · ')
+            if pair in stages and reason in ('İlerleme var, gerçek başlangıç yok', '%100, gerçek bitiş yok'):
+                key = stages[pair], reason
+                counts.setdefault(key, []).append(pair)
+            else:
+                lines.append(warning)
+        for (stage, reason), pairs in counts.items():
+            label = pairs[0] if len(pairs)==1 else f'{stage} · {len(pairs)} iş'
+            lines.append(f'{label} · {reason}')
     if omitted:
         lines.append('\nUygulanmayan işler')
         for stage, entries in omitted.items():

@@ -628,3 +628,72 @@ class BlockProgress(unittest.TestCase):
         diff = compare(now,old)
         self.assertFalse(diff['scope_changed'])
         self.assertIn('blok tonajı değişimi denetlenemedi',render(now | {'previous':diff}))
+
+    def test_unplanned_work(self):
+        for row in self.rows:
+            row[4:8]=['']*4
+        out=self.run_report()
+        self.assertIn('Plan tarihi yok, gecikme kontrol edilemedi · 5 iş',render(out))
+        self.assertNotIn('tespit edilmedi',render(out))
+        self.assertEqual(out['unplanned'],{'ST-01':1,'ST-02':2,'ST-03':2})
+        self.rows[-1][2:4]=['Uygulanmaz','Uygulanmaz']
+        self.rows[-1][10]='NB-DEMO'
+        self.assertEqual(self.run_report()['unplanned']['ST-03'],1)
+
+    def test_stage_unplanned(self):
+        for row in self.rows[1::3]:
+            row[4:8]=['']*4
+        self.assertEqual(self.run_report()['unplanned'],{'ST-02':2})
+        for row in self.rows[1::3]:
+            row[2]=100
+        self.assertFalse(self.run_report()['unplanned'])
+
+    def test_common_delta(self):
+        from tools.block_progress import compare
+        self.rows[-1][2]=''
+        self.rows[1][2]=40
+        old=self.run_report(report='2027-01-05')
+        self.rows[1][2]=50
+        now=self.run_report()
+        delta=compare(now,old)
+        self.assertIsNone(delta['reported'])
+        self.assertEqual(delta['accepted'],0)
+        self.assertEqual(delta['common']['reported']['coverage'],77.5)
+        self.assertEqual(delta['common']['reported']['pp'],1.94)
+        text=render(now|{'previous':delta})
+        for token in ('Ortak kapsamda fark','+1,94 yüzde puan','%77,50'):
+            self.assertIn(token,text)
+        old.pop('pair_values')
+        self.assertIn('fark hesaplanamadı',render(now|{'previous':compare(now,old)}))
+
+    def test_common_known_mass(self):
+        from tools.block_progress import compare
+        old=self.run_report(report='2027-01-05')
+        self.blocks[1][2]=''
+        self.rows[1][3]=50
+        now=self.run_report()
+        delta=compare(now,old)
+        self.assertEqual(delta['common']['accepted']['pp'],6)
+        self.assertIsNone(delta['common']['accepted']['coverage'])
+        self.assertIn('yalnız tonajı bilinen bloklar',render(now|{'previous':delta}).split('Tonajı bilinen')[0])
+
+    def test_actual_groups(self):
+        self.blocks=[[f'B{i:03}','','1',''] for i in range(200)]
+        self.stages=[[f'S{i}','Demo',w] for i,w in enumerate([10]*6+[40])]
+        self.rows=[[b,s,100,'','','','','','','','',DAY] for b,*_ in self.blocks for s,*_ in self.stages]
+        out=self.run_report()
+        self.assertEqual(len(out['warnings']),2800)
+        grouped=[line for line in render(out).splitlines() if 'gerçek başlangıç yok' in line or 'gerçek bitiş yok' in line]
+        self.assertEqual(len(grouped),14)
+        self.assertTrue(all('200' in line for line in grouped))
+
+    def test_no_common_data(self):
+        from tools.block_progress import compare
+        for row in self.rows:
+            row[2]=''
+        old=self.run_report(report='2027-01-05')
+        self.rows[0][2]=0
+        now=self.run_report()
+        delta=compare(now,old)
+        self.assertNotIn('reported',delta['common'])
+        self.assertIn('fark hesaplanamadı',render(now|{'previous':delta}))

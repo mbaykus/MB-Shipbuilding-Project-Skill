@@ -81,3 +81,7 @@ Yinelenen başlık veya bölünmüş tablo için dosya ve satırı göster. Vard
 If lead time, inspection days or order date is invalid, keep the order status unknown. Name the invalid field and flag a valid recorded latest order date that has passed. Do not infer days late.
 
 Tedarik süresi, muayene günü veya sipariş tarihi hatalıysa durumu belirsiz tutun. Hatalı alanı belirtin. Geçerli kayıtlı son sipariş tarihi geçmişse gösterin. Gecikme günü hesaplamayın.
+
+**Trend** · Accept ↑ Rising, → Stable and ↓ Falling. Warn if the arrow contradicts the word or the word is unknown. Preserve the entry.
+
+**Eğilim** · ↑ Artıyor, → Sabit ve ↓ Azalıyor geçerlidir. Ok ve sözcük çelişiyorsa veya sözcük bilinmiyorsa uyarın. Kaydı koruyun.

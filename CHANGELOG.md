@@ -1,5 +1,19 @@
 # Changelog / Sürüm geçmişi
 
+## v1.46.2 · REV-46.2 · Field report checks and community support / Saha raporu kontrolleri ve topluluk desteği
+
+**Combined release · REV-43 through REV-46.2** — Track block progress and exclusions, compare snapshots, review order dates and risk bands, preview Excel sources and prepare a private owner report.
+
+- Count unfinished work without plan dates. Mark measurable progress and common-scope changes separately from hull totals.
+- Skip block subtotals, preserve numeric tonnes and group routine warnings. Keep individual errors and conflicting cell addresses visible. Check risk arrows against the trend.
+- Use six bilingual issue forms, the code of conduct and accessibility guidance. Maintainers can prepare a draft from a checked tag.
+
+**Toplu sürüm · REV-43 ile REV-46.2 arası** — Blok ilerlemesini ve kapsam dışı işleri takip edin, raporları karşılaştırın, sipariş tarihlerini ve risk eşiklerini inceleyin, Excel kaynaklarını önizleyin ve özel armatör raporu hazırlayın.
+
+- Plan tarihi olmayan bitmemiş işleri sayın. Hesaplanabilen ilerlemeyi ve ortak kapsamdaki farkı tekne genelinden ayrı gösterin.
+- Blok ara toplamlarını atlayın, sayısal tonajı koruyun ve tekrarlanan uyarıları gruplayın. Hataları ve çelişen hücre adreslerini görünür tutun. Risk oklarıyla eğilimleri karşılaştırın.
+- Altı iki dilli bildirim formu, davranış kuralları ve erişilebilirlik rehberini kullanın. Yöneticiler doğrulanmış etiketten yayın taslağı hazırlayabilir.
+
 ## v1.46.1 · REV-46.1
 
 - Compare tonnes per block and flag older snapshots without that detail.
