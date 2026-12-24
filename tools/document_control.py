@@ -3,14 +3,15 @@ import argparse
 import hashlib
 import json
 import re
-import xml.etree.ElementTree as ET
 import zipfile
 from collections import defaultdict
 from pathlib import Path
 
 if __package__:
+    from .excel import form
     from .risks import known
 else:
+    from excel import form
     from risks import known
 
 
@@ -49,38 +50,60 @@ def duplicates(files):
                 skipped_links_or_special=[x for x in files if not files[x]])
 
 
+class SheetRows(list):
+    """Keep the workbook calendar with its raw serials."""
+    def __init__(self, epoch1904):
+        super().__init__()
+        self.epoch1904 = epoch1904
+
+
 def read_rows(book, sheet, first=6, text_columns=()):
-    """Read literal MDR table values, keeping dates as Excel serials. Never run formulas."""
-    with zipfile.ZipFile(book) as z:
-        if sum(i.file_size for i in z.infolist()) > 128 * 1024 * 1024:
-            raise ValueError('Workbook too large for local reader')
-        meta = ET.fromstring(z.read('xl/workbook.xml'))
-        entry = next((e for e in meta.findall('.//{*}sheet') if e.get('name') == sheet), None)
-        if entry is None:
-            raise ValueError('Missing sheet: ' + sheet)
-        rel = next(v for k, v in entry.attrib.items() if k.endswith('}id'))
-        refs = ET.fromstring(z.read('xl/_rels/workbook.xml.rels'))
-        path = next(e.get('Target') for e in refs if e.get('Id') == rel)
-        path = path.lstrip('/') if path.startswith('/') else 'xl/' + path
+    """Read literal MDR or WBS values without evaluating formulas."""
+    with form.workbook_xml(book) as (names, xml):
+        meta, epoch, links = form.workbook_info(xml)
+        entries = [e for e in meta.findall('.//{*}sheet') if e.get('name') == sheet]
+        if len(entries) != 1:
+            raise ValueError('Missing or duplicate sheet / Eksik veya yinelenen sayfa: ' + sheet)
+        rid = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id'
+        path = links[entries[0].get(rid)]
+
         def string(node):
             return ''.join(t.text or '' for t in node.findall('.//{*}t'))
         strings = []
-        if 'xl/sharedStrings.xml' in z.namelist():
-            strings = list(map(string, ET.fromstring(z.read('xl/sharedStrings.xml'))))
-        rows = []
-        for row in ET.fromstring(z.read(path)).findall('.//{*}row'):
-            if int(row.get('r')) < first:
+        if 'xl/sharedStrings.xml' in names:
+            strings = list(map(string, xml('xl/sharedStrings.xml')))
+        rows = SheetRows(epoch)
+        remaining = 32 * 1024**2
+        seen = set()
+        for row in xml(path).findall('.//{*}row'):
+            label = row.get('r', '')
+            if (not re.fullmatch('[1-9][0-9]{0,5}', label)
+                    or int(label) > 100000 or label in seen):
+                raise ValueError(f'{sheet}: invalid or duplicate row / geçersiz veya yinelenen satır {label}')
+            seen.add(label)
+            if int(label) < first:
                 continue
             values = {}
+            used = set()
             for cell in row.findall('{*}c'):
-                key = re.match('[A-Z]+', cell.get('r'))[0]
+                address = cell.get('r', '')
+                match = re.fullmatch('([A-Z]{1,3})([1-9][0-9]*)', address)
+                if not match or match[2] != label or address in used:
+                    raise ValueError(f'{sheet}!{address}: unique A1 cell / benzersiz A1 hücresi')
+                used.add(address)
+                key = match[1]
                 if cell.find('{*}f') is not None or cell.get('t') == 'e':
                     raise ValueError('Review nonliteral cell ' + sheet + '!' + cell.get('r'))
                 val = cell.findtext('{*}v') or ''
                 if cell.get('t') == 's':
+                    if not val.isdigit() or int(val) >= len(strings):
+                        raise ValueError(f'{sheet}!{address}: bad string index / geçersiz metin dizini')
                     val = strings[int(val)]
                 elif cell.get('t') == 'inlineStr':
                     val = string(cell)
+                remaining -= len(val.encode('utf-8'))
+                if remaining < 0:
+                    raise ValueError('Sheet too large / Sayfa çok büyük')
                 if val and key in text_columns and cell.get("t") not in ("s","inlineStr","str"):
                     raise ValueError("Use text for code at "+cell.get("r"))
                 if val:
@@ -133,20 +156,18 @@ def release_review(records, number, field_revision=None):
 
 
 def outstanding(rows, cutoff, owner=None):
-    """One result per open dispatch line. Dates use the Excel 1900 system."""
+    """Plain lists default to the Excel 1900 calendar for compatibility."""
     from datetime import date
-    epoch = date(1899, 12, 30)
-    limit = (date.fromisoformat(cutoff) - epoch).days
+    epoch = getattr(rows, 'epoch1904', False)
+    limit = date.fromisoformat(cutoff)
 
     def serial(value):
-        text = str(value or '').strip()
-        if re.fullmatch(r'[0-9]+(?:[.][0-9]+)?',text):
-            result = int(text.split('.')[0])
-        else:
-            result = (date.fromisoformat(text)-epoch).days
-        if not 61 <= result <= (date.max-epoch).days:
-            raise ValueError('Invalid Excel date')
-        return result
+        text = str(value if value is not None else '').strip()
+        if re.fullmatch(r'[0-9]+(?:[.][0-9]+)?', text):
+            text = text.split('.')[0]  # day-level deadline, ignore time of day
+            if not epoch and int(text) <= 60:
+                raise ValueError('Ambiguous Excel date')
+        return date.fromisoformat(form.excel_date(text, epoch))
 
     result = []
     for r in rows:
@@ -197,10 +218,6 @@ def report(book, hull, query=None, number=None, revision=None, as_of=None, owner
     if number:
         result['release'] = release_review(records,number,revision)
     if as_of:
-        with zipfile.ZipFile(book) as z:
-            prop = ET.fromstring(z.read('xl/workbook.xml')).find('{*}workbookPr')
-            if prop is not None and prop.get('date1904') in ('true','1'):
-                raise ValueError('Check dates in Excel 1904 workbook')
         result['actions'] = outstanding(read_rows(book,'Transmittals'),as_of,owner)
     result['requirements'] = requirements(read_rows(book,'Requirements'),records)
     return result
@@ -320,4 +337,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except (ValueError, OSError) as exc:
+        raise SystemExit(str(exc)) from None

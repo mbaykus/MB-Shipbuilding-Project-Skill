@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.46.3
+MB Shipbuilding Project Skill · Universal · v1.46.4
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -110,7 +110,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.46.3 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.46.4 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -3068,17 +3068,17 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === ROADMAP.md ===
 # MB Shipbuilding Project Skill · Roadmap / Yol haritası
 
-**Current release** — v1.46.3
+**Current release** — v1.46.4
 
-**Güncel sürüm** — v1.46.3
+**Güncel sürüm** — v1.46.4
 
-**Next proposal** — None scheduled
+**Next proposal** — Publication controls
 
-**Sıradaki öneri** — Planlanmış sürüm yok
+**Sıradaki öneri** — Yayın kontrolleri
 
-**Decision** — Review v1.46.3 before publication. Use a single version number in all release materials.
+**Decision** — Check GitHub Releases for publication status. Get approval before publishing.
 
-**Karar** — Yayımdan önce v1.46.3 sürümünü inceleyin. Tüm yayın belgelerinde tek sürüm numarası kullanın.
+**Karar** — Yayın durumunu GitHub Releases üzerinden doğrulayın. Yayımdan önce onay alın.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -3192,6 +3192,7 @@ Yazılımda [anlamsal sürümleme](https://semver.org/) kullanın. VERSION dosya
 | v1.46.1 | Block scope, Excel preview, owner and order checks / Blok kapsamı, Excel önizlemesi, armatör ve sipariş kontrolleri |
 | v1.46.2 | Partial progress, Excel review and community files / Kısmi ilerleme, Excel kontrolü ve topluluk dosyaları |
 | v1.46.3 | Versioning and documentation / Sürüm yönetimi ve belgeler |
+| v1.46.4 | Excel dates and validation / Excel tarihleri ve doğrulama |
 
 ## Release checklist / Her sürümde
 

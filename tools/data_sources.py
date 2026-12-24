@@ -2,10 +2,8 @@
 import argparse
 from collections import defaultdict
 from decimal import Decimal, DecimalException, localcontext
-from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
-import posixpath
 import re
 import sys
 from xml.etree import ElementTree as ET
@@ -14,16 +12,15 @@ from zlib import error as ZipError
 
 if __package__:
     from . import block_progress as bp, risks
+    from .excel import form
     from .wbs import canonical
 else:
     import block_progress as bp
     import risks
+    from excel import form
     from wbs import canonical
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = spec_from_file_location('mb_form', ROOT/'skills/mb-shipbuilding-project-skill/intake.py')
-form = module_from_spec(spec)
-spec.loader.exec_module(form)
 known = risks.known
 HEADERS = {
     'Project':'Hull ID|Report date',
@@ -90,14 +87,7 @@ def workbook(path, selected):
             or path.stat().st_size>LIMIT):
         raise ValueError('Local .xlsx only, up to 32 MiB / En çok 32 MiB yerel .xlsx gerekli')
     with form.workbook_xml(path) as (names,xml):
-        if any(n.lower().startswith('xl/macrosheets/') for n in names):
-            raise ValueError('Macro sheet / Makro sayfası')
-        book=xml('xl/workbook.xml')
-        props=book.find('{*}workbookPr')
-        epoch=props is not None and props.get('date1904') in ('1','true')
-        links={r.get('Id'):posixpath.normpath(posixpath.join('xl',r.get('Target'))).lstrip('/')
-               for r in xml('xl/_rels/workbook.xml.rels') if r.get('TargetMode')!='External'
-               and r.get('Type','').endswith('/worksheet')}
+        book, epoch, links = form.workbook_info(xml)
         strings=[]
         if 'xl/sharedStrings.xml' in names:
             strings=[''.join(t.text or '' for t in si.findall('.//{*}t'))

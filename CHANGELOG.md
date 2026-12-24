@@ -1,5 +1,11 @@
 # Changelog / Sürüm geçmişi
 
+## v1.46.4 — Excel dates and validation / Excel tarihleri ve doğrulama
+
+- Read both Excel calendars for deadlines and replies. Share workbook validation across intake, source preview, document control and WBS.
+
+- Termin ve yanıtları iki Excel tarih sisteminde de okuyun. Form, kaynak önizleme, belge kontrolü ve WBS ortak dosya doğrulaması kullanır.
+
 ## v1.46.3 — Versioning and documentation / Sürüm yönetimi ve belgeler
 
 - Use one software version in the README, guides, assistant instructions, chat downloads and release drafts.

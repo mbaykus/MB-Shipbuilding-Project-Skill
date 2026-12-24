@@ -12,6 +12,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
 from pathlib import Path
+from zlib import error as ZipError
 from zipfile import ZipFile, BadZipFile
 
 IDS = [f"P{p}-{i:02}" for p, n in enumerate((4, 9, 5, 2)) for i in range(1, n + 1)]
@@ -48,30 +49,50 @@ def excel_date(value, epoch1904=False):
 @contextmanager
 def workbook_xml(path):
     """Bound archive size and reject active content before reading worksheet XML."""
-    with ZipFile(path) as z:
-        names = z.namelist()
-        if (len(names) != len(set(names)) or len(names) > 500
-                or sum(i.file_size for i in z.infolist()) > 32 * 1024**2
-                or any(n.lower().endswith("vbaproject.bin") for n in names)):
-            raise ValueError("unsupported workbook")
-        def xml(name):
-            data = z.read(name)
-            if b"<!DOCTYPE" in data.upper() or b"\0" in data:
-                raise ValueError("unsupported XML")
-            return ET.fromstring(data)
+    try:
+        with ZipFile(path) as z:
+            names = z.namelist()
+            if (len(names) != len(set(names)) or len(names) > 500
+                    or sum(i.file_size for i in z.infolist()) > 32 * 1024**2
+                    or any(n.lower().endswith("vbaproject.bin")
+                           or n.lower().startswith("xl/macrosheets/") for n in names)):
+                raise ValueError("unsupported workbook / desteklenmeyen çalışma kitabı")
 
-        yield names, xml
+            def xml(name):
+                data = z.read(name)
+                if b"<!DOCTYPE" in data.upper() or b"\0" in data:
+                    raise ValueError("unsupported XML / desteklenmeyen XML")
+                return ET.fromstring(data)
+
+            yield names, xml
+    except (BadZipFile, ZipError, RuntimeError, ET.ParseError, KeyError, EOFError) as exc:
+        raise ValueError("Invalid workbook / Geçersiz çalışma kitabı") from exc
+
+
+def workbook_info(xml):
+    book = xml("xl/workbook.xml")
+    props = book.find("{*}workbookPr")
+    flag = props.get("date1904", "0") if props is not None else "0"
+    if flag not in ("0", "1", "true", "false"):
+        raise ValueError("Invalid date system / Geçersiz tarih sistemi")
+    links = {}
+    for rel in xml("xl/_rels/workbook.xml.rels"):
+        if not rel.get("Type", "").endswith("/worksheet"):
+            continue
+        key = rel.get("Id")
+        target = posixpath.normpath(posixpath.join("xl", rel.get("Target", ""))).lstrip("/")
+        if (not key or key in links or rel.get("TargetMode", "Internal") != "Internal"
+                or not target.startswith("xl/worksheets/") or not target.endswith(".xml")):
+            raise ValueError("Invalid worksheet link / Geçersiz sayfa bağlantısı")
+        links[key] = target
+    return book, flag in ("1", "true"), links
 
 
 def read_workbook(path):
     """Read only the two input sheets. Never evaluate formulas or follow links."""
     with workbook_xml(path) as (names, xml):
-        book = xml("xl/workbook.xml")
-        props = book.find("{*}workbookPr")
-        epoch = props is not None and props.get("date1904") in ("1", "true")
-        links = {r.get("Id"): posixpath.normpath(posixpath.join("xl", r.get("Target"))).lstrip("/")
-                 for r in xml("xl/_rels/workbook.xml.rels")
-                 if r.get("TargetMode") != "External" and r.get("Type").endswith("/worksheet")}
+        book, epoch, links = workbook_info(xml)
+        remaining = 32 * 1024**2
         strings = []
         if "xl/sharedStrings.xml" in names:
             strings = ["".join(t.text or "" for t in si.findall("./{*}t"))
@@ -104,6 +125,9 @@ def read_workbook(path):
                     raw = "".join(t.text or "" for t in cell.findall(".//{*}t"))
                 elif kind not in ("n", "str", "d"):
                     raise ValueError(f"{name}!{address}: invalid cell type")
+                remaining -= len(raw.encode("utf-8"))
+                if remaining < 0 or row > 100000:
+                    raise ValueError("Form too large / Form çok büyük")
                 cells[col] = raw.strip()
             cols = "ABCDEF"[:len(HEADERS[name])]
             if [rows.get(4, {}).get(c) for c in cols] != HEADERS[name]:

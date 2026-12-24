@@ -2,7 +2,7 @@
 
 # ![MB Shipbuilding Project Skill](docs/assets/shipyard.svg)
 
-[![v1.46.3](https://img.shields.io/badge/version-v1.46.3-0c435c)](CHANGELOG.md)
+[![v1.46.4](https://img.shields.io/badge/version-v1.46.4-0c435c)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 [![Checks / Testler](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions/workflows/checks.yml/badge.svg)](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions)
 [![Registers / Kayıtlar](https://img.shields.io/badge/registers-14-187b87)](templates/nb-tracker)

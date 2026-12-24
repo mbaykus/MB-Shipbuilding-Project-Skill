@@ -109,22 +109,17 @@ def blockers(rows, package):
 
 
 def from_excel(path, hull, sheet='WBS'):
-    import zipfile
-    from datetime import date,timedelta
-    from xml.etree import ElementTree
+    from datetime import date
     if __package__:
-        from .document_control import read_rows
+        from .document_control import form, read_rows
     else:
-        from document_control import read_rows
+        from document_control import form, read_rows
     if sheet!='WBS':
         raise ValueError('Only the WBS sheet can be imported')
     rows=read_rows(path,sheet,first=5,text_columns='ABCEFGHIJKQRS')
     columns={chr(i+65):v for i,v in enumerate(FIELDS)}
     if not rows or rows[0]!=columns:
         raise ValueError('Use the unchanged MB-WBS header row')
-    with zipfile.ZipFile(path) as z:
-        props=ElementTree.fromstring(z.read('xl/workbook.xml')).find('{*}workbookPr')
-        old=props is not None and props.get('date1904') in ('true','1')
     records=[]
     for values in rows[1:]:
         if set(values)-set(columns):
@@ -132,11 +127,9 @@ def from_excel(path, hull, sheet='WBS'):
         row={columns[k]:v for k,v in values.items()}
         if 'Due' in row:
             if re.fullmatch(r'\d+(?:\.0+)?',row['Due']):
-                days=int(float(row['Due']))
-                if not old and days<=60:
+                if not rows.epoch1904 and int(row['Due'].split('.')[0]) <= 60:
                     raise ValueError('Ambiguous date')
-                epoch=date(1904,1,1) if old else date(1899,12,30)
-                row['Due']=(epoch+timedelta(days=days)).isoformat()
+                row['Due'] = form.excel_date(row['Due'], rows.epoch1904)
             date.fromisoformat(row['Due'])
         records.append(row)
     validate(records,hull)
@@ -163,7 +156,10 @@ if __name__=='__main__':
     parser.add_argument('--blocked-by')
     parser.add_argument('--save-new',type=Path)
     a=parser.parse_args()
-    data=from_excel(a.workbook,a.hull)
+    try:
+        data=from_excel(a.workbook,a.hull)
+    except (ValueError, OverflowError, OSError) as exc:
+        parser.error(str(exc))
     selected=select(data,**{k:v for k,v in [('Block',a.block),('Discipline',a.discipline)] if v})
     preview={'hull':a.hull,'total':len(data),'rows':selected}
     if a.blocked_by:

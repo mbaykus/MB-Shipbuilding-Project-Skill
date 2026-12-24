@@ -1,16 +1,16 @@
 # MB Shipbuilding Project Skill · Roadmap / Yol haritası
 
-**Current release** — v1.46.3
+**Current release** — v1.46.4
 
-**Güncel sürüm** — v1.46.3
+**Güncel sürüm** — v1.46.4
 
-**Next proposal** — None scheduled
+**Next proposal** — Publication controls
 
-**Sıradaki öneri** — Planlanmış sürüm yok
+**Sıradaki öneri** — Yayın kontrolleri
 
-**Decision** — Review v1.46.3 before publication. Use a single version number in all release materials.
+**Decision** — Check GitHub Releases for publication status. Get approval before publishing.
 
-**Karar** — Yayımdan önce v1.46.3 sürümünü inceleyin. Tüm yayın belgelerinde tek sürüm numarası kullanın.
+**Karar** — Yayın durumunu GitHub Releases üzerinden doğrulayın. Yayımdan önce onay alın.
 
 [GitHub releases / GitHub sürümleri](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Changelog / Değişiklik günlüğü](CHANGELOG.md) · [Report language / Rapor dili](skills/mb-shipbuilding-project-skill/references/terminology.md)
 
@@ -124,6 +124,7 @@ Yazılımda [anlamsal sürümleme](https://semver.org/) kullanın. VERSION dosya
 | v1.46.1 | Block scope, Excel preview, owner and order checks / Blok kapsamı, Excel önizlemesi, armatör ve sipariş kontrolleri |
 | v1.46.2 | Partial progress, Excel review and community files / Kısmi ilerleme, Excel kontrolü ve topluluk dosyaları |
 | v1.46.3 | Versioning and documentation / Sürüm yönetimi ve belgeler |
+| v1.46.4 | Excel dates and validation / Excel tarihleri ve doğrulama |
 
 ## Release checklist / Her sürümde
 

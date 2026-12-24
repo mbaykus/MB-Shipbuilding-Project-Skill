@@ -1,16 +1,16 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · v1.46.3
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · v1.46.4
 
 [Find a command / Komut bul](#task-index) · [Home / Ana sayfa](../README.md) · [FAQ / SSS](FAQ.md)
 
 [Company templates / Şirket şablonları](#company-templates) · [Sister ship setup / Kardeş gemi kurulumu](#sister-ships) · [Session handover / Oturum devri](#handover) · [System handover / Sistem teslimi](#system-handover)
 
-v1.46.3 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+v1.46.4 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**v1.46.3** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**v1.46.4** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -777,9 +777,9 @@ Ask “Show unanswered class submissions and my next two weeks of notices.” Re
 
 ### Search and technical answers / Arama ve teknik yanıtlar
 
-`mb docs find` — Find the steering gear hydraulic diagram. For offline metadata use `python3 tools/document_control.py /private/NB-025 --mdr /private/NB-025/Master-Document-Register.xlsx --hull NB-025 --query "steering gear"`. Options include `--tag ME-01`, `--number GA-001 --revision R03` and `--as-of 2027-04-02 --owner QA`. Use only your private single-hull template with unchanged columns. Dates use Excel 1900. Technical answers need a readable source.
+`mb docs find` — Find the steering gear hydraulic diagram. For offline metadata use `python3 tools/document_control.py /private/NB-025 --mdr /private/NB-025/Master-Document-Register.xlsx --hull NB-025 --query "steering gear"`. Options include `--tag ME-01`, `--number GA-001 --revision R03` and `--as-of 2027-04-02 --owner QA`. Use only your private single-hull template with unchanged columns. Excel 1900 and 1904 dates are supported. Keep the original workbook calendar. Technical answers need a readable source.
 
-`mb docs find` — Dümen makinesi hidrolik şemasını bul. Üstteki yerel araç tek tekneye ait özgün sütun düzeninde kayıt alanlarını arar. Teknik yanıtlar için asistanın kaynak metni okuyabilmesi gerekir.
+`mb docs find` — Dümen makinesi hidrolik şemasını bul. Üstteki yerel araç tek tekneye ait özgün sütun düzeninde kayıt alanlarını arar. Excel 1900 ve 1904 tarih sistemleri desteklenir. Dosyanın tarih sistemini koruyun. Teknik yanıtlar için asistanın kaynak metni okuyabilmesi gerekir.
 
 <a id="field-media"></a>
 
