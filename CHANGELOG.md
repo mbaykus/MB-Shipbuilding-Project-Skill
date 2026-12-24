@@ -1,5 +1,11 @@
 # Changelog / Sürüm geçmişi
 
+## v1.46.6 — Report regression checks / Rapor karşılaştırma testleri
+
+- Separate owner report sections, block delay checks and spreadsheet mapping. Compare NB-DEMO reports with saved outputs.
+
+- Armatör raporu bölümlerini, blok gecikme kontrolünü ve Excel eşlemeyi ayırın. NB-DEMO raporlarını kayıtlı çıktılarla karşılaştırın.
+
 ## v1.46.5 — Distribution checks / Dağıtım kontrolleri
 
 - Check approved filenames and shared agent rules. Generate both guide and FAQ copies. Verify release status on GitHub.

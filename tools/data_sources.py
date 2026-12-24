@@ -213,7 +213,7 @@ class MappedValue(str):
         return value
 
 
-def mapped_rows(sheet,rows,maps,target,epoch,issues,errors,summaries,details):
+def mapped_header(sheet, rows, maps, target, issues):
     block=target=='BLOCK-PROGRESS'
     fields=columns('Blocks')+columns('Progress') if block else columns(target)
     numbers={m[2] for m in maps}
@@ -251,6 +251,10 @@ def mapped_rows(sheet,rows,maps,target,epoch,issues,errors,summaries,details):
             stages.setdefault(stage_key,stage)
         bindings[key]=(col,mode)
         used.add(col)
+    return start, header, used, bindings, stages
+
+
+def column_notes(sheet, rows, start, header, used, issues, errors, summaries, details):
     for col in sorted(used):
         cells=[row[col] for n,row in rows.items() if n>start and col in row]
         label=f'{sheet}!{col}'
@@ -268,6 +272,12 @@ def mapped_rows(sheet,rows,maps,target,epoch,issues,errors,summaries,details):
     if unmapped:
         details['unmapped']=unmapped
         summaries.append(f'{sheet} · Unmapped / Eşlenmedi · '+', '.join(unmapped))
+
+
+def mapped_rows(sheet,rows,maps,target,epoch,issues,errors,summaries,details):
+    block=target=='BLOCK-PROGRESS'
+    start, header, used, bindings, stages = mapped_header(sheet, rows, maps, target, issues)
+    column_notes(sheet, rows, start, header, used, issues, errors, summaries, details)
     blanks=[]
     zero_dates=defaultdict(set)
     ratios=defaultdict(list)

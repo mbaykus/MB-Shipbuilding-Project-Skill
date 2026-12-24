@@ -1,12 +1,12 @@
 # MB Shipbuilding Project Skill · Roadmap / Yol haritası
 
-**Current release** — v1.46.5
+**Current release** — v1.46.6
 
-**Güncel sürüm** — v1.46.5
+**Güncel sürüm** — v1.46.6
 
-**Next proposal** — Report regression checks
+**Next proposal** — Lean core and pilot
 
-**Sıradaki öneri** — Rapor karşılaştırma testleri
+**Sıradaki öneri** — Sade çekirdek ve pilot
 
 **Decision** — Check GitHub Releases for publication status. Get approval before publishing.
 
@@ -126,6 +126,7 @@ Yazılımda [anlamsal sürümleme](https://semver.org/) kullanın. VERSION dosya
 | v1.46.3 | Versioning and documentation / Sürüm yönetimi ve belgeler |
 | v1.46.4 | Excel dates and validation / Excel tarihleri ve doğrulama |
 | v1.46.5 | Distribution checks / Dağıtım kontrolleri |
+| v1.46.6 | Report regression checks / Rapor karşılaştırma testleri |
 
 ## Release checklist / Her sürümde
 

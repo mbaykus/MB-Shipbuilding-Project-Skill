@@ -119,6 +119,35 @@ def not_applicable(value):
     return value.strip().casefold() in ('uygulanmaz', 'not applicable')
 
 
+def assess_delay(row, cutoff, values, ends, unresolved, late, late_unknown):
+    """Use revised dates whenever present, without falling back to baseline."""
+    key = '/'.join(row[:2])
+    reported = values['reported']
+    source = 'revised' if any(map(known, row[6:8])) else 'base'
+    finish = ends.get(source)
+    has_plan = source == 'revised' or any(map(known, row[4:6]))
+    if unresolved:
+        if has_plan and (not finish or finish < cutoff):
+            late_unknown.append(dict(pair=key, reason='Uygulanmaz kaydı doğrulanmadı',
+                                     source=source, finish=finish.isoformat() if finish else None,
+                                     baseline_info=ends['base'].isoformat() if not finish
+                                     and source == 'revised' and 'base' in ends else None))
+        return {}
+    values['unplanned'] = not has_plan and reported != 100
+    if has_plan and not finish and reported != 100:
+        late_unknown.append(dict(pair=key, reason=f'{LABELS[source]} bitişi eksik veya geçersiz',
+                                 source=source, finish=None,
+                                 baseline_info=ends['base'].isoformat()
+                                 if source == 'revised' and 'base' in ends else None))
+    elif finish and finish < cutoff:
+        if reported is None:
+            late_unknown.append(dict(pair=key, reason='Bildirilen ilerleme eksik',
+                                     source=source, finish=finish.isoformat(), baseline_info=None))
+        elif reported < 100:
+            late.append((key, source, finish.isoformat(), rounded(reported)))
+    return values
+
+
 def read_pair(row, cutoff, warnings, late, late_unknown, future):
     key = '/'.join(row[:2])
 
@@ -200,29 +229,7 @@ def read_pair(row, cutoff, warnings, late, late_unknown, future):
                 ends[name] = end
             if bool(start) != bool(end):
                 flag(label + ' tarih aralığı eksik')
-    source = 'revised' if any(map(known, row[6:8])) else 'base'
-    finish = ends.get(source)
-    has_plan = source == 'revised' or any(map(known, row[4:6]))
-    if unresolved:
-        if has_plan and (not finish or finish < cutoff):
-            late_unknown.append(dict(pair=key, reason='Uygulanmaz kaydı doğrulanmadı',
-                                     source=source, finish=finish.isoformat() if finish else None,
-                                     baseline_info=ends['base'].isoformat() if not finish
-                                     and source == 'revised' and 'base' in ends else None))
-        return {}
-    values['unplanned'] = not has_plan and reported != 100
-    if has_plan and not finish and reported != 100:
-        late_unknown.append(dict(pair=key, reason=f'{LABELS[source]} bitişi eksik veya geçersiz',
-                                 source=source, finish=None,
-                                 baseline_info=ends['base'].isoformat()
-                                 if source == 'revised' and 'base' in ends else None))
-    elif finish and finish < cutoff:
-        if reported is None:
-            late_unknown.append(dict(pair=key, reason='Bildirilen ilerleme eksik',
-                                     source=source, finish=finish.isoformat(), baseline_info=None))
-        elif reported < 100:
-            late.append((key, source, finish.isoformat(), rounded(reported)))
-    return values
+    return assess_delay(row, cutoff, values, ends, unresolved, late, late_unknown)
 
 
 def summarize(weights, tonnes, records, defined):
@@ -445,15 +452,73 @@ def previous(current, path):
         raise ValueError('Invalid previous JSON / Önceki JSON geçersiz') from None
 
 
+def pct(value):
+    return '—' if value is None else f'%{value:.2f}'.replace('.', ',')
+
+
+def share(item):
+    if item['partial'] and item['coverage'] == 100:
+        return '<%100'
+    return pct(item['coverage'])
+
+
+def render_series(lines, result, applicable_counts, split_pair):
+    hint_pending = bool(result['series']['reported']['missing'])
+    for key, item in result['series'].items():
+        label = LABELS[key]
+        if len(item['undefined']) == len(result['names']):
+            lines.append(label + ' tanımlı değil')
+            continue
+        lines.append(f"\n{label} · Kapsam {share(item)}")
+        if item['hull'] is not None:
+            lines.append('Tekne ' + pct(item['hull']))
+        else:
+            lines.append('Hesaplanabilen kapsam · ' + pct(item['scope']))
+        for code, value in item['stages'].items():
+            if not applicable_counts[code]:
+                display = 'Uygulanmaz'
+            else:
+                display = 'Plan tanımlı değil' if code in item['undefined'] else pct(value)
+            lines.append(f"  {code} {result['names'][code]} · {display}")
+        if item['missing']:
+            lines.append('Eksik çiftler')
+            groups = {}
+            for pair in item['missing']:
+                block, stage = split_pair(pair)
+                groups.setdefault(stage, []).append(block)
+            for stage, blocks in groups.items():
+                label = f'{stage} · {len(blocks)} blok'
+                if len(blocks) == applicable_counts[stage]:
+                    lines.append(label + ', tümü')
+                else:
+                    lines.extend(textwrap.wrap(label + ' · ' + ', '.join(blocks), 110))
+            if hint_pending:
+                lines.append('Bu işlerden yapılmayacak olan varsa Bildirilen % hücresine Uygulanmaz, '
+                             'Kanıt hücresine nedenini yazın. Yapılacak işleri boş bırakmayın, güncel yüzdeyi girin.')
+                hint_pending = False
+
+
+def render_delays(lines, result):
+    lines.append('\nGeciken işler')
+    for pair, source, finish, value in result['late']:
+        lines.append(f'{pair} · {LABELS[source]} · {finish} · bildirilen {pct(value)}')
+    if result['unplanned']:
+        lines.append(unplanned_note(result))
+    elif not result['late']:
+        lines.append('Kesin geciken iş yok, aşağıdakiler değerlendirilemedi.' if result['late_unknown']
+                     else 'Mevcut verilerde tespit edilmedi.')
+    if result['late_unknown']:
+        lines.append('\nGecikmesi değerlendirilemeyen işler')
+        for item in result['late_unknown']:
+            detail = f"{item['pair']} · {item['reason']}"
+            if item['baseline_info']:
+                detail += ' · Baz bitiş (bilgi) ' + item['baseline_info']
+            if item['finish']:
+                detail += f" · {LABELS[item['source']]} {item['finish']}"
+            lines.append(detail)
+
+
 def render(result):
-    def pct(value):
-        return '—' if value is None else f'%{value:.2f}'.replace('.', ',')
-
-    def share(item):
-        if item['partial'] and item['coverage'] == 100:
-            return '<%100'
-        return pct(item['coverage'])
-
     lines = [result['title'], result['hull'] + ' · ' + result['date']]
     if 'previous' in result:
         delta = result['previous']
@@ -516,39 +581,7 @@ def render(result):
             for code, name in result['names'].items():
                 lines.append(f'{code} {name} · Uygulanmaz')
             return finish_report(lines, result, omitted)
-    hint_pending = bool(result['series']['reported']['missing'])
-    for key, item in result['series'].items():
-        label = LABELS[key]
-        if len(item['undefined']) == len(result['names']):
-            lines.append(label + ' tanımlı değil')
-            continue
-        lines.append(f"\n{label} · Kapsam {share(item)}")
-        if item['hull'] is not None:
-            lines.append('Tekne ' + pct(item['hull']))
-        else:
-            lines.append('Hesaplanabilen kapsam · ' + pct(item['scope']))
-        for code, value in item['stages'].items():
-            if not applicable_counts[code]:
-                display = 'Uygulanmaz'
-            else:
-                display = 'Plan tanımlı değil' if code in item['undefined'] else pct(value)
-            lines.append(f"  {code} {result['names'][code]} · {display}")
-        if item['missing']:
-            lines.append('Eksik çiftler')
-            groups = {}
-            for pair in item['missing']:
-                block, stage = split_pair(pair)
-                groups.setdefault(stage, []).append(block)
-            for stage, blocks in groups.items():
-                label = f'{stage} · {len(blocks)} blok'
-                if len(blocks) == applicable_counts[stage]:
-                    lines.append(label + ', tümü')
-                else:
-                    lines.extend(textwrap.wrap(label + ' · ' + ', '.join(blocks), 110))
-            if hint_pending:
-                lines.append('Bu işlerden yapılmayacak olan varsa Bildirilen % hücresine Uygulanmaz, '
-                             'Kanıt hücresine nedenini yazın. Yapılacak işleri boş bırakmayın, güncel yüzdeyi girin.')
-                hint_pending = False
+    render_series(lines, result, applicable_counts, split_pair)
     lines.append('\nSapma · ortak kapsam')
     for key, item in result['comparisons'].items():
         actual, plan = key.split('-')
@@ -556,23 +589,7 @@ def render(result):
             diff = f"{item['pp']:+.2f}".replace('.', ',')
             lines.append(f"{LABELS[actual]} {pct(item['actual'])} − {LABELS[plan]} {pct(item['plan'])}"
                          f" = {diff} yüzde puan · kapsam {share(item)}")
-    lines.append('\nGeciken işler')
-    for pair, source, finish, value in result['late']:
-        lines.append(f'{pair} · {LABELS[source]} · {finish} · bildirilen {pct(value)}')
-    if result['unplanned']:
-        lines.append(unplanned_note(result))
-    elif not result['late']:
-        lines.append('Kesin geciken iş yok, aşağıdakiler değerlendirilemedi.' if result['late_unknown']
-                     else 'Mevcut verilerde tespit edilmedi.')
-    if result['late_unknown']:
-        lines.append('\nGecikmesi değerlendirilemeyen işler')
-        for item in result['late_unknown']:
-            detail = f"{item['pair']} · {item['reason']}"
-            if item['baseline_info']:
-                detail += ' · Baz bitiş (bilgi) ' + item['baseline_info']
-            if item['finish']:
-                detail += f" · {LABELS[item['source']]} {item['finish']}"
-            lines.append(detail)
+    render_delays(lines, result)
     return finish_report(lines, result, omitted)
 
 

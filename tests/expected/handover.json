@@ -1,0 +1,250 @@
+[
+  {
+    "cutoff": "2028-03-02",
+    "hull": "NB-DEMO",
+    "limit": "Review only, verify authority / Yalnız inceleme, yetkili kararı gerekir",
+    "mode": "spaces",
+    "reviews": [
+      {
+        "attention_ids": [
+          "COT-0001",
+          "ITP-0001",
+          "NCR-0001"
+        ],
+        "closed_with_fields": 1,
+        "index": [
+          {
+            "fields": {
+              "Due": "",
+              "Evidence": "DEMO COT-0001",
+              "Next action": "Check repair / Tamiri incele",
+              "Owner": "Coating / Boya",
+              "Related IDs": "",
+              "Status": "Open",
+              "Updated": "2028-03-01"
+            },
+            "id": "COT-0001",
+            "issues": [
+              "Check status / Durumu incele",
+              "Verify work result / İmalat sonucunu doğrula",
+              "Missing / Eksik · Spec and result",
+              "Check adverse result / Olumsuz sonucu incele · Spec and result"
+            ],
+            "register": 7
+          },
+          {
+            "fields": {
+              "Due": "",
+              "Evidence": "DEMO ITP-0001",
+              "Next action": "",
+              "Owner": "",
+              "Related IDs": "WLD-0001, COT-0001",
+              "Release ref": "",
+              "Result": "Pending",
+              "Status": "Open",
+              "Updated": "2028-03-01"
+            },
+            "id": "ITP-0001",
+            "issues": [
+              "Check status / Durumu incele",
+              "Check inspection result / Muayene sonucunu doğrula",
+              "Missing / Eksik · Result",
+              "Missing / Eksik · Release ref",
+              "Check adverse result / Olumsuz sonucu incele · Result"
+            ],
+            "register": 9
+          },
+          {
+            "fields": {
+              "Due": "",
+              "Evidence": "DEMO NCR-0001",
+              "Next action": "Reinspect / Tekrar incele",
+              "Owner": "QC",
+              "Related IDs": "COT-0001",
+              "Severity": "",
+              "Status": "Open",
+              "Updated": "2028-03-01",
+              "Verification and approver": ""
+            },
+            "id": "NCR-0001",
+            "issues": [
+              "Check status / Durumu incele",
+              "Missing / Eksik · Verification and approver"
+            ],
+            "register": 11
+          },
+          {
+            "fields": {
+              "Due": "",
+              "Evidence": "DEMO WLD-0001",
+              "Next action": "",
+              "Owner": "",
+              "Related IDs": "",
+              "Status": "Closed",
+              "Updated": "2028-03-01"
+            },
+            "id": "WLD-0001",
+            "issues": [],
+            "register": 5
+          }
+        ],
+        "issues": [
+          "Verify current signed permit / Güncel imzalı izni doğrula"
+        ],
+        "linked_work": 2,
+        "permits": [
+          {
+            "Closure permit": "",
+            "ID": "ITP-0001",
+            "Permit state": "Pending",
+            "Space type": "Tank"
+          }
+        ],
+        "scope": "TK-01"
+      }
+    ]
+  },
+  {
+    "cutoff": "2028-03-02",
+    "hull": "NB-DEMO",
+    "limit": "Review only, verify authority / Yalnız inceleme, yetkili kararı gerekir",
+    "mode": "handover",
+    "reviews": [
+      {
+        "attention_ids": [
+          "TR-0003"
+        ],
+        "index": [
+          {
+            "fields": {
+              "Due": "",
+              "Evidence": "DEMO ITP-0002",
+              "Next action": "",
+              "Owner": "",
+              "Related IDs": "",
+              "Release ref": "R2",
+              "Result": "Pass",
+              "Status": "Closed",
+              "Updated": "2028-03-01"
+            },
+            "id": "ITP-0002",
+            "issues": [],
+            "register": 9
+          },
+          {
+            "fields": {
+              "Due": "",
+              "Evidence": "DEMO SYS-0001",
+              "Next action": "",
+              "Owner": "",
+              "Reinstatement": "Recorded",
+              "Related IDs": "",
+              "Status": "Closed",
+              "Test pack": "TP1",
+              "Turnover": "",
+              "Updated": "2028-03-01"
+            },
+            "id": "SYS-0001",
+            "issues": [],
+            "register": 6
+          },
+          {
+            "fields": {
+              "Dossier ref": "",
+              "Due": "",
+              "Evidence": "DEMO TR-0001",
+              "Measured": "",
+              "Next action": "",
+              "Owner": "",
+              "Package ID": "SW-01",
+              "Prerequisite IDs": "",
+              "Procedure rev": "A",
+              "Receiving party": "",
+              "Related IDs": "SYS-0001, ITP-0002",
+              "Retest ID": "",
+              "Signed ref": "Demo TR-0001",
+              "Stage": "MC",
+              "Stage date": "2028-03-01",
+              "Status": "Closed",
+              "Target and units": "",
+              "Updated": "2028-03-01",
+              "Witness and verdict": "Demo pass"
+            },
+            "id": "TR-0001",
+            "issues": [],
+            "register": 10
+          },
+          {
+            "fields": {
+              "Dossier ref": "",
+              "Due": "",
+              "Evidence": "DEMO TR-0002",
+              "Measured": "5 bar",
+              "Next action": "",
+              "Owner": "",
+              "Package ID": "SW-01",
+              "Prerequisite IDs": "TR-0001",
+              "Procedure rev": "A",
+              "Receiving party": "",
+              "Related IDs": "",
+              "Retest ID": "",
+              "Signed ref": "Demo TR-0002",
+              "Stage": "COM",
+              "Stage date": "2028-03-01",
+              "Status": "Closed",
+              "Target and units": "5 bar",
+              "Updated": "2028-03-01",
+              "Witness and verdict": "Demo pass"
+            },
+            "id": "TR-0002",
+            "issues": [],
+            "register": 10
+          },
+          {
+            "fields": {
+              "Dossier ref": "D1",
+              "Due": "",
+              "Evidence": "DEMO TR-0003",
+              "Measured": "",
+              "Next action": "",
+              "Owner": "",
+              "Package ID": "SW-01",
+              "Prerequisite IDs": "TR-0002",
+              "Procedure rev": "A",
+              "Receiving party": "Demo yard",
+              "Related IDs": "",
+              "Retest ID": "",
+              "Signed ref": "TBD",
+              "Stage": "HO",
+              "Stage date": "2028-03-01",
+              "Status": "Pending review",
+              "Target and units": "",
+              "Updated": "2028-03-01",
+              "Witness and verdict": "Demo pass"
+            },
+            "id": "TR-0003",
+            "issues": [
+              "Check status / Durumu incele",
+              "Missing / Eksik · Signed ref"
+            ],
+            "register": 10
+          }
+        ],
+        "issues": [],
+        "measurement_scope": "Technical limits not checked / Teknik sınırlar doğrulanmadı",
+        "scope": "SW-01",
+        "stages": {
+          "COM": [
+            "TR-0002"
+          ],
+          "HO": [
+            "TR-0003"
+          ],
+          "MC": [
+            "TR-0001"
+          ]
+        }
+      }
+    ]
+  }
+]

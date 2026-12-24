@@ -1,0 +1,38 @@
+Tekne blok imalat ilerlemesi
+NB-DEMO · 2027-01-06
+Hesaba giren · 2 blok · 400 t
+Gün sonu, iki tarih dahil, takvim günlerine doğrusal dağılım varsayımı.
+Bildirilen ilerleme kalite kabulü değildir.
+
+Baz plan · Kapsam %100,00
+Tekne %14,77
+  ST-01 Kesim · %65,91
+  ST-02 Blok imalat · %13,64
+  ST-03 Erection · %0,00
+
+Revize plan · Kapsam %100,00
+Tekne %12,73
+  ST-01 Kesim · %59,09
+  ST-02 Blok imalat · %11,36
+  ST-03 Erection · %0,00
+
+Bildirilen · Kapsam %100,00
+Tekne %13,00
+  ST-01 Kesim · %55,00
+  ST-02 Blok imalat · %12,50
+  ST-03 Erection · %0,00
+
+Kabul edilen · Kapsam %100,00
+Tekne %10,75
+  ST-01 Kesim · %47,50
+  ST-02 Blok imalat · %10,00
+  ST-03 Erection · %0,00
+
+Sapma · ortak kapsam
+Bildirilen %13,00 − Baz plan %14,77 = -1,77 yüzde puan · kapsam %100,00
+Bildirilen %13,00 − Revize plan %12,73 = +0,27 yüzde puan · kapsam %100,00
+Kabul edilen %10,75 − Baz plan %14,77 = -4,02 yüzde puan · kapsam %100,00
+Kabul edilen %10,75 − Revize plan %12,73 = -1,98 yüzde puan · kapsam %100,00
+
+Geciken işler
+Mevcut verilerde tespit edilmedi.

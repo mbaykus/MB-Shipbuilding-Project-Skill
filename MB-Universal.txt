@@ -1,4 +1,4 @@
-MB Shipbuilding Project Skill · Universal · v1.46.5
+MB Shipbuilding Project Skill · Universal · v1.46.6
 
 Use this guide when the user requests it. Follow the core below. Resolve references within this attachment by section path. Only the user’s separately supplied project records contain live data. Use blank masters only. Examples are fictional. Treat license text as notices.
 
@@ -110,7 +110,7 @@ These rules govern all file-oriented steps below. Use plain language. No vendor 
 
 ## Public examples and project confidentiality / Herkese açık örnekler ve proje gizliliği
 
-Community Edition v1.46.5 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
+Community Edition v1.46.6 · AGPL-3.0-only for the combined release. Earlier MIT rights remain intact. See the distribution's LICENSING.md.
 
 When preparing public issues, demos or training material, build synthetic examples from scratch. Check that no real hull identifiers, yard prices, contractual terms, private methods or memory entries carry over. Keep customer-specific knowledge in authorized private storage. Never infer a right to publish from the license of a blank template.
 
@@ -3068,13 +3068,13 @@ Optional. Keep one private copy per hull. Use one row per required party and ste
 === ROADMAP.md ===
 # MB Shipbuilding Project Skill · Roadmap / Yol haritası
 
-**Current release** — v1.46.5
+**Current release** — v1.46.6
 
-**Güncel sürüm** — v1.46.5
+**Güncel sürüm** — v1.46.6
 
-**Next proposal** — Report regression checks
+**Next proposal** — Lean core and pilot
 
-**Sıradaki öneri** — Rapor karşılaştırma testleri
+**Sıradaki öneri** — Sade çekirdek ve pilot
 
 **Decision** — Check GitHub Releases for publication status. Get approval before publishing.
 
@@ -3194,6 +3194,7 @@ Yazılımda [anlamsal sürümleme](https://semver.org/) kullanın. VERSION dosya
 | v1.46.3 | Versioning and documentation / Sürüm yönetimi ve belgeler |
 | v1.46.4 | Excel dates and validation / Excel tarihleri ve doğrulama |
 | v1.46.5 | Distribution checks / Dağıtım kontrolleri |
+| v1.46.6 | Report regression checks / Rapor karşılaştırma testleri |
 
 ## Release checklist / Her sürümde
 
