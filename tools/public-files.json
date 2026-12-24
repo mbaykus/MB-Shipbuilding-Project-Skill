@@ -17,11 +17,13 @@
     "risks.md",
     "roles.md",
     "schedule.md",
+    "session.md",
     "settings.md",
     "sister-ships.md",
     "terminology.md",
     "wbs.md",
-    "weekly-planning.md"
+    "weekly-planning.md",
+    "workflows.md"
   ],
   "skills/mb-shipbuilding-project-skill/vessel-profiles": [
     "01-general-cargo.md",

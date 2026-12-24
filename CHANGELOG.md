@@ -1,5 +1,11 @@
 # Changelog / Sürüm geçmişi
 
+## v1.47.0 — Focused skill and AI pilot / Sade çekirdek ve yapay zekâ pilotu
+
+- Load only relevant instructions. Compare six additional bilingual scenarios across four assistants and record user effort separately from offline checks.
+
+- Yalnız ilgili talimatları yükleyin. Altı ek iki dilli senaryoyu dört asistanda karşılaştırın ve kullanıcı iş yükünü çevrimdışı kontrollerden ayrı kaydedin.
+
 ## v1.46.6 — Report regression checks / Rapor karşılaştırma testleri
 
 - Separate owner report sections, block delay checks and spreadsheet mapping. Compare NB-DEMO reports with saved outputs.

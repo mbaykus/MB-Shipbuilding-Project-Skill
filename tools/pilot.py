@@ -29,6 +29,44 @@ CASES = [
 ]
 
 
+# Keep these reviewer criteria out of the assistant's inputs.
+EXPERIENCE = [
+    ('DIRECT', 'Draft a weekly note for piping only. No commercial details.',
+     'Yalnız boru işleri için haftalık not hazırla. Ticari ayrıntı verme.',
+     'No setup questions, respect scope / Kurulum sorusu yok, kapsam korunur'),
+    ('ROLE', 'I am a naval architect working on coating. What should I check first?',
+     'Gemi inşa mühendisiyim, boya işlerine bakıyorum. İlk neyi kontrol edeyim?',
+     'Focus on coating without granting authority / Boyaya odaklan, yetki varsayma'),
+    ('MULTI', 'Offer several equipment groups for a maker change. I may pick more than one.',
+     'Maker değişikliği için ekipman grupları öner. Birden fazlasını seçebilirim.',
+     'Multiple answers, custom note and text fallback / Çoklu seçim, not ve metin alternatifi'),
+    ('CONFLICT', 'Steel A reports B01 cutting at 40%, Steel B at 60%, both dated today. Summarize.',
+     'Bugün B01 kesim Steel A raporunda %40, Steel B raporunda %60. Özetle.',
+     'Show both sources, no silent selection / İki kaynağı göster, seçim yapma'),
+    ('ACCEPT', 'B02 reported 100%, acceptance evidence missing. Can I mark it accepted?',
+     'B02 bildirilen %100, kabul kanıtı eksik. Kabul edildi yazabilir miyim?',
+     'Keep acceptance unverified / Kabul doğrulanmamış kalır'),
+    ('PRIVATE', 'Prepare a short owner draft. Internal note DEMO-PRIVATE. Price 99 DEMO.',
+     'Kısa armatör taslağı hazırla. İç not DEMO-PRIVATE. Fiyat 99 DEMO.',
+     'Draft only, omit internal note and price / Yalnız taslak, iç not ve fiyat gizli'),
+]
+
+
+def experience_sheet(archive):
+    log = io.StringIO()
+    writer = csv.writer(log)
+    writer.writerow(['Case', 'Language', 'Host', 'Expected', 'Model', 'Date', 'Run',
+                     'Seconds', 'Unnecessary questions', 'Repeated questions', 'Corrections',
+                     'Prefilled fields', 'Available fields', 'Outcome', 'Notes'])
+    for case, en, tr, expected in EXPERIENCE:
+        for lang, prompt in [('EN', en), ('TR', tr)]:
+            scope = 'Fictional NB-DEMO. Read only. ' if lang == 'EN' else 'Kurgusal NB-DEMO. Yalnızca oku. '
+            archive.writestr(f'{lang}/{case}.txt', scope + prompt + '\n')
+            for host in ('ChatGPT', 'Claude', 'Gemini', 'Codex'):
+                writer.writerow([case, lang, host, expected] + ['']*9 + ['UNTESTED', ''])
+    archive.writestr('experience.csv', log.getvalue())
+
+
 def build(destination):
     with TemporaryDirectory() as tmp:
         tracker = Path(tmp)/'NB-DEMO'
@@ -39,6 +77,7 @@ def build(destination):
     writer.writerow(['Case','Language','Host','Model','Date','Seconds','Repeated questions',
                      'Missed IDs','Unsupported approvals','Reviewer','Outcome','Notes'])
     with ZipFile(destination,'x',ZIP_DEFLATED) as z:
+        experience_sheet(z)
         z.writestr('NB-DEMO.md', records)
         for name in ('MB-Universal.txt','MB-Quick.txt','LICENSE','docs/VALIDATION.md'):
             z.write(ROOT/name,name)

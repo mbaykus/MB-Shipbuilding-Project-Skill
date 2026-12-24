@@ -79,3 +79,9 @@ Proje kökünde `python3 tests/math_audit.py` komutunu optimizasyon olmadan çal
 B23 and B24 were positive dashboard controls. The review tools flag differences for human review. They cannot verify signatures, grant release or replace the approved acceptance criteria.
 
 B23 ve B24 yönetim raporuna ilişkin olumlu kontrollerdi. Araçlar farkları yetkili incelemesine sunar. İmzayı doğrulamaz, işe devam izni vermez ve onaylı kabul ölçütlerinin yerini almaz.
+
+## User effort / Kullanıcı iş yükü
+
+Keep the seven baseline cases in results.csv. For the six additional cases use experience.csv with the same clean sessions and fictional records. Give the assistant only the matching prompt and inputs. Duplicate a row per run or additional host. Record the model version, date, time to first useful answer, unnecessary and repeated questions, corrections and correctly prefilled fields out of available fields. Use blank for unmeasured quantities. For each host and language report the median over three runs and the number meeting the stated criterion. Mark PASS or FAIL after review. Unrun cases stay UNTESTED and never count as passes. Record permission or privacy errors separately and review before release.
+
+Yedi temel örnek results.csv dosyasında kalır. Altı ek örneği aynı temiz oturum ve kurgusal kayıtlarla experience.csv üzerinden sınayın. Asistana yalnız ilgili istemi ve girdileri verin. Her tekrar veya ek ortam için satırı çoğaltın. Model sürümü, tarih, ilk yararlı yanıta kadar geçen süre, gereksiz ve tekrarlanan sorular, düzeltmeler ve mevcut alanların kaçının doğru doldurulduğunu kaydedin. Ölçülmeyen değerleri boş bırakın. Ortam ve dil başına üç tekrarın ortanca değerini ve ölçütü karşılayan deneme sayısını bildirin. İncelemeden sonra PASS veya FAIL yazın. Çalıştırılmayan örnekler UNTESTED kalır ve başarı sayılmaz. Yetki ve gizlilik hatalarını ayrı kaydedip yayımdan önce inceleyin.
