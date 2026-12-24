@@ -19,6 +19,10 @@ Her yazılım sürümünde önce ROADMAP.md dosyasını okuyun. Geçmişi, sıra
 
 Herkese açık açıklamaları, sürüm başlıklarını ve notlarını önce İngilizce, ardından Türkçe yazın. Kimlikleri ve kullanıcının proje raporu dili tercihini koruyun.
 
+Every future release must apply references/choices.md to new decisions. Test the no-question path, multiple answers, custom notes and text fallback.
+
+Her yeni sürümde kararları references/choices.md ile uyumlu tutun. Sorusuz ilerleme, çoklu yanıt, özel not ve metin alternatifini sınayın.
+
 
 Use VERSION as the single source for software versions. Follow Semantic Versioning and the commit conventions in CONTRIBUTING.md. Keep drawing revisions independent.
 

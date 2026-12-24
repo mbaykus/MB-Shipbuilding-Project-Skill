@@ -37,3 +37,9 @@ Follow [Semantic Versioning](ROADMAP.md) and [Conventional Commits](https://www.
 After approval, push the reviewed main commit and its annotated tag. Wait for Community checks on main. Run “Prepare release draft” on main. It checks VERSION against the tag and commit, then prepares the first CHANGELOG entry and three downloads (project ZIP, Universal and Quick). Inspect the draft and files before publishing as Latest. A tag alone does not update Latest. Do not move past tags or overwrite earlier releases.
 
 Onaydan sonra incelenen main commit’ini ve açıklamalı etiketi gönderin. Ana dalın Community checks sonucunu bekleyin. Ana dalda “Prepare release draft” işini çalıştırın. VERSION, etiket ve commit eşleştirilir. CHANGELOG’un ilk kaydı ve üç indirme dosyası (proje ZIP’i, Universal ve Quick) hazırlanır. Taslağı ve dosyaları inceleyip Latest olarak yayımlayın. Etiket tek başına Latest bilgisini değiştirmez. Eski etiketleri taşımayın veya önceki yayınların üzerine yazmayın.
+
+### Distribution sources / Dağıtım kaynakları
+
+Edit the bilingual USER-GUIDE.md and FAQ.md in docs. Run `python3 tools/build_universal.py` to refresh the Turkish filenames and chat downloads. Review every filename in tools/public-files.json before adding public material. Keep private records outside the repository. Keep the four agent entry files synchronized with AGENTS.md.
+
+docs altındaki iki dilli USER-GUIDE.md ve FAQ.md dosyalarını düzenleyin. Türkçe dosya adlarını ve sohbet paketlerini güncellemek için `python3 tools/build_universal.py` çalıştırın. Yayına dosya eklerken tools/public-files.json listesini inceleyin. Özel kayıtları depo dışında tutun. Dört ajan giriş dosyasını AGENTS.md ile uyumlu tutun.

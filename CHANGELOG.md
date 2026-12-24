@@ -1,5 +1,11 @@
 # Changelog / Sürüm geçmişi
 
+## v1.46.5 — Distribution checks / Dağıtım kontrolleri
+
+- Check approved filenames and shared agent rules. Generate both guide and FAQ copies. Verify release status on GitHub.
+
+- Yayın dosyalarını adlarıyla ve ortak ajan kurallarını içerikleriyle denetleyin. Kılavuz ve SSS kopyalarını otomatik üretin. Yayın durumunu GitHub üzerinden doğrulayın.
+
 ## v1.46.4 — Excel dates and validation / Excel tarihleri ve doğrulama
 
 - Read both Excel calendars for deadlines and replies. Share workbook validation across intake, source preview, document control and WBS.

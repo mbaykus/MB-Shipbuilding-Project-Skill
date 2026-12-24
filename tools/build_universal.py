@@ -1,9 +1,24 @@
 """Rebuild the offline chat attachment from public, versioned skill resources."""
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/mb-shipbuilding-project-skill"
 OUTPUT = ROOT / "MB-Universal.txt"
+
+
+def public_files(directory, expected):
+    """Reject substitutions even when the number of files stays unchanged."""
+    names = {path.name for path in directory.glob("*.md")}
+    missing = sorted(set(expected) - names)
+    extra = sorted(names - set(expected))
+    if missing or extra or len(expected) != len(names):
+        raise ValueError(f"{directory}: missing / eksik {missing}, unexpected / beklenmeyen {extra}")
+    paths = [directory / name for name in expected]
+    for path in paths:
+        if not path.is_file() or path.resolve() != path.absolute():
+            raise ValueError(f"Linked or invalid file / Bağlantılı veya geçersiz dosya: {path}")
+    return paths
 
 
 def build():
@@ -20,16 +35,11 @@ def build():
         "Boş ana şablonları kullanın. Örnekler kurgusaldır. Lisans metinlerini bildirim olarak değerlendirin.",
         core.strip(),
     ]
-    for directory, count in [
-        (SKILL / "references", 22), (SKILL / "vessel-profiles", 19),
-        (SKILL / "templates/memory", 5), (ROOT / "templates/nb-tracker", 14),
-        (ROOT / "templates/intake", 1), (ROOT / "templates/production", 1), (ROOT / "templates/weekly", 2), (ROOT / "templates/settings", 1),
-        (ROOT / "templates/wbs", 1), (ROOT / "templates/project-reuse", 4), (ROOT / "templates/project-structure", 2), (ROOT / "templates/approvals", 1)
-    ]:
-        files = sorted(directory.glob("*.md"))
-        if len(files) != count:
-            raise ValueError(f"Review public file list in {directory}")
-        for path in files:
+    manifest = json.loads((ROOT / "tools/public-files.json").read_text(encoding="utf-8"))
+    for folder, names in manifest.items():
+        if ".." in Path(folder).parts or Path(folder).is_absolute():
+            raise ValueError("Invalid public directory / Geçersiz yayın klasörü")
+        for path in public_files(ROOT / folder, names):
             base = SKILL if SKILL in path.parents else ROOT
             sections.append("=== " + path.relative_to(base).as_posix() + " ===\n" +
                             path.read_text(encoding="utf-8").strip())
@@ -46,5 +56,12 @@ def quick():
 
 
 if __name__ == "__main__":
-    (ROOT / "MB-Quick.txt").write_bytes(quick().encode("utf8"))
-    OUTPUT.write_bytes(build().encode("utf-8"))
+    downloads = {OUTPUT: build().encode("utf-8"), ROOT / "MB-Quick.txt": quick().encode("utf-8")}
+    for source, mirror in (("USER-GUIDE", "KULLANIM-KILAVUZU"), ("FAQ", "SSS")):
+        downloads[ROOT / "docs" / (mirror + ".md")] = (ROOT / "docs" / (source + ".md")).read_bytes()
+    for target in downloads:
+        if target.resolve() != target.absolute():
+            raise ValueError(f"Linked destination / Bağlantılı hedef: {target}")
+    for target, data in downloads.items():
+        if not target.exists() or target.read_bytes() != data:
+            target.write_bytes(data)

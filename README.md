@@ -2,7 +2,7 @@
 
 # ![MB Shipbuilding Project Skill](docs/assets/shipyard.svg)
 
-[![v1.46.4](https://img.shields.io/badge/version-v1.46.4-0c435c)](CHANGELOG.md)
+[![v1.46.5](https://img.shields.io/badge/version-v1.46.5-0c435c)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 [![Checks / Testler](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions/workflows/checks.yml/badge.svg)](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions)
 [![Registers / Kayıtlar](https://img.shields.io/badge/registers-14-187b87)](templates/nb-tracker)
@@ -589,7 +589,7 @@ Her güncellemeden sonra değişiklikleri inceleyin. Klas, bayrak, emniyet ve s�
 
 [Licensing and commercial inquiries / Lisans ve ticari talepler](LICENSING.md) · [Safety / Emniyet](DISCLAIMER.md) · [Contributions / Katkı](CONTRIBUTING.md) · [Brand / Marka](TRADEMARK.md)
 
-[Release history / Sürüm geçmişi](https://github.com/mbaykus/mb-shipbuilding-project-skill/releases) · [Roadmap / Yol haritası](ROADMAP.md)
+[Release history / Sürüm geçmişi](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/releases) · [Roadmap / Yol haritası](ROADMAP.md)
 
 ## Contributing / Katkı
 

@@ -1,0 +1,99 @@
+{
+  "skills/mb-shipbuilding-project-skill/references": [
+    "activities.md",
+    "approvals.md",
+    "choices.md",
+    "document-management.md",
+    "document-review.md",
+    "intake.md",
+    "milestones.md",
+    "modules-fields.md",
+    "package-four.md",
+    "package-one.md",
+    "package-three.md",
+    "package-two.md",
+    "pre-delivery.md",
+    "progress.md",
+    "risks.md",
+    "roles.md",
+    "schedule.md",
+    "settings.md",
+    "sister-ships.md",
+    "terminology.md",
+    "wbs.md",
+    "weekly-planning.md"
+  ],
+  "skills/mb-shipbuilding-project-skill/vessel-profiles": [
+    "01-general-cargo.md",
+    "02-bulk-carrier.md",
+    "03-container.md",
+    "04-oil-tanker.md",
+    "05-chemical-tanker.md",
+    "06-lng-carrier.md",
+    "07-lpg-carrier.md",
+    "08-tugboat.md",
+    "09-offshore.md",
+    "10-ro-ro.md",
+    "11-ro-pax.md",
+    "12-passenger.md",
+    "13-yacht.md",
+    "14-fishing.md",
+    "15-research.md",
+    "16-dredger.md",
+    "17-utility.md",
+    "18-custom.md",
+    "README.md"
+  ],
+  "skills/mb-shipbuilding-project-skill/templates/memory": [
+    "DECISION_LOG.md",
+    "LESSONS_LEARNED.md",
+    "PROJECT_CONTEXT.md",
+    "PROJECT_STATUS.md",
+    "SESSION_LOG.md"
+  ],
+  "templates/nb-tracker": [
+    "00-project-charter.md",
+    "01-milestones.md",
+    "02-engineering-drawings-revisions.md",
+    "03-class-flag-comments-tq.md",
+    "04-procurement-makers.md",
+    "05-hull-welding-ndt.md",
+    "06-piping-machinery-outfitting.md",
+    "07-painting-corrosion-insulation.md",
+    "08-electrical-nav-safety-accom.md",
+    "09-inspections-itp-log.md",
+    "10-commissioning-trials-delivery.md",
+    "11-ncr-punchlist.md",
+    "12-budget-vo.md",
+    "13-correspondence-mom-warranty.md"
+  ],
+  "templates/intake": [
+    "DATA-SOURCES.md"
+  ],
+  "templates/production": [
+    "BLOCK-PROGRESS.md"
+  ],
+  "templates/weekly": [
+    "HAFTALIK-PLAN.md",
+    "OWNER-REPORT.md"
+  ],
+  "templates/settings": [
+    "PROJECT-SETTINGS.md"
+  ],
+  "templates/wbs": [
+    "WBS.md"
+  ],
+  "templates/project-reuse": [
+    "COMPANY-TEMPLATE.md",
+    "PERSONAL-TEMPLATE.md",
+    "SISTER-SHIP-CHECKLIST.md",
+    "TEMPLATE-HISTORY.md"
+  ],
+  "templates/project-structure": [
+    "FOLDER-MAPPING.md",
+    "FOLDER-STRUCTURE.md"
+  ],
+  "templates/approvals": [
+    "APPROVAL-MATRIX.md"
+  ]
+}
