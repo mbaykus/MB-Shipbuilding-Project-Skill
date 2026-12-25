@@ -1,6 +1,8 @@
-# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · v1.47.0
+# MB Shipbuilding Project Skill · Frequently asked questions / Sık sorulan sorular · v1.47.1
 
 [Home / Ana sayfa](../README.md) · [User guide / Kullanım kılavuzu](USER-GUIDE.md) · [FAQ / SSS](FAQ.md)
+
+[Short chats / Kısa sohbetler](UNIVERSAL.md#one-topic) · [Excel checks / Excel kontrolleri](USER-GUIDE.md#excel-checks)
 
 ### 1. Do I need programming experience?
 

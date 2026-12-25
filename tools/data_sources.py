@@ -4,6 +4,8 @@ from collections import defaultdict
 from decimal import Decimal, DecimalException, localcontext
 import json
 from pathlib import Path
+from datetime import date
+from typing import Collection, Optional, Sequence
 import re
 import sys
 from xml.etree import ElementTree as ET
@@ -27,11 +29,10 @@ HEADERS = {
     'Sources':'Source ID|Report|Content|Updated by role|Frequency days|Last data date|Location|Authoritative|Target',
     'Mapping':'Source ID|Sheet|Header row|Source column|Target field|Stage|Transform',
 }
-MAX_ROWS = 100000
-LIMIT = 32 * 1024**2
+LIMIT = form.MAX_BYTES
 
 
-def age(row, cutoff):
+def age(row: dict, cutoff: date) -> str:
     raw = row['Last data date']
     freq = row['Frequency days']
     try:
@@ -46,7 +47,7 @@ def age(row, cutoff):
     return 'Unknown freshness / güncelliği bilinmiyor · Last data date YYYY-MM-DD, Frequency days > 0'
 
 
-def catalog(root, hull=None):
+def catalog(root: Path, hull: Optional[str] = None) -> tuple[str, str, dict, list]:
     if root.is_symlink():
         raise ValueError('Tracker: regular directory / normal klasör gerekli')
     data=bp.tables(root/'DATA-SOURCES.md',HEADERS)
@@ -82,7 +83,10 @@ class ExcelCell(str):
         return cell
 
 
-def workbook(path, selected):
+Sheet = dict[int, dict[str, ExcelCell]]
+
+
+def workbook(path: Path, selected: Collection[str]) -> tuple[dict[str, Sheet], bool]:
     if (path.suffix.lower()!='.xlsx' or path.is_symlink() or not path.is_file()
             or path.stat().st_size>LIMIT):
         raise ValueError('Local .xlsx only, up to 32 MiB / En çok 32 MiB yerel .xlsx gerekli')
@@ -99,20 +103,15 @@ def workbook(path, selected):
             name=sheet.get('name')
             if name not in selected:
                 continue
-            if name in sheets or sheet.get('state','visible')!='visible':
+            form.require_visible(sheet)
+            if name in sheets:
                 raise ValueError(f'{name}: unique visible sheet / benzersiz görünür sayfa')
             rows=sheets[name]={}
             tree=xml(links[sheet.get(rid)])
-            for index,line in enumerate(tree.findall('.//{*}sheetData/{*}row'),1):
-                n=int(line.get('r',index))
-                if not 0<n<=MAX_ROWS or n in rows:
-                    raise ValueError(f'{name} row {n}: unique rows 1–{MAX_ROWS} / benzersiz satır gerekli')
+            for n, line in form.checked_rows(tree, name):
                 row=rows[n]={}
-                for cell in line.findall('{*}c'):
-                    address=cell.get('r','')
-                    match=re.fullmatch('([A-Z]{1,3})([1-9][0-9]{0,5})',address)
-                    if not match or int(match[2])!=n or match[1] in row:
-                        raise ValueError(f'{name}!{address}: unique A1 cell / benzersiz A1 hücresi')
+                for col, cell in form.checked_cells(line, name):
+                    address=cell.get('r')
                     kind=cell.get('t','n')
                     raw=cell.findtext('{*}v','')
                     loc=f'{name}!{address}'
@@ -127,12 +126,12 @@ def workbook(path, selected):
                     elif kind not in ('str','n','d','b','s'):
                         error=f'{loc} · Cell error / Hücre hatası {raw}'
                         raw=''
-                    remaining-=len(raw)
+                    remaining-=len(raw.encode('utf-8'))
                     if remaining<0:
                         raise ValueError('Expanded text exceeds 32 MiB / Metin sınırı aşıldı')
                     if formula and not raw.strip() and not error:
                         error=loc+' · Missing cache / formül sonucu eksik'
-                    row[match[1]]=ExcelCell(raw.strip(),kind=='n',formula,error)
+                    row[col]=ExcelCell(raw.strip(),kind=='n',formula,error)
         return sheets,epoch
 
 
@@ -170,7 +169,7 @@ def excel_number(raw):
         return bp.formatted(+value).replace(',','.')
 
 
-def transform(raw,field,mode,epoch,loc,issues):
+def transform(raw: str, field: str, mode: str, epoch: bool, loc: str, issues: list[str]) -> str:
     if not known(raw):
         return ''
     try:
@@ -389,7 +388,7 @@ def check_dates(table, row, label, issues):
             issues.append(f'{label} {getattr(row[start],"address","")} {getattr(row[finish],"address","")} {start}, {finish} · Expected / Beklenen YYYY-MM-DD')
 
 
-def preview(root, requests=()):
+def preview(root: Path, requests: Sequence[Sequence[str]] = ()) -> dict:
     hull,stamp,sources,maps=catalog(root)
     issues,conflicts=[],[]
     errors,summaries=[],[]
@@ -480,7 +479,7 @@ def preview(root, requests=()):
                 issue_details=details,conflicts=conflicts,tables=dict(tables),markdown=markdown(batches) if requests else '')
 
 
-def render(data):
+def render(data: dict) -> str:
     lines=[data['hull']+' · '+data['date']]
     for row in data['sources']:
         lines.append(' · '.join(row[k] or '—' for k in ('Source ID','Report','Last data date','status')))

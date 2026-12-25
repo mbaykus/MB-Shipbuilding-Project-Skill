@@ -2,7 +2,7 @@
 
 # ![MB Shipbuilding Project Skill](docs/assets/shipyard.svg)
 
-[![v1.47.0](https://img.shields.io/badge/version-v1.47.0-0c435c)](CHANGELOG.md)
+[![v1.47.1](https://img.shields.io/badge/version-v1.47.1-0c435c)](CHANGELOG.md)
 [![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-126959)](LICENSE)
 [![Checks / Testler](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions/workflows/checks.yml/badge.svg)](https://github.com/mbaykus/MB-Shipbuilding-Project-Skill/actions)
 [![Registers / Kayıtlar](https://img.shields.io/badge/registers-14-187b87)](templates/nb-tracker)
@@ -51,6 +51,8 @@ Skill dosyasını, bağlı klasörleri, Excel formlarını, çevrimdışı seçi
 Open the repository in your editor. Point the agent to this entry file and keep the linked folders together. [Setup by platform](docs/UNIVERSAL.md)
 
 Depoyu editörünüzde açın. Ajana bu ana talimat dosyasını gösterin ve bağlı klasörleri birlikte tutun. [Platforma göre kurulum](docs/UNIVERSAL.md)
+
+[Short chat with one topic / Tek konulu kısa sohbet](docs/UNIVERSAL.md#one-topic)
 
 [Short read-only guide / Kısa salt okunur rehber](MB-Quick.txt?raw=true) · [Blank Excel form / Boş Excel formu](templates/intake/MB-Form.xlsx) · [Selection form / Seçim ekranı](templates/selection/MB-Choices.html?raw=true)
 

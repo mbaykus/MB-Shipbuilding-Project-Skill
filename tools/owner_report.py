@@ -1,6 +1,8 @@
 """Compact owner draft. Read only, with a field allowlist for the default view."""
 import argparse
 from pathlib import Path
+from datetime import date
+from typing import Collection, Optional
 import re
 import sys
 
@@ -24,11 +26,11 @@ SOCIETIES = {
 }
 
 
-def short(value):
+def short(value: Optional[str]) -> str:
     return ' '.join(value.split())[:60] if risks.known(value) else '—'
 
 
-def selected_date(row, field):
+def selected_date(row: dict, field: str) -> Optional[date]:
     raw = row.get(field)
     if risks.known(raw):
         try:
@@ -330,7 +332,8 @@ class _OwnerDraft:
         return '  \n'.join(self.lines)
 
 
-def report(root, hull, cutoff, lang='en', details=(), previous=None):
+def report(root: Path, hull: str, cutoff: date, lang: str = 'en',
+           details: Collection[str] = (), previous: Optional[Path] = None) -> str:
     return _OwnerDraft(root, hull, cutoff, lang, details, previous).render()
 
 

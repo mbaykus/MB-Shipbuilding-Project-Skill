@@ -6,6 +6,7 @@ import re
 import zipfile
 from collections import defaultdict
 from pathlib import Path
+from typing import BinaryIO, Collection, Iterable, Iterator, Optional, Union
 
 if __package__:
     from .excel import form
@@ -15,7 +16,7 @@ else:
     from risks import known
 
 
-def digest(path):
+def digest(path: Path) -> str:
     result = hashlib.sha256()
     with path.open('rb') as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b''):
@@ -23,7 +24,7 @@ def digest(path):
     return result.hexdigest()
 
 
-def scan(root):
+def scan(root: Path) -> Iterator[tuple[str, Optional[str]]]:
     if not root.is_dir() or root.is_symlink():
         raise ValueError('Expected private directory')
     import os
@@ -39,7 +40,7 @@ def scan(root):
                 yield key, digest(path) if path.is_file() else None
 
 
-def duplicates(files):
+def duplicates(files: dict[str, Optional[str]]) -> dict:
     hashes, names = defaultdict(list), defaultdict(list)
     for name, value in files.items():
         if value:
@@ -57,13 +58,15 @@ class SheetRows(list):
         self.epoch1904 = epoch1904
 
 
-def read_rows(book, sheet, first=6, text_columns=()):
+def read_rows(book: Union[str, Path, BinaryIO], sheet: str, first: int = 6,
+              text_columns: Collection[str] = ()) -> SheetRows:
     """Read literal MDR or WBS values without evaluating formulas."""
     with form.workbook_xml(book) as (names, xml):
         meta, epoch, links = form.workbook_info(xml)
         entries = [e for e in meta.findall('.//{*}sheet') if e.get('name') == sheet]
         if len(entries) != 1:
             raise ValueError('Missing or duplicate sheet / Eksik veya yinelenen sayfa: ' + sheet)
+        form.require_visible(entries[0])
         rid = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id'
         path = links[entries[0].get(rid)]
 
@@ -73,25 +76,13 @@ def read_rows(book, sheet, first=6, text_columns=()):
         if 'xl/sharedStrings.xml' in names:
             strings = list(map(string, xml('xl/sharedStrings.xml')))
         rows = SheetRows(epoch)
-        remaining = 32 * 1024**2
-        seen = set()
-        for row in xml(path).findall('.//{*}row'):
-            label = row.get('r', '')
-            if (not re.fullmatch('[1-9][0-9]{0,5}', label)
-                    or int(label) > 100000 or label in seen):
-                raise ValueError(f'{sheet}: invalid or duplicate row / geçersiz veya yinelenen satır {label}')
-            seen.add(label)
-            if int(label) < first:
-                continue
+        remaining = form.MAX_BYTES
+        for number, row in form.checked_rows(xml(path), sheet):
             values = {}
-            used = set()
-            for cell in row.findall('{*}c'):
-                address = cell.get('r', '')
-                match = re.fullmatch('([A-Z]{1,3})([1-9][0-9]*)', address)
-                if not match or match[2] != label or address in used:
-                    raise ValueError(f'{sheet}!{address}: unique A1 cell / benzersiz A1 hücresi')
-                used.add(address)
-                key = match[1]
+            for key, cell in form.checked_cells(row, sheet):
+                if number < first:
+                    continue
+                address = cell.get('r')
                 if cell.find('{*}f') is not None or cell.get('t') == 'e':
                     raise ValueError('Review nonliteral cell ' + sheet + '!' + cell.get('r'))
                 val = cell.findtext('{*}v') or ''
@@ -155,7 +146,7 @@ def release_review(records, number, field_revision=None):
     return result
 
 
-def outstanding(rows, cutoff, owner=None):
+def outstanding(rows: Iterable[dict], cutoff: str, owner: Optional[str] = None) -> list[dict]:
     """Plain lists default to the Excel 1900 calendar for compatibility."""
     from datetime import date
     epoch = getattr(rows, 'epoch1904', False)
@@ -194,7 +185,7 @@ def outstanding(rows, cutoff, owner=None):
     return result
 
 
-def search(records, query):
+def search(records: dict, query: str) -> list[str]:
     import unicodedata
     def tokens(text):
         text = unicodedata.normalize('NFKD', text.casefold().replace('ı','i'))
@@ -207,7 +198,10 @@ def search(records, query):
             if terms <= set(tokens(' '.join(row.values())))]
 
 
-def report(book, hull, query=None, number=None, revision=None, as_of=None, owner=None, tag=None):
+def report(book: Union[str, Path, BinaryIO], hull: str, query: Optional[str] = None,
+           number: Optional[str] = None, revision: Optional[str] = None,
+           as_of: Optional[str] = None, owner: Optional[str] = None,
+           tag: Optional[str] = None) -> dict:
     records = index(read_rows(book,'Register'), hull)
     result = {'versions':len(records)}
     if query:
@@ -245,7 +239,7 @@ def verified_digests(events):
     return baseline
 
 
-def audit(root, book, hull):
+def audit(root: Path, book: Path, hull: str) -> dict:
     """Compare a private single-hull folder and the MDR. Do not change either."""
     if root.is_symlink() or not root.is_dir():
         raise ValueError('Check root')
@@ -311,7 +305,7 @@ def audit(root, book, hull):
     return result
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
     parser.add_argument("--mdr", type=Path)

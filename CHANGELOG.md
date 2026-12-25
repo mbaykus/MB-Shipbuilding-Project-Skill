@@ -1,5 +1,13 @@
 # Changelog / Sürüm geçmişi
 
+## v1.47.1 — Consistent Excel checks and short chats / Tutarlı Excel kontrolleri ve kısa sohbetler
+
+- Check selected sheets, explicit row numbers and matching cell addresses across Excel readers. Re-export files that omit row numbers before review.
+- Use Quick with a single topic for short read-only chats. Keep the same two chat downloads. Document optional tools and annotate report entry points.
+
+- Tüm Excel okuyucuları seçilen sayfaları, açık satır numaralarını ve hücre adreslerini denetler. Satır numaraları eksik dosyaları incelemeden önce yeniden dışa aktarın.
+- Kısa, salt okunur sohbetlerde Quick ile tek konu kullanın. Aynı iki sohbet dosyası korunur. İsteğe bağlı araçlar belgelendi ve rapor işlevlerine tip ipuçları eklendi.
+
 ## v1.47.0 — Focused skill and AI pilot / Sade çekirdek ve yapay zekâ pilotu
 
 - Load only relevant instructions. Compare six additional bilingual scenarios across four assistants and record user effort separately from offline checks.

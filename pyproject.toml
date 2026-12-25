@@ -1,0 +1,17 @@
+[project]
+name = "mb-shipbuilding-project-skill"
+dynamic = ["version"]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+excel = ["XlsxWriter==3.2.5"]
+browser = ["playwright==1.51.0"]
+
+# Source checkout only. The optional extras install tools, not the skill.
+# Kaynak klasöründen çalışır. İsteğe bağlı ekler yalnız yardımcı araçları kurar.
+[tool.setuptools]
+packages = []
+
+[tool.setuptools.dynamic]
+version = {file = "VERSION"}

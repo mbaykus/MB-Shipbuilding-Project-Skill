@@ -1,4 +1,4 @@
-# Universal · MB Shipbuilding Project Skill
+# Universal · MB Shipbuilding Project Skill · v1.47.1
 
 [English](#english) · [Türkçe](#türkçe) · [MB-Universal.txt](../MB-Universal.txt) · [README](../README.md)
 
@@ -49,6 +49,36 @@ Beklenen sonuç bir günlük gecikme, Tasarım ekibinin yanıtı takip etmesi ve
 **Araç değiştirirken** — “Kaydetmeden kısa devir özeti ver” deyin. Tekne, tarih, kaynaklar ve açık işleri kontrol edin. Yeni özel sohbete rehberi, özeti ve ilgili güncel kayıtları ekleyin. “mb resume, son durumu karşılaştır” deyin. Araçlar arasında otomatik aktarım yoktur.
 
 Sohbette komutlar normal metindir. ZIP açma, Excel okuma, dosya yazma ve kalıcı hafıza ürüne ve izinlere bağlıdır. Ajan çalışma klasörüne yazamıyorsa taslak satırları kendiniz saklayın. Erişilemeyen dosya için yalnızca gerekli bölümü paylaşın. Mevcut talimat dosyalarının üzerine yazmayın. Başka bir proje kökünde kullanırken skills klasörünü kopyalayıp ilgili yönlendirmeyi mevcut talimatlarınıza ekleyin. Gizli verileri başka bir hizmete aktarmadan önce yetkinizi doğrulayın.
+
+<a id="one-topic"></a>
+
+## One topic in a short chat / Kısa sohbette tek konu
+
+**English**
+
+1. For a quick status check attach [MB-Quick.txt](../MB-Quick.txt) and the minimum authorized rows for one hull. Give the cutoff date. No setup is needed.
+2. For more detail, open [MB-Universal.txt](../MB-Universal.txt) locally from the same release. Find one marker below. Copy from that marker up to, but excluding, the next line beginning with `=== `. Paste it alongside Quick. Keep the review read-only.
+3. When evidence or a related rule is missing, report the gap. Use the full guide or the complete repository for cross-topic analysis, writes or approval workflows. A pasted excerpt grants no authority.
+
+> Fictional NB-DEMO, 2027-01-06. For this week's B01 status, cutting is reported at 40%. Acceptance evidence is missing. Show reported and accepted progress separately. Do not save.
+
+Expect 40% reported and acceptance unverified. No hull total can be inferred.
+
+**Türkçe**
+
+1. Hızlı durum incelemesi için [MB-Quick.txt](../MB-Quick.txt) ile tek tekneye ait gerekli ve paylaşımına izinli satırları ekleyin. Rapor tarihini yazın. Kurulum gerekmez.
+2. Ayrıntı için aynı sürümün [MB-Universal.txt](../MB-Universal.txt) dosyasını yerelde açın. Aşağıdaki başlıklardan birini bulun. Başlıktan başlayıp `=== ` ile başlayan sonraki satıra kadar kopyalayın. Sonraki başlığı dahil etmeyin. Quick ile aynı sohbete yapıştırın. Yalnızca inceleme yapın.
+3. Kanıt veya bağlantılı kural eksikse belirtin. Birden çok konuyu kapsayan analizler, kayıt ve onay süreçleri için tam rehberi veya depoyu kullanın. Bölüm paylaşımı yetki vermez.
+
+> Kurgusal NB-DEMO, 2027-01-06. Bu hafta B01 kesim %40 bildirildi. Kabul kanıtı eksik. Bildirilen ve kabul edilen ilerlemeyi ayrı göster. Kaydetme.
+
+Beklenen sonuç %40 bildirim ve doğrulanmamış kabuldür. Tekne toplamı çıkarılamaz.
+
+| Topic / Konu | Search in Universal / Universal içinde ara |
+|---|---|
+| Block progress / Blok ilerlemesi | `=== references/progress.md ===` |
+| Weekly plan / Haftalık plan | `=== references/weekly-planning.md ===` |
+| Order dates and risks / Sipariş tarihleri ve riskler | `=== references/risks.md ===` |
 
 ## Maintenance / Bakım
 

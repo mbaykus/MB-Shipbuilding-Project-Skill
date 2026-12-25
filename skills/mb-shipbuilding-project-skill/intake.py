@@ -15,6 +15,9 @@ from pathlib import Path
 from zlib import error as ZipError
 from zipfile import ZipFile, BadZipFile
 
+MAX_ROWS = 100_000
+MAX_BYTES = 32 * 1024**2
+
 IDS = [f"P{p}-{i:02}" for p, n in enumerate((4, 9, 5, 2)) for i in range(1, n + 1)]
 HEADERS = {
     "Form": ["Kimlik", "Soru", "Yanıt", "Bilgi durumu", "Kaynak veya gerekçe"],
@@ -53,7 +56,7 @@ def workbook_xml(path):
         with ZipFile(path) as z:
             names = z.namelist()
             if (len(names) != len(set(names)) or len(names) > 500
-                    or sum(i.file_size for i in z.infolist()) > 32 * 1024**2
+                    or sum(i.file_size for i in z.infolist()) > MAX_BYTES
                     or any(n.lower().endswith("vbaproject.bin")
                            or n.lower().startswith("xl/macrosheets/") for n in names)):
                 raise ValueError("unsupported workbook / desteklenmeyen çalışma kitabı")
@@ -88,11 +91,41 @@ def workbook_info(xml):
     return book, flag in ("1", "true"), links
 
 
+def require_visible(sheet):
+    if sheet.get("state", "visible") != "visible":
+        raise ValueError(f"{sheet.get('name')}: visible sheet required / görünür sayfa gerekli")
+
+
+def checked_rows(tree, name):
+    """Require explicit row numbers, including after gaps. Never infer positions."""
+    seen = set()
+    for row in tree.iterfind(".//{*}sheetData/{*}row"):
+        label = row.get("r", "")
+        if (not re.fullmatch("[1-9][0-9]{0,5}", label)
+                or int(label) > MAX_ROWS or label in seen):
+            raise ValueError(f"{name}: unique row 1–{MAX_ROWS} required / "
+                             f"benzersiz satır numarası gerekli ({label or '?'})")
+        seen.add(label)
+        yield int(label), row
+
+
+def checked_cells(row, name):
+    """Match each cell to its row before applying reader-specific filters."""
+    used = set()
+    for cell in row.iterfind("{*}c"):
+        address = cell.get("r", "")
+        match = re.fullmatch("([A-Z]{1,3})([1-9][0-9]{0,5})", address)
+        if not match or match[2] != row.get("r") or address in used:
+            raise ValueError(f"{name}!{address}: unique A1 cell / benzersiz A1 hücresi")
+        used.add(address)
+        yield match[1], cell
+
+
 def read_workbook(path):
     """Read only the two input sheets. Never evaluate formulas or follow links."""
     with workbook_xml(path) as (names, xml):
         book, epoch, links = workbook_info(xml)
-        remaining = 32 * 1024**2
+        remaining = MAX_BYTES
         strings = []
         if "xl/sharedStrings.xml" in names:
             strings = ["".join(t.text or "" for t in si.findall("./{*}t"))
@@ -103,33 +136,33 @@ def read_workbook(path):
             name = sheet.get("name")
             if name not in HEADERS:
                 continue
-            if name in sheets or sheet.get("state", "visible") != "visible":
-                raise ValueError("duplicate or hidden sheet")
+            require_visible(sheet)
+            if name in sheets:
+                raise ValueError(f"{name}: duplicate sheet / yinelenen sayfa")
             rows = {}
-            for cell in xml(links[sheet.get(rid)]).findall(".//{*}sheetData/{*}row/{*}c"):
-                address = cell.get("r", "")
-                match = re.fullmatch(r"([A-F])([1-9][0-9]*)", address)
-                if not match or (name == "Form" and address.startswith("F")):
-                    continue
-                col, row = match[1], int(match[2])
-                cells = rows.setdefault(row, {})
-                if col in cells or cell.find("{*}f") is not None:
-                    raise ValueError(f"{name}!{address}: duplicate or formula")
-                kind = cell.get("t", "n")
-                raw = cell.findtext("{*}v", "")
-                if kind == "s":
-                    if not raw.isdigit() or int(raw) >= len(strings):
-                        raise ValueError("bad string index")
-                    raw = strings[int(raw)]
-                elif kind == "inlineStr":
-                    raw = "".join(t.text or "" for t in cell.findall(".//{*}t"))
-                elif kind not in ("n", "str", "d"):
-                    raise ValueError(f"{name}!{address}: invalid cell type")
-                remaining -= len(raw.encode("utf-8"))
-                if remaining < 0 or row > 100000:
-                    raise ValueError("Form too large / Form çok büyük")
-                cells[col] = raw.strip()
             cols = "ABCDEF"[:len(HEADERS[name])]
+            for row, line in checked_rows(xml(links[sheet.get(rid)]), name):
+                for col, cell in checked_cells(line, name):
+                    if col not in cols:
+                        continue
+                    address = cell.get("r")
+                    cells = rows.setdefault(row, {})
+                    if cell.find("{*}f") is not None:
+                        raise ValueError(f"{name}!{address}: duplicate or formula")
+                    kind = cell.get("t", "n")
+                    raw = cell.findtext("{*}v", "")
+                    if kind == "s":
+                        if not raw.isdigit() or int(raw) >= len(strings):
+                            raise ValueError("bad string index")
+                        raw = strings[int(raw)]
+                    elif kind == "inlineStr":
+                        raw = "".join(t.text or "" for t in cell.findall(".//{*}t"))
+                    elif kind not in ("n", "str", "d"):
+                        raise ValueError(f"{name}!{address}: invalid cell type")
+                    remaining -= len(raw.encode("utf-8"))
+                    if remaining < 0:
+                        raise ValueError("Form too large / Form çok büyük")
+                    cells[col] = raw.strip()
             if [rows.get(4, {}).get(c) for c in cols] != HEADERS[name]:
                 raise ValueError(f"{name}: check headings / başlıkları kontrol edin")
             sheets[name] = rows
@@ -248,7 +281,7 @@ def compare_events(events, tracker):
 
 def preview(path, tracker=None, hull=None):
     path = Path(path)
-    if path.stat().st_size > 32 * 1024**2:
+    if path.stat().st_size > MAX_BYTES:
         raise ValueError("workbook exceeds 32 MiB")
     raw = path.read_bytes()
     demo, fields, events, issues = read_workbook(BytesIO(raw))

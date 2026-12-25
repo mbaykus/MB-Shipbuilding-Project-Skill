@@ -8,6 +8,7 @@ import textwrap
 from datetime import date
 from decimal import Decimal, DecimalException
 from pathlib import Path
+from typing import Optional
 
 if __package__:
     from .progress import amount, ratio, required, rounded
@@ -31,7 +32,7 @@ LABELS = {'base': 'Baz plan', 'revised': 'Revize plan',
 ZERO = Decimal(0)
 
 
-def tables(path, headers=HEADERS):
+def tables(path: Path, headers: dict[str, str] = HEADERS) -> dict[str, list[list[str]]]:
     if path.is_symlink() or not path.is_file():
         raise ValueError('Check working copy / Çalışma kopyasını doğrulayın')
     data = {}
@@ -64,14 +65,14 @@ def tables(path, headers=HEADERS):
     return data
 
 
-def number(value, key):
+def number(value: str, key: str) -> Decimal:
     if not re.fullmatch(r'[0-9]+(?:[.,][0-9]+)?', value):
         raise ValueError(f'{key}: enter plain digits with one optional decimal separator / '
                          'Binlik ayırıcı kullanmadan sayı girin')
     return amount(value.replace(',', '.'), key)
 
 
-def percentage(value, key):
+def percentage(value: str, key: str) -> Decimal:
     message = f'{key}: enter 0–100 without % / 0–100 arası, % işaretsiz girin'
     try:
         result = number(value, key)
@@ -82,7 +83,7 @@ def percentage(value, key):
     return result
 
 
-def parse_day(raw):
+def parse_day(raw: str) -> date:
     if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', raw):
         raise ValueError
     return date.fromisoformat(raw)
@@ -95,7 +96,7 @@ def formatted(value):
     return text.replace('.', ',')
 
 
-def planned(start, finish, cutoff):
+def planned(start: date, finish: date, cutoff: date) -> Decimal:
     elapsed = (cutoff - start).days + 1
     duration = (finish - start).days + 1
     return Decimal(100 * min(duration, max(0, elapsed))) / duration
@@ -148,7 +149,8 @@ def assess_delay(row, cutoff, values, ends, unresolved, late, late_unknown):
     return values
 
 
-def read_pair(row, cutoff, warnings, late, late_unknown, future):
+def read_pair(row: list[str], cutoff: date, warnings: list[str], late: list,
+              late_unknown: list[dict], future: set[str]) -> dict:
     key = '/'.join(row[:2])
 
     def flag(message):
@@ -278,7 +280,7 @@ def summarize(weights, tonnes, records, defined):
     return series, comparisons
 
 
-def calculate(root):
+def calculate(root: Path) -> dict:
     try:
         return snapshot(root)
     except (DecimalException, OverflowError):
@@ -286,7 +288,7 @@ def calculate(root):
                          'Sayı taşması, tonaj ve yüzdeleri kontrol edin') from None
 
 
-def snapshot(root):
+def snapshot(root: Path) -> dict:
     data = tables(root / 'BLOCK-PROGRESS.md')
     if len(data['Project']) != 1:
         raise ValueError('One project required / Tek proje gerekli')
@@ -373,7 +375,7 @@ def snapshot(root):
                 series=series, comparisons=comparisons, warnings=warnings, late=late)
 
 
-def unplanned_note(data, english=False):
+def unplanned_note(data: dict, english: bool = False) -> str:
     counts = data['unplanned']
     count = sum(counts.values())
     label = (f'No plan dates, delay not assessed · {count} tasks' if english else
@@ -381,7 +383,7 @@ def unplanned_note(data, english=False):
     return label + ' · ' + ', '.join(f'{stage} ({n})' for stage,n in counts.items())
 
 
-def common_change(current, old, field):
+def common_change(current: dict, old: dict, field: str) -> Optional[dict]:
     # Use the current applicable work for the denominator, including missing rows.
     def index(data):
         result = {}
@@ -412,7 +414,7 @@ def common_change(current, old, field):
                     coverage=None if current['excluded'] else rounded(100 * covered / total))
 
 
-def compare(current, old):
+def compare(current: dict, old: dict) -> dict:
     try:
         if canonical(old['hull']) != canonical(current['hull']) or parse_day(old['date']) >= parse_day(current['date']):
             raise ValueError
@@ -443,7 +445,7 @@ def compare(current, old):
                          'Önceki JSON aynı tekne, daha eski YYYY-MM-DD ve 0–100 yüzdeleri içermeli') from None
 
 
-def previous(current, path):
+def previous(current: dict, path: Path) -> dict:
     if path.is_symlink() or not path.is_file():
         raise ValueError('Previous: regular JSON file required / Önceki rapor JSON dosyası olmalı')
     try:
@@ -518,7 +520,7 @@ def render_delays(lines, result):
             lines.append(detail)
 
 
-def render(result):
+def render(result: dict) -> str:
     lines = [result['title'], result['hull'] + ' · ' + result['date']]
     if 'previous' in result:
         delta = result['previous']

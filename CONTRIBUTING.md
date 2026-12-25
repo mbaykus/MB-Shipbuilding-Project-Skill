@@ -10,6 +10,10 @@ Aksi yazılı kararlaştırılmadıkça katkınızı AGPL-3.0-only kapsamında s
 
 ## Local checks / Yerel kontroller
 
+Run the tools directly from the checkout with Python 3.9+. CI checks Python 3.11 and 3.12. The core needs only the standard library. The [project metadata](pyproject.toml) reads VERSION and lists optional extras for Excel export (XlsxWriter 3.2.5) and browser checks (Playwright 1.51.0 with Chromium). Installing extras does not install the skill files. Keep the full checkout.
+
+Araçları kaynak klasöründen Python 3.9+ ile çalıştırın. CI, Python 3.11 ve 3.12 sürümlerini sınar. Çekirdek yalnızca standart kitaplığı kullanır. [Proje ayarları](pyproject.toml) sürümü VERSION dosyasından okur. Excel çıktısı için XlsxWriter 3.2.5, tarayıcı kontrolleri için Chromium ile Playwright 1.51.0 isteğe bağlıdır. Ekleri kurmak skill dosyalarını yüklemez. Kaynak klasörünü eksiksiz tutun.
+
 Run from a clean clone with Python 3.11 or 3.12. Rebuild after editing source files. Include the regenerated file in the change. For the optional spreadsheet test install XlsxWriter. Explain the outcome and any skipped checks in your PR. Use [SECURITY.md](SECURITY.md) for confidential reports.
 
 Temiz bir kopyada Python 3.11 veya 3.12 kullanın. Kaynak düzenlemelerinden sonra evrensel dosyayı yeniden üretip değişikliğe dahil edin. İsteğe bağlı Excel testi için XlsxWriter kurun. Sonucu ve atlanan kontrolleri PR içinde açıklayın. Gizli bildirimler için [SECURITY.md](SECURITY.md) kullanın.

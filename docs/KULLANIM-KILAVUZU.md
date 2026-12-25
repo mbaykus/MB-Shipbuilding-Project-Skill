@@ -1,6 +1,6 @@
-# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · v1.47.0
+# MB Shipbuilding Project Skill · User guide / Kullanım kılavuzu · v1.47.1
 
-[AI pilot / Yapay zekâ pilotu](VALIDATION.md) · Keep the complete skill directory in editors. In chat, use MB-Universal.txt for full instructions or MB-Quick.txt for short read-only reviews.
+[One-topic chat / Tek konulu sohbet](UNIVERSAL.md#one-topic) · [AI pilot / Yapay zekâ pilotu](VALIDATION.md) · Keep the complete skill directory in editors. In chat, use MB-Universal.txt for full instructions or MB-Quick.txt for short read-only reviews.
 
 Editörlerde skill klasörünü eksiksiz tutun. Sohbette tam talimatlar için MB-Universal.txt, kısa ve salt okunur incelemeler için MB-Quick.txt kullanın.
 
@@ -8,13 +8,13 @@ Editörlerde skill klasörünü eksiksiz tutun. Sohbette tam talimatlar için MB
 
 [Company templates / Şirket şablonları](#company-templates) · [Sister ship setup / Kardeş gemi kurulumu](#sister-ships) · [Session handover / Oturum devri](#handover) · [System handover / Sistem teslimi](#system-handover)
 
-v1.47.0 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
+v1.47.1 includes document review and Excel intake. Examples are fictional. Start in a disposable project. Use “show a draft only” to avoid edits.
 
 [Start in any AI assistant](UNIVERSAL.md#english) · [Single text attachment](../MB-Universal.txt)
 
 Use ordinary text in ChatGPT, Gemini, Claude or another assistant. Only short commands require the mb prefix. In read-only chats all write requests produce drafts. The write column assumes authorized workspace access.
 
-**v1.47.0** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
+**v1.47.1** — Belge incelemesini ve Excel ile toplu girişi kapsar. Örnek proje NB-DEMO kurgusaldır. Önce boş bir deneme klasöründe çalışın. Aşağıdaki alıntıları ajana iletebilirsiniz. Dosya değişikliği istemiyorsanız “Yalnızca taslak göster” ekleyin.
 
 [Kurulum](#kurulum) · [Belge inceleme](#document-review) · [P0–P3 giriş](#adım-adım-bilgi-girişi) · [İlk kayıt](#kayıt-örneği) · [Kilometre taşları](#kilometre-taşları) · [Modüller](#modüller) · [Özel alanlar](#özel-alanlar) · [Oturum devri](#oturum-devri)
 
@@ -229,6 +229,12 @@ Dosyayı tekne numarasıyla kaydedin ve Excel okuyabilen yetkili özel oturuma y
 **Kurgusal örnek.** Formda bayrak Türkiye, klas Türk Loydu. Bayrak zaten aynı. Proje tanımında farklı klas kuruluşu var. Mevcut klası koruyun ve değiştirmeden önce onaylı belgeyi kontrol edin. Ara verirseniz devir özetini saklayın, döndüğünüzde güncel form ve takip kayıtlarıyla paylaşın. Farklı tersane tablosu için önce eşleştirme önizlemesi isteyin.
 
 ### Optional local tool / İsteğe bağlı yerel araç
+
+<a id="excel-checks"></a>
+
+**Excel input checks** — Only selected visible sheets are read. Each row needs a unique explicit XML row number (`row/@r`, 1–100,000). Gaps are allowed. Cell addresses must be unique and match their row. If an exporter omits row numbers, re-export a separate copy with explicit row numbers. Never guess missing positions or change the original.
+
+**Excel girdi kontrolleri** — Yalnız seçilen görünür sayfalar okunur. Her satırda benzersiz XML satır numarası (`row/@r`, 1–100.000) bulunmalıdır. Arada boşluk olabilir. Hücre adresleri benzersiz olmalı ve satırla eşleşmelidir. Dışa aktarımda numara eksikse satır numaralarını içeren ayrı bir kopya alın. Konumu tahmin etmeyin ve asıl dosyayı değiştirmeyin.
 
 Python 3.9+ reads the standard MB workbook locally. No packages are required. The helper writes only sourced blank components of a private 00 charter for vessel type, flag, class, time zone and currency (P1-01, P1-04, P1-05, P2-04, P2-05). Other fields and events remain for review. Use the exact hull value in 00 and a workbook marked “Onayla düzenleme”. Run in a private terminal. Review the JSON, replace SNAPSHOT with its full token and EDITOR with your identifier. Run the apply line only for IDs you approve. Resume refreshes the token. After manual or local changes use checkpoint for shared memory.
 
